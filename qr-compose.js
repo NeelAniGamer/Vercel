@@ -7,26 +7,37 @@
     'IBM Plex Sans': "'IBM Plex Sans',Inter,system-ui,-apple-system,sans-serif",
     'Newsreader': "'Newsreader',Georgia,'Times New Roman',serif",
     'IBM Plex Mono': "'IBM Plex Mono','Space Mono',ui-monospace,monospace",
+    'Space Grotesk': "'Space Grotesk','IBM Plex Sans',system-ui,sans-serif",
+    'Playfair Display': "'Playfair Display',Georgia,'Times New Roman',serif",
+    'Fraunces': "'Fraunces',Newsreader,Georgia,serif",
+    'Oswald': "'Oswald','Arial Narrow',Impact,sans-serif",
+    'Caveat': "'Caveat','Comic Sans MS',cursive,sans-serif",
     'Georgia': "Georgia,'Times New Roman',serif",
     'Impact': "Impact,'Arial Black',sans-serif"
   }
 
   // Per-frame starting points (pad/width are % of QR size; radius is % of card width)
   var FRAME_DEF = {
-    none:     { pad: 0,  width: 0,   radius: 0 },
-    border:   { pad: 8,  width: 2.2, radius: 0 },
-    double:   { pad: 9,  width: 2.0, radius: 2 },
-    shadow:   { pad: 8,  width: 0,   radius: 4, shadow: 1 },
-    rounded:  { pad: 8,  width: 2.2, radius: 10 },
-    corners:  { pad: 9,  width: 2.6, radius: 2 },
-    scan:     { pad: 8,  width: 2.2, radius: 4, label: 'SCAN NOW' },
-    ribbon:   { pad: 9,  width: 1.8, radius: 6, label: 'SCAN ME', barRadius: 50 },
-    ticket:   { pad: 8,  width: 1.8, radius: 3, dash: 1, dashStyle: 'dashed' },
-    badge:    { pad: 12, width: 2.2, radius: 50 },
-    phone:    { pad: 9,  width: 3.4, radius: 9 },
-    polaroid: { pad: 6,  width: 0,   radius: 2, shadow: 1, polaroid: 1, label: 'SCAN TO OPEN' },
-    card:     { pad: 9,  width: 1.4, radius: 6, shadow: 1, label: 'CRAFTED WITH KORAQR' },
-    neon:     { pad: 8,  width: 1.6, radius: 6, glow: 1 }
+    none:          { pad: 0,  width: 0,   radius: 0 },
+    border:        { pad: 8,  width: 2.2, radius: 0 },
+    double:        { pad: 9,  width: 2.0, radius: 2 },
+    shadow:        { pad: 8,  width: 0,   radius: 4, shadow: 1 },
+    rounded:       { pad: 8,  width: 2.2, radius: 10 },
+    corners:       { pad: 9,  width: 2.6, radius: 2 },
+    scan:          { pad: 8,  width: 2.2, radius: 4, label: 'SCAN NOW' },
+    ribbon:        { pad: 9,  width: 1.8, radius: 6, label: 'SCAN ME', barRadius: 50 },
+    ticket:        { pad: 8,  width: 1.8, radius: 3, dash: 1, dashStyle: 'dashed' },
+    badge:         { pad: 12, width: 2.2, radius: 50 },
+    phone:         { pad: 9,  width: 3.4, radius: 9 },
+    polaroid:      { pad: 6,  width: 0,   radius: 2, shadow: 1, polaroid: 1, label: 'SCAN TO OPEN' },
+    card:          { pad: 9,  width: 1.4, radius: 6, shadow: 1, label: 'CRAFTED WITH KORAQR' },
+    neon:          { pad: 8,  width: 1.6, radius: 6, glow: 1 },
+    stamp:         { pad: 10, width: 2.0, radius: 2, dash: 1, dashStyle: 'dotted', label: 'VERIFIED' },
+    'pill-top':    { pad: 8,  width: 2.0, radius: 8, label: 'SCAN HERE', labelPos: 'top', barRadius: 50 },
+    split:         { pad: 9,  width: 1.6, radius: 5, shadow: 1, label: 'QUICK ACCESS' },
+    'minimal-tag': { pad: 9,  width: 2.0, radius: 7, label: 'OPEN LINK' },
+    bubble:        { pad: 9,  width: 2.2, radius: 10, label: 'SCAN ME', barRadius: 40 },
+    'dashed-pro':  { pad: 9,  width: 2.4, radius: 4, dash: 1, dashStyle: 'dashed', label: 'REDEEM OFFER' }
   }
 
   function defaultsFor(frame) {
@@ -53,7 +64,7 @@
       label: {
         text: b.label || '',
         subtext: '',
-        pos: 'bottom',
+        pos: b.labelPos || 'bottom',
         font: 'IBM Plex Sans',
         weight: 700,
         size: 100,
@@ -98,20 +109,21 @@
 
   /* ---------- geometry ---------- */
   function layout(N, d) {
-    var k = (d.shadow || d.glow || d.polaroid) ? 0.09 : 0
+    var k = (d.shadow || d.glow || d.polaroid) ? 0.09 : (d.frame === 'bubble' ? 0.06 : 0)
     var padR = d.pad / 100
     var S = Math.max(64, Math.round(N / (1 + 2 * padR + 2 * k)))
     var om = Math.round(S * k), pad = Math.round(S * padR)
     var hasText = !!(d.label.text || d.label.subtext)
     var lh = (hasText && !d.polaroid) ? Math.round(S * (d.label.subtext ? 0.22 : 0.17) * (d.label.size / 100)) : 0
     var pe = d.polaroid ? Math.round(S * (d.label.subtext ? 0.23 : 0.17) * (d.label.size / 100)) : 0
+    var te = d.frame === 'minimal-tag' ? Math.round(S * 0.075) : 0
     var cw = S + 2 * pad
-    var ch = S + 2 * pad + lh + pe
+    var ch = S + 2 * pad + lh + pe + te
     if (d.frame === 'badge' && !lh) ch = cw
     return {
-      S: S, om: om, pad: pad, lh: lh, pe: pe, cw: cw, ch: ch,
-      W: cw + 2 * om, H: ch + 2 * om,
-      qx: om + pad, qy: om + pad + (d.label.pos === 'top' ? lh : 0)
+      S: S, om: om, pad: pad, lh: lh, pe: pe, te: te, cw: cw, ch: ch,
+      W: cw + 2 * om, H: ch + 2 * om + (d.frame === 'bubble' ? Math.round(S * 0.06) : 0),
+      qx: om + pad, qy: om + pad + te + (d.label.pos === 'top' ? lh : 0)
     }
   }
 
@@ -175,12 +187,27 @@
     if (sw > 0) {
       if (d.frame === 'corners') {
         ops.push({ t: 'path', d: cornersD(L.om + sw / 2, L.om + sw / 2, L.cw - sw, L.ch - sw, S * 0.16), stroke: strokeStyle, sw: sw, cap: 'round', shadow: glowShadow })
-      } else if (d.frame === 'double') {
-        ops.push({ t: 'path', d: shape(sw / 2), stroke: strokeStyle, sw: sw, dash: dashArr, shadow: glowShadow })
-        ops.push({ t: 'path', d: shape(sw * 2.1), stroke: strokeStyle, sw: f2(Math.max(1, sw * 0.5)), dash: dashArr })
+      } else if (d.frame === 'double' || d.frame === 'stamp') {
+        ops.push({ t: 'path', d: shape(sw / 2), stroke: strokeStyle, sw: sw, dash: dashArr, cap: d.frame === 'stamp' ? 'round' : undefined, shadow: glowShadow })
+        ops.push({ t: 'path', d: shape(sw * 2.1), stroke: strokeStyle, sw: f2(Math.max(1, sw * 0.5)), dash: d.frame === 'stamp' ? null : dashArr })
       } else {
         ops.push({ t: 'path', d: shape(sw / 2), stroke: strokeStyle, sw: sw, dash: dashArr, shadow: glowShadow })
       }
+    }
+
+    if (d.frame === 'bubble') {
+      var bxC = L.om + L.cw / 2, byB = L.om + L.ch - sw * 0.5, tw = f2(S * 0.055), th = f2(S * 0.068)
+      ops.push({ t: 'path', d: 'M' + f2(bxC - tw) + ' ' + f2(byB - 2) + 'L' + f2(bxC) + ' ' + f2(byB + th) + 'L' + f2(bxC + tw) + ' ' + f2(byB - 2) + 'Z', fill: cardFill })
+      if (sw > 0) ops.push({ t: 'path', d: 'M' + f2(bxC - tw) + ' ' + f2(byB) + 'L' + f2(bxC) + ' ' + f2(byB + th) + 'L' + f2(bxC + tw) + ' ' + f2(byB), stroke: strokeStyle, sw: sw, cap: 'round' })
+    }
+
+    if (d.frame === 'minimal-tag') {
+      var hr = f2(Math.max(3, (L.te || S * 0.07) * 0.28)), hx = f2(L.om + L.cw / 2), hy = f2(L.om + sw + (L.te || S * 0.07) * 0.55)
+      ops.push({ t: 'path', d: 'M' + f2(hx - hr) + ' ' + hy + 'a' + hr + ' ' + hr + ' 0 1 0 ' + f2(hr * 2) + ' 0a' + hr + ' ' + hr + ' 0 1 0 ' + f2(-hr * 2) + ' 0z', fill: 'rgba(28,27,25,0.08)', stroke: strokeStyle, sw: f2(Math.max(1.5, sw * 0.65)) })
+    }
+
+    if (d.frame === 'split') {
+      ops.push({ t: 'path', d: rr(L.om + sw * 0.9, L.om + L.pad * 0.45, Math.max(3, S * 0.022), L.ch - L.pad * 0.9, 99), fill: strokeStyle })
     }
 
     if (d.frame === 'phone') {
@@ -200,7 +227,8 @@
     var fontStack = FONT_MAP[lb.font] || FONT_MAP['IBM Plex Sans']
 
     if (mainStr || subStr) {
-      var bar = d.frame === 'scan' || d.frame === 'ribbon' || !!lb.bg
+      var bar = d.frame === 'scan' || d.frame === 'ribbon' || d.frame === 'pill-top' || d.frame === 'dashed-pro' || !!lb.bg
+      var pillBar = d.frame === 'ribbon' || d.frame === 'pill-top'
       var barFill = lb.bg || (d.frameGradient ? strokeStyle : d.color)
       var txtCol = lb.color || (bar ? '#FBF9F5' : d.color)
       var size = f2(S * 0.145 * (lb.size / 100) * 0.44)
@@ -216,14 +244,14 @@
           ops.push({ t: 'text', s: subStr, x: L.om + L.cw / 2, y: mainStr ? pyCenter + size * 0.72 : pyCenter, size: subSize, weight: 500, font: FONT_MAP['IBM Plex Mono'], color: lb.color || d.color, ls: 0.4 })
         }
       } else {
-        var ly = lb.pos === 'top' ? L.om + sw / 2 : L.om + L.ch - L.lh - sw / 2
+        var ly = lb.pos === 'top' ? L.om + sw / 2 + (L.te || 0) : L.om + L.ch - L.lh - sw / 2
         if (bar) {
-          var bx = d.frame === 'ribbon' ? L.om + L.pad * 0.9 : L.om + sw / 2
-          var bw = d.frame === 'ribbon' ? L.cw - L.pad * 1.8 : L.cw - sw
-          var by = d.frame === 'ribbon' ? ly + L.lh * 0.1 : ly
-          var bh = d.frame === 'ribbon' ? L.lh * 0.8 : L.lh
+          var bx = pillBar ? L.om + L.pad * 0.9 : L.om + sw / 2
+          var bw = pillBar ? L.cw - L.pad * 1.8 : L.cw - sw
+          var by = pillBar ? ly + L.lh * 0.1 : ly
+          var bh = pillBar ? L.lh * 0.8 : L.lh
           var br = f2(bh * (lb.barRadius || 0) / 100)
-          ops.push({ t: 'path', d: rr(bx, by, bw, bh, br), fill: barFill, clipD: d.frame === 'ribbon' ? null : cardD })
+          ops.push({ t: 'path', d: rr(bx, by, bw, bh, br), fill: barFill, clipD: pillBar ? null : cardD })
         }
         var centerY = ly + L.lh / 2
         if (mainStr) {
@@ -349,11 +377,438 @@
       (defs ? '<defs>' + defs + '</defs>' : '') + body + '</svg>'
   }
 
+  /* ---------- custom vector QR engine ---------- */
+  var NATIVE_DOTS = { square: 1, dots: 1, rounded: 1, 'extra-rounded': 1, classy: 1, 'classy-rounded': 1 }
+  var NATIVE_CSQ = { square: 1, 'extra-rounded': 1, dot: 1 }
+  var NATIVE_CDT = { square: 1, dot: 1 }
+
+  function needsCustomQr(base) {
+    if (!base) return false
+    var dt = (base.dotsOptions && base.dotsOptions.type) || 'square'
+    var csq = (base.cornersSquareOptions && base.cornersSquareOptions.type) || 'square'
+    var cdt = (base.cornersDotOptions && base.cornersDotOptions.type) || 'square'
+    var bgShape = base.image && base.imageOptions && base.imageOptions.bgShape
+    return !NATIVE_DOTS[dt] || !NATIVE_CSQ[csq] || !NATIVE_CDT[cdt] || !!(bgShape && bgShape !== 'none')
+  }
+
+  function f3(n) { return Math.round(n * 1000) / 1000 }
+  function polyD(pts) {
+    var out = 'M' + f3(pts[0][0]) + ' ' + f3(pts[0][1])
+    for (var i = 1; i < pts.length; i++) out += 'L' + f3(pts[i][0]) + ' ' + f3(pts[i][1])
+    return out + 'Z'
+  }
+  function circleD(cx, cy, r) {
+    r = f3(Math.max(0.01, r))
+    return 'M' + f3(cx - r) + ' ' + f3(cy) + 'a' + r + ' ' + r + ' 0 1 0 ' + f3(r * 2) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + f3(-r * 2) + ' 0z'
+  }
+  function rectCornerD(x, y, w, h, tl, tr, br, bl) {
+    var m = Math.min(w / 2, h / 2)
+    tl = f3(Math.max(0, Math.min(tl || 0, m))); tr = f3(Math.max(0, Math.min(tr || 0, m)))
+    br = f3(Math.max(0, Math.min(br || 0, m))); bl = f3(Math.max(0, Math.min(bl || 0, m)))
+    var d = 'M' + f3(x + tl) + ' ' + f3(y) + 'H' + f3(x + w - tr)
+    if (tr) d += 'A' + tr + ' ' + tr + ' 0 0 1 ' + f3(x + w) + ' ' + f3(y + tr)
+    d += 'V' + f3(y + h - br)
+    if (br) d += 'A' + br + ' ' + br + ' 0 0 1 ' + f3(x + w - br) + ' ' + f3(y + h)
+    d += 'H' + f3(x + bl)
+    if (bl) d += 'A' + bl + ' ' + bl + ' 0 0 1 ' + f3(x) + ' ' + f3(y + h - bl)
+    d += 'V' + f3(y + tl)
+    if (tl) d += 'A' + tl + ' ' + tl + ' 0 0 1 ' + f3(x + tl) + ' ' + f3(y)
+    return d + 'Z'
+  }
+  function chamferD(x, y, w, h, tl, tr, br, bl) {
+    var m = Math.min(w / 2, h / 2)
+    tl = Math.max(0, Math.min(tl || 0, m)); tr = Math.max(0, Math.min(tr || 0, m))
+    br = Math.max(0, Math.min(br || 0, m)); bl = Math.max(0, Math.min(bl || 0, m))
+    var pts = []
+    if (tl) { pts.push([x + tl, y]) } else { pts.push([x, y]) }
+    if (tr) { pts.push([x + w - tr, y]); pts.push([x + w, y + tr]) } else { pts.push([x + w, y]) }
+    if (br) { pts.push([x + w, y + h - br]); pts.push([x + w - br, y + h]) } else { pts.push([x + w, y + h]) }
+    if (bl) { pts.push([x + bl, y + h]); pts.push([x, y + h - bl]) } else { pts.push([x, y + h]) }
+    if (tl) pts.push([x, y + tl])
+    return polyD(pts)
+  }
+  function superellipseD(cx, cy, rx, ry, n, steps) {
+    var pts = [], exp = 2 / n
+    for (var i = 0; i < steps; i++) {
+      var a = (i / steps) * Math.PI * 2
+      var ca = Math.cos(a), sa = Math.sin(a)
+      pts.push([cx + (ca < 0 ? -1 : 1) * rx * Math.pow(Math.abs(ca), exp), cy + (sa < 0 ? -1 : 1) * ry * Math.pow(Math.abs(sa), exp)])
+    }
+    return polyD(pts)
+  }
+  function hexPts(cx, cy, rx, ry, rotDeg) {
+    var pts = [], r0 = (rotDeg || 0) * Math.PI / 180
+    for (var i = 0; i < 6; i++) {
+      var a = r0 + (i * Math.PI) / 3
+      pts.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)])
+    }
+    return pts
+  }
+  function heartD(x, y, s) {
+    var cx = x + s * 0.5
+    return 'M' + f3(cx) + ' ' + f3(y + s * 0.90) +
+      'C' + f3(x + s * 0.08) + ' ' + f3(y + s * 0.63) + ' ' + f3(x + s * 0.03) + ' ' + f3(y + s * 0.34) + ' ' + f3(x + s * 0.24) + ' ' + f3(y + s * 0.19) +
+      'C' + f3(x + s * 0.38) + ' ' + f3(y + s * 0.09) + ' ' + f3(cx - s * 0.04) + ' ' + f3(y + s * 0.22) + ' ' + f3(cx) + ' ' + f3(y + s * 0.31) +
+      'C' + f3(cx + s * 0.04) + ' ' + f3(y + s * 0.22) + ' ' + f3(x + s * 0.62) + ' ' + f3(y + s * 0.09) + ' ' + f3(x + s * 0.76) + ' ' + f3(y + s * 0.19) +
+      'C' + f3(x + s * 0.97) + ' ' + f3(y + s * 0.34) + ' ' + f3(x + s * 0.92) + ' ' + f3(y + s * 0.63) + ' ' + f3(cx) + ' ' + f3(y + s * 0.90) + 'Z'
+  }
+  function shieldD(x, y, w, h) {
+    var cx = x + w * 0.5, r = w * 0.12
+    return 'M' + f3(x + r) + ' ' + f3(y) + 'H' + f3(x + w - r) +
+      'Q' + f3(x + w) + ' ' + f3(y) + ' ' + f3(x + w) + ' ' + f3(y + r) +
+      'V' + f3(y + h * 0.48) +
+      'C' + f3(x + w) + ' ' + f3(y + h * 0.77) + ' ' + f3(cx + w * 0.16) + ' ' + f3(y + h * 0.93) + ' ' + f3(cx) + ' ' + f3(y + h) +
+      'C' + f3(cx - w * 0.16) + ' ' + f3(y + h * 0.93) + ' ' + f3(x) + ' ' + f3(y + h * 0.77) + ' ' + f3(x) + ' ' + f3(y + h * 0.48) +
+      'V' + f3(y + r) + 'Q' + f3(x) + ' ' + f3(y) + ' ' + f3(x + r) + ' ' + f3(y) + 'Z'
+  }
+
+  var ALIGN_POS = [
+    [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46],
+    [6, 28, 50], [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70],
+    [6, 26, 50, 74], [6, 30, 54, 78], [6, 30, 56, 82], [6, 30, 58, 86], [6, 34, 62, 90]
+  ]
+
+  function alignmentCenters(N) {
+    var v = Math.round((N - 17) / 4)
+    if (v < 2) return []
+    var pos = ALIGN_POS[v - 1]
+    if (!pos) {
+      var n = Math.floor(v / 7) + 2, step = Math.ceil((N - 13) / (n - 1) / 2) * 2
+      pos = [6]; for (var p = N - 7; pos.length < n; p -= step) pos.splice(1, 0, p)
+    }
+    var out = []
+    for (var i = 0; i < pos.length; i++) {
+      for (var j = 0; j < pos.length; j++) {
+        var r = pos[i], col = pos[j]
+        if ((r <= 8 && col <= 8) || (r <= 8 && col >= N - 9) || (r >= N - 9 && col <= 8)) continue
+        out.push([r, col])
+      }
+    }
+    return out
+  }
+
+  function buildDotPaths(qr, N, m, c, type, clearBox) {
+    var aligns = alignmentCenters(N)
+    function inFinder(r, col) {
+      return (r < 7 && col < 7) || (r < 7 && col >= N - 7) || (r >= N - 7 && col < 7)
+    }
+    function inAlign(r, col) {
+      for (var i = 0; i < aligns.length; i++) {
+        if (Math.abs(r - aligns[i][0]) <= 2 && Math.abs(col - aligns[i][1]) <= 2) return true
+      }
+      return false
+    }
+    function inClear(r, col) {
+      if (!clearBox) return false
+      var x = m + col * c, y = m + r * c
+      return x + c > clearBox.x0 && x < clearBox.x1 && y + c > clearBox.y0 && y < clearBox.y1
+    }
+    function isD(r, col) {
+      if (r < 0 || col < 0 || r >= N || col >= N) return false
+      if (inFinder(r, col) || inClear(r, col)) return false
+      return qr.isDark(r, col)
+    }
+    var parts = [], bleed = c * 0.03
+    for (var r = 0; r < N; r++) {
+      for (var col = 0; col < N; col++) {
+        if (!isD(r, col)) continue
+        var x = m + col * c, y = m + r * c, cx = x + c * 0.5, cy = y + c * 0.5
+        var tN = isD(r - 1, col), bN = isD(r + 1, col), lN = isD(r, col - 1), rN = isD(r, col + 1)
+        if (inAlign(r, col)) {
+          parts.push('M' + f3(x) + ' ' + f3(y) + 'h' + f3(c + (rN ? bleed : 0)) + 'v' + f3(c + (bN ? bleed : 0)) + 'h' + f3(-(c + (rN ? bleed : 0))) + 'z')
+        } else if (type === 'v-bars') {
+          if (tN && !inAlign(r - 1, col)) continue
+          var rEnd = r; while (isD(rEnd + 1, col) && !inAlign(rEnd + 1, col)) rEnd++
+          var bw = c * 0.86, bx = x + (c - bw) * 0.5, bh = (rEnd - r + 1) * c - c * 0.08
+          parts.push(rr(bx, y + c * 0.04, bw, bh, bw * 0.5))
+        } else if (type === 'h-bars') {
+          if (lN && !inAlign(r, col - 1)) continue
+          var cEnd = col; while (isD(r, cEnd + 1) && !inAlign(r, cEnd + 1)) cEnd++
+          var hh = c * 0.86, hy = y + (c - hh) * 0.5, hw = (cEnd - col + 1) * c - c * 0.08
+          parts.push(rr(x + c * 0.04, hy, hw, hh, hh * 0.5))
+        } else if (type === 'dots') {
+          parts.push(circleD(cx, cy, c * 0.48))
+        } else if (type === 'rounded') {
+          parts.push(rr(x + c * 0.04, y + c * 0.04, c * 0.92, c * 0.92, c * 0.26))
+        } else if (type === 'extra-rounded') {
+          parts.push(rectCornerD(x, y, c + (rN ? bleed : 0), c + (bN ? bleed : 0), (!tN && !lN) ? c * 0.48 : 0, (!tN && !rN) ? c * 0.48 : 0, (!bN && !rN) ? c * 0.48 : 0, (!bN && !lN) ? c * 0.48 : 0))
+        } else if (type === 'classy') {
+          parts.push(chamferD(x, y, c + (rN ? bleed : 0), c + (bN ? bleed : 0), (!tN && !lN) ? c * 0.36 : 0, 0, (!bN && !rN) ? c * 0.36 : 0, 0))
+        } else if (type === 'classy-rounded') {
+          parts.push(rectCornerD(x, y, c + (rN ? bleed : 0), c + (bN ? bleed : 0), (!tN && !lN) ? c * 0.48 : 0, 0, (!bN && !rN) ? c * 0.48 : 0, 0))
+        } else if (type === 'diamond') {
+          var dr = c * 0.50
+          parts.push(polyD([[cx, cy - dr], [cx + dr, cy], [cx, cy + dr], [cx - dr, cy]]))
+        } else if (type === 'star') {
+          var sr = c * 0.50, sw2 = c * 0.22
+          parts.push(polyD([
+            [cx, cy - sr], [cx + sw2, cy - sw2], [cx + sr, cy], [cx + sw2, cy + sw2],
+            [cx, cy + sr], [cx - sw2, cy + sw2], [cx - sr, cy], [cx - sw2, cy - sw2]
+          ]))
+        } else if (type === 'cross') {
+          var a = c * 0.24, e = c * 0.48
+          parts.push(polyD([
+            [cx - a, cy - e], [cx + a, cy - e], [cx + a, cy - a], [cx + e, cy - a],
+            [cx + e, cy + a], [cx + a, cy + a], [cx + a, cy + e], [cx - a, cy + e],
+            [cx - a, cy + a], [cx - e, cy + a], [cx - e, cy - a], [cx - a, cy - a]
+          ]))
+        } else if (type === 'hexagon') {
+          parts.push(polyD(hexPts(cx, cy, c * 0.50, c * 0.50, 30)))
+        } else if (type === 'slash') {
+          parts.push(polyD([[x + c * 0.20, y + c * 0.04], [x + c * 0.96, y + c * 0.04], [x + c * 0.80, y + c * 0.96], [x + c * 0.04, y + c * 0.96]]))
+        } else if (type === 'heart') {
+          parts.push(heartD(x + c * 0.02, y + c * 0.02, c * 0.96))
+        } else {
+          parts.push('M' + f3(x) + ' ' + f3(y) + 'h' + f3(c + (rN ? bleed : 0)) + 'v' + f3(c + (bN ? bleed : 0)) + 'h' + f3(-(c + (rN ? bleed : 0))) + 'z')
+        }
+      }
+    }
+    return parts.join('')
+  }
+
+  function buildCsqPath(ox, oy, c, type) {
+    var w = 7 * c, cx = ox + 3.5 * c, cy = oy + 3.5 * c, inX = ox + c, inY = oy + c, inW = 5 * c
+    if (type === 'rounded') return rr(ox, oy, w, w, c * 1.1) + ' ' + rr(inX, inY, inW, inW, c * 0.45)
+    if (type === 'extra-rounded') return rr(ox, oy, w, w, c * 2.15) + ' ' + rr(inX, inY, inW, inW, c * 1.25)
+    if (type === 'dot') return circleD(cx, cy, 3.5 * c) + ' ' + circleD(cx, cy, 2.5 * c)
+    if (type === 'squircle') return superellipseD(cx, cy, 3.5 * c, 3.5 * c, 3.4, 36) + ' ' + superellipseD(cx, cy, 2.5 * c, 2.5 * c, 3.4, 36)
+    if (type === 'classy') return chamferD(ox, oy, w, w, c * 1.35, 0, c * 1.35, 0) + ' ' + chamferD(inX, inY, inW, inW, c * 0.75, 0, c * 0.75, 0)
+    if (type === 'classy-rounded') return rectCornerD(ox, oy, w, w, c * 2.15, c * 0.3, c * 2.15, c * 0.3) + ' ' + rectCornerD(inX, inY, inW, inW, c * 1.25, c * 0.15, c * 1.25, c * 0.15)
+    if (type === 'bevel') return chamferD(ox, oy, w, w, c * 1.35, c * 1.35, c * 1.35, c * 1.35) + ' ' + chamferD(inX, inY, inW, inW, c * 0.75, c * 0.75, c * 0.75, c * 0.75)
+    if (type === 'hexagon') {
+      var oHex = polyD([[cx - 3.60 * c, cy], [cx - 2.65 * c, cy - 3.55 * c], [cx + 2.65 * c, cy - 3.55 * c], [cx + 3.60 * c, cy], [cx + 2.65 * c, cy + 3.55 * c], [cx - 2.65 * c, cy + 3.55 * c]])
+      var iHex = polyD([[cx - 2.62 * c, cy], [cx - 1.98 * c, cy - 2.55 * c], [cx + 1.98 * c, cy - 2.55 * c], [cx + 2.62 * c, cy], [cx + 1.98 * c, cy + 2.55 * c], [cx - 1.98 * c, cy + 2.55 * c]])
+      return oHex + ' ' + iHex
+    }
+    if (type === 'shield') {
+      var oS = 'M' + f3(ox + 0.5 * c) + ' ' + f3(oy) + 'H' + f3(ox + w - 0.5 * c) + 'Q' + f3(ox + w) + ' ' + f3(oy) + ' ' + f3(ox + w) + ' ' + f3(oy + 0.5 * c) +
+        'V' + f3(oy + 5.1 * c) + 'Q' + f3(ox + w) + ' ' + f3(oy + 6.45 * c) + ' ' + f3(cx) + ' ' + f3(oy + 7.15 * c) +
+        'Q' + f3(ox) + ' ' + f3(oy + 6.45 * c) + ' ' + f3(ox) + ' ' + f3(oy + 5.1 * c) + 'V' + f3(oy + 0.5 * c) + 'Q' + f3(ox) + ' ' + f3(oy) + ' ' + f3(ox + 0.5 * c) + ' ' + f3(oy) + 'Z'
+      var iS = 'M' + f3(inX + 0.25 * c) + ' ' + f3(inY) + 'H' + f3(inX + inW - 0.25 * c) + 'Q' + f3(inX + inW) + ' ' + f3(inY) + ' ' + f3(inX + inW) + ' ' + f3(inY + 0.25 * c) +
+        'V' + f3(oy + 4.9 * c) + 'Q' + f3(inX + inW) + ' ' + f3(oy + 5.85 * c) + ' ' + f3(cx) + ' ' + f3(oy + 6.12 * c) +
+        'Q' + f3(inX) + ' ' + f3(oy + 5.85 * c) + ' ' + f3(inX) + ' ' + f3(oy + 4.9 * c) + 'V' + f3(inY + 0.25 * c) + 'Q' + f3(inX) + ' ' + f3(inY) + ' ' + f3(inX + 0.25 * c) + ' ' + f3(inY) + 'Z'
+      return oS + ' ' + iS
+    }
+    if (type === 'clover') {
+      var oPts = [], iPts = []
+      for (var i = 0; i < 48; i++) {
+        var a = (i / 48) * Math.PI * 2, pinch = (1 - Math.cos(4 * a))
+        var ro = 3.44 * c + 0.36 * c * pinch, ri = 2.44 * c + 0.36 * c * pinch
+        oPts.push([cx + ro * Math.cos(a), cy + ro * Math.sin(a)])
+        iPts.push([cx + ri * Math.cos(a), cy + ri * Math.sin(a)])
+      }
+      return polyD(oPts) + ' ' + polyD(iPts)
+    }
+    if (type === 'reticle') {
+      var brk = 1.9 * c, ext = 0.22 * c
+      var outerR = polyD([
+        [ox - ext, oy - ext], [ox + brk, oy - ext], [ox + brk, oy], [ox + w - brk, oy], [ox + w - brk, oy - ext], [ox + w + ext, oy - ext],
+        [ox + w + ext, oy + brk], [ox + w, oy + brk], [ox + w, oy + w - brk], [ox + w + ext, oy + w - brk], [ox + w + ext, oy + w + ext],
+        [ox + w - brk, oy + w + ext], [ox + w - brk, oy + w], [ox + brk, oy + w], [ox + brk, oy + w + ext], [ox - ext, oy + w + ext],
+        [ox - ext, oy + w - brk], [ox, oy + w - brk], [ox, oy + brk], [ox - ext, oy + brk]
+      ])
+      return outerR + ' ' + rr(inX, inY, inW, inW, 0)
+    }
+    return rr(ox, oy, w, w, 0) + ' ' + rr(inX, inY, inW, inW, 0)
+  }
+
+  function buildCdtPath(px, py, c, type) {
+    var P = 3 * c, cx = px + 1.5 * c, cy = py + 1.5 * c
+    if (type === 'dot') return circleD(cx, cy, 1.5 * c)
+    if (type === 'rounded') return rr(px, py, P, P, c * 0.72)
+    if (type === 'diamond') {
+      var r = 1.72 * c, q = 1.66 * c
+      return 'M' + f3(cx) + ' ' + f3(cy - r) +
+        'Q' + f3(cx + q) + ' ' + f3(cy - q) + ' ' + f3(cx + r) + ' ' + f3(cy) +
+        'Q' + f3(cx + q) + ' ' + f3(cy + q) + ' ' + f3(cx) + ' ' + f3(cy + r) +
+        'Q' + f3(cx - q) + ' ' + f3(cy + q) + ' ' + f3(cx - r) + ' ' + f3(cy) +
+        'Q' + f3(cx - q) + ' ' + f3(cy - q) + ' ' + f3(cx) + ' ' + f3(cy - r) + 'Z'
+    }
+    if (type === 'star') {
+      var pts = [], rO = 1.86 * c, rI = 1.56 * c
+      for (var i = 0; i < 10; i++) {
+        var r2 = (i % 2 === 0) ? rO : rI, a = -Math.PI / 2 + (i * Math.PI) / 5
+        pts.push([cx + r2 * Math.cos(a), cy + r2 * Math.sin(a)])
+      }
+      return polyD(pts)
+    }
+    if (type === 'spark') {
+      var rO2 = 1.82 * c, wI = 1.24 * c
+      return polyD([
+        [cx, cy - rO2], [cx + wI, cy - wI], [cx + rO2, cy], [cx + wI, cy + wI],
+        [cx, cy + rO2], [cx - wI, cy + wI], [cx - rO2, cy], [cx - wI, cy - wI]
+      ])
+    }
+    if (type === 'plus') {
+      var a = 1.22 * c, e = 1.56 * c
+      return polyD([
+        [cx - a, cy - e], [cx + a, cy - e], [cx + a, cy - a], [cx + e, cy - a],
+        [cx + e, cy + a], [cx + a, cy + a], [cx + a, cy + e], [cx - a, cy + e],
+        [cx - a, cy + a], [cx - e, cy + a], [cx - e, cy - a], [cx - a, cy - a]
+      ])
+    }
+    if (type === 'hexagon') {
+      return polyD([[cx - 1.66 * c, cy], [cx - 1.12 * c, cy - 1.52 * c], [cx + 1.12 * c, cy - 1.52 * c], [cx + 1.66 * c, cy], [cx + 1.12 * c, cy + 1.52 * c], [cx - 1.12 * c, cy + 1.52 * c]])
+    }
+    if (type === 'octagon') return chamferD(px, py, P, P, c * 0.56, c * 0.56, c * 0.56, c * 0.56)
+    if (type === 'leaf') return rectCornerD(px, py, P, P, c * 0.90, c * 0.16, c * 0.90, c * 0.16)
+    if (type === 'heart') {
+      return 'M' + f3(cx) + ' ' + f3(py + 3.12 * c) +
+        'C' + f3(px - 0.16 * c) + ' ' + f3(py + 2.82 * c) + ' ' + f3(px - 0.24 * c) + ' ' + f3(py + 0.78 * c) + ' ' + f3(px + 0.28 * c) + ' ' + f3(py + 0.02 * c) +
+        'C' + f3(cx - 0.56 * c) + ' ' + f3(py - 0.26 * c) + ' ' + f3(cx - 0.05 * c) + ' ' + f3(py + 0.06 * c) + ' ' + f3(cx) + ' ' + f3(py + 0.20 * c) +
+        'C' + f3(cx + 0.05 * c) + ' ' + f3(py + 0.06 * c) + ' ' + f3(cx + 0.56 * c) + ' ' + f3(py - 0.26 * c) + ' ' + f3(px + 2.72 * c) + ' ' + f3(py + 0.02 * c) +
+        'C' + f3(px + 3.24 * c) + ' ' + f3(py + 0.78 * c) + ' ' + f3(px + 3.16 * c) + ' ' + f3(py + 2.82 * c) + ' ' + f3(cx) + ' ' + f3(py + 3.12 * c) + 'Z'
+    }
+    if (type === 'shield') {
+      return 'M' + f3(px + 0.2 * c) + ' ' + f3(py) + 'H' + f3(px + P - 0.2 * c) + 'Q' + f3(px + P) + ' ' + f3(py) + ' ' + f3(px + P) + ' ' + f3(py + 0.2 * c) +
+        'V' + f3(py + 2.35 * c) + 'Q' + f3(px + P) + ' ' + f3(py + 2.85 * c) + ' ' + f3(cx) + ' ' + f3(py + 3.12 * c) +
+        'Q' + f3(px) + ' ' + f3(py + 2.85 * c) + ' ' + f3(px) + ' ' + f3(py + 2.35 * c) + 'V' + f3(py + 0.2 * c) + 'Q' + f3(px) + ' ' + f3(py) + ' ' + f3(px + 0.2 * c) + ' ' + f3(py) + 'Z'
+    }
+    return 'M' + f3(px) + ' ' + f3(py) + 'h' + f3(P) + 'v' + f3(P) + 'h' + f3(-P) + 'z'
+  }
+
+  function extractQrModel(base, S) {
+    var probe = Object.assign({}, base, {
+      width: S, height: S, type: 'svg', image: undefined,
+      dotsOptions: { type: 'square', color: '#000' },
+      cornersSquareOptions: { type: 'square', color: '#000' },
+      cornersDotOptions: { type: 'square', color: '#000' }
+    })
+    var q = new global.QRCodeStyling(probe)
+    return q.getRawData('svg').then(function () { return q._qr })
+  }
+
+  function qrPaintForCanvas(ctx, opt, S) {
+    if (!opt) return '#1C1B19'
+    if (opt.gradient && opt.gradient.colorStops && opt.gradient.colorStops.length) {
+      var g = opt.gradient, stops = g.colorStops
+      var cg
+      if (g.type === 'radial') {
+        cg = ctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S * 0.5)
+      } else {
+        var rot = g.rotation || 0, R = S * 0.5 * (Math.abs(Math.cos(rot)) + Math.abs(Math.sin(rot)))
+        cg = ctx.createLinearGradient(S / 2 - Math.cos(rot) * R, S / 2 - Math.sin(rot) * R, S / 2 + Math.cos(rot) * R, S / 2 + Math.sin(rot) * R)
+      }
+      stops.forEach(function (st) { cg.addColorStop(st.offset, st.color) })
+      return cg
+    }
+    return opt.color || '#1C1B19'
+  }
+
+  function qrPaintForSvg(opt, S, gid, tiny, defsArr) {
+    if (!opt) return '#1C1B19'
+    if (opt.gradient && opt.gradient.colorStops && opt.gradient.colorStops.length) {
+      var stops = opt.gradient.colorStops
+      if (tiny) return stops[0].color || '#1C1B19'
+      var g = opt.gradient, sXml = stops.map(function (st) {
+        return '<stop offset="' + Math.round((st.offset || 0) * 100) + '%" stop-color="' + st.color + '"/>'
+      }).join('')
+      if (g.type === 'radial') {
+        defsArr.push('<radialGradient id="' + gid + '" gradientUnits="userSpaceOnUse" cx="' + f2(S / 2) + '" cy="' + f2(S / 2) + '" r="' + f2(S * 0.5) + '">' + sXml + '</radialGradient>')
+      } else {
+        var rot = g.rotation || 0, R = S * 0.5 * (Math.abs(Math.cos(rot)) + Math.abs(Math.sin(rot)))
+        defsArr.push('<linearGradient id="' + gid + '" gradientUnits="userSpaceOnUse" x1="' + f2(S / 2 - Math.cos(rot) * R) + '" y1="' + f2(S / 2 - Math.sin(rot) * R) + '" x2="' + f2(S / 2 + Math.cos(rot) * R) + '" y2="' + f2(S / 2 + Math.sin(rot) * R) + '">' + sXml + '</linearGradient>')
+      }
+      return 'url(#' + gid + ')'
+    }
+    return opt.color || '#1C1B19'
+  }
+
+  function buildQrVectorSpec(base, qr, S, logoImg) {
+    var N = qr.getModuleCount(), m = base.margin || 0, G = Math.max(8, S - 2 * m), c = G / N
+    var imgOpt = base.imageOptions || {}
+    var logoBox = null, clearBox = null
+    if (base.image && logoImg) {
+      var imgSize = Math.max(0.1, Math.min(0.5, +imgOpt.imageSize || 0.35))
+      var iw = logoImg.naturalWidth || logoImg.width || 100, ih = logoImg.naturalHeight || logoImg.height || 100
+      var sc = Math.min((G * imgSize) / iw, (G * imgSize) / ih)
+      var dw = iw * sc, dh = ih * sc, lx = (S - dw) / 2, ly = (S - dh) / 2
+      logoBox = { x: lx, y: ly, w: dw, h: dh }
+      if (imgOpt.hideBackgroundDots !== false) {
+        var lm = (+imgOpt.margin || 0) * (S / 280)
+        clearBox = { x0: lx - lm, y0: ly - lm, x1: lx + dw + lm, y1: ly + dh + lm }
+      }
+    }
+    var dotOpt = base.dotsOptions || { type: 'square', color: '#1C1B19' }
+    var csqRaw = base.cornersSquareOptions || {}
+    var csqOpt = (csqRaw.color || csqRaw.gradient) ? Object.assign({}, csqRaw) : Object.assign({}, dotOpt, { type: csqRaw.type || 'square' })
+    var cdtRaw = base.cornersDotOptions || {}
+    var cdtOpt = (cdtRaw.color || cdtRaw.gradient) ? Object.assign({}, cdtRaw) : Object.assign({}, dotOpt, { type: cdtRaw.type || 'square' })
+
+    var dotD = buildDotPaths(qr, N, m, c, dotOpt.type || 'square', clearBox)
+    var eyeCoords = [[0, 0], [0, N - 7], [N - 7, 0]]
+    var csqD = eyeCoords.map(function (ec) {
+      return buildCsqPath(m + ec[1] * c, m + ec[0] * c, c, csqOpt.type || 'square')
+    }).join(' ')
+    var cdtD = eyeCoords.map(function (ec) {
+      return buildCdtPath(m + (ec[1] + 2) * c, m + (ec[0] + 2) * c, c, cdtOpt.type || 'square')
+    }).join(' ')
+
+    var bgOpt = base.backgroundOptions || { color: '#FFFFFF' }
+    var bgTransparent = bgOpt.color === '#00000000' || bgOpt.color === 'transparent'
+    var badgeD = '', badgeFill = ''
+    if (logoBox && imgOpt.bgShape && imgOpt.bgShape !== 'none') {
+      var padB = Math.max(4, ((+imgOpt.margin || 6) * S / 280) * 0.72)
+      var bx = logoBox.x - padB, by = logoBox.y - padB, bw = logoBox.w + 2 * padB, bh = logoBox.h + 2 * padB
+      var bs = Math.max(bw, bh)
+      badgeFill = (bgOpt && !bgTransparent && bgOpt.color) ? bgOpt.color : '#FFFFFF'
+      if (imgOpt.bgShape === 'circle') badgeD = circleD(S / 2, S / 2, bs * 0.5)
+      else badgeD = rr(bx, by, bw, bh, Math.min(bw, bh) * 0.22)
+    }
+    return {
+      S: S, bgOpt: bgOpt, bgTransparent: bgTransparent,
+      dotD: dotD, dotOpt: dotOpt, csqD: csqD, csqOpt: csqOpt, cdtD: cdtD, cdtOpt: cdtOpt,
+      badgeD: badgeD, badgeFill: badgeFill, logoBox: logoBox, logoHref: base.image || '', logoImg: logoImg
+    }
+  }
+
+  function renderCustomQrCanvas(entry, S, o) {
+    var base = qrOptsFor(entry, S, o)
+    var imgP = base.image ? loadImg(base.image).catch(function () { return null }) : Promise.resolve(null)
+    return Promise.all([extractQrModel(base, S), imgP]).then(function (r) {
+      var spec = buildQrVectorSpec(base, r[0], S, r[1])
+      var cv = document.createElement('canvas'); cv.width = S; cv.height = S
+      var ctx = cv.getContext('2d')
+      if (!spec.bgTransparent) {
+        ctx.fillStyle = qrPaintForCanvas(ctx, spec.bgOpt, S)
+        ctx.fillRect(0, 0, S, S)
+      }
+      if (spec.dotD) { ctx.fillStyle = qrPaintForCanvas(ctx, spec.dotOpt, S); ctx.fill(new Path2D(spec.dotD), 'evenodd') }
+      if (spec.csqD) { ctx.fillStyle = qrPaintForCanvas(ctx, spec.csqOpt, S); ctx.fill(new Path2D(spec.csqD), 'evenodd') }
+      if (spec.cdtD) { ctx.fillStyle = qrPaintForCanvas(ctx, spec.cdtOpt, S); ctx.fill(new Path2D(spec.cdtD), 'evenodd') }
+      if (spec.badgeD) { ctx.fillStyle = spec.badgeFill; ctx.fill(new Path2D(spec.badgeD)) }
+      if (spec.logoBox && spec.logoImg) {
+        ctx.drawImage(spec.logoImg, spec.logoBox.x, spec.logoBox.y, spec.logoBox.w, spec.logoBox.h)
+      }
+      return cv
+    })
+  }
+
+  function renderCustomQrSvg(entry, S, o, tiny) {
+    var base = qrOptsFor(entry, S, o)
+    var imgP = base.image ? loadImg(base.image).catch(function () { return null }) : Promise.resolve(null)
+    return Promise.all([extractQrModel(base, S), imgP]).then(function (r) {
+      var spec = buildQrVectorSpec(base, r[0], S, r[1]), defs = [], body = []
+      if (!spec.bgTransparent) {
+        var bgF = qrPaintForSvg(spec.bgOpt, S, 'qrb_' + S, tiny, defs)
+        body.push('<rect x="0" y="0" width="' + S + '" height="' + S + '" fill="' + bgF + '"/>')
+      }
+      if (spec.dotD) body.push('<path d="' + spec.dotD + '" fill="' + qrPaintForSvg(spec.dotOpt, S, 'qrd_' + S, tiny, defs) + '" fill-rule="evenodd"/>')
+      if (spec.csqD) body.push('<path d="' + spec.csqD + '" fill="' + qrPaintForSvg(spec.csqOpt, S, 'qrc_' + S, tiny, defs) + '" fill-rule="evenodd"/>')
+      if (spec.cdtD) body.push('<path d="' + spec.cdtD + '" fill="' + qrPaintForSvg(spec.cdtOpt, S, 'qrp_' + S, tiny, defs) + '" fill-rule="evenodd"/>')
+      if (spec.badgeD) body.push('<path d="' + spec.badgeD + '" fill="' + spec.badgeFill + '"/>')
+      if (spec.logoBox && spec.logoHref) {
+        body.push('<image ' + (tiny ? 'xlink:href' : 'href') + '="' + esc(spec.logoHref) + '" x="' + f2(spec.logoBox.x) + '" y="' + f2(spec.logoBox.y) + '" width="' + f2(spec.logoBox.w) + '" height="' + f2(spec.logoBox.h) + '"/>')
+      }
+      return (defs.length && !tiny ? '<defs>' + defs.join('') + '</defs>' : '') + body.join('')
+    })
+  }
+
   /* ---------- core ---------- */
   function qrOptsFor(entry, S, o) {
     var base = Object.assign({}, entry.opts || {})
     base.width = S; base.height = S
-    base.margin = Math.max(Math.round((base.margin || 0) * S / 280), Math.round(S * 0.04))
+    base.margin = Math.max(Math.round((base.margin || 0) * S / 280), Math.round(S * 0.055))
     if (o && o.transparent) base.backgroundOptions = Object.assign({}, base.backgroundOptions, { color: '#00000000' })
     return base
   }
@@ -369,11 +824,17 @@
     o = o || {}; needLib()
     var d = designFor(entry, o), size = Math.max(128, Math.min(6000, Math.round(o.size || 800)))
     var built = buildOps(size, d), L = built.L
-    var fontsToLoad = ['700 20px "IBM Plex Sans"', '600 20px "Newsreader"', '500 18px "IBM Plex Mono"']
+    var fontsToLoad = [
+      '700 20px "IBM Plex Sans"', '600 20px "Newsreader"', '500 18px "IBM Plex Mono"',
+      '700 20px "Space Grotesk"', '700 20px "Playfair Display"', '700 20px "Oswald"', '700 20px "Caveat"'
+    ]
     var fontP = (document.fonts && document.fonts.load)
       ? Promise.all(fontsToLoad.map(function (f) { return document.fonts.load(f).catch(function () {}) }))
       : Promise.resolve()
-    var qrP = new global.QRCodeStyling(qrOptsFor(entry, L.S, o)).getRawData('png').then(blobToImg)
+    var baseOpts = qrOptsFor(entry, L.S, o)
+    var qrP = needsCustomQr(baseOpts)
+      ? renderCustomQrCanvas(entry, L.S, o)
+      : new global.QRCodeStyling(baseOpts).getRawData('png').then(blobToImg)
     var bgP = d.bgImage ? loadImg(d.bgImage).catch(function () { return null }) : Promise.resolve(null)
     return Promise.all([qrP, bgP, fontP]).then(function (r) {
       var cv = document.createElement('canvas'); cv.width = L.W; cv.height = L.H
@@ -385,7 +846,11 @@
   function renderSvg(entry, o) {
     o = o || {}; needLib()
     var d = designFor(entry, o), built = buildOps(Math.max(128, Math.min(6000, Math.round(o.size || 800))), d)
-    return new global.QRCodeStyling(Object.assign(qrOptsFor(entry, built.L.S, o), { type: 'svg' })).getRawData('svg')
+    var baseOpts = qrOptsFor(entry, built.L.S, o)
+    if (needsCustomQr(baseOpts)) {
+      return renderCustomQrSvg(entry, built.L.S, o, !!o.tiny).then(function (t) { return toSvg(built, t, !!o.tiny) })
+    }
+    return new global.QRCodeStyling(Object.assign(baseOpts, { type: 'svg' })).getRawData('svg')
       .then(function (b) { return b.text() }).then(function (t) { return toSvg(built, t, !!o.tiny) })
   }
 
@@ -739,7 +1204,7 @@
   function thumb(entry, px) { return renderCanvas(entry, { size: px || 220 }).then(function (cv) { return cv.toDataURL('image/png') }) }
 
   global.QRC = {
-    norm: norm, defaultsFor: defaultsFor, layout: layout, buildOps: buildOps, toSvg: toSvg,
+    norm: norm, defaultsFor: defaultsFor, layout: layout, buildOps: buildOps, toSvg: toSvg, needsCustomQr: needsCustomQr,
     renderCanvas: renderCanvas, renderSvg: renderSvg, renderPrintSheetCanvas: renderPrintSheetCanvas,
     downloadPrintSheet: downloadPrintSheet, exportBlob: exportBlob, download: download, copy: copy,
     openExport: openExport, openSaved: openSaved, thumb: thumb, FRAME_DEF: FRAME_DEF, FONT_MAP: FONT_MAP

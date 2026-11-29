@@ -94,7 +94,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" /></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;700&display=swap" /></noscript>
 
   <link rel="stylesheet" href="qr-tokens.css" />
   <link rel="stylesheet" href="qr-layout.css" />
@@ -503,6 +503,7 @@
     .logo-p:hover { border-color: var(--border-strong); background: var(--surface-subtle); }
     .logo-p.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--surface-card); }
     .logo-p img { width: 22px; height: 22px; display: block; object-fit: contain; pointer-events: none; }
+    .preset-chip.sel { border-color: var(--accent); background: var(--tint); color: var(--accent); font-weight: 600; }
 
     /* Modal & Scanner Theme Polish */
     .modal-backdrop {
@@ -1014,23 +1015,29 @@
           <div id="designCustomPane">
             <!-- Quick Editorial Palettes -->
             <div style="margin-bottom:14px;">
-              <span class="cqr-eyebrow" style="display:block; margin-bottom:8px;">One-Click Color Palettes</span>
-              <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <button type="button" class="preset-chip" onclick="applyQS('craft')">Print Vermilion</button>
-                <button type="button" class="preset-chip" onclick="applyQS('spruce')">Mineral Spruce</button>
-                <button type="button" class="preset-chip" onclick="applyQS('heavy')">Iron Charcoal</button>
-                <button type="button" class="preset-chip" onclick="applyQS('modern')">Emerald Matrix</button>
-                <button type="button" class="preset-chip" onclick="applyQS('royal')">Deep Indigo</button>
-                <button type="button" class="preset-chip" onclick="applyQS('sunset')">Warm Terracotta</button>
-                <button type="button" class="preset-chip" onclick="applyQS('ocean')">Oceanic</button>
-                <button type="button" class="preset-chip" onclick="applyQS('neon')">High-Contrast Neon</button>
+              <span class="cqr-eyebrow" style="display:block; margin-bottom:8px;">One-Click Color Palettes (14 Presets)</span>
+              <div id="qsBar" style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="preset-chip" data-qs="craft" onclick="applyQS('craft')">Print Vermilion</button>
+                <button type="button" class="preset-chip" data-qs="spruce" onclick="applyQS('spruce')">Mineral Spruce</button>
+                <button type="button" class="preset-chip" data-qs="heavy" onclick="applyQS('heavy')">Iron Charcoal</button>
+                <button type="button" class="preset-chip" data-qs="modern" onclick="applyQS('modern')">Emerald Matrix</button>
+                <button type="button" class="preset-chip" data-qs="royal" onclick="applyQS('royal')">Deep Indigo</button>
+                <button type="button" class="preset-chip" data-qs="sunset" onclick="applyQS('sunset')">Warm Terracotta</button>
+                <button type="button" class="preset-chip" data-qs="ocean" onclick="applyQS('ocean')">Oceanic</button>
+                <button type="button" class="preset-chip" data-qs="neon" onclick="applyQS('neon')">High-Contrast Neon</button>
+                <button type="button" class="preset-chip" data-qs="obsidian" onclick="applyQS('obsidian')">Obsidian Gold</button>
+                <button type="button" class="preset-chip" data-qs="ruby" onclick="applyQS('ruby')">Ruby Editorial</button>
+                <button type="button" class="preset-chip" data-qs="cobalt" onclick="applyQS('cobalt')">Cobalt Blueprint</button>
+                <button type="button" class="preset-chip" data-qs="matcha" onclick="applyQS('matcha')">Matcha Cream</button>
+                <button type="button" class="preset-chip" data-qs="plum" onclick="applyQS('plum')">Royal Plum</button>
+                <button type="button" class="preset-chip" data-qs="cyber" onclick="applyQS('cyber')">Midnight Cyan</button>
               </div>
             </div>
 
             <!-- 1. Frame Picker -->
             <div class="ds open" id="dsF">
               <button type="button" class="dsh" onclick="toggleDS('dsF')" aria-expanded="true" aria-controls="dsFb">
-                <div class="dsh-l"><div class="dsi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div><div><div class="dst">1. Frame Architecture (14 Presets)</div><div class="dss">Pick any frame silhouette, then customize every line, corner, and label below.</div></div></div>
+                <div class="dsh-l"><div class="dsi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div><div><div class="dst">1. Frame Architecture (20 Presets)</div><div class="dss">Pick any frame silhouette, then customize every line, corner, and label below.</div></div></div>
                 <span class="dschev" aria-hidden="true">&#9660;</span>
               </button>
               <div class="dsb open" id="dsFb">
@@ -1103,11 +1110,16 @@
                   <div><label class="ly-l" for="lyLblText">Primary Label Text</label><input class="fi" type="text" id="lyLblText" maxlength="44" placeholder="e.g. SCAN TO PAY / MENU" style="width:100%;" /></div>
                   <div><label class="ly-l" for="lyLblSub">Secondary Sub-Caption</label><input class="fi" type="text" id="lyLblSub" maxlength="48" placeholder="e.g. @yourbrand or link" style="width:100%;" /></div>
                   <div>
-                    <label class="ly-l" for="lyLblFont">Label Font</label>
+                    <label class="ly-l" for="lyLblFont">Label Font (10 Voices)</label>
                     <select class="fi" id="lyLblFont" style="width:100%;">
                       <option value="IBM Plex Sans">IBM Plex Sans (Clean UI)</option>
                       <option value="Newsreader">Newsreader (Editorial Serif)</option>
                       <option value="IBM Plex Mono">IBM Plex Mono (Technical)</option>
+                      <option value="Space Grotesk">Space Grotesk (Geometric)</option>
+                      <option value="Playfair Display">Playfair Display (Luxury Serif)</option>
+                      <option value="Fraunces">Fraunces (Expressive Serif)</option>
+                      <option value="Oswald">Oswald (Condensed Poster)</option>
+                      <option value="Caveat">Caveat (Handwritten)</option>
                       <option value="Georgia">Georgia (Classic Serif)</option>
                       <option value="Impact">Impact (Bold Poster)</option>
                     </select>
@@ -1158,7 +1170,7 @@
             <!-- 3. QR Dots & Shapes -->
             <div class="ds open" id="dsD">
               <button type="button" class="dsh" onclick="toggleDS('dsD')" aria-expanded="true" aria-controls="dsDb">
-                <div class="dsh-l"><div class="dsi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><circle cx="17.5" cy="17.5" r="3.5"/></svg></div><div><div class="dst">3. Matrix Dots &amp; Geometry</div><div class="dss">Select square, circular dots, rounded, pill, classy, or liquid module shapes.</div></div></div>
+                <div class="dsh-l"><div class="dsi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><circle cx="17.5" cy="17.5" r="3.5"/></svg></div><div><div class="dst">3. Matrix Dots &amp; Geometry (14 Styles)</div><div class="dss">Select square, dots, rounded, pill, tech, liquid, diamond, spark, plus, bars, hex, diagonal, or heart modules.</div></div></div>
                 <span class="dschev" aria-hidden="true">&#9660;</span>
               </button>
               <div class="dsb open" id="dsDb"><div class="vg" id="dotG"></div></div>
@@ -1203,13 +1215,13 @@
             <!-- 5. Corner Eyes -->
             <div class="ds open" id="dsC">
               <button type="button" class="dsh" onclick="toggleDS('dsC')" aria-expanded="true" aria-controls="dsCb">
-                <div class="dsh-l"><div class="dsi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></div><div><div class="dst">5. Finder Eyes (Corners)</div><div class="dss">Independent outer ring and inner pupil shapes and colors.</div></div></div>
+                <div class="dsh-l"><div class="dsi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg></div><div><div class="dst">5. Finder Eyes (12 Outer &times; 12 Pupil)</div><div class="dss">Mix any outer eye ring (shield, hexagon, clover, leaf, squircle) with independent inner pupils &amp; colors.</div></div></div>
                 <span class="dschev" aria-hidden="true">&#9660;</span>
               </button>
               <div class="dsb open" id="dsCb">
-                <span class="fl">Outer Eye Ring</span>
+                <span class="fl">Outer Eye Ring (12)</span>
                 <div class="vg sm" id="csqG" style="margin-bottom:16px;"></div>
-                <span class="fl">Inner Eye Pupil</span>
+                <span class="fl">Inner Eye Pupil (12)</span>
                 <div class="vg sm" id="cdG" style="margin-bottom:16px;"></div>
                 <div class="clr-row">
                   <div class="clr-blk"><label class="fl" for="csqC">Outer Eye Color</label><input type="color" id="csqC" value="#1C1B19" oninput="setCrnCol('csq',this.value)" /></div>
@@ -1236,7 +1248,7 @@
             <!-- 7. Brand Logo -->
             <div class="ds" id="dsL">
               <button type="button" class="dsh" onclick="toggleDS('dsL')" aria-expanded="false" aria-controls="dsLb">
-                <div class="dsh-l"><div class="dsi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div><div class="dst">7. Center Brand Logo</div><div class="dss">Choose an icon or upload PNG/JPG/SVG (max 2MB).</div></div></div>
+                <div class="dsh-l"><div class="dsi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><div><div class="dst">7. Center Brand Logo (24 Presets + Upload)</div><div class="dss">Choose from 24 vector icons or upload PNG/JPG/SVG (max 2MB) with optional backing badge.</div></div></div>
                 <span class="dschev" aria-hidden="true">&#9660;</span>
               </button>
               <div class="dsb" id="dsLb">
@@ -1247,10 +1259,20 @@
                 </div>
                 <input type="file" id="lFile" accept="image/*" style="display:none;" onchange="handleLogo(this)" />
                 <div class="ly-grid" style="margin-top:14px;">
-                  <div><label class="fl">Logo Scale</label><input type="range" min="0.12" max="0.48" step="0.04" value="0.35" oninput="setLogoOpt('imageSize', this.value)" style="width:100%;" /></div>
-                  <div><label class="fl">Logo Clearance</label><input type="range" min="0" max="24" step="1" value="8" oninput="setLogoOpt('margin', this.value)" style="width:100%;" /></div>
+                  <div><label class="fl" for="logoSzSlider">Logo Scale</label><input id="logoSzSlider" type="range" min="0.12" max="0.40" step="0.02" value="0.28" oninput="setLogoOpt('imageSize', this.value)" style="width:100%;" /></div>
+                  <div><label class="fl" for="logoMgSlider">Logo Clearance</label><input id="logoMgSlider" type="range" min="0" max="20" step="1" value="5" oninput="setLogoOpt('margin', this.value)" style="width:100%;" /></div>
+                  <div>
+                    <label class="fl" for="lyLogoBgShape">Logo Backing Badge</label>
+                    <select class="fi" id="lyLogoBgShape" style="width:100%;" onchange="setLogoOpt('bgShape', this.value)">
+                      <option value="none">None (Direct Overlay)</option>
+                      <option value="circle">Circle Halo</option>
+                      <option value="rounded">Rounded Tile</option>
+                    </select>
+                  </div>
+                  <div style="display:flex; align-items:flex-end; padding-bottom:4px;">
+                    <label class="ly-ck" style="margin:0;"><input type="checkbox" id="logoBgHide" checked onchange="setLogoOpt('hideBackgroundDots', this.checked)" /> Clear dots behind logo</label>
+                  </div>
                 </div>
-                <label class="ly-ck" style="margin-top:10px;"><input type="checkbox" id="logoBgHide" checked onchange="setLogoOpt('hideBackgroundDots', this.checked)" /> Clear dots behind logo</label>
                 <button type="button" id="rmLogo" class="btn btn-danger-outline btn-sm" style="display:none; margin-top:12px;" onclick="rmL()">Remove Logo</button>
               </div>
             </div>
@@ -1485,7 +1507,7 @@ const opts = {
   backgroundOptions: { color: '#FFFFFF' },
   cornersSquareOptions: { type: 'square', color: '#1C1B19' },
   cornersDotOptions: { type: 'square', color: '#1C1B19' },
-  imageOptions: { crossOrigin: 'anonymous', margin: 8, imageSize: 0.35, hideBackgroundDots: true },
+  imageOptions: { crossOrigin: 'anonymous', margin: 5, imageSize: 0.28, hideBackgroundDots: true },
   qrOptions: { errorCorrectionLevel: 'H' }
 };
 
@@ -1915,7 +1937,13 @@ const FRAMES = [
   { id: 'phone', label: 'Phone' },
   { id: 'polaroid', label: 'Polaroid' },
   { id: 'card', label: 'Print Card' },
-  { id: 'neon', label: 'Glow' }
+  { id: 'neon', label: 'Glow' },
+  { id: 'stamp', label: 'Stamp' },
+  { id: 'pill-top', label: 'Top Pill' },
+  { id: 'split', label: 'Accent Split' },
+  { id: 'minimal-tag', label: 'Hang Tag' },
+  { id: 'bubble', label: 'Speech' },
+  { id: 'dashed-pro', label: 'Coupon' }
 ];
 const F_SVG = {
   none: '<svg width="42" height="42" viewBox="0 0 42 42"><rect x="11" y="11" width="20" height="20" rx="2" fill="currentColor" opacity="0.25"/><rect x="14" y="14" width="5" height="5" fill="currentColor"/><rect x="23" y="14" width="5" height="5" fill="currentColor"/><rect x="14" y="23" width="5" height="5" fill="currentColor"/></svg>',
@@ -1931,14 +1959,20 @@ const F_SVG = {
   phone: '<svg width="42" height="42" viewBox="0 0 42 42"><rect x="10" y="4" width="22" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="15" y="11" width="12" height="14" fill="currentColor" opacity="0.3"/></svg>',
   polaroid: '<svg width="42" height="42" viewBox="0 0 42 42"><rect x="7" y="5" width="28" height="32" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="9" width="20" height="18" fill="currentColor" opacity="0.3"/></svg>',
   card: '<svg width="42" height="42" viewBox="0 0 42 42"><rect x="6" y="5" width="30" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="11" y1="9" x2="31" y2="9" stroke="currentColor" stroke-width="2.5"/><rect x="13" y="13" width="16" height="15" fill="currentColor" opacity="0.3"/></svg>',
-  neon: '<svg width="42" height="42" viewBox="0 0 42 42"><rect x="6" y="6" width="30" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="13" y="13" width="16" height="16" fill="currentColor" opacity="0.4"/></svg>'
+  neon: '<svg width="42" height="42" viewBox="0 0 42 42"><rect x="6" y="6" width="30" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="13" y="13" width="16" height="16" fill="currentColor" opacity="0.4"/></svg>',
+  stamp: '<svg width="42" height="42" viewBox="0 0 42 42"><rect x="5" y="5" width="32" height="32" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="1.5 3.2" stroke-linecap="round"/><rect x="9" y="9" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1"/><rect x="14" y="14" width="14" height="14" fill="currentColor" opacity="0.3"/></svg>',
+  'pill-top': '<svg width="42" height="42" viewBox="0 0 42 42"><rect x="5" y="4" width="32" height="34" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="7" width="24" height="6" rx="3" fill="currentColor"/><rect x="13" y="16" width="16" height="15" fill="currentColor" opacity="0.3"/></svg>',
+  split: '<svg width="42" height="42" viewBox="0 0 42 42"><rect x="5" y="5" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="8" width="4" height="26" rx="2" fill="currentColor"/><rect x="16" y="13" width="15" height="15" fill="currentColor" opacity="0.3"/></svg>',
+  'minimal-tag': '<svg width="42" height="42" viewBox="0 0 42 42"><rect x="7" y="4" width="28" height="34" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="21" cy="9" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="14" height="14" fill="currentColor" opacity="0.3"/></svg>',
+  bubble: '<svg width="42" height="42" viewBox="0 0 42 42"><path d="M9 5h24a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H25l-4 5-4-5H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="11" width="14" height="14" fill="currentColor" opacity="0.3"/></svg>',
+  'dashed-pro': '<svg width="42" height="42" viewBox="0 0 42 42"><rect x="5" y="4" width="32" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2.5"/><rect x="5" y="29" width="32" height="9" rx="2" fill="currentColor"/><rect x="13" y="9" width="16" height="16" fill="currentColor" opacity="0.3"/></svg>'
 };
 
 function buildFrameGrid() {
   const g = document.getElementById('frGrid'); if (!g) return; g.innerHTML = '';
   FRAMES.forEach(f => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'vb' + (f.id === 'none' ? ' sel' : ''); b.dataset.fr = f.id;
+    b.type = 'button'; b.className = 'vb' + (f.id === selFrame ? ' sel' : ''); b.dataset.fr = f.id;
     b.style.color = 'var(--ink-primary)';
     b.onclick = function () { setFr(f.id); };
     b.innerHTML = (F_SVG[f.id] || F_SVG.none) + `<span>${f.label}</span>`;
@@ -1951,29 +1985,80 @@ function setFr(id) {
 }
 
 const DOTS = [
-  { id: 'square', label: 'Block' }, { id: 'dots', label: 'Dots' },
-  { id: 'rounded', label: 'Soft' }, { id: 'extra-rounded', label: 'Pill' },
-  { id: 'classy', label: 'Tech' }, { id: 'classy-rounded', label: 'Liquid' }
+  { id: 'square', label: 'Block' },
+  { id: 'dots', label: 'Dots' },
+  { id: 'rounded', label: 'Soft' },
+  { id: 'extra-rounded', label: 'Pill' },
+  { id: 'classy', label: 'Tech' },
+  { id: 'classy-rounded', label: 'Liquid' },
+  { id: 'diamond', label: 'Diamond' },
+  { id: 'star', label: 'Spark' },
+  { id: 'cross', label: 'Plus' },
+  { id: 'v-bars', label: 'Vert Bars' },
+  { id: 'h-bars', label: 'Horiz Bars' },
+  { id: 'hexagon', label: 'Hex' },
+  { id: 'slash', label: 'Diagonal' },
+  { id: 'heart', label: 'Heart' }
 ];
 function dotPrevSvg(style) {
   const grid = [[1,0,1,0],[0,1,0,1],[1,1,0,1],[0,1,1,0]];
-  const cs = 9, pad = 6, w = 7.4;
+  const cs = 9, pad = 6, w = 7.6;
   let shapes = '';
+  if (style === 'v-bars') {
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        if (!grid[r][c] || (r > 0 && grid[r - 1][c])) continue;
+        let r2 = r; while (r2 + 1 < 4 && grid[r2 + 1][c]) r2++;
+        const x = +(pad + c * cs + 1.3).toFixed(2), y = +(pad + r * cs + 0.6).toFixed(2);
+        const h = +((r2 - r) * cs + w).toFixed(2);
+        shapes += `<rect x="${x}" y="${y}" width="6.4" height="${h}" rx="3.2"/>`;
+      }
+    }
+    return `<svg width="42" height="42" viewBox="0 0 48 48" fill="var(--accent, #BF3B1E)" aria-hidden="true">${shapes}</svg>`;
+  }
+  if (style === 'h-bars') {
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        if (!grid[r][c] || (c > 0 && grid[r][c - 1])) continue;
+        let c2 = c; while (c2 + 1 < 4 && grid[r][c2 + 1]) c2++;
+        const x = +(pad + c * cs + 0.6).toFixed(2), y = +(pad + r * cs + 1.3).toFixed(2);
+        const bw = +((c2 - c) * cs + w).toFixed(2);
+        shapes += `<rect x="${x}" y="${y}" width="${bw}" height="6.4" rx="3.2"/>`;
+      }
+    }
+    return `<svg width="42" height="42" viewBox="0 0 48 48" fill="var(--accent, #BF3B1E)" aria-hidden="true">${shapes}</svg>`;
+  }
   grid.forEach((row, r) => row.forEach((v, c) => {
     if (!v) return;
-    const x = +(pad + c * cs + 0.8).toFixed(2), y = +(pad + r * cs + 0.8).toFixed(2);
+    const x = +(pad + c * cs + 0.7).toFixed(2), y = +(pad + r * cs + 0.7).toFixed(2);
+    const cx = +(x + w / 2).toFixed(2), cy = +(y + w / 2).toFixed(2), hw = +(w / 2).toFixed(2);
     if (style === 'dots') {
-      shapes += `<circle cx="${+(x + w / 2).toFixed(2)}" cy="${+(y + w / 2).toFixed(2)}" r="${+(w / 2).toFixed(2)}"/>`;
+      shapes += `<circle cx="${cx}" cy="${cy}" r="${+(hw * 0.94).toFixed(2)}"/>`;
     } else if (style === 'rounded') {
       shapes += `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="2.1"/>`;
     } else if (style === 'extra-rounded') {
-      shapes += `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="3.5"/>`;
+      shapes += `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="3.6"/>`;
     } else if (style === 'classy') {
-      const k = +(w * 0.34).toFixed(2);
+      const k = +(w * 0.36).toFixed(2);
       shapes += `<path d="M${x + k},${y} H${x + w} V${y + w} H${x} V${y + k} Z"/>`;
     } else if (style === 'classy-rounded') {
       const r2 = +(w * 0.45).toFixed(2);
       shapes += `<path d="M${x + r2},${y} H${x + w} V${y + w - r2} Q${x + w},${y + w} ${x + w - r2},${y + w} H${x} V${y + r2} Q${x},${y} ${x + r2},${y} Z"/>`;
+    } else if (style === 'diamond') {
+      shapes += `<polygon points="${cx},${y} ${x + w},${cy} ${cx},${y + w} ${x},${cy}"/>`;
+    } else if (style === 'star') {
+      const s = +(w * 0.21).toFixed(2);
+      shapes += `<polygon points="${cx},${y} ${cx + s},${cy - s} ${x + w},${cy} ${cx + s},${cy + s} ${cx},${y + w} ${cx - s},${cy + s} ${x},${cy} ${cx - s},${cy - s}"/>`;
+    } else if (style === 'cross') {
+      const a = +(w * 0.24).toFixed(2);
+      shapes += `<path d="M${cx - a},${y}h${2 * a}v${cy - y - a}h${x + w - cx - a}v${2 * a}h${-(x + w - cx - a)}v${y + w - cy - a}h${-2 * a}v${-(y + w - cy - a)}h${-(cx - a - x)}v${-2 * a}h${cx - a - x}z"/>`;
+    } else if (style === 'hexagon') {
+      const dx = +(hw * 0.88).toFixed(2), dy = +(hw * 0.5).toFixed(2);
+      shapes += `<polygon points="${cx},${+(cy - hw).toFixed(2)} ${+(cx + dx).toFixed(2)},${+(cy - dy).toFixed(2)} ${+(cx + dx).toFixed(2)},${+(cy + dy).toFixed(2)} ${cx},${+(cy + hw).toFixed(2)} ${+(cx - dx).toFixed(2)},${+(cy + dy).toFixed(2)} ${+(cx - dx).toFixed(2)},${+(cy - dy).toFixed(2)}"/>`;
+    } else if (style === 'slash') {
+      shapes += `<polygon points="${+(x + w * 0.28).toFixed(2)},${y} ${+(x + w).toFixed(2)},${y} ${+(x + w * 0.72).toFixed(2)},${+(y + w).toFixed(2)} ${x},${+(y + w).toFixed(2)}"/>`;
+    } else if (style === 'heart') {
+      shapes += `<path d="M${cx},${+(y + w * 0.92).toFixed(2)} C${+(x + w * 0.08).toFixed(2)},${+(y + w * 0.62).toFixed(2)} ${x},${+(y + w * 0.34).toFixed(2)} ${+(x + w * 0.24).toFixed(2)},${+(y + w * 0.18).toFixed(2)} C${+(x + w * 0.4).toFixed(2)},${+(y + w * 0.08).toFixed(2)} ${cx},${+(y + w * 0.24).toFixed(2)} ${cx},${+(y + w * 0.32).toFixed(2)} C${cx},${+(y + w * 0.24).toFixed(2)} ${+(x + w * 0.6).toFixed(2)},${+(y + w * 0.08).toFixed(2)} ${+(x + w * 0.76).toFixed(2)},${+(y + w * 0.18).toFixed(2)} C${x + w},${+(y + w * 0.34).toFixed(2)} ${+(x + w * 0.92).toFixed(2)},${+(y + w * 0.62).toFixed(2)} ${cx},${+(y + w * 0.92).toFixed(2)}Z"/>`;
     } else {
       shapes += `<rect x="${x}" y="${y}" width="${w}" height="${w}"/>`;
     }
@@ -1982,9 +2067,10 @@ function dotPrevSvg(style) {
 }
 function buildDotGrid() {
   const g = document.getElementById('dotG'); if (!g) return; g.innerHTML = '';
+  const cur = (opts.dotsOptions && opts.dotsOptions.type) || 'square';
   DOTS.forEach(d => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'vb' + (d.id === 'square' ? ' sel' : ''); b.dataset.dt = d.id;
+    b.type = 'button'; b.className = 'vb' + (d.id === cur ? ' sel' : ''); b.dataset.dt = d.id;
     b.onclick = function () { setDot(d.id); };
     b.innerHTML = dotPrevSvg(d.id);
     const s = document.createElement('span'); s.textContent = d.label; b.appendChild(s);
@@ -1997,21 +2083,63 @@ function setDot(s) {
   if (qrInst) qrInst.update({ dotsOptions: opts.dotsOptions });
 }
 
-const CSQ = [{ id: 'square', l: 'Block' }, { id: 'extra-rounded', l: 'Soft' }, { id: 'dot', l: 'Ring' }, { id: 'classy', l: 'Classy' }, { id: 'classy-rounded', l: 'Smooth' }];
-const CDT = [{ id: 'square', l: 'Cube' }, { id: 'dot', l: 'Dot' }];
+const CSQ = [
+  { id: 'square', l: 'Block' },
+  { id: 'rounded', l: 'Crisp' },
+  { id: 'extra-rounded', l: 'Soft' },
+  { id: 'dot', l: 'Ring' },
+  { id: 'squircle', l: 'Squircle' },
+  { id: 'classy', l: 'Cut' },
+  { id: 'classy-rounded', l: 'Leaf' },
+  { id: 'bevel', l: 'Octagon' },
+  { id: 'hexagon', l: 'Hexagon' },
+  { id: 'shield', l: 'Shield' },
+  { id: 'clover', l: 'Clover' },
+  { id: 'reticle', l: 'Reticle' }
+];
+const CDT = [
+  { id: 'square', l: 'Cube' },
+  { id: 'dot', l: 'Dot' },
+  { id: 'rounded', l: 'Soft' },
+  { id: 'diamond', l: 'Diamond' },
+  { id: 'star', l: 'Star' },
+  { id: 'spark', l: 'Spark' },
+  { id: 'plus', l: 'Plus' },
+  { id: 'hexagon', l: 'Hex' },
+  { id: 'octagon', l: 'Bevel' },
+  { id: 'leaf', l: 'Leaf' },
+  { id: 'heart', l: 'Heart' },
+  { id: 'shield', l: 'Shield' }
+];
 function cornerSvg(pfx, style) {
   if (pfx === 'cd') {
     const outer = '<rect x="8" y="8" width="32" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="4" opacity="0.28"/>';
-    const pupil = style === 'dot'
-      ? '<circle cx="24" cy="24" r="8" fill="var(--accent, #BF3B1E)"/>'
-      : '<rect x="16" y="16" width="16" height="16" rx="1.5" fill="var(--accent, #BF3B1E)"/>';
+    let pupil = '<rect x="16" y="16" width="16" height="16" rx="0.5" fill="var(--accent, #BF3B1E)"/>';
+    if (style === 'dot') pupil = '<circle cx="24" cy="24" r="8.2" fill="var(--accent, #BF3B1E)"/>';
+    else if (style === 'rounded') pupil = '<rect x="16" y="16" width="16" height="16" rx="4.5" fill="var(--accent, #BF3B1E)"/>';
+    else if (style === 'diamond') pupil = '<polygon points="24,14.5 33.5,24 24,33.5 14.5,24" fill="var(--accent, #BF3B1E)"/>';
+    else if (style === 'star') pupil = '<polygon points="24,14.2 26.8,20.1 33.3,21.0 28.6,25.6 29.7,32.1 24,29.0 18.3,32.1 19.4,25.6 14.7,21.0 21.2,20.1" fill="var(--accent, #BF3B1E)"/>';
+    else if (style === 'spark') pupil = '<polygon points="24,14 27.3,20.7 34,24 27.3,27.3 24,34 20.7,27.3 14,24 20.7,20.7" fill="var(--accent, #BF3B1E)"/>';
+    else if (style === 'plus') pupil = '<path d="M20.4,15.5h7.2v4.9h4.9v7.2h-4.9v4.9h-7.2v-4.9h-4.9v-7.2h4.9z" fill="var(--accent, #BF3B1E)"/>';
+    else if (style === 'hexagon') pupil = '<polygon points="24,14.5 32.2,19.2 32.2,28.8 24,33.5 15.8,28.8 15.8,19.2" fill="var(--accent, #BF3B1E)"/>';
+    else if (style === 'octagon') pupil = '<polygon points="20.4,15.5 27.6,15.5 32.5,20.4 32.5,27.6 27.6,32.5 20.4,32.5 15.5,27.6 15.5,20.4" fill="var(--accent, #BF3B1E)"/>';
+    else if (style === 'leaf') pupil = '<path d="M24,16 H30.5 Q32,16 32,17.5 V24 Q32,32 24,32 H17.5 Q16,32 16,30.5 V24 Q16,16 24,16 Z" fill="var(--accent, #BF3B1E)"/>';
+    else if (style === 'heart') pupil = '<path d="M24,32.6 C16.2,27.2 14.6,22.2 18.2,18.8 C20.7,16.5 23.4,18.5 24,20.4 C24.6,18.5 27.3,16.5 29.8,18.8 C33.4,22.2 31.8,27.2 24,32.6 Z" fill="var(--accent, #BF3B1E)"/>';
+    else if (style === 'shield') pupil = '<path d="M18,15.5 H30 Q32,15.5 32,17.5 V23.5 C32,28 27.2,31.2 24,33 C20.8,31.2 16,28 16,23.5 V17.5 Q16,15.5 18,15.5 Z" fill="var(--accent, #BF3B1E)"/>';
     return `<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true">${outer}${pupil}</svg>`;
   }
+  const core = '<rect x="17.5" y="17.5" width="13" height="13" rx="3" fill="var(--accent, #BF3B1E)"/>';
   if (style === 'dot') {
     return '<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="5.2"/><circle cx="24" cy="24" r="6.8" fill="var(--accent, #BF3B1E)"/></svg>';
   }
+  if (style === 'rounded') {
+    return `<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="5.2" fill="none" stroke="currentColor" stroke-width="5.2"/>${core}</svg>`;
+  }
   if (style === 'extra-rounded') {
     return '<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="10" fill="none" stroke="currentColor" stroke-width="5.2"/><rect x="17.5" y="17.5" width="13" height="13" rx="4" fill="var(--accent, #BF3B1E)"/></svg>';
+  }
+  if (style === 'squircle') {
+    return `<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><path d="M24,7.5 C36,7.5 40.5,12 40.5,24 C40.5,36 36,40.5 24,40.5 C12,40.5 7.5,36 7.5,24 C7.5,12 12,7.5 24,7.5 Z" fill="none" stroke="currentColor" stroke-width="5.2"/>${core}</svg>`;
   }
   if (style === 'classy') {
     return '<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><path d="M18,8 H40 V30 L30,40 H8 V18 Z" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linejoin="miter"/><rect x="18" y="18" width="12" height="12" rx="2" fill="var(--accent, #BF3B1E)"/></svg>';
@@ -2019,14 +2147,32 @@ function cornerSvg(pfx, style) {
   if (style === 'classy-rounded') {
     return '<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><path d="M22,8 H38 Q40,8 40,10 V26 Q40,40 26,40 H10 Q8,40 8,38 V22 Q8,8 22,8 Z" fill="none" stroke="currentColor" stroke-width="5.2"/><path d="M22,18 H30 V26 A6,6 0 0 1 24,30 H18 V24 A6,6 0 0 1 22,18 Z" fill="var(--accent, #BF3B1E)"/></svg>';
   }
+  if (style === 'bevel') {
+    return `<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><polygon points="17,8 31,8 40,17 40,31 31,40 17,40 8,31 8,17" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linejoin="miter"/>${core}</svg>`;
+  }
+  if (style === 'hexagon') {
+    return `<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><polygon points="40,24 32,39 16,39 8,24 16,9 32,9" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linejoin="miter"/>${core}</svg>`;
+  }
+  if (style === 'shield') {
+    return `<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><path d="M12,8 H36 Q40,8 40,12 V23 C40,32.5 30.5,38 24,41 C17.5,38 8,32.5 8,23 V12 Q8,8 12,8 Z" fill="none" stroke="currentColor" stroke-width="5.2"/>${core}</svg>`;
+  }
+  if (style === 'clover') {
+    return `<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><path d="M24,7.5 C31,7.5 32.5,11 35,13 C37.5,15.5 40.5,17 40.5,24 C40.5,31 37,32.5 35,35 C32.5,37.5 31,40.5 24,40.5 C17,40.5 15.5,37 13,35 C10.5,32.5 7.5,31 7.5,24 C7.5,17 11,15.5 13,13 C15.5,10.5 17,7.5 24,7.5 Z" fill="none" stroke="currentColor" stroke-width="5.2"/>${core}</svg>`;
+  }
+  if (style === 'reticle') {
+    return `<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><rect x="9.5" y="9.5" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2.4" opacity="0.55"/><path d="M8,18 V8 H18 M30,8 H40 V18 M40,30 V40 H30 M18,40 H8 V30" fill="none" stroke="currentColor" stroke-width="5.2"/><rect x="17.5" y="17.5" width="13" height="13" fill="var(--accent, #BF3B1E)"/></svg>`;
+  }
   return '<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><rect x="8" y="8" width="32" height="32" fill="none" stroke="currentColor" stroke-width="5.2"/><rect x="17.5" y="17.5" width="13" height="13" fill="var(--accent, #BF3B1E)"/></svg>';
 }
 function buildCornerGrids() { buildCG('csqG', CSQ, 'csq'); buildCG('cdG', CDT, 'cd'); }
 function buildCG(gid, styles, pfx) {
   const g = document.getElementById(gid); if (!g) return; g.innerHTML = '';
-  styles.forEach((s, i) => {
+  const cur = pfx === 'csq'
+    ? ((opts.cornersSquareOptions && opts.cornersSquareOptions.type) || 'square')
+    : ((opts.cornersDotOptions && opts.cornersDotOptions.type) || 'square');
+  styles.forEach(s => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'vb' + (i === 0 ? ' sel' : ''); b.dataset[pfx] = s.id;
+    b.type = 'button'; b.className = 'vb' + (s.id === cur ? ' sel' : ''); b.dataset[pfx] = s.id;
     b.onclick = function () { setCrn(pfx, s.id, gid); };
     b.innerHTML = cornerSvg(pfx, s.id);
     const sp = document.createElement('span'); sp.textContent = s.l; b.appendChild(sp);
@@ -2073,28 +2219,64 @@ function invertColors() {
   if (document.getElementById('cdC')) document.getElementById('cdC').value = bg;
 }
 
+function syncPickerHighlights() {
+  const dt = (opts.dotsOptions && opts.dotsOptions.type) || 'square';
+  const csq = (opts.cornersSquareOptions && opts.cornersSquareOptions.type) || 'square';
+  const cdt = (opts.cornersDotOptions && opts.cornersDotOptions.type) || 'square';
+  document.querySelectorAll('#frGrid .vb').forEach(b => b.classList.toggle('sel', b.dataset.fr === selFrame));
+  document.querySelectorAll('#dotG .vb').forEach(b => b.classList.toggle('sel', b.dataset.dt === dt));
+  document.querySelectorAll('#csqG .vb').forEach(b => b.classList.toggle('sel', b.dataset.csq === csq));
+  document.querySelectorAll('#cdG .vb').forEach(b => b.classList.toggle('sel', b.dataset.cd === cdt));
+  const fg = (opts.dotsOptions && opts.dotsOptions.color) || '#1C1B19';
+  const bg = (opts.backgroundOptions && opts.backgroundOptions.color && opts.backgroundOptions.color !== '#00000000') ? opts.backgroundOptions.color : '#FFFFFF';
+  const csqCol = (opts.cornersSquareOptions && opts.cornersSquareOptions.color) || fg;
+  const cdCol = (opts.cornersDotOptions && opts.cornersDotOptions.color) || fg;
+  ['fgH', 'fgP'].forEach(id => { const el = document.getElementById(id); if (el) el.value = fg; });
+  ['bgH', 'bgP'].forEach(id => { const el = document.getElementById(id); if (el) el.value = bg; });
+  if (document.getElementById('bgT')) document.getElementById('bgT').checked = !!(opts.backgroundOptions && opts.backgroundOptions.color === '#00000000');
+  if (document.getElementById('csqC')) document.getElementById('csqC').value = csqCol;
+  if (document.getElementById('cdC')) document.getElementById('cdC').value = cdCol;
+  if (document.getElementById('padSlider')) document.getElementById('padSlider').value = opts.margin || 0;
+  const imOpt = opts.imageOptions || {};
+  if (document.getElementById('logoSzSlider') && imOpt.imageSize != null) document.getElementById('logoSzSlider').value = imOpt.imageSize;
+  if (document.getElementById('logoMgSlider') && imOpt.margin != null) document.getElementById('logoMgSlider').value = imOpt.margin;
+  if (document.getElementById('logoBgHide')) document.getElementById('logoBgHide').checked = imOpt.hideBackgroundDots !== false;
+  if (document.getElementById('lyLogoBgShape')) document.getElementById('lyLogoBgShape').value = imOpt.bgShape || 'none';
+  const rm = document.getElementById('rmLogo'); if (rm) rm.style.display = opts.image ? 'inline-flex' : 'none';
+  document.querySelectorAll('#logoPs .logo-p').forEach(b => {
+    const lid = b.dataset.lg;
+    const match = !opts.image ? (lid === 'none') : (lid && lid !== 'none' && SVG_LOGOS[lid] === opts.image);
+    b.classList.toggle('sel', !!match);
+    b.setAttribute('aria-pressed', String(!!match));
+  });
+}
+window.syncPickerHighlights = syncPickerHighlights;
+
 function applyQS(style) {
   const palettes = {
-    craft:  { dot: 'rounded', fg: '#1C1B19', csq: '#BF3B1E', cd: '#BF3B1E', bg: '#FBF9F5' },
-    spruce: { dot: 'classy-rounded', fg: '#22544C', csq: '#1C1B19', cd: '#22544C', bg: '#F4F1EA' },
-    heavy:  { dot: 'square', fg: '#1C1B19', csq: '#1C1B19', cd: '#1C1B19', bg: '#FFFFFF' },
-    modern: { dot: 'rounded', fg: '#047857', csq: '#065F46', cd: '#047857', bg: '#FFFFFF' },
-    royal:  { dot: 'classy', fg: '#312E81', csq: '#4F46E5', cd: '#312E81', bg: '#F8FAFC' },
-    sunset: { dot: 'extra-rounded', fg: '#BF3B1E', csq: '#9A3412', cd: '#BF3B1E', bg: '#FBF9F5' },
-    ocean:  { dot: 'dots', fg: '#0369A1', csq: '#0C4A6E', cd: '#0369A1', bg: '#F0F9FF' },
-    neon:   { dot: 'rounded', fg: '#34D399', csq: '#34D399', cd: '#34D399', bg: '#151412' }
+    craft:    { dot: 'rounded',        csqT: 'extra-rounded', cdT: 'dot',      fg: '#1C1B19', csq: '#BF3B1E', cd: '#BF3B1E', bg: '#FBF9F5' },
+    spruce:   { dot: 'classy-rounded', csqT: 'classy-rounded',cdT: 'leaf',     fg: '#22544C', csq: '#1C1B19', cd: '#22544C', bg: '#F4F1EA' },
+    heavy:    { dot: 'square',         csqT: 'square',        cdT: 'square',   fg: '#1C1B19', csq: '#1C1B19', cd: '#1C1B19', bg: '#FFFFFF' },
+    modern:   { dot: 'dots',           csqT: 'rounded',       cdT: 'dot',      fg: '#047857', csq: '#065F46', cd: '#047857', bg: '#FFFFFF' },
+    royal:    { dot: 'classy',         csqT: 'classy',        cdT: 'diamond',  fg: '#312E81', csq: '#4F46E5', cd: '#312E81', bg: '#F8FAFC' },
+    sunset:   { dot: 'extra-rounded',  csqT: 'squircle',      cdT: 'rounded',  fg: '#BF3B1E', csq: '#9A3412', cd: '#BF3B1E', bg: '#FBF9F5' },
+    ocean:    { dot: 'dots',           csqT: 'dot',           cdT: 'dot',      fg: '#0369A1', csq: '#0C4A6E', cd: '#0369A1', bg: '#F0F9FF' },
+    neon:     { dot: 'rounded',        csqT: 'reticle',       cdT: 'spark',    fg: '#34D399', csq: '#34D399', cd: '#34D399', bg: '#151412' },
+    obsidian: { dot: 'diamond',        csqT: 'bevel',         cdT: 'diamond',  fg: '#E5A93C', csq: '#F59E0B', cd: '#E5A93C', bg: '#161513' },
+    ruby:     { dot: 'heart',          csqT: 'leaf',          cdT: 'star',     fg: '#9F1239', csq: '#BE123C', cd: '#9F1239', bg: '#FFF8F6' },
+    cobalt:   { dot: 'cross',          csqT: 'reticle',       cdT: 'plus',     fg: '#1E3A8A', csq: '#1D4ED8', cd: '#1E3A8A', bg: '#EFF6FF' },
+    matcha:   { dot: 'rounded',        csqT: 'squircle',      cdT: 'rounded',  fg: '#2D5A27', csq: '#1B4332', cd: '#2D5A27', bg: '#F4F7F0' },
+    plum:     { dot: 'hexagon',        csqT: 'hexagon',       cdT: 'hexagon',  fg: '#581C87', csq: '#7E22CE', cd: '#581C87', bg: '#FAF5FF' },
+    cyber:    { dot: 'v-bars',         csqT: 'shield',        cdT: 'shield',   fg: '#22D3EE', csq: '#06B6D4', cd: '#67E8F9', bg: '#0F172A' }
   };
   const p = palettes[style] || palettes.craft;
   opts.dotsOptions = { type: p.dot, color: p.fg };
-  opts.cornersSquareOptions = { type: 'extra-rounded', color: p.csq };
-  opts.cornersDotOptions = { type: 'dot', color: p.cd };
+  opts.cornersSquareOptions = { type: p.csqT || 'extra-rounded', color: p.csq };
+  opts.cornersDotOptions = { type: p.cdT || 'dot', color: p.cd };
   opts.backgroundOptions = { color: p.bg };
   if (qrInst) qrInst.update(opts);
-  ['fgH', 'fgP'].forEach(id => { if (document.getElementById(id)) document.getElementById(id).value = p.fg; });
-  ['bgH', 'bgP'].forEach(id => { if (document.getElementById(id)) document.getElementById(id).value = p.bg; });
-  if (document.getElementById('csqC')) document.getElementById('csqC').value = p.csq;
-  if (document.getElementById('cdC')) document.getElementById('cdC').value = p.cd;
-  document.querySelectorAll('#dotG .vb').forEach(b => b.classList.toggle('sel', b.dataset.dt === p.dot));
+  document.querySelectorAll('#qsBar .preset-chip').forEach(b => b.classList.toggle('sel', b.dataset.qs === style));
+  syncPickerHighlights();
   updateScannability();
 }
 
@@ -2103,12 +2285,28 @@ function svgUri(raw) {
 }
 const SVG_LOGOS = {
   wa: svgUri('<svg fill="#25D366" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.8 5.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884z"/></svg>'),
-  ig: svgUri('<svg fill="#E4405F" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 3.675c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162z"/></svg>'),
+  ig: svgUri('<svg fill="#E4405F" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 3.675c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>'),
   yt: svgUri('<svg fill="#FF0000" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>'),
+  x:  svgUri('<svg fill="#111111" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'),
+  li: svgUri('<svg fill="#0A66C2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>'),
+  fb: svgUri('<svg fill="#1877F2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>'),
+  tt: svgUri('<svg fill="#111111" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.85a8.28 8.28 0 0 0 4.76 1.5v-3.4a4.85 4.85 0 0 1-1-.26z"/></svg>'),
+  gh: svgUri('<svg fill="#24292F" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>'),
+  sp: svgUri('<svg fill="#1DB954" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42c-.18.3-.56.39-.86.21-2.35-1.44-5.31-1.76-8.79-.97a.625.625 0 1 1-.28-1.22c3.82-.87 7.1-.5 9.72 1.11.3.18.39.57.21.87zm1.22-2.72c-.23.37-.71.49-1.08.26-2.69-1.65-6.79-2.13-9.97-1.17a.75.75 0 1 1-.44-1.43c3.64-1.11 8.15-.57 11.24 1.32.36.22.48.7.25 1.02zm.1-2.83c-3.23-1.92-8.55-2.09-11.63-1.16a.9.9 0 1 1-.52-1.72c3.54-1.07 9.42-.87 13.13 1.33a.9.9 0 0 1-.98 1.55z"/></svg>'),
+  tg: svgUri('<svg fill="#229ED9" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>'),
   wifi: svgUri('<svg fill="#22544C" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C7.2 3 2.8 4.7 0 7.5L2 9.5C4.4 7 8.1 5.5 12 5.5s7.6 1.5 10 4l2-2C21.2 4.7 16.8 3 12 3zm0 5C8.5 8 5.3 9.3 3.1 11.3l2 2C6.8 11.8 9.2 10.7 12 10.7s5.2 1.1 6.9 2.6l2-2C18.7 9.3 15.5 8 12 8zm0 5c-1.3 0-2.6.4-3.6 1.1l2 2c.5-.3 1-.5 1.6-.5s1.1.2 1.6.5l2-2c-1-.7-2.3-1.1-3.6-1.1zm0 5c-.8 0-1.5.7-1.5 1.5S11.2 21 12 21s1.5-.7 1.5-1.5S12.8 18 12 18z"/></svg>'),
   upi: svgUri('<svg fill="#BF3B1E" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 4H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4H3V6h18v2zm0 10H3v-6h18v6z"/></svg>'),
   link: svgUri('<svg fill="#4A463E" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>'),
-  star: svgUri('<svg fill="#BF3B1E" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>')
+  mail: svgUri('<svg fill="#BF3B1E" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>'),
+  call: svgUri('<svg fill="#047857" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>'),
+  pin:  svgUri('<svg fill="#DC2626" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>'),
+  menu: svgUri('<svg fill="#9A3412" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>'),
+  cart: svgUri('<svg fill="#4F46E5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>'),
+  cal:  svgUri('<svg fill="#0369A1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>'),
+  star: svgUri('<svg fill="#D97706" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>'),
+  shield: svgUri('<svg fill="#047857" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/></svg>'),
+  gift: svgUri('<svg fill="#BE123C" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6h-2.18c.11-.31.18-.65.18-1a3 3 0 0 0-5.4-1.8L12 4l-.6-.8A3 3 0 0 0 6 5c0 .35.07.69.18 1H4c-1.1 0-2 .9-2 2v3h20V8c0-1.1-.9-2-2-2zM9 4a1 1 0 0 1 1 1v1H9a1 1 0 0 1 0-2zm6 2h-1V5a1 1 0 1 1 2 0c0 .55-.45 1-1 1zM3 13v7a2 2 0 0 0 2 2h6v-9H3zm10 0v9h6a2 2 0 0 0 2-2v-7h-8z"/></svg>'),
+  qr:   svgUri('<svg fill="#1C1B19" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm8-12v8h8V3h-8zm6 6h-4V5h4v4zm-6 4h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2zm2-2h2v2h-2zm0-4h2v2h-2zm-2-2h2v2h-2zm2 6h2v2h-2z"/></svg>')
 };
 function buildLogoPresets() {
   const w = document.getElementById('logoPs'); if (!w) return; w.innerHTML = '';
@@ -2117,15 +2315,32 @@ function buildLogoPresets() {
     { id: 'wa', lbl: 'WhatsApp' },
     { id: 'ig', lbl: 'Instagram' },
     { id: 'yt', lbl: 'YouTube' },
+    { id: 'x', lbl: 'X / Twitter' },
+    { id: 'li', lbl: 'LinkedIn' },
+    { id: 'fb', lbl: 'Facebook' },
+    { id: 'tt', lbl: 'TikTok' },
+    { id: 'gh', lbl: 'GitHub' },
+    { id: 'sp', lbl: 'Spotify' },
+    { id: 'tg', lbl: 'Telegram' },
     { id: 'wifi', lbl: 'Wi-Fi' },
     { id: 'upi', lbl: 'Pay' },
     { id: 'link', lbl: 'Link' },
-    { id: 'star', lbl: 'Review' }
+    { id: 'mail', lbl: 'Email' },
+    { id: 'call', lbl: 'Phone' },
+    { id: 'pin', lbl: 'Location' },
+    { id: 'menu', lbl: 'Menu' },
+    { id: 'cart', lbl: 'Shop' },
+    { id: 'cal', lbl: 'Event' },
+    { id: 'star', lbl: 'Review' },
+    { id: 'shield', lbl: 'Verified' },
+    { id: 'gift', lbl: 'Offer' },
+    { id: 'qr', lbl: 'Scan Badge' }
   ];
   list.forEach((p, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'logo-p' + (i === 0 ? ' sel' : '');
+    b.dataset.lg = p.id;
     b.title = p.lbl;
     b.setAttribute('aria-label', p.lbl + ' center logo');
     b.setAttribute('aria-pressed', String(i === 0));
@@ -2142,7 +2357,7 @@ function buildLogoPresets() {
       b.appendChild(img);
     }
     b.onclick = function () {
-      document.querySelectorAll('.logo-p').forEach(x => { x.classList.remove('sel'); x.setAttribute('aria-pressed', 'false'); });
+      document.querySelectorAll('#logoPs .logo-p').forEach(x => { x.classList.remove('sel'); x.setAttribute('aria-pressed', 'false'); });
       b.classList.add('sel');
       b.setAttribute('aria-pressed', 'true');
       if (p.id === 'none') rmL(); else applyLogo(SVG_LOGOS[p.id]);
@@ -2154,11 +2369,15 @@ function handleLogo(input) {
   const f = input.files[0]; if (!f) return;
   if (!f.type.startsWith('image/')) { toast('Only image files are allowed.', 'err'); return; }
   if (f.size > 2 * 1024 * 1024) { toast('Logo must be under 2MB.', 'err'); return; }
-  const r = new FileReader(); r.onload = e => { applyLogo(e.target.result); document.querySelectorAll('.logo-p').forEach(x => x.classList.remove('sel')); }; r.readAsDataURL(f);
+  const r = new FileReader(); r.onload = e => { applyLogo(e.target.result); document.querySelectorAll('#logoPs .logo-p').forEach(x => { x.classList.remove('sel'); x.setAttribute('aria-pressed', 'false'); }); }; r.readAsDataURL(f);
 }
 function applyLogo(src) { opts.image = src; if (qrInst) qrInst.update({ image: src }); const r = document.getElementById('rmLogo'); if (r) r.style.display = 'inline-flex'; }
 function rmL() { opts.image = ''; if (qrInst) qrInst.update({ image: '' }); const r = document.getElementById('rmLogo'); if (r) r.style.display = 'none'; }
-function setLogoOpt(key, val) { opts.imageOptions = Object.assign({}, opts.imageOptions, { [key]: typeof val === 'boolean' ? val : parseFloat(val) }); if (qrInst) qrInst.update({ imageOptions: opts.imageOptions }); }
+function setLogoOpt(key, val) {
+  const cleanVal = (typeof val === 'boolean' || key === 'bgShape') ? val : parseFloat(val);
+  opts.imageOptions = Object.assign({}, opts.imageOptions, { [key]: cleanVal });
+  if (qrInst) qrInst.update({ imageOptions: opts.imageOptions });
+}
 function setPad(val) { opts.margin = parseInt(val, 10) || 0; if (qrInst) qrInst.update({ margin: opts.margin }); }
 
 const CORR = [{ id: 'L', p: '7%', l: 'Level L' }, { id: 'M', p: '15%', l: 'Level M' }, { id: 'Q', p: '25%', l: 'Level Q' }, { id: 'H', p: '30%', l: 'Level H' }];
@@ -2213,6 +2432,7 @@ function applyCustomPreset(name) {
   if (p.opts) { Object.assign(opts, p.opts); if (qrInst) qrInst.update(opts); }
   if (p.frame) setFr(p.frame);
   if (p.design && window.QRX && QRX.applyDesign) QRX.applyDesign(p.design);
+  syncPickerHighlights();
   switchDesignTab('design');
   toast(`Applied "${name}"`, 'green');
 }
@@ -2722,6 +2942,7 @@ function loadEditData() {
         if (customP.opts) Object.assign(opts, customP.opts);
         if (customP.frame) setFr(customP.frame);
         if (customP.design && window.QRX && QRX.applyDesign) QRX.applyDesign(customP.design);
+        syncPickerHighlights();
       }
     }
     document.querySelectorAll('.tc').forEach(x => x.classList.toggle('sel', x.dataset.t === selType));
@@ -2751,6 +2972,7 @@ function loadEditData() {
   if (a.expiry) { const d = new Date(a.expiry); set('advExpiry', new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16)); }
   if (a.passwordProtected && document.getElementById('advPwdOn')) { document.getElementById('advPwdOn').checked = true; _pwdToggle(); }
   if (q.frame) setFr(q.frame);
+  syncPickerHighlights();
   window.__editEntry = q;
   if (window.QRX && QRX.restore) QRX.restore(q);
   goStep(2);

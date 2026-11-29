@@ -104,8 +104,9 @@
     if ($('lyLblColor')) $('lyLblColor').dataset.t = L.color ? '1' : '0'
     setV('lyLblBg', L.bg || d.color)
     if ($('lyLblBg')) $('lyLblBg').dataset.t = L.bg ? '1' : '0'
-    setC('lyLblBar', !!L.bg || d.frame === 'scan' || d.frame === 'ribbon')
-    if ($('lyLblBar')) $('lyLblBar').disabled = (d.frame === 'scan' || d.frame === 'ribbon')
+    setC('lyLblBar', !!L.bg || d.frame === 'scan' || d.frame === 'ribbon' || d.frame === 'pill-top' || d.frame === 'dashed-pro')
+    if ($('lyLblBar')) $('lyLblBar').disabled = (d.frame === 'scan' || d.frame === 'ribbon' || d.frame === 'pill-top' || d.frame === 'dashed-pro')
+    if ($('lyLogoBgShape') && typeof opts !== 'undefined' && opts.imageOptions) $('lyLogoBgShape').value = opts.imageOptions.bgShape || 'none'
     setV('lyLblBarRad', L.barRadius || 0)
 
     setV('lyBgOp', Math.round((d.bgOpacity !== undefined ? d.bgOpacity : 1) * 100))
@@ -155,9 +156,10 @@
     if ($('lyLblUpper')) L.uppercase = $('lyLblUpper').checked
     if ($('lyLblColor')) L.color = touched($('lyLblColor')) ? $('lyLblColor').value : ''
     if ($('lyLblBar') && $('lyLblBg')) {
-      L.bg = (d.frame !== 'scan' && d.frame !== 'ribbon' && $('lyLblBar').checked)
+      var autoBar = (d.frame === 'scan' || d.frame === 'ribbon' || d.frame === 'pill-top' || d.frame === 'dashed-pro')
+      L.bg = (!autoBar && $('lyLblBar').checked)
         ? (touched($('lyLblBg')) ? $('lyLblBg').value : d.color)
-        : (touched($('lyLblBg')) && (d.frame === 'scan' || d.frame === 'ribbon') ? $('lyLblBg').value : '')
+        : (touched($('lyLblBg')) && autoBar ? $('lyLblBg').value : '')
     }
     if ($('lyLblBarRad')) L.barRadius = +$('lyLblBarRad').value
     if ($('lyBgOp')) d.bgOpacity = $('lyBgOp').value / 100
@@ -342,6 +344,7 @@
       write()
       var rm = $('rmBgImg')
       if (rm && design.bgImage) rm.style.display = 'inline-flex'
+      if (typeof window.syncPickerHighlights === 'function') window.syncPickerHighlights()
       preview()
     }
   }

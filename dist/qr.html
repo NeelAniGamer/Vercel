@@ -3696,6 +3696,23 @@
         loadLib('qr', 'https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js').then(function () {
           var well = document.getElementById('kqrInspPreview');
           if (!well || typeof QRCodeStyling !== 'function') return;
+          if (window.QRC && typeof window.QRC.renderCanvas === 'function') {
+            var inspEntry = Object.assign({}, q, {
+              opts: Object.assign({
+                width: 220, height: 220,
+                data: String(q.content || q.shortUrl || 'https://advancedlogiclabs.dpdns.org/qr'),
+                margin: 2, backgroundOptions: { color: '#ffffff' }
+              }, q.opts || {})
+            });
+            window.QRC.renderCanvas(inspEntry, { size: 220 }).then(function (cv) {
+              cv.style.maxWidth = '100%';
+              cv.style.height = 'auto';
+              cv.style.borderRadius = '10px';
+              well.innerHTML = '';
+              well.appendChild(cv);
+            }).catch(function () {});
+            return;
+          }
           var renderOpts = Object.assign({
             width: 192,
             height: 192,
