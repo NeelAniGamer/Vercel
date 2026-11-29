@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QRFY vs 5 QR Competitors &amp; KoraQR | Class Of Learners</title>
+    <meta name="author" content="Class Of Learners Studio" />
+    <meta name="description" content="Structured benchmark comparing QRFY, Uniqode, Bitly, QR Code Generator PRO, QR TIGER, Flowcode, QRCode Monkey, and free KoraQR." />
+    <meta name="theme-color" content="#F4F1EA" id="themeMeta" />
+    <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/qr-compare" />
+    <link rel="icon" type="image/png" href="Icon.png" />
+    <meta property="og:site_name" content="Class Of Learners" />
+    <meta property="og:title" content="QR Platform Benchmark: QRFY vs 5 Competitors &amp; KoraQR" />
+    <meta property="og:description" content="Side-by-side teardown of QRFY, Uniqode, Bitly / QR Code Generator PRO, QR TIGER, Flowcode, QRCode Monkey, and free KoraQR." />
+    <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/qr-compare" />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/qr.jpg" />
+    <meta property="og:image:alt" content="KoraQR competitive comparison dashboard" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="QR Platform Benchmark: QRFY vs 5 Competitors &amp; KoraQR" />
+    <meta name="twitter:description" content="Side-by-side teardown of QRFY, Uniqode, Bitly / QR Code Generator PRO, QR TIGER, Flowcode, QRCode Monkey, and free KoraQR." />
+    <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/qr.jpg" />
+    <meta name="twitter:image:alt" content="KoraQR competitive comparison dashboard" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "QR Platform Benchmark: QRFY vs Uniqode, Bitly, QR TIGER, Flowcode, QRCode Monkey & KoraQR",
+        "description": "Structured competitive analysis of QRFY and five major QR code generators across features, UI/UX, QR customization, API, pricing, and user reviews.",
+        "url": "https://advancedlogiclabs.dpdns.org/qr-compare",
+        "author": { "@type": "Organization", "name": "Class Of Learners" }
+      }
+    </script>
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var mode = saved === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = mode;
+          document.documentElement.classList.toggle('lm', mode === 'light');
+          if (document.body) document.body.classList.toggle('lm', mode === 'light');
+          else document.addEventListener('DOMContentLoaded', function () {
+            document.body.classList.toggle('lm', mode === 'light');
+          });
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" /></noscript>
+
+    <link rel="stylesheet" href="qr-tokens.css" />
+    <link rel="stylesheet" href="qr-layout.css" />
+    <link rel="stylesheet" href="qr-components.css" />
+    <link rel="stylesheet" href="col-ui.css?v=20260923-nav3" />
+    <link rel="stylesheet" href="qr-skin.css" />
+
+    <style>
+      .cmp-wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+      .cmp-hero {
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: clamp(22px, 3vw, 34px);
+      }
+      .cmp-hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+        line-height: 1.12;
+        margin: 10px 0 12px;
+        letter-spacing: -0.025em;
+      }
+      .cmp-hero h1 em { color: var(--accent); font-style: italic; }
+      .cmp-hero p { color: var(--ink-secondary); max-width: 72ch; font-size: 0.98rem; line-height: 1.6; margin: 0; }
+      .cmp-metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+      }
+      .cmp-metric {
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 18px;
+      }
+      .cmp-metric .num {
+        font-family: var(--font-display);
+        font-size: 2.15rem;
+        font-weight: 600;
+        color: var(--accent);
+        line-height: 1.05;
+      }
+      .cmp-metric .num.teal { color: var(--secondary); }
+      .cmp-metric .lbl { font-size: 0.84rem; color: var(--ink-muted); margin-top: 6px; line-height: 1.45; }
+
+      .cmp-card {
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 22px;
+      }
+      .cmp-card h2 { font-size: 1.45rem; margin: 0 0 8px; }
+      .cmp-card > p { color: var(--ink-muted); font-size: 0.9rem; margin: 0 0 16px; line-height: 1.5; }
+
+      .cmp-table-wrap { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
+      .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 820px; }
+      .cmp-table th {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+        background: var(--surface-subtle);
+        padding: 11px 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-strong);
+        white-space: nowrap;
+      }
+      .cmp-table td {
+        padding: 12px;
+        border-bottom: 1px solid var(--border-subtle);
+        color: var(--ink-secondary);
+        vertical-align: top;
+        line-height: 1.45;
+      }
+      .cmp-table tr:last-child td { border-bottom: 0; }
+      .cmp-table tr.is-craft { background: var(--tint); }
+      .cmp-table td:first-child { font-weight: 600; color: var(--ink-primary); white-space: nowrap; }
+      .cmp-mono { font-family: var(--font-mono); font-size: 0.8rem; white-space: nowrap; }
+      .pill-yes { display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.72rem; background: var(--tint); color: var(--secondary); font-weight: 600; }
+      .pill-no { display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.72rem; background: var(--danger-soft); color: var(--danger); font-weight: 500; }
+      .pill-mid { display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.72rem; background: var(--warning-soft); color: var(--warning); font-weight: 500; }
+
+      .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+      .calc-bars { display: flex; flex-direction: column; gap: 10px; }
+      .calc-row { display: grid; grid-template-columns: 175px 1fr 125px; align-items: center; gap: 12px; }
+      .calc-track { height: 22px; background: var(--surface-subtle); border-radius: 6px; overflow: hidden; border: 1px solid var(--border-subtle); }
+      .calc-fill { height: 100%; background: var(--ink-muted); transition: width 0.25s ease; }
+      .calc-fill.qrfy { background: var(--accent); }
+      .calc-fill.craft { background: var(--secondary); }
+      @media (max-width: 640px) { .calc-row { grid-template-columns: 1fr; gap: 4px; } }
+
+      .prof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+      .prof-card {
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .prof-card.highlight { border-color: var(--secondary); box-shadow: 0 0 0 1px var(--secondary); }
+      .prof-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; }
+      .prof-hd h3 { margin: 0; font-family: var(--font-display); font-size: 1.2rem; }
+      .prof-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); }
+      .prof-dl { display: grid; gap: 7px; font-size: 0.85rem; color: var(--ink-secondary); line-height: 1.45; }
+      .prof-dl strong { color: var(--ink-primary); }
+      .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    </style>
+  </head>
+  <body class="lm">
+    <nav class="top-nav" id="topNav">
+      <div class="nav-left">
+        <a href="home" class="logo-link"><img src="Class.png" alt="Class Of Learners" /></a>
+        <div class="nav-links" id="navLinks">
+          <a href="home">Home</a>
+          <a href="qr-editor">QR Studio</a>
+          <a href="qr">Library</a>
+          <a href="qr-compare" class="active">Benchmark</a>
+          <a href="about">About</a>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="nav-cmd-trigger no-cap" onclick="if(window.openColCmdPalette)window.openColCmdPalette();else window.location.href='/?search=true'" aria-label="Search site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Search</span><kbd class="col-os-key">Ctrl K</kbd>
+        </button>
+        <div class="hz-toggle" onclick="hzToggle()" title="Toggle Appearance"><div class="hz-clouds"></div><div class="hz-stars"></div><div class="hz-orb"></div></div>
+        <a href="qr-editor" class="nav-dl-btn desktop-dl">Open Studio &rarr;</a>
+        <button class="mmb" id="mmb" aria-label="Toggle menu" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M3 6H21M3 12H21M3 18H21" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      </div>
+    </nav>
+
+    <div class="qr-app dashboard" role="main">
+      <aside class="app-sb">
+        <div class="sb-top">
+          <div class="sb-brand-block">
+            <div class="sb-top-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--accent);"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3v2h-3zm-4 4h2v3h-2z" fill="currentColor" stroke="none"/></svg>
+              <span>KoraQR</span>
+            </div>
+            <div class="sb-top-sub">Market Benchmark</div>
+          </div>
+        </div>
+        <div class="sb-lbl">Workspace</div>
+        <a href="qr-editor" class="sb-btn">QR Studio (32 Types)</a>
+        <a href="qr" class="sb-btn">Saved Library</a>
+        <a href="qr-compare" class="sb-btn act">Market Comparison</a>
+        <div class="sb-lbl">Jump To</div>
+        <a href="#sec-calc" class="sb-btn">Cost Calculator</a>
+        <a href="#sec-matrix" class="sb-btn">Feature Matrix</a>
+        <a href="#sec-charts" class="sb-btn">Pricing &amp; Positioning</a>
+        <a href="#sec-profiles" class="sb-btn">6 Platform Profiles</a>
+        <a href="#sec-usecases" class="sb-btn">Use-Case Verdict</a>
+      </aside>
+
+      <div class="workspace">
+        <div class="cmp-wrap">
+          <header class="cmp-hero">
+            <span class="cqr-tag">Competitive Research &middot; November 2026</span>
+            <h1>QRFY vs. 5 Major Rivals — and Why <em>KoraQR</em> Unlocks Everything Free</h1>
+            <p>An in-depth examination of <strong>QRFY</strong> (features, UI/UX, QR customization, REST API, billing, and reviews) benchmarked against <strong>Uniqode</strong>, <strong>Bitly / QR Code Generator PRO</strong>, <strong>QR TIGER</strong>, <strong>Flowcode</strong>, <strong>QRCode Monkey</strong>, and <strong>KoraQR</strong>.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+              <a href="qr-editor" class="btn btn-primary">Launch Free KoraQR Studio</a>
+              <a href="qr" class="btn btn-outline">Open Saved Library</a>
+            </div>
+          </header>
+
+          <section class="cmp-metrics" aria-label="Headline benchmarks">
+            <div class="cmp-metric">
+              <div class="num teal">$0/mo</div>
+              <div class="lbl"><strong>KoraQR Free Forever</strong> — 32 QR types, unlimited dynamic edits, API, bulk ZIP, pixels, teams &amp; EPS/SVG.</div>
+            </div>
+            <div class="cmp-metric">
+              <div class="num">~$19/mo</div>
+              <div class="lbl"><strong>QRFY 12-Month Floor</strong> — 24 QR types &amp; unlimited scans, but dynamic codes pause after a 7-day trial.</div>
+            </div>
+            <div class="cmp-metric">
+              <div class="num teal">$7/mo</div>
+              <div class="lbl"><strong>QR TIGER Regular</strong> — lowest commercial unlimited-scan dynamic tier (~63% cheaper than QRFY).</div>
+            </div>
+            <div class="cmp-metric">
+              <div class="num">4 Certs</div>
+              <div class="lbl"><strong>Uniqode Enterprise</strong> — SOC 2 Type II, GDPR, HIPAA &amp; ISO 27001:2022 (QRFY discloses GDPR only).</div>
+            </div>
+          </section>
+
+          <!-- Interactive Cost Calculator -->
+          <section class="cmp-card" id="sec-calc">
+            <h2>Interactive Annual Cost &amp; Scan-Limit Calculator</h2>
+            <p>Adjust your team's real requirements to see what each platform actually charges per year (and where scan caps or static-only limits apply).</p>
+            <div class="calc-grid">
+              <div>
+                <label class="fl" for="calcCodes">Dynamic QR Codes: <b id="calcCodesV">25</b></label>
+                <input type="range" id="calcCodes" min="1" max="300" value="25" oninput="runCalc()" style="width:100%;" />
+              </div>
+              <div>
+                <label class="fl" for="calcScans">Annual Scans: <b id="calcScansV">100K</b></label>
+                <input type="range" id="calcScans" min="5000" max="1500000" step="5000" value="100000" oninput="runCalc()" style="width:100%;" />
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px; justify-content:center;">
+                <label class="ly-ck"><input type="checkbox" id="calcApi" checked onchange="runCalc()" /> Need REST API &amp; Bulk CSV</label>
+                <label class="ly-ck"><input type="checkbox" id="calcDomain" onchange="runCalc()" /> Need Custom Domain (CNAME)</label>
+              </div>
+            </div>
+            <div class="calc-bars" id="calcBars"></div>
+          </section>
+
+          <!-- Interactive Feature Matrix -->
+          <section class="cmp-card" id="sec-matrix">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <div>
+                <h2 style="margin:0 0 4px;">Structured Comparison Matrix</h2>
+                <p style="margin:0; color:var(--ink-muted); font-size:0.88rem;">Filter by evaluation dimension across all 7 platforms.</p>
+              </div>
+              <div class="db-filt" id="matrixTabs">
+                <button type="button" class="dbf act" onclick="filterMatrix('all', this)">All</button>
+                <button type="button" class="dbf" onclick="filterMatrix('pricing', this)">Pricing &amp; Trials</button>
+                <button type="button" class="dbf" onclick="filterMatrix('design', this)">Customization &amp; Formats</button>
+                <button type="button" class="dbf" onclick="filterMatrix('tech', this)">API, Bulk &amp; Domains</button>
+                <button type="button" class="dbf" onclick="filterMatrix('analytics', this)">Analytics, Security &amp; Reviews</button>
+              </div>
+            </div>
+            <div class="cmp-table-wrap">
+              <table class="cmp-table" id="matrixTable">
+                <thead>
+                  <tr>
+                    <th>Platform</th>
+                    <th>Pricing &amp; Free Tier</th>
+                    <th>QR Types &amp; Design</th>
+                    <th>Exports</th>
+                    <th>API, Bulk &amp; Domain</th>
+                    <th>Analytics &amp; Smart Rules</th>
+                    <th>Security &amp; Reviews</th>
+                  </tr>
+                </thead>
+                <tbody id="matrixBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Charts -->
+          <section class="chart-grid" id="sec-charts">
+            <div class="cmp-card">
+              <h2>Entry Paid Pricing (USD/mo, Annual)</h2>
+              <p>QR Code Generator PRO ($5) and QR TIGER ($7) undercut QRFY's ~$19/mo floor by 60%+ — while KoraQR is $0.</p>
+              <svg viewBox="0 0 640 340" width="100%" role="img" aria-label="Entry paid monthly prices across platforms">
+                <line x1="185" y1="20" x2="185" y2="295" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <line x1="270" y1="20" x2="270" y2="295" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+                <line x1="355" y1="20" x2="355" y2="295" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+                <line x1="440" y1="20" x2="440" y2="295" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+                <line x1="525" y1="20" x2="525" y2="295" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+                <line x1="610" y1="20" x2="610" y2="295" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+                <text x="185" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">$0</text>
+                <text x="270" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">$5</text>
+                <text x="355" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">$10</text>
+                <text x="440" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">$15</text>
+                <text x="525" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">$20</text>
+                <text x="610" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity="0.7">$25</text>
+
+                <text x="175" y="45" text-anchor="end" font-size="12" font-weight="700" fill="#22544C">KoraQR (Full Dynamic)</text>
+                <rect x="185" y="29" width="8" height="22" rx="3" fill="#22544C"/>
+                <text x="200" y="45" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#22544C">$0/mo forever</text>
+
+                <text x="175" y="84" text-anchor="end" font-size="12" font-weight="600" fill="currentColor">QR Code Gen PRO</text>
+                <rect x="185" y="68" width="85" height="22" rx="3" fill="#78716C"/>
+                <text x="278" y="84" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">$5/mo</text>
+
+                <text x="175" y="123" text-anchor="end" font-size="12" font-weight="600" fill="currentColor">QR TIGER (Regular)</text>
+                <rect x="185" y="107" width="119" height="22" rx="3" fill="#22544C"/>
+                <text x="312" y="123" font-family="IBM Plex Mono, monospace" font-size="12" fill="#22544C">$7/mo</text>
+
+                <text x="175" y="162" text-anchor="end" font-size="12" font-weight="600" fill="currentColor">Uniqode (Essential)</text>
+                <rect x="185" y="146" width="153" height="22" rx="3" fill="#78716C"/>
+                <text x="346" y="162" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">$9/mo</text>
+
+                <text x="175" y="201" text-anchor="end" font-size="12" font-weight="600" fill="currentColor">Bitly (Core)</text>
+                <rect x="185" y="185" width="170" height="22" rx="3" fill="#78716C"/>
+                <text x="363" y="201" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">$10/mo</text>
+
+                <text x="175" y="240" text-anchor="end" font-size="12" font-weight="700" fill="#BF3B1E">QRFY (12-Month)</text>
+                <rect x="185" y="224" width="323" height="22" rx="3" fill="#BF3B1E"/>
+                <text x="516" y="240" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#BF3B1E">~$19/mo</text>
+
+                <text x="175" y="279" text-anchor="end" font-size="12" font-weight="600" fill="currentColor">Flowcode (Pro Plus)</text>
+                <rect x="185" y="263" width="415" height="22" rx="3" fill="#78716C"/>
+                <text x="606" y="279" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">$25</text>
+              </svg>
+            </div>
+
+            <div class="cmp-card">
+              <h2>Market Positioning Quadrant</h2>
+              <p>Affordability &amp; free access vs. automation, dynamic rules &amp; governance depth.</p>
+              <svg viewBox="0 0 640 340" width="100%" role="img" aria-label="2 by 2 market positioning scatter plot">
+                <line x1="340" y1="20" x2="340" y2="280" stroke="currentColor" stroke-dasharray="4 4" opacity="0.25"/>
+                <line x1="80" y1="150" x2="600" y2="150" stroke="currentColor" stroke-dasharray="4 4" opacity="0.25"/>
+                <line x1="80" y1="280" x2="600" y2="280" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <line x1="80" y1="20" x2="80" y2="280" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+
+                <text x="90" y="36" font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" opacity="0.6">High Cost / High Governance</text>
+                <text x="590" y="36" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#22544C">Free or Low-Cost + Capable</text>
+                <text x="340" y="310" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Affordability &amp; Free Access &rarr;</text>
+                <text x="22" y="150" text-anchor="middle" transform="rotate(-90 22 150)" font-size="12" font-weight="600" fill="currentColor">Automation &amp; Governance &rarr;</text>
+
+                <circle cx="385" cy="52" r="7" fill="#0D9488"/><text x="398" y="56" font-size="12" font-weight="600" fill="currentColor">Uniqode</text>
+                <circle cx="565" cy="78" r="9" fill="#22544C"/><text x="551" y="82" text-anchor="end" font-size="13" font-weight="700" fill="#22544C">KoraQR (Free)</text>
+                <circle cx="465" cy="105" r="7" fill="#0D9488"/><text x="478" y="109" font-size="12" font-weight="600" fill="currentColor">QR TIGER</text>
+                <circle cx="145" cy="108" r="7" fill="#78716C"/><text x="158" y="112" font-size="12" font-weight="600" fill="currentColor">Flowcode</text>
+                <circle cx="420" cy="138" r="7" fill="#78716C"/><text x="433" y="142" font-size="12" font-weight="600" fill="currentColor">Bitly</text>
+                <circle cx="220" cy="175" r="8" fill="#BF3B1E"/><text x="234" y="180" font-size="13" font-weight="700" fill="#BF3B1E">QRFY</text>
+                <circle cx="495" cy="200" r="7" fill="#78716C"/><text x="508" y="204" font-size="12" font-weight="600" fill="currentColor">QRCG PRO</text>
+                <circle cx="560" cy="252" r="7" fill="#78716C"/><text x="546" y="256" text-anchor="end" font-size="12" font-weight="600" fill="currentColor">QRCode Monkey</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- Detailed Competitor Profiles -->
+          <section class="cmp-card" id="sec-profiles">
+            <h2>In-Depth Platform Teardowns</h2>
+            <p>Detailed assessment of QRFY and the five major competitors across UI/UX, customization, API, pricing, and verified user reviews.</p>
+            <div class="prof-grid">
+              <article class="prof-card highlight">
+                <div class="prof-hd">
+                  <div><h3>KoraQR (This Studio)</h3><div class="prof-meta">$0 Forever &middot; Zero Paywalls</div></div>
+                  <span class="pill-yes">Open &amp; Free</span>
+                </div>
+                <div class="prof-dl">
+                  <div><strong>UI/UX &amp; Types:</strong> 3-step live print studio with <strong>32 QR types</strong> (21 dynamic + 11 static, including UPI, Landing Page, MP3, Playlist, Product, GS1 2D).</div>
+                  <div><strong>Customization &amp; Exports:</strong> 14 customizable frames, gradients, custom fonts, background photos, scannability contrast check, and PNG, JPEG, WEBP, SVG, SVG Tiny, EPS, and A4 PDF print sheets.</div>
+                  <div><strong>API &amp; Enterprise Features:</strong> Free REST API (<code>qr-api</code>), 500-code bulk dynamic ZIP, folders, cloud templates, unlimited team seats, custom CNAME domains, GA4/Meta pixels, and zero-knowledge PBKDF2/AES-GCM passcodes.</div>
+                </div>
+              </article>
+
+              <article class="prof-card">
+                <div class="prof-hd">
+                  <div><h3>QRFY</h3><div class="prof-meta">~$19/mo Annual &middot; 4.7 G2 / 4.4 TP</div></div>
+                  <span class="pill-mid">7-Day Trial</span>
+                </div>
+                <div class="prof-dl">
+                  <div><strong>Features &amp; UI/UX:</strong> Polished 3-step studio with 24 QR types, folder organization, live type-switching, scan counter reset, and team permissions.</div>
+                  <div><strong>Customization &amp; Exports:</strong> Frames, CTAs, colors, fonts, logos, reusable templates, plus PNG, JPEG, SVG, SVG Tini (Illustrator), PDF, and EPS (512–4096px).</div>
+                  <div><strong>API &amp; Pricing Friction:</strong> REST API (<code>ApiKeyAuth</code>), CSV bulk, CNAME custom domains, and Google/FB pixels — but <strong>no free dynamic tier</strong> (~$19/mo annual; ₹1,732–₹3,559/mo in India) and codes pause after the 7-day trial.</div>
+                  <div><strong>User Reviews:</strong> Praised for fast UI &amp; print exports; top complaint is dynamic QRs pausing abruptly after the 7-day trial.</div>
+                </div>
+              </article>
+
+              <article class="prof-card">
+                <div class="prof-hd">
+                  <div><h3>Uniqode (Beaconstac)</h3><div class="prof-meta">$9–$99+/mo &middot; 4.8/5 G2</div></div>
+                  <span class="pill-mid">Enterprise</span>
+                </div>
+                <div class="prof-dl">
+                  <div><strong>Features &amp; UI/UX:</strong> Enterprise-grade dashboard with Smart Rules (time, OS, language, GPS), age gating, ScanGuard fraud detection, and Apple/Google Wallet cards.</div>
+                  <div><strong>Customization &amp; API:</strong> Real-time scannability scoring, Canva/Figma/Adobe integrations, REST API from Core ($49/mo), Salesforce/HubSpot CRM sync, and GS1 support.</div>
+                  <div><strong>Pricing &amp; Reviews:</strong> Strict annual scan caps (50K–2M), $500/yr custom domain add-on on Plus, 14-day trial (no free dynamic). Holds SOC 2 Type II, HIPAA, ISO 27001, GDPR.</div>
+                </div>
+              </article>
+
+              <article class="prof-card">
+                <div class="prof-hd">
+                  <div><h3>Bitly &amp; QR Code Generator PRO</h3><div class="prof-meta">Free (Bitly) &middot; $5–$10/mo Entry</div></div>
+                  <span class="pill-yes">Free Tier (Bitly)</span>
+                </div>
+                <div class="prof-dl">
+                  <div><strong>Bitly Ecosystem:</strong> Forever-free tier (2 QRs/mo, 5 links/mo, unlimited scans) unified with short URLs &amp; link-in-bio pages; Core starts at $10/mo, Growth $29–$35/mo.</div>
+                  <div><strong>QR Code Generator PRO:</strong> Starter at $5/mo (2 codes, 10K scans), Advanced $12.50/mo (50 codes, unlimited scans, 2 users), Pro $37.50/mo (250 codes, 5 users).</div>
+                  <div><strong>UI &amp; Reviews:</strong> Strong link/QR ecosystem and reliable uptime; QRCG PRO's editor feels older than QRFY's, and advanced bulk/API requires higher tiers.</div>
+                </div>
+              </article>
+
+              <article class="prof-card">
+                <div class="prof-hd">
+                  <div><h3>QR TIGER</h3><div class="prof-meta">$7–$37/mo &middot; 4.8/5 G2 &amp; TP</div></div>
+                  <span class="pill-yes">Best Paid Value</span>
+                </div>
+                <div class="prof-dl">
+                  <div><strong>Features &amp; Pricing:</strong> Free static + limited dynamic tier; Regular starts at $7/mo ($65/yr) for 12 dynamic codes with unlimited scans; Advanced ($16/mo) unlocks 200 codes, bulk &amp; API.</div>
+                  <div><strong>Customization &amp; Security:</strong> Strong pattern/eye/frame customization, HubSpot/Zapier/Canva integrations, plus ISO/IEC 27001:2022, SOC 2, and GDPR certifications.</div>
+                  <div><strong>User Reviews:</strong> Highest review parity (4.8/5 on G2 and Trustpilot) with frequent praise for pricing fairness and responsive support.</div>
+                </div>
+              </article>
+
+              <article class="prof-card">
+                <div class="prof-hd">
+                  <div><h3>Flowcode &amp; QRCode Monkey</h3><div class="prof-meta">Free–$250/mo &middot; Design Specialists</div></div>
+                  <span class="pill-mid">Niche Leaders</span>
+                </div>
+                <div class="prof-dl">
+                  <div><strong>Flowcode:</strong> Signature circular codes, artist-designed frames, Flowpage hubs, SOC 2 Type 2 / CCPA — but analytics cap at 500 scans (Free), 6K (Pro+ $25/mo), 10K (Growth $250/mo).</div>
+                  <div><strong>QRCode Monkey:</strong> 100% free forever for static print codes with foreground gradients, logos, and PNG/SVG/EPS/PDF exports — zero analytics or post-print editing (API is paid).</div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Use-case matrix -->
+          <section class="cmp-card" id="sec-usecases">
+            <h2>Recommended Choice by Use Case</h2>
+            <div class="cmp-table-wrap">
+              <table class="cmp-table">
+                <thead>
+                  <tr><th>Scenario</th><th>Best Commercial SaaS</th><th>Best $0 Option</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>All-in-one dynamic + print + API + teams</td><td>QR TIGER ($7–$16/mo) or QRFY (~$19/mo)</td><td><strong>KoraQR</strong> ($0 — 32 types, SVG/EPS/PDF, REST API, teams)</td></tr>
+                  <tr><td>Permanent offline static print codes</td><td>QRCode Monkey ($0 static)</td><td><strong>KoraQR</strong> Static Mode or QRCode Monkey</td></tr>
+                  <tr><td>Short links + QR in one dashboard</td><td>Bitly (Free / $10/mo Core)</td><td><strong>KoraQR</strong> + built-in Smart Redirects</td></tr>
+                  <tr><td>Regulated enterprise (HIPAA / SOC 2 / SSO)</td><td>Uniqode ($49–$99+/mo)</td><td>Self-hosted KoraQR + Supabase RLS</td></tr>
+                  <tr><td>Broadcast / circular artist branding</td><td>Flowcode ($25–$250/mo)</td><td><strong>KoraQR</strong> Circle/Badge + Custom Photo Frames</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <footer class="sf site-footer" style="margin-top:28px;">
+          <div class="fi">
+            <div class="sf-primary-row">
+              <div class="fb sf-brand-wrap">
+                <span class="sf-brand-name">Class Of Learners <span class="sf-brand-dot">&bull;</span> KoraQR</span>
+                <span class="sf-status-pill"><span class="m-dot m-emerald"></span> 100% Free &amp; Open</span>
+              </div>
+              <div class="sf-btn-wrap">
+                <a href="qr-editor" class="sf-cmd-btn no-cap" style="text-decoration:none;">Open KoraQR Studio</a>
+              </div>
+            </div>
+            <nav class="sf-nav-links" aria-label="Footer Navigation">
+              <a href="about">About</a><a href="making">Making</a><a href="download">Downloads</a><a href="feedback">Feedback</a><a href="privacy">Privacy</a><a href="terms">Terms</a>
+            </nav>
+            <div class="sf-secondary-row">
+              <div class="sf-founders-text">&copy; 2026 Class Of Learners &middot; KoraQR Benchmark.</div>
+              <div class="sf-meta">Verified November 2026 Comparison</div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      const PLATFORMS = [
+        {
+          name: 'KoraQR (Ours)', isCraft: true, cat: ['pricing','design','tech','analytics'],
+          pricing: '<span class="pill-yes">$0 Forever</span> No trial cliff; unlimited dynamic &amp; static',
+          design: '32 types (21 dyn + 11 static), 14 frames, gradients, custom fonts, bg photos',
+          exports: 'PNG, JPEG, WEBP, SVG, SVG Tiny, EPS, A4 Print PDF (512–4096px+)',
+          tech: 'REST API, Bulk Dynamic ZIP (500), CNAME domains, Folders, Teams',
+          analytics: 'City/Country/OS/Browser/Lang, Event tracking, CSV/XLS, GA4 &amp; Meta Pixel, Smart Rules',
+          security: 'PBKDF2 + AES-GCM lock, Supabase RLS &middot; Open Studio'
+        },
+        {
+          name: 'QRFY', cat: ['pricing','design','tech','analytics'],
+          pricing: 'Static free; 7-day dynamic trial &rarr; ~$19/mo annual (₹1,732–₹3,559/mo)',
+          design: '24 types, 3-step studio, frames, CTAs, folders, live type switching',
+          exports: 'PNG, JPEG, SVG, SVG Tini (Illustrator), PDF, EPS (512–4096px)',
+          tech: 'REST API (ApiKeyAuth), CSV bulk, CNAME custom domain, Team seats',
+          analytics: 'Unlimited scans on paid; city/country/OS/lang, CSV/XLS, scan reset, GA/FB pixels',
+          security: 'GDPR, Password access &middot; <strong>4.7/5 G2</strong>, 4.4/5 Trustpilot'
+        },
+        {
+          name: 'Uniqode', cat: ['pricing','design','tech','analytics'],
+          pricing: '14-day trial (no free dynamic); $9/mo Essential, $49 Core, $99 Plus',
+          design: 'Scannability scorer, templates, Canva/Figma/Adobe integrations, Wallet passes',
+          exports: 'PNG, SVG, EPS, PDF',
+          tech: 'API from Core ($49/mo), bulk upload, $500/yr custom domain add-on on Plus',
+          analytics: '50K–2M annual scan caps; Smart Rules (GPS/time/OS/lang), ScanGuard, GA/CRM',
+          security: 'SOC 2 Type II, HIPAA, ISO 27001, GDPR, SSO &middot; <strong>4.8/5 G2</strong>'
+        },
+        {
+          name: 'Bitly', cat: ['pricing','tech','analytics'],
+          pricing: '<span class="pill-yes">Forever Free</span> (2 QR/mo, 5 links); $10/mo Core, $29–$35 Growth',
+          design: 'URL + Link-in-Bio + QR; brand colors &amp; center logo',
+          exports: 'PNG, JPEG, SVG',
+          tech: 'REST API &amp; custom branded domains on paid tiers; unified short links',
+          analytics: 'Unlimited scans; 30-day to custom history, UTM builder',
+          security: 'Enterprise SSO on top tiers &middot; 4.5/5 G2'
+        },
+        {
+          name: 'QR Code Generator PRO', cat: ['pricing','design','tech'],
+          pricing: '14-day trial (static free); $5/mo Starter (10K scans), $12.50 Advanced',
+          design: 'Classic studio with frames, colors, logos (older UI vs QRFY)',
+          exports: 'PNG, JPG, SVG, EPS',
+          tech: 'Bulk (100–500) &amp; API on higher tiers; 2–5 users on Advanced/Pro',
+          analytics: '10K scan cap on Starter; unlimited on Advanced+ ($12.50/mo)',
+          security: 'GDPR (Bitly-owned) &middot; ~4.2/5 G2'
+        },
+        {
+          name: 'QR TIGER', cat: ['pricing','design','tech','analytics'],
+          pricing: 'Free static + limited dynamic; <strong>$7/mo</strong> Regular, $16 Adv, $37 Prem',
+          design: 'Deep pattern/eye/frame customization, multi-URL, vCard, menus, MP3',
+          exports: 'PNG, SVG, EPS, PDF',
+          tech: 'Bulk &amp; REST API from Advanced ($16/mo), HubSpot/Zapier/Canva',
+          analytics: 'Unlimited scans on paid plans; geo/device/time analytics, retargeting',
+          security: 'ISO 27001:2022, SOC 2, GDPR &middot; <strong>4.8/5 G2 &amp; Trustpilot</strong>'
+        },
+        {
+          name: 'Flowcode', cat: ['pricing','design','analytics'],
+          pricing: 'Free (2 codes, 500 scans); $25/mo Pro+, $250/mo Growth',
+          design: 'Signature circular QR codes, artist-designed templates, Flowpage hubs',
+          exports: 'PNG, SVG, EPS, PDF',
+          tech: 'Enterprise API &amp; custom governance on higher tiers',
+          analytics: 'Analytics capped: 500 Free, 6K Pro+, 10K Growth ($250/mo)',
+          security: 'SOC 2 Type 2, GDPR, CCPA &middot; 4.6/5 G2'
+        },
+        {
+          name: 'QRCode Monkey', cat: ['pricing','design'],
+          pricing: '<span class="pill-yes">$0 Forever</span> (100% free static; API is paid)',
+          design: 'Static only; custom gradients, eyes, body shapes &amp; center logo',
+          exports: 'PNG, SVG, EPS, PDF (high-res vector print)',
+          tech: 'Paid developer API only; no native dynamic short domain',
+          analytics: '<span class="pill-no">None</span> Static encoding only (no tracking/edits)',
+          security: 'Client-side static generation'
+        }
+      ];
+
+      function filterMatrix(cat, btn) {
+        if (btn) {
+          document.querySelectorAll('#matrixTabs .dbf').forEach(b => b.classList.toggle('act', b === btn));
+        }
+        const rows = cat === 'all' ? PLATFORMS : PLATFORMS.filter(p => p.cat.includes(cat));
+        document.getElementById('matrixBody').innerHTML = rows.map(p => `
+          <tr class="${p.isCraft ? 'is-craft' : ''}">
+            <td>${p.name}</td>
+            <td>${p.pricing}</td>
+            <td>${p.design}</td>
+            <td>${p.exports}</td>
+            <td>${p.tech}</td>
+            <td>${p.analytics}</td>
+            <td>${p.security}</td>
+          </tr>
+        `).join('');
+      }
+
+      function runCalc() {
+        const codes = parseInt(document.getElementById('calcCodes').value, 10);
+        const scans = parseInt(document.getElementById('calcScans').value, 10);
+        const needApi = document.getElementById('calcApi').checked;
+        const needDom = document.getElementById('calcDomain').checked;
+        document.getElementById('calcCodesV').textContent = codes;
+        document.getElementById('calcScansV').textContent = scans >= 1000000 ? (scans / 1000000).toFixed(1) + 'M' : Math.round(scans / 1000) + 'K';
+
+        const qrcgYear = (codes <= 2 && scans <= 10000 && !needApi) ? 60 : (codes <= 50 && !needApi ? 150 : 450);
+        const tigerYear = (codes <= 12 && !needApi && !needDom) ? 84 : (codes <= 200 ? 192 : 444);
+        const uniqodeYear = ((scans <= 50000 && codes <= 50 && !needApi) ? 108 : (scans <= 1000000 && codes <= 250 ? 588 : 1188)) + (needDom ? 500 : 0);
+        const bitlyYear = (codes <= 24 && !needApi && !needDom) ? 0 : (codes <= 100 ? 120 : 348);
+        const qrfyYear = 228;
+        const flowcodeYear = scans <= 6000 ? 300 : 3000;
+
+        const items = [
+          { name: 'KoraQR (All Features)', yr: 0, note: '$0/yr · Unlimited', cls: 'craft' },
+          { name: 'QR TIGER', yr: tigerYear, note: '$' + tigerYear + '/yr', cls: '' },
+          { name: 'Bitly', yr: bitlyYear, note: bitlyYear === 0 ? '$0/yr (2/mo limit)' : '$' + bitlyYear + '/yr', cls: '' },
+          { name: 'QRCG PRO', yr: qrcgYear, note: '$' + qrcgYear + '/yr', cls: '' },
+          { name: 'QRFY', yr: qrfyYear, note: '~$' + qrfyYear + '/yr', cls: 'qrfy' },
+          { name: 'Uniqode', yr: uniqodeYear, note: '$' + uniqodeYear + '/yr' + (needDom ? ' (+domain)' : ''), cls: '' },
+          { name: 'Flowcode', yr: flowcodeYear, note: '$' + flowcodeYear + '/yr' + (scans > 10000 ? ' (cap hit)' : ''), cls: '' }
+        ];
+        const max = Math.max(300, ...items.map(i => i.yr));
+        document.getElementById('calcBars').innerHTML = items.map(it => `
+          <div class="calc-row">
+            <div style="font-weight:600;font-size:0.86rem;">${it.name}</div>
+            <div class="calc-track"><div class="calc-fill ${it.cls}" style="width:${it.yr === 0 ? 3 : Math.max(6, Math.round(it.yr / max * 100))}%"></div></div>
+            <div class="cmp-mono" style="text-align:right;font-weight:600;">${it.note}</div>
+          </div>
+        `).join('');
+      }
+
+      filterMatrix('all');
+      runCalc();
+    </script>
+    <script defer src="col-ui.js"></script>
+  </body>
+</html>

@@ -1,11 +1,11 @@
 /**
- * CraftQR — Editorial Print & Dynamic QR Studio Design Tokens (qr-tokens.css)
+ * KoraQR — Editorial Print & Dynamic QR Studio Design Tokens (qr-tokens.css)
  * Single source of truth for Warm Alabaster / Cardstock / Signal Vermilion / Mineral Spruce palette
  * and Newsreader + IBM Plex Sans + IBM Plex Mono typography.
  */
 
 /* ==========================================================================
-   1. CraftQR Light Palette (Warm Alabaster, Cardstock, Signal Vermilion)
+   1. KoraQR Light Palette (Warm Alabaster, Cardstock, Signal Vermilion)
    ========================================================================== */
 :root,
 :root[data-theme="light"],
@@ -90,7 +90,7 @@ body.light {
 }
 
 /* ==========================================================================
-   2. CraftQR Dark Palette (Iron Charcoal / Warm Alabaster Ink / Vermilion)
+   2. KoraQR Dark Palette (Iron Charcoal / Warm Alabaster Ink / Vermilion)
    ========================================================================== */
 :root[data-theme="dark"],
 html:not(.lm):not([data-theme="light"]),

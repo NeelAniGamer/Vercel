@@ -275,6 +275,7 @@
         device: scanData.device || 'Desktop',
         os: scanData.os || 'Unknown',
         browser: scanData.browser || 'Unknown',
+        language: scanData.language || 'Unknown',
         referrer: scanData.referrer || 'Direct'
       });
 
@@ -332,14 +333,86 @@
     exportCSV: function (shortCode) {
       const entry = this.getByCode(shortCode);
       if (!entry || !entry.analytics || entry.analytics.length === 0) {return '';}
-      const headers = ['Time', 'Country', 'City', 'Device', 'OS', 'Browser', 'Referrer', 'IP Hash'];
+      const headers = ['Time', 'Country', 'City', 'Device', 'OS', 'Browser', 'Language', 'Referrer', 'IP Hash'];
       const cell = v => {
         v = String(v == null ? '' : v);
         if (/^[=+\-@\t\r]/.test(v)) {v = "'" + v;}
         return '"' + v.replace(/"/g, '""') + '"';
       };
-      const rows = entry.analytics.map(a => [a.time, a.country, a.city, a.device, a.os, a.browser, a.referrer, a.ip].map(cell));
+      const rows = entry.analytics.map(a => [a.time, a.country, a.city, a.device, a.os, a.browser, a.language || 'Unknown', a.referrer, a.ip].map(cell));
       return [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+    },
+
+    // Export scan rows as Excel SpreadsheetML (.xls)
+    exportXLS: function (rows, sheetTitle) {
+      const escXml = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const cols = ['Code', 'Time', 'Country', 'City', 'Device', 'OS', 'Browser', 'Language', 'Referrer', 'Visitor'];
+      const headerXml = '<Row>' + cols.map(c => `<Cell><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join('') + '</Row>';
+      const bodyXml = (rows || []).map(r => {
+        const vals = [r.code || '', r.time ? new Date(r.time).toISOString() : '', r.country || '', r.city || '', r.device || '', r.os || '', r.browser || '', r.language || '', r.referrer || '', r.visitor || ''];
+        return '<Row>' + vals.map(v => `<Cell><Data ss:Type="String">${escXml(v)}</Data></Cell>`).join('') + '</Row>';
+      }).join('');
+      return `<?xml version="1.0"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="${escXml((sheetTitle || 'KoraQR Scans').slice(0, 31))}"><Table>${headerXml}${bodyXml}</Table></Worksheet></Workbook>`;
+    },
+
+    resetScans: async function (shortCode) {
+      const all = this.getAll();
+      const idx = all.findIndex(q => q.shortCode === shortCode || String(q.id) === String(shortCode));
+      if (idx !== -1) {
+        all[idx].scans = 0;
+        all[idx].uniqueScans = 0;
+        all[idx].uniqueIPs = [];
+        all[idx].analytics = [];
+        this.saveAll(all);
+      }
+      const sb = await this.getSb();
+      if (sb && shortCode) {
+        try { await sb.rpc('reset_qr_scans', { p_code: shortCode }); } catch (e) {}
+      }
+      return true;
+    },
+
+    recordEvent: async function (shortCode, eventName, eventValue, metadata) {
+      if (!shortCode || !eventName) {return false;}
+      const sb = await this.getSb();
+      if (sb) {
+        try {
+          await sb.rpc('record_qr_event', {
+            p_code: shortCode,
+            p_event_name: String(eventName).slice(0, 80),
+            p_event_value: eventValue ? String(eventValue).slice(0, 256) : null,
+            p_visitor_hash: this.hashIP(this.visitorId()),
+            p_metadata: metadata || {}
+          });
+          return true;
+        } catch (e) {}
+      }
+      return false;
+    },
+
+    getFnUrl: async function (fnPath) {
+      const sb = await this.getSb();
+      const base = (sb && sb.supabaseUrl) ? sb.supabaseUrl : 'https://hvukxajztizsuhfubjws.supabase.co';
+      return base.replace(/\/+$/, '') + '/functions/v1/' + fnPath.replace(/^\/+/, '');
+    },
+
+    sha256Hex: async function (text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text)));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    },
+
+    uploadMedia: async function (file) {
+      const sb = await this.getSb();
+      if (!sb) {throw new Error('Cloud storage unavailable.');}
+      const s = await sb.auth.getSession();
+      const user = s && s.data && s.data.session && s.data.session.user;
+      if (!user) {throw new Error('Sign in to upload files to KoraQR Cloud.');}
+      const safeName = String(file.name || 'file').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 64);
+      const path = `${user.id}/${Date.now()}_${safeName}`;
+      const { error } = await sb.storage.from('qr-media').upload(path, file, { upsert: false, contentType: file.type || undefined });
+      if (error) {throw error;}
+      const { data } = sb.storage.from('qr-media').getPublicUrl(path);
+      return data.publicUrl;
     },
 
     // Password verification uses the salted verifier created by save().

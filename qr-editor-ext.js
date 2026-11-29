@@ -1,4 +1,4 @@
-/* qr-editor-ext.js — CraftQR Studio live-compose & custom frame controller
+/* qr-editor-ext.js — KoraQR Studio live-compose & custom frame controller
    Wires every frame, typography, gradient, photo, self-scan verifier, and export control into QRC. */
 (function () {
   'use strict'
@@ -30,7 +30,7 @@
       var c = document.createElement('canvas')
       c.id = 'qrCompose'
       c.setAttribute('role', 'img')
-      c.setAttribute('aria-label', 'CraftQR live code preview')
+      c.setAttribute('aria-label', 'KoraQR live code preview')
       w.parentNode.insertBefore(c, w)
     }
   }
@@ -54,7 +54,7 @@
         t.style.height = Math.round(cv.height / dpr) + 'px'
         t.getContext('2d').drawImage(cv, 0, 0)
         if (typeof window.syncMobileThumb === 'function') window.syncMobileThumb()
-      }).catch(function (e) { console.warn('CraftQR preview', e) })
+      }).catch(function (e) { console.warn('KoraQR preview', e) })
     }, 80)
   }
 

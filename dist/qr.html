@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995" crossorigin="anonymous"></script>
-    <meta name="description" content="CraftQR Library &amp; Analytics — Manage dynamic QR codes, edit destinations live, inspect scan analytics, and export print-ready SVGs and PDFs." />
+    <meta name="description" content="KoraQR Library &amp; Analytics — Manage dynamic QR codes, edit destinations live, inspect scan analytics, and export print-ready SVGs and PDFs." />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content="#F4F1EA" id="themeMeta" />
-    <title>CraftQR Library &amp; Analytics | Class Of Learners</title>
+    <title>KoraQR Library &amp; Analytics | Class Of Learners</title>
     <script>
       (function () {
         try {
@@ -532,22 +532,988 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" type="image/png" href="Icon.png" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta property="og:title" content="CraftQR Library &amp; Analytics | Class Of Learners" />
-    <meta property="og:description" content="CraftQR Library — manage dynamic QR codes, edit live links, and view scan analytics." />
+    <meta property="og:title" content="KoraQR Library &amp; Analytics | Class Of Learners" />
+    <meta property="og:description" content="KoraQR Library — manage dynamic QR codes, edit live links, and view scan analytics." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/qr" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/qr.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="CraftQR Library &amp; Analytics | Class Of Learners" />
-    <meta name="twitter:description" content="CraftQR Library — manage dynamic QR codes, edit live links, and view scan analytics." />
+    <meta name="twitter:title" content="KoraQR Library &amp; Analytics | Class Of Learners" />
+    <meta name="twitter:description" content="KoraQR Library — manage dynamic QR codes, edit live links, and view scan analytics." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/qr.jpg" />
     <link rel="stylesheet" href="qr-skin.css" />
+    <style id="kqr-redesign">
+      :root {
+        --kqr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --kqr-glow-a: rgba(230, 92, 62, 0.14);
+        --kqr-glow-b: rgba(75, 168, 152, 0.14);
+        --kqr-grid-dot: rgba(255, 255, 255, 0.065);
+        --kqr-glass-bg: rgba(28, 26, 23, 0.78);
+        --kqr-glass-border: rgba(255, 255, 255, 0.09);
+        --kqr-beam: linear-gradient(180deg, transparent 0%, rgba(230, 92, 62, 0.34) 50%, rgba(75, 168, 152, 0.85) 100%);
+      }
+      html.lm, body.lm {
+        --kqr-glow-a: rgba(191, 59, 30, 0.08);
+        --kqr-glow-b: rgba(34, 84, 76, 0.09);
+        --kqr-grid-dot: rgba(24, 21, 18, 0.065);
+        --kqr-glass-bg: rgba(251, 249, 245, 0.86);
+        --kqr-glass-border: rgba(24, 21, 18, 0.09);
+        --kqr-beam: linear-gradient(180deg, transparent 0%, rgba(191, 59, 30, 0.22) 50%, rgba(34, 84, 76, 0.75) 100%);
+      }
+
+      /* Animated Keyframes */
+      @keyframes kqrAmbientDrift {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
+        50% { transform: translate3d(-16px, 12px, 0) scale(1.04); opacity: 1; }
+      }
+      @keyframes kqrPulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(75, 168, 152, 0.55); transform: scale(1); }
+        60% { box-shadow: 0 0 0 7px rgba(75, 168, 152, 0); transform: scale(1.08); }
+      }
+      @keyframes kqrSweep {
+        0% { transform: translateY(-110%); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateY(340%); opacity: 0; }
+      }
+      @keyframes kqrCardIn {
+        0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes kqrViewIn {
+        0% { opacity: 0; transform: translateY(10px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes kqrPop {
+        0% { transform: scale(0.93); opacity: 0.7; }
+        60% { transform: scale(1.02); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      /* Shell & Ambient Canvas */
+      .qr-app.kqr-shell {
+        display: grid;
+        grid-template-columns: 256px minmax(0, 1fr);
+        min-height: calc(100vh - 64px);
+        position: relative;
+      }
+      .kqr-workspace {
+        position: relative;
+        overflow-x: clip;
+        background: var(--surface-page);
+      }
+      .kqr-ambient {
+        position: fixed;
+        inset: 64px 0 0 256px;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .kqr-ambient::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(var(--kqr-grid-dot) 1.15px, transparent 1.15px);
+        background-size: 26px 26px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.14) 68%, transparent 100%);
+        -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.14) 68%, transparent 100%);
+      }
+      .kqr-ambient::after {
+        content: '';
+        position: absolute;
+        top: -120px;
+        right: -80px;
+        width: 680px;
+        height: 520px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, var(--kqr-glow-a), transparent 62%),
+                    radial-gradient(circle at 75% 65%, var(--kqr-glow-b), transparent 60%);
+        filter: blur(28px);
+        animation: kqrAmbientDrift 16s ease-in-out infinite;
+      }
+      .kqr-workspace .db-container {
+        position: relative;
+        z-index: 1;
+        max-width: 1280px;
+        margin: 0 auto;
+        width: 100%;
+        padding: 26px 28px 64px;
+      }
+      .db-view.kqr-view-enter {
+        animation: kqrViewIn 0.34s var(--kqr-ease) both;
+      }
+
+      /* Studio Sidebar */
+      .app-sb.kqr-sb {
+        position: sticky;
+        top: 64px;
+        height: calc(100vh - 64px);
+        overflow-y: auto;
+        background: var(--kqr-glass-bg) !important;
+        border-right: 1px solid var(--border-subtle);
+        padding: 20px 14px;
+        gap: 4px;
+        z-index: 3;
+      }
+      .app-sb.kqr-sb .sb-top {
+        padding: 2px 8px 14px;
+        margin-bottom: 8px;
+      }
+      .kqr-sb-sub {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--ink-muted);
+        margin-top: 4px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .kqr-pulse-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--secondary);
+        display: inline-block;
+        flex-shrink: 0;
+        animation: kqrPulse 2.4s ease-out infinite;
+      }
+      .app-sb.kqr-sb .sb-btn {
+        position: relative;
+        border-radius: 10px;
+        padding: 9px 12px;
+        min-height: 40px;
+        transition: background 0.18s var(--kqr-ease), transform 0.18s var(--kqr-ease), color 0.18s, border-color 0.18s;
+      }
+      .app-sb.kqr-sb .sb-btn:hover {
+        transform: translateX(2px);
+      }
+      .app-sb.kqr-sb .sb-btn.act {
+        background: var(--accent-soft);
+        border-color: rgba(191, 59, 30, 0.35);
+      }
+      .app-sb.kqr-sb .sb-btn.act::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 8px;
+        bottom: 8px;
+        width: 3px;
+        border-radius: 0 3px 3px 0;
+        background: var(--accent);
+      }
+      .kqr-sb-count {
+        margin-left: auto;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
+        color: var(--ink-secondary);
+      }
+
+      /* Living Quick-Forge Hero */
+      .kqr-hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) 316px;
+        gap: 26px;
+        padding: 26px 28px;
+        margin-bottom: 22px;
+        border-radius: 20px;
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+      }
+      .kqr-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), var(--secondary), transparent 90%);
+        opacity: 0.9;
+      }
+      .kqr-hero-main {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+      }
+      .kqr-hero-badges {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .kqr-live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.71rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--secondary);
+        background: var(--tint);
+        border: 1px solid rgba(75, 168, 152, 0.25);
+      }
+      .kqr-sync-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.71rem;
+        color: var(--ink-secondary);
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
+      }
+      .kqr-hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 2.7vw, 2.45rem);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1.08;
+        margin: 0;
+        color: var(--ink-primary);
+      }
+      .kqr-hero-title em {
+        font-style: italic;
+        color: var(--accent);
+        font-weight: 500;
+      }
+      .kqr-hero-sub {
+        margin: 0;
+        font-size: 0.94rem;
+        line-height: 1.5;
+        color: var(--ink-secondary);
+        max-width: 58ch;
+      }
+
+      /* Interactive Quick-Forge Bar */
+      .kqr-forge-box {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+        border-radius: 14px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
+      }
+      .kqr-forge-modes {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .kqr-mode-pill {
+        min-height: 32px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--border-subtle);
+        background: var(--surface-card);
+        color: var(--ink-secondary);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.18s var(--kqr-ease);
+      }
+      .kqr-mode-pill:hover {
+        border-color: var(--border-strong);
+        color: var(--ink-primary);
+      }
+      .kqr-mode-pill.act {
+        background: var(--secondary);
+        border-color: var(--secondary);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(34, 84, 76, 0.24);
+      }
+      .kqr-forge-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .kqr-forge-input {
+        flex: 1 1 240px;
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-card);
+        color: var(--ink-primary);
+        font-family: var(--font-main);
+        font-size: 0.92rem;
+        outline: none;
+        transition: border-color 0.18s, box-shadow 0.18s;
+      }
+      .kqr-forge-input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+      .kqr-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #ffffff;
+        font-family: var(--font-main);
+        font-size: 0.87rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.18s var(--kqr-ease), background 0.18s, box-shadow 0.18s;
+      }
+      .kqr-btn-primary:hover {
+        background: var(--accent-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(191, 59, 30, 0.26);
+      }
+      .kqr-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 9px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-card);
+        color: var(--ink-primary);
+        font-family: var(--font-main);
+        font-size: 0.84rem;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.18s var(--kqr-ease), border-color 0.18s, background 0.18s;
+      }
+      .kqr-btn-secondary:hover {
+        border-color: var(--accent);
+        background: var(--surface-hover);
+        transform: translateY(-1px);
+      }
+      .kqr-hero-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 2px;
+      }
+
+      /* Live QR Stage Pedestal */
+      .kqr-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
+      }
+      .kqr-stage-head {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+      }
+      .kqr-pedestal {
+        position: relative;
+        width: 196px;
+        height: 196px;
+        padding: 12px;
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        transition: transform 0.28s var(--kqr-ease), box-shadow 0.28s var(--kqr-ease);
+      }
+      .kqr-pedestal.pop {
+        animation: kqrPop 0.34s var(--kqr-ease);
+      }
+      .kqr-pedestal:hover {
+        transform: translateY(-2px) scale(1.015);
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.18);
+      }
+      .kqr-reticle {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-color: var(--accent);
+        border-style: solid;
+        opacity: 0.72;
+        pointer-events: none;
+        transition: opacity 0.2s, transform 0.25s var(--kqr-ease);
+      }
+      .kqr-reticle.tl { top: 7px; left: 7px; border-width: 2px 0 0 2px; border-radius: 3px 0 0 0; }
+      .kqr-reticle.tr { top: 7px; right: 7px; border-width: 2px 2px 0 0; border-radius: 0 3px 0 0; }
+      .kqr-reticle.bl { bottom: 7px; left: 7px; border-width: 0 0 2px 2px; border-radius: 0 0 0 3px; }
+      .kqr-reticle.br { bottom: 7px; right: 7px; border-width: 0 2px 2px 0; border-radius: 0 0 3px 0; }
+      .kqr-scan-beam {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        height: 28px;
+        top: 0;
+        background: var(--kqr-beam);
+        border-bottom: 2px solid var(--secondary);
+        pointer-events: none;
+        opacity: 0;
+      }
+      .kqr-pedestal:hover .kqr-scan-beam,
+      .kqr-pedestal.scanning .kqr-scan-beam {
+        animation: kqrSweep 2.1s ease-in-out infinite;
+      }
+      #kqrForgeCanvas {
+        width: 168px;
+        height: 168px;
+        display: grid;
+        place-items: center;
+      }
+      #kqrForgeCanvas canvas, #kqrForgeCanvas svg {
+        max-width: 100%;
+        max-height: 100%;
+        display: block;
+      }
+      .kqr-stage-btns {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .kqr-stage-btn {
+        min-height: 36px;
+        border-radius: 8px;
+        border: 1px solid var(--border-subtle);
+        background: var(--surface-card);
+        color: var(--ink-primary);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color 0.16s, background 0.16s, transform 0.16s;
+      }
+      .kqr-stage-btn:hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      /* Animated KPI Strip */
+      .kqr-kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .kqr-kpi {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+        transition: transform 0.24s var(--kqr-ease), border-color 0.24s, box-shadow 0.24s;
+      }
+      .kqr-kpi::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), var(--secondary));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s var(--kqr-ease);
+      }
+      .kqr-kpi:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-md);
+      }
+      .kqr-kpi:hover::after {
+        transform: scaleX(1);
+      }
+      .kqr-kpi-lbl {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+        margin-bottom: 4px;
+      }
+      .kqr-kpi-val {
+        font-family: var(--font-display);
+        font-size: 1.65rem;
+        font-weight: 600;
+        line-height: 1.1;
+        color: var(--ink-primary);
+        font-variant-numeric: tabular-nums;
+      }
+      .kqr-kpi-ico {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
+        color: var(--secondary);
+        flex-shrink: 0;
+      }
+
+      /* Toolbar Upgrade */
+      .kqr-toolbar {
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .kqr-toolbar .db-top-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .kqr-toolbar .db-search-wrap {
+        flex: 1 1 250px;
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .kqr-toolbar .db-search-wrap svg {
+        position: absolute;
+        left: 13px;
+        color: var(--ink-muted);
+        pointer-events: none;
+      }
+      .kqr-toolbar .db-search-input {
+        width: 100%;
+        min-height: 42px;
+        padding: 9px 14px 9px 38px;
+        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+        background: var(--surface-subtle);
+        color: var(--ink-primary);
+        font-size: 0.89rem;
+        outline: none;
+        transition: border-color 0.18s, background 0.18s;
+      }
+      .kqr-toolbar .db-search-input:focus {
+        border-color: var(--accent);
+        background: var(--surface-card);
+      }
+      .kqr-toolbar .db-actions-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .kqr-toolbar .db-select,
+      .kqr-toolbar .dbf-btn {
+        min-height: 40px;
+        border-radius: 10px;
+      }
+      .kqr-toolbar .db-filt {
+        display: flex;
+        gap: 7px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: thin;
+      }
+      .kqr-toolbar .dbf {
+        min-height: 36px;
+        white-space: nowrap;
+        border-radius: 999px;
+        padding: 6px 14px;
+        transition: all 0.18s var(--kqr-ease);
+      }
+      .kqr-toolbar .dbf.act {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(191, 59, 30, 0.22);
+      }
+
+      /* Living Library Cards */
+      .db-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(264px, 1fr));
+        gap: 16px;
+      }
+      .db-grid.list-view {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .dbc.kqr-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border-radius: 16px;
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+        animation: kqrCardIn 0.42s var(--kqr-ease) both;
+        animation-delay: calc(min(var(--kqr-i, 0), 14) * 34ms);
+        transition: transform 0.24s var(--kqr-ease), border-color 0.24s, box-shadow 0.24s;
+      }
+      .dbc.kqr-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-lg);
+      }
+      .dbc.kqr-card .dbt {
+        position: relative;
+        padding: 20px 16px 16px;
+        min-height: 184px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--surface-subtle);
+        border-bottom: 1px solid var(--border-subtle);
+        cursor: pointer;
+        overflow: hidden;
+      }
+      .kqr-thumb-well {
+        position: relative;
+        width: 132px;
+        height: 132px;
+        padding: 9px;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        transition: transform 0.25s var(--kqr-ease);
+      }
+      .dbc.kqr-card:hover .kqr-thumb-well {
+        transform: scale(1.04);
+      }
+      .kqr-thumb-well img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      .kqr-card-beam {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 24px;
+        background: var(--kqr-beam);
+        border-bottom: 1.5px solid var(--secondary);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .dbc.kqr-card:hover .kqr-card-beam {
+        animation: kqrSweep 1.8s ease-in-out infinite;
+      }
+      .kqr-inspect-hint {
+        position: absolute;
+        bottom: 8px;
+        right: 10px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        background: var(--kqr-glass-bg);
+        border: 1px solid var(--kqr-glass-border);
+        color: var(--ink-primary);
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 0.2s, transform 0.2s var(--kqr-ease);
+        pointer-events: none;
+      }
+      .dbc.kqr-card:hover .kqr-inspect-hint {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .dbc.kqr-card .qr-badge-row {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        pointer-events: none;
+      }
+      .kqr-folder-tag {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        color: var(--ink-secondary);
+        max-width: 110px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .dbc.kqr-card .dbb {
+        padding: 14px 16px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        flex: 1;
+      }
+      .dbc.kqr-card .dba {
+        padding: 10px 12px 12px;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        background: var(--surface-subtle);
+      }
+      .dbc.kqr-card .dba-btn {
+        min-height: 36px;
+        padding: 5px 10px;
+        border-radius: 8px;
+        font-size: 0.77rem;
+        flex: 1 1 auto;
+        text-align: center;
+        transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.16s;
+      }
+      .dbc.kqr-card .dba-btn:hover {
+        transform: translateY(-1px);
+      }
+      .dbc.kqr-card .dba-btn.inspect {
+        background: var(--accent-soft);
+        border-color: rgba(191, 59, 30, 0.35);
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      /* Horizontal List Mode */
+      .db-grid.list-view .dbc.kqr-card {
+        flex-direction: row;
+        align-items: center;
+      }
+      .db-grid.list-view .dbc.kqr-card .dbt {
+        width: 120px;
+        min-height: 108px;
+        padding: 12px;
+        border-bottom: none;
+        border-right: 1px solid var(--border-subtle);
+        flex-shrink: 0;
+      }
+      .db-grid.list-view .kqr-thumb-well {
+        width: 82px;
+        height: 82px;
+        padding: 6px;
+      }
+      .db-grid.list-view .kqr-inspect-hint,
+      .db-grid.list-view .kqr-folder-tag {
+        display: none;
+      }
+      .db-grid.list-view .dbc.kqr-card .dba {
+        border-top: none;
+        background: transparent;
+        justify-content: flex-end;
+        max-width: 380px;
+      }
+
+      /* Live Inspector Slide-Over Drawer */
+      .kqr-drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 9, 8, 0.56);
+        z-index: 980;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s var(--kqr-ease);
+      }
+      .kqr-drawer-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .kqr-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(460px, 100vw);
+        background: var(--surface-card);
+        border-left: 1px solid var(--border-subtle);
+        box-shadow: -18px 0 48px rgba(0, 0, 0, 0.32);
+        z-index: 990;
+        transform: translateX(104%);
+        transition: transform 0.34s var(--kqr-ease);
+        display: flex;
+        flex-direction: column;
+      }
+      .kqr-drawer.open {
+        transform: translateX(0);
+      }
+      .kqr-drawer-hd {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .kqr-drawer-hd h2 {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .kqr-close-btn {
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+        background: var(--surface-subtle);
+        color: var(--ink-primary);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        font-size: 1.15rem;
+      }
+      .kqr-drawer-body {
+        padding: 20px 22px 28px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        flex: 1;
+      }
+      .kqr-insp-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 22px;
+        border-radius: 16px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
+      }
+      .kqr-insp-well {
+        position: relative;
+        width: 220px;
+        height: 220px;
+        padding: 14px;
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .kqr-insp-well canvas,
+      .kqr-insp-well svg,
+      .kqr-insp-well img {
+        max-width: 100%;
+        max-height: 100%;
+        display: block;
+      }
+      .kqr-insp-meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .kqr-meta-cell {
+        padding: 11px 13px;
+        border-radius: 12px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
+      }
+      .kqr-meta-cell span {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.67rem;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        margin-bottom: 3px;
+      }
+      .kqr-meta-cell strong {
+        font-size: 0.88rem;
+        color: var(--ink-primary);
+        word-break: break-word;
+      }
+
+      /* Responsive */
+      @media (max-width: 1100px) {
+        .kqr-hero { grid-template-columns: 1fr; }
+        .kqr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 960px) {
+        .qr-app.kqr-shell { grid-template-columns: 1fr; }
+        .kqr-ambient { inset: 64px 0 0 0; }
+        .app-sb.kqr-sb {
+          position: static;
+          height: auto;
+          flex-direction: row;
+          flex-wrap: wrap;
+          border-right: none;
+          border-bottom: 1px solid var(--border-subtle);
+        }
+        .kqr-workspace .db-container { padding: 18px 14px 92px; }
+        .db-grid.list-view .dbc.kqr-card { flex-direction: column; align-items: stretch; }
+        .db-grid.list-view .dbc.kqr-card .dbt { width: auto; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+        .db-grid.list-view .dbc.kqr-card .dba { max-width: none; }
+      }
+      @media (max-width: 600px) {
+        .kqr-hero { padding: 18px; }
+        .kqr-kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+        .kqr-kpi { padding: 13px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .kqr-ambient::after,
+        .kqr-pulse-dot,
+        .kqr-scan-beam,
+        .kqr-card-beam,
+        .dbc.kqr-card,
+        .db-view.kqr-view-enter,
+        .kqr-pedestal.pop {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
     <script defer src="qr-compose.js"></script>
   </head>
   <body>
-    <div class="loader col-skeleton-screen" id="loader" role="status" aria-busy="true" aria-label="Loading CraftQR Library">
+    <div class="loader col-skeleton-screen" id="loader" role="status" aria-busy="true" aria-label="Loading KoraQR Library">
       <header class="sk-nav" aria-hidden="true">
         <div class="sk-nav-brand">
           <div class="sk-circle sk-brand-logo sk-shimmer"></div>
@@ -583,7 +1549,7 @@
       <footer class="sk-status-dock" aria-hidden="true">
         <div class="sk-status-pill">
           <span class="sk-pulse-live"></span>
-          <span class="sk-status-text"><span>CraftQR</span> &middot; Library &amp; Analytics</span>
+          <span class="sk-status-text"><span>KoraQR</span> &middot; Library &amp; Analytics</span>
           <div class="sk-progress-bar"><div class="sk-progress-fill"></div></div>
         </div>
       </footer>
@@ -610,7 +1576,7 @@
               <a href="solar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5" /></svg>Solar Engine</a>
               <a href="gesture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1" /><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" /></svg>Perceptus Flow</a>
               <a href="rpg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>RPG Game</a>
-              <a href="qr" class="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="8" height="8" rx="1" /><rect x="14" y="2" width="8" height="8" rx="1" /><rect x="2" y="14" width="8" height="8" rx="1" /><rect x="14" y="14" width="4" height="4" /></svg>CraftQR</a>
+              <a href="qr" class="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="8" height="8" rx="1" /><rect x="14" y="2" width="8" height="8" rx="1" /><rect x="2" y="14" width="8" height="8" rx="1" /><rect x="14" y="14" width="4" height="4" /></svg>KoraQR</a>
               <a href="Terra3D/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /></svg>Terra3D Atlas</a>
               <a href="Career"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /></svg>Career Compass</a>
               <a href="Database_Logic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /></svg>Database Logic DB</a>
@@ -643,13 +1609,14 @@
 
     <div class="cd" id="cDot"></div><div class="cr" id="cRing"></div>
 
-    <div class="qr-app" role="main" id="qrMainContent">
-      <aside class="app-sb">
+    <div class="qr-app kqr-shell" role="main" id="qrMainContent">
+      <aside class="app-sb kqr-sb">
         <div class="sb-top">
           <div class="sb-brand-row">
-            <span class="sb-brand-title">CraftQR</span>
+            <span class="sb-brand-title">KoraQR</span>
             <span class="sb-brand-tag">All Free</span>
           </div>
+          <div class="kqr-sb-sub"><span class="kqr-pulse-dot" aria-hidden="true"></span><span>32 Formats &middot; Zero Paywalls</span></div>
         </div>
 
         <div class="sb-lbl">Create</div>
@@ -661,6 +1628,7 @@
         <a href="#" class="sb-btn act" id="sbtn-qrs" onclick="switchView('qrs'); return false;">
           <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></span>
           Saved Library
+          <span class="kqr-sb-count" id="kqrSbCount">0</span>
         </a>
         <a href="#" class="sb-btn" id="sbtn-stats" onclick="switchView('stats'); return false;">
           <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
@@ -668,7 +1636,19 @@
         </a>
         <a href="#" class="sb-btn" id="sbtn-templates" onclick="switchView('templates'); return false;">
           <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg></span>
-          Starter Templates
+          Templates
+        </a>
+        <a href="#" class="sb-btn" id="sbtn-team" onclick="switchView('team'); return false;">
+          <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          Team &amp; Access
+        </a>
+        <a href="#" class="sb-btn" id="sbtn-domains" onclick="switchView('domains'); return false;">
+          <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+          Domains &amp; API
+        </a>
+        <a href="qr-compare" class="sb-btn">
+          <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg></span>
+          Market Benchmark
         </a>
         <a href="#" class="sb-btn" id="sbtn-settings" onclick="switchView('settings'); return false;">
           <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
@@ -694,69 +1674,121 @@
         </div>
       </aside>
 
-      <div class="workspace">
+      <div class="workspace kqr-workspace">
+        <div class="kqr-ambient" aria-hidden="true"></div>
         <div class="db-container">
-          <div id="view-qrs" class="db-view">
-            <div class="db-hd">
-              <div class="db-hd-info">
-                <h2>Saved Library</h2>
-                <p id="dbSub">Edit live dynamic links, export print sheets, and track scans — 100% free.</p>
-              </div>
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <input type="file" id="importQrTop" accept=".json" style="display:none" onchange="importQRsJSON(event)" />
-                <button class="dbf-btn" onclick="document.getElementById('importQrTop').click()" type="button">Import JSON</button>
-                <a href="qr-editor" class="btn-nx"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Create New</a>
-              </div>
-            </div>
-
-            <div class="db-sync-bar" id="dbSyncBar">
-              <div class="db-sync-info">
-                <span class="sync-pill" id="driveStatus">Local Storage Active</span>
-                <span id="cloudSyncHint">Sign in with Class Of Learners to sync dynamic codes across devices.</span>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="dbf-btn" onclick="syncDrive()" type="button">Sync Cloud</button>
-                <button class="dbf-btn" onclick="exportAllQRsJSON()" type="button">Backup JSON</button>
-              </div>
-            </div>
-
-            <div class="db-stats">
-              <div class="st-card">
-                <div class="st-card-left">
-                  <div class="l">Saved Codes</div>
-                  <div class="v" id="stTotal">0</div>
+          <div id="view-qrs" class="db-view kqr-view-enter">
+            <section class="kqr-hero" aria-label="KoraQR Live Quick-Forge & Command Hub">
+              <div class="kqr-hero-main">
+                <div class="kqr-hero-badges">
+                  <span class="kqr-live-pill"><span class="kqr-pulse-dot" aria-hidden="true"></span>KoraQR Command Hub</span>
+                  <span class="kqr-sync-chip" id="driveStatus">Local Storage Active</span>
                 </div>
-                <div class="st-card-icon" aria-hidden="true">
+                <h1 class="kqr-hero-title">Craft &amp; command every <em>scannable</em> link.</h1>
+                <p class="kqr-hero-sub" id="dbSub">Edit dynamic redirects live, organize campaigns into folders, and export print-ready vector codes &mdash; 100% free with zero paywalls.</p>
+
+                <div class="kqr-forge-box">
+                  <div class="kqr-forge-modes" role="tablist" aria-label="Quick-Forge format presets">
+                    <button type="button" class="kqr-mode-pill act" data-kqr-mode="url" onclick="setForgeMode('url', this)">Website URL</button>
+                    <button type="button" class="kqr-mode-pill" data-kqr-mode="upi" onclick="setForgeMode('upi', this)">UPI Pay</button>
+                    <button type="button" class="kqr-mode-pill" data-kqr-mode="wifi" onclick="setForgeMode('wifi', this)">Wi-Fi</button>
+                    <button type="button" class="kqr-mode-pill" data-kqr-mode="menu" onclick="setForgeMode('menu', this)">Menu</button>
+                    <button type="button" class="kqr-mode-pill" data-kqr-mode="vcard" onclick="setForgeMode('vcard', this)">vCard</button>
+                    <button type="button" class="kqr-mode-pill" data-kqr-mode="text" onclick="setForgeMode('text', this)">GS1 / Text</button>
+                  </div>
+                  <div class="kqr-forge-row">
+                    <input type="text" id="kqrQuickInput" class="kqr-forge-input" value="https://advancedlogiclabs.dpdns.org/qr" placeholder="Enter URL, UPI URI, Wi-Fi config, or text..." aria-label="Instant QR content" oninput="updateQuickForge()" autocomplete="off" />
+                    <button type="button" class="kqr-btn-primary" onclick="saveForgeToLibrary()">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                      Save to Library
+                    </button>
+                  </div>
+                </div>
+
+                <div class="kqr-hero-actions">
+                  <input type="file" id="importQrTop" accept=".json" style="display:none" onchange="importQRsJSON(event)" />
+                  <a href="qr-editor" class="kqr-btn-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Full Studio (32 Types)
+                  </a>
+                  <button class="kqr-btn-secondary" onclick="syncDrive()" type="button">Sync Cloud</button>
+                  <button class="kqr-btn-secondary" onclick="document.getElementById('importQrTop').click()" type="button">Import JSON</button>
+                  <button class="kqr-btn-secondary" onclick="exportAllQRsJSON()" type="button">Backup JSON</button>
+                </div>
+                <div style="font-size:0.78rem; color:var(--ink-muted);" id="cloudSyncHint">Sign in with Class Of Learners to sync dynamic codes across devices.</div>
+              </div>
+
+              <div class="kqr-stage">
+                <div class="kqr-stage-head">
+                  <span id="kqrForgeLabel">LIVE PREVIEW &middot; URL</span>
+                  <span>SCAN READY</span>
+                </div>
+                <div class="kqr-pedestal scanning" id="kqrForgePedestal">
+                  <span class="kqr-reticle tl" aria-hidden="true"></span>
+                  <span class="kqr-reticle tr" aria-hidden="true"></span>
+                  <span class="kqr-reticle bl" aria-hidden="true"></span>
+                  <span class="kqr-reticle br" aria-hidden="true"></span>
+                  <div class="kqr-scan-beam" aria-hidden="true"></div>
+                  <div id="kqrForgeCanvas" aria-label="Live QR code preview"></div>
+                </div>
+                <div class="kqr-stage-btns">
+                  <button type="button" class="kqr-stage-btn" onclick="dlForge('png')">PNG</button>
+                  <button type="button" class="kqr-stage-btn" onclick="dlForge('svg')">SVG</button>
+                  <button type="button" class="kqr-stage-btn" onclick="copyForgePayload()">Copy</button>
+                </div>
+              </div>
+            </section>
+
+            <div class="kqr-kpis">
+              <div class="kqr-kpi">
+                <div>
+                  <div class="kqr-kpi-lbl">Saved Codes</div>
+                  <div class="kqr-kpi-val" id="stTotal">0</div>
+                </div>
+                <div class="kqr-kpi-ico" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
                 </div>
               </div>
-              <div class="st-card">
-                <div class="st-card-left">
-                  <div class="l">Formats Used</div>
-                  <div class="v" id="stTypes">0</div>
+              <div class="kqr-kpi">
+                <div>
+                  <div class="kqr-kpi-lbl">Total Scans</div>
+                  <div class="kqr-kpi-val" id="stScansTotal">0</div>
                 </div>
-                <div class="st-card-icon" aria-hidden="true">
+                <div class="kqr-kpi-ico" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+              </div>
+              <div class="kqr-kpi">
+                <div>
+                  <div class="kqr-kpi-lbl">Formats Used</div>
+                  <div class="kqr-kpi-val" id="stTypes">0</div>
+                </div>
+                <div class="kqr-kpi-ico" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>
                 </div>
               </div>
-              <div class="st-card">
-                <div class="st-card-left">
-                  <div class="l">Last Saved</div>
-                  <div class="v" id="stLast">&mdash;</div>
+              <div class="kqr-kpi">
+                <div>
+                  <div class="kqr-kpi-lbl">Last Saved</div>
+                  <div class="kqr-kpi-val" id="stLast">&mdash;</div>
                 </div>
-                <div class="st-card-icon" aria-hidden="true">
+                <div class="kqr-kpi-ico" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 </div>
               </div>
             </div>
 
-            <div class="db-toolbar">
+            <div class="db-toolbar kqr-toolbar">
               <div class="db-top-row">
                 <div class="db-search-wrap">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                   <input type="text" id="qrSearch" class="db-search-input" placeholder="Search codes by title, URL, short code, or format..." aria-label="Search saved QR codes" oninput="searchDB(this.value)" autocomplete="off" />
                 </div>
                 <div class="db-actions-row">
+                  <select id="qrFolderFilter" class="db-select" aria-label="Filter by folder" onchange="filterByFolder(this.value)">
+                    <option value="">All Folders</option>
+                  </select>
+                  <button class="dbf-btn" onclick="createFolderPrompt()" type="button">+ Folder</button>
                   <select id="qrSort" class="db-select" aria-label="Sort codes" onchange="sortDB(this.value)">
                     <option value="newest">Newest First</option>
                     <option value="oldest">Oldest First</option>
@@ -784,6 +1816,8 @@
 
           <div id="view-stats" class="db-view" style="display: none"></div>
           <div id="view-templates" class="db-view" style="display: none"></div>
+          <div id="view-team" class="db-view" style="display: none"></div>
+          <div id="view-domains" class="db-view" style="display: none"></div>
           <div id="view-settings" class="db-view" style="display: none"></div>
           <div id="view-account" class="db-view" style="display: none"></div>
         </div>
@@ -792,7 +1826,7 @@
           <div class="fi">
             <div class="sf-primary-row">
               <div class="fb sf-brand-wrap">
-                <span class="sf-brand-name">Class Of Learners <span class="sf-brand-dot">&bull;</span> CraftQR</span>
+                <span class="sf-brand-name">Class Of Learners <span class="sf-brand-dot">&bull;</span> KoraQR</span>
                 <span class="sf-status-pill"><span class="m-dot m-emerald"></span> All Systems Operational</span>
               </div>
               <div class="sf-btn-wrap">
@@ -814,7 +1848,7 @@
             </nav>
             <div class="sf-secondary-row">
               <div class="sf-founders-text">&copy; 2026 Class Of Learners. Built with pride by Neel, Ansh, &amp; Aarush in Mumbai, India.</div>
-              <div class="sf-meta">CraftQR All-in-One Studio &bull; Zero Paywalls</div>
+              <div class="sf-meta">KoraQR All-in-One Studio &bull; Zero Paywalls</div>
             </div>
           </div>
         </footer>
@@ -849,7 +1883,7 @@
       <div class="md">
         <div class="md-hd">
           <h2 id="moAuthTitle">Authenticate</h2>
-          <p id="moAuthSub">Sign in to sync CraftQR codes across devices.</p>
+          <p id="moAuthSub">Sign in to sync KoraQR codes across devices.</p>
         </div>
         <div class="md-body">
           <div id="loggedOutPanel">
@@ -876,6 +1910,16 @@
       </div>
     </div>
 
+    <!-- Live QR Inspector Drawer -->
+    <div class="kqr-drawer-backdrop" id="kqrInspBackdrop" onclick="closeInspector()" aria-hidden="true"></div>
+    <aside class="kqr-drawer" id="kqrInspector" role="dialog" aria-modal="true" aria-labelledby="kqrInspTitle" aria-hidden="true">
+      <div class="kqr-drawer-hd">
+        <h2 id="kqrInspTitle">QR Inspector</h2>
+        <button class="kqr-close-btn" type="button" onclick="closeInspector()" aria-label="Close inspector">&times;</button>
+      </div>
+      <div class="kqr-drawer-body" id="kqrInspBody"></div>
+    </aside>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
@@ -897,7 +1941,10 @@
 
       var dbSearchQuery = '';
       var dbSortOrder = 'newest';
-      var dbViewMode = Storage.get('craftqr_view') || 'grid';
+      var dbFolderFilter = '';
+      var qrFolders = [];
+      try { qrFolders = JSON.parse(Storage.get('qr_folders') || '[]'); } catch (e) {}
+      var dbViewMode = Storage.get('koraqr_view') || Storage.get('craftqr_view') || 'grid';
       var GOOGLE_CLIENT_ID = '500448449044-hv2rp3k0lsok9ara1bred87c75lnsp7l.apps.googleusercontent.com';
       let curUser = null, dbFil = 'all', googleAccessToken = null;
       let saved = [];
@@ -944,10 +1991,38 @@
           .replace(/'/g, '&#39;');
       }
 
+      function animateKqrNum(el, target) {
+        if (!el) return;
+        const end = Math.max(0, parseInt(target, 10) || 0);
+        const start = Math.max(0, parseInt(el.dataset.val || el.textContent, 10) || 0);
+        el.dataset.val = String(end);
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          el.textContent = end.toLocaleString();
+          return;
+        }
+        if (start === end) { el.textContent = end.toLocaleString(); return; }
+        const t0 = performance.now();
+        const dur = 420;
+        function step(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(start + (end - start) * eased).toLocaleString();
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
       function switchView(viewId) {
-        document.querySelectorAll('.db-view').forEach((v) => (v.style.display = 'none'));
+        document.querySelectorAll('.db-view').forEach((v) => {
+          v.style.display = 'none';
+          v.classList.remove('kqr-view-enter');
+        });
         const target = document.getElementById('view-' + viewId);
-        if (target) target.style.display = 'block';
+        if (target) {
+          target.style.display = 'block';
+          void target.offsetWidth;
+          target.classList.add('kqr-view-enter');
+        }
         document.querySelectorAll('.app-sb .sb-btn').forEach((btn) => {
           const oc = btn.getAttribute('onclick') || '';
           if (oc.includes("'" + viewId + "'")) btn.classList.add('act');
@@ -955,26 +2030,67 @@
         });
         if (viewId === 'stats') renderStats();
         if (viewId === 'templates') renderTemplates();
+        if (viewId === 'team') renderTeam();
+        if (viewId === 'domains') renderDomains();
         if (viewId === 'settings') renderSettings();
         if (viewId === 'account') renderAccount();
       }
 
+      function renderFolderSelect() {
+        const sel = document.getElementById('qrFolderFilter');
+        if (!sel) return;
+        sel.innerHTML = '<option value="">All Folders</option>' +
+          (qrFolders || []).map(f => `<option value="${escHtml(f.id)}">${escHtml(f.name)}</option>`).join('');
+        sel.value = dbFolderFilter || '';
+      }
+
+      function filterByFolder(fid) {
+        dbFolderFilter = fid || '';
+        renderDB();
+      }
+
+      async function createFolderPrompt() {
+        const name = prompt('Folder name (e.g. Storefront, Events, Menus):');
+        if (!name || !name.trim()) return;
+        const clean = name.trim().slice(0, 48);
+        let folder = { id: 'fld_' + Date.now(), name: clean, color: '#22544C' };
+        if (window.DYNAMIC_QR) {
+          const sb = await DYNAMIC_QR.getSb();
+          if (sb) {
+            try {
+              const s = await sb.auth.getSession();
+              const uid = s?.data?.session?.user?.id;
+              if (uid) {
+                const { data } = await sb.from('qr_folders').insert([{ user_id: uid, name: clean }]).select().single();
+                if (data) folder = data;
+              }
+            } catch (e) {}
+          }
+        }
+        qrFolders.push(folder);
+        Storage.set('qr_folders', JSON.stringify(qrFolders));
+        renderFolderSelect();
+        toast('Folder "' + clean + '" created!', 'green');
+      }
+
       function toggleViewMode() {
         dbViewMode = dbViewMode === 'grid' ? 'list' : 'grid';
-        Storage.set('craftqr_view', dbViewMode);
+        Storage.set('koraqr_view', dbViewMode);
         renderDB();
       }
 
       function matchesFilter(q, fil) {
+        if (dbFolderFilter && String(q.folderId || q.advSettings?.folderId || '') !== String(dbFolderFilter)) return false;
         if (fil === 'all') return true;
         if (fil === 'dynamic') return !!(q.isDynamic || q.shortCode);
-        if (fil === 'upi') return q.type === 'upi' || q.type === 'payment' || q.type === 'crypto';
-        if (fil === 'menu') return q.type === 'menu' || q.type === 'feedback' || q.type === 'coupon' || q.type === 'business';
+        if (fil === 'upi') return q.type === 'upi' || q.type === 'payment' || q.type === 'crypto' || q.type === 'product';
+        if (fil === 'menu') return q.type === 'menu' || q.type === 'feedback' || q.type === 'coupon' || q.type === 'business' || q.type === 'landing';
         if (fil === 'vcard') return q.type === 'vcard' || q.type === 'vcard+' || q.type === 'event' || q.type === 'calendar';
         return q.type === fil;
       }
 
       function renderDB() {
+        renderFolderSelect();
         var list = saved.filter(function (q) { return matchesFilter(q, dbFil); });
         if (dbSearchQuery) {
           var qLower = dbSearchQuery.toLowerCase();
@@ -998,14 +2114,22 @@
           list.sort(function (a, b) { return (a.type || '').localeCompare(b.type || ''); });
         }
 
-        document.getElementById('stTotal').textContent = saved.length;
+        animateKqrNum(document.getElementById('stTotal'), saved.length);
+        const sbCnt = document.getElementById('kqrSbCount');
+        if (sbCnt) sbCnt.textContent = saved.length;
         const uniqueTypes = [];
-        saved.forEach(function (q) { if (uniqueTypes.indexOf(q.type) === -1) uniqueTypes.push(q.type); });
-        document.getElementById('stTypes').textContent = uniqueTypes.length;
+        let totalScansAll = 0;
+        saved.forEach(function (q) {
+          if (uniqueTypes.indexOf(q.type) === -1) uniqueTypes.push(q.type);
+          const dynEntry = (q.shortCode && window.DYNAMIC_QR) ? DYNAMIC_QR.getByCode(q.shortCode) : null;
+          totalScansAll += Math.max(q.scans_count || 0, (dynEntry && dynEntry.scans) || 0);
+        });
+        animateKqrNum(document.getElementById('stScansTotal'), totalScansAll);
+        animateKqrNum(document.getElementById('stTypes'), uniqueTypes.length);
         document.getElementById('stLast').textContent = saved.length > 0 ? (saved[0].date || 'Today') : '—';
 
         const dbs = document.getElementById('dbSub');
-        if (curUser && dbs) dbs.textContent = `Library synced. ${saved.length} CraftQR assets ready.`;
+        if (curUser && dbs) dbs.textContent = `Library synced. ${saved.length} KoraQR assets ready across ${uniqueTypes.length} formats.`;
 
         const g = document.getElementById('dbG');
         if (!g) return;
@@ -1019,8 +2143,8 @@
             <div style="margin-bottom:14px; color:var(--accent);">
               <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
             </div>
-            <h2 style="font-family:var(--font-display); font-size:1.5rem; margin:0 0 8px;">${saved.length ? 'No matching codes' : 'Your CraftQR library is ready'}</h2>
-            <p style="font-size:0.93rem; color:var(--ink-muted); max-width:440px; margin:0 auto 20px; line-height:1.5;">${saved.length ? 'Clear or adjust your search query and category filter.' : 'Design custom framed QR codes, UPI payment tiles, menus, review gates, or bulk batches — all free with zero paywalls.'}</p>
+            <h2 style="font-family:var(--font-display); font-size:1.5rem; margin:0 0 8px;">${saved.length ? 'No matching codes' : 'Your KoraQR library is ready'}</h2>
+            <p style="font-size:0.93rem; color:var(--ink-muted); max-width:440px; margin:0 auto 20px; line-height:1.5;">${saved.length ? 'Clear or adjust your search query and category filter.' : 'Design custom framed QR codes above with Quick-Forge or launch the 32-format Studio — all free with zero paywalls.'}</p>
             <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
               <a href="qr-editor" class="btn-nx">Create Custom QR</a>
               <a href="qr-editor.html?action=bulk" class="btn-spruce">Bulk Generator</a>
@@ -1029,35 +2153,49 @@
           return;
         }
 
+        var folderMap = {};
+        (qrFolders || []).forEach(function (f) { folderMap[String(f.id)] = f.name; });
+
         var frag = document.createDocumentFragment();
-        list.forEach((q) => {
+        list.forEach((q, idx) => {
           const c = document.createElement('div');
-          c.className = 'dbc';
+          c.className = 'dbc kqr-card';
+          c.style.setProperty('--kqr-i', String(idx));
           const dynEntry = (q.shortCode && window.DYNAMIC_QR) ? DYNAMIC_QR.getByCode(q.shortCode) : null;
           const isPaused = !!(q.paused || (dynEntry && dynEntry.paused));
           const scansCount = Math.max(q.scans_count || 0, (dynEntry && dynEntry.scans) || 0);
           const rawName = q.advSettings && q.advSettings.name ? q.advSettings.name : (q.content || '');
           const nameStr = String(rawName);
-          const shortC = escHtml(nameStr.length > 40 ? nameStr.substring(0, 40) + '...' : nameStr);
+          const shortC = escHtml(nameStr.length > 42 ? nameStr.substring(0, 42) + '...' : nameStr);
           const safeTitle = escHtml(String(q.content || ''));
           const safeType = escHtml(String(q.typeName || q.type || 'QR Code'));
           const safeDate = escHtml(String(q.date || ''));
           const isDyn = !!(q.isDynamic || q.shortCode);
+          const fldId = q.folderId || (q.advSettings && q.advSettings.folderId) || '';
+          const fldName = fldId && folderMap[String(fldId)] ? escHtml(folderMap[String(fldId)]) : '';
 
           c.innerHTML = `
-            <div class="dbt">
+            <div class="dbt" onclick="openInspector(${q.id})" title="Click to inspect & scan live">
               <div class="qr-badge-row">
-                <span class="qr-pill ${isDyn ? 'dyn' : ''}">${isDyn ? 'Dynamic' : 'Static'}</span>
-                ${isPaused ? '<span class="qr-pill paused">Paused</span>' : ''}
+                <div style="display:flex;gap:5px;align-items:center;">
+                  <span class="qr-pill ${isDyn ? 'dyn' : ''}">${isDyn ? 'Dynamic' : 'Static'}</span>
+                  ${isPaused ? '<span class="qr-pill paused">Paused</span>' : ''}
+                </div>
+                ${fldName ? `<span class="kqr-folder-tag">${fldName}</span>` : ''}
               </div>
-              ${q.thumb ? `<img src="${q.thumb}" alt="QR" loading="lazy" decoding="async">` : '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.35;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>'}
+              <div class="kqr-thumb-well">
+                <div class="kqr-card-beam" aria-hidden="true"></div>
+                ${q.thumb ? `<img src="${q.thumb}" alt="${shortC}" loading="lazy" decoding="async">` : '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#181512" stroke-width="1.5" style="opacity:0.45;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>'}
+              </div>
+              <span class="kqr-inspect-hint">Inspect &rarr;</span>
             </div>
             <div class="dbb">
-              <div class="dtyp">${safeType}${isDyn && scansCount ? ` &middot; ${scansCount} scans` : ''}</div>
+              <div class="dtyp">${safeType}${isDyn ? ` &middot; ${scansCount} scan${scansCount === 1 ? '' : 's'}` : ''}</div>
               <h3 title="${safeTitle}">${shortC}</h3>
               <div class="ddt">${safeDate}${q.shortCode ? ' &middot; #' + escHtml(q.shortCode) : ''}</div>
             </div>
             <div class="dba">
+              <button class="dba-btn inspect" onclick="openInspector(${q.id})" type="button">Inspect</button>
               <button class="dba-btn" onclick="editQR(${q.id})" type="button">Editor</button>
               ${isDyn ? `<button class="dba-btn" onclick="openQuickEdit(${q.id})" type="button">Quick Edit</button>` : ''}
               ${isDyn ? `<button class="dba-btn" onclick="copyShortUrl('${escHtml(q.shortUrl || q.shortCode)}')" type="button">Copy Link</button>` : ''}
@@ -1138,6 +2276,7 @@
             await window.supabaseClient.from('qr_codes').update({
               title: q.advSettings.name || q.typeName || 'QR Code',
               destination_url: encodedDest,
+              is_paused: paused,
               qr_data: q,
               updated_at: new Date().toISOString()
             }).eq('short_code', q.shortCode);
@@ -1207,9 +2346,12 @@
           <div class="db-hd">
             <div class="db-hd-info">
               <h2>Scan Analytics</h2>
-              <p>Unified cloud + local telemetry for all your dynamic QR campaigns.</p>
+              <p>Unified cloud + local telemetry for all your dynamic QR campaigns — 100% free.</p>
             </div>
-            <button class="btn-spruce" onclick="downloadAnalyticsCSV()" type="button">Export CSV Report</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="dbf-btn" onclick="downloadAnalyticsXLS()" type="button">Export XLS</button>
+              <button class="btn-spruce" onclick="downloadAnalyticsCSV()" type="button">Export CSV Report</button>
+            </div>
           </div>
 
           <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:18px;">
@@ -1238,15 +2380,16 @@
         let sb = window.supabaseClient;
         if (!sb && window.DYNAMIC_QR) sb = await DYNAMIC_QR.getSb();
 
-        const myQrIds = saved.map((q) => String(q.id));
-        const byIdToCode = {};
-        saved.forEach((q) => { byIdToCode[String(q.id)] = q.shortCode || String(q.id); });
-
-        let cloudScans = [];
-        if (sb && myQrIds.length > 0) {
+        const myShortCodes = saved.map((q) => q.shortCode).filter(Boolean);
+        let cloudScans = [], cloudEvents = [];
+        if (sb && myShortCodes.length > 0) {
           try {
-            const { data } = await sb.from('qr_scans').select('*').in('qr_id', myQrIds);
-            if (data) cloudScans = data;
+            const [sRes, eRes] = await Promise.all([
+              sb.from('qr_scans').select('*').in('short_code', myShortCodes),
+              sb.from('qr_events').select('*').in('short_code', myShortCodes)
+            ]);
+            if (sRes.data) cloudScans = sRes.data;
+            if (eRes.data) cloudEvents = eRes.data;
           } catch (e) {}
         }
 
@@ -1257,18 +2400,20 @@
         cloudScans.forEach((s) => {
           const ts = new Date(s.scanned_at || s.created_at).getTime();
           if (isNaN(ts) || ts < since) return;
-          const code = byIdToCode[String(s.qr_id)] || String(s.qr_id);
+          const code = s.short_code || String(s.qr_id || '');
           const key = code + '|' + Math.floor(ts / 1000);
           seenKeys.add(key);
           normalized.push({
             code: code,
             time: ts,
-            visitor: s.visitor_hash || ('c_' + (s.id || ts)),
+            visitor: s.ip_hash || s.visitor_hash || ('c_' + (s.id || ts)),
             country: s.country || 'Unknown',
-            city: s.city || '',
+            city: s.city || 'Unknown',
+            language: s.language || 'Unknown',
             device: s.device_type || s.device || 'Unknown',
             os: s.os || 'Unknown',
-            browser: s.browser || 'Unknown'
+            browser: s.browser || 'Unknown',
+            referrer: s.referer || 'Direct'
           });
         });
 
@@ -1288,14 +2433,17 @@
                 time: ts,
                 visitor: s.ip || s.visitorId || ('l_' + ts),
                 country: s.country || 'Local',
-                city: s.city || '',
+                city: s.city || 'Unknown',
+                language: s.language || 'Unknown',
                 device: s.device || 'Unknown',
                 os: s.os || 'Unknown',
-                browser: s.browser || 'Unknown'
+                browser: s.browser || 'Unknown',
+                referrer: s.referrer || 'Direct'
               });
             });
           });
         }
+        window.__lastNormalizedScans = normalized;
 
         const totalScans = normalized.length;
         const totalUnique = new Set(normalized.map((s) => s.visitor)).size;
@@ -1306,6 +2454,7 @@
           <div class="st-card"><div><div class="stat-label">Total Scans</div><div class="stat-value">${totalScans}</div></div></div>
           <div class="st-card"><div><div class="stat-label">Unique Visitors</div><div class="stat-value">${totalUnique}</div></div></div>
           <div class="st-card"><div><div class="stat-label">Last 24 Hours</div><div class="stat-value">${last24h}</div></div></div>
+          <div class="st-card"><div><div class="stat-label">Tracked Events</div><div class="stat-value">${cloudEvents.length}</div></div></div>
         `;
 
         const labels = [], dataPoints = [];
@@ -1370,31 +2519,40 @@
         dynamicQrCodes.forEach((qr) => {
           if (!qr.shortCode) return;
           const rows = normalized.filter((s) => s.code === qr.shortCode).sort((a, b) => b.time - a.time);
+          const evRows = cloudEvents.filter((e) => e.short_code === qr.shortCode);
           const uniq = new Set(rows.map((r) => r.visitor)).size;
           const byCountry = tally(rows, 'country');
+          const byCity = tally(rows, 'city');
+          const byLang = tally(rows, 'language');
           const byDevice = tally(rows, 'device');
           const byOS = tally(rows, 'os');
           const byBrowser = tally(rows, 'browser');
+          const byEvents = evRows.reduce((m, e) => { const k = e.event_name + (e.event_value ? ': ' + e.event_value : ''); m[k] = (m[k] || 0) + 1; return m; }, {});
           const renderKV = (obj) => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, 5)
             .map(([k, n]) => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border-subtle);"><span>${escHtml(k)}</span><strong>${n}</strong></div>`)
-            .join('') || '<div style="color:var(--ink-muted);">No scans yet</div>';
+            .join('') || '<div style="color:var(--ink-muted);">No data yet</div>';
 
           accHtml += `
             <div class="settings-card" style="padding:0; overflow:hidden; margin-bottom:0;">
               <button type="button" style="width:100%; padding:16px 20px; background:transparent; border:none; display:flex; justify-content:space-between; align-items:center; cursor:pointer; color:var(--ink-primary); font-family:var(--font-main); font-weight:600; font-size:0.98rem;" onclick="const p=this.nextElementSibling; p.style.display=p.style.display==='none'?'block':'none';">
                 <span>${escHtml(qr.advSettings?.name || qr.typeName || qr.shortCode)} <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-muted);">#${escHtml(qr.shortCode)}</span></span>
-                <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--secondary);">${rows.length} scans &middot; ${uniq} unique &#9662;</span>
+                <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--secondary);">${rows.length} scans &middot; ${uniq} unique &middot; ${evRows.length} events &#9662;</span>
               </button>
               <div style="display:none; padding:18px 20px; border-top:1px solid var(--border-subtle);">
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px;">
                   <div style="background:var(--surface-subtle); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:12px;"><div class="ml">Countries</div>${renderKV(byCountry)}</div>
+                  <div style="background:var(--surface-subtle); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:12px;"><div class="ml">Cities</div>${renderKV(byCity)}</div>
+                  <div style="background:var(--surface-subtle); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:12px;"><div class="ml">Languages</div>${renderKV(byLang)}</div>
                   <div style="background:var(--surface-subtle); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:12px;"><div class="ml">Devices</div>${renderKV(byDevice)}</div>
                   <div style="background:var(--surface-subtle); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:12px;"><div class="ml">OS</div>${renderKV(byOS)}</div>
                   <div style="background:var(--surface-subtle); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:12px;"><div class="ml">Browsers</div>${renderKV(byBrowser)}</div>
+                  <div style="background:var(--surface-subtle); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:12px;"><div class="ml">Interaction Events</div>${renderKV(byEvents)}</div>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
                   <button class="dbf-btn" onclick="downloadAnalyticsCSV('${escHtml(qr.shortCode)}')" type="button">Download CSV</button>
+                  <button class="dbf-btn" onclick="downloadAnalyticsXLS('${escHtml(qr.shortCode)}')" type="button">Download XLS</button>
                   <button class="dbf-btn" onclick="copyShortUrl('${escHtml(qr.shortUrl || qr.shortCode)}')" type="button">Copy Short URL</button>
+                  <button class="dbf-btn" onclick="resetCodeScans('${escHtml(qr.shortCode)}')" type="button">Reset Counter</button>
                   <button class="dbf-btn" style="color:var(--danger); border-color:var(--danger);" onclick="delQRByCode('${escHtml(qr.shortCode)}')" type="button">Delete</button>
                 </div>
               </div>
@@ -1405,6 +2563,29 @@
           '<div class="db-emp"><p style="color:var(--ink-muted); margin:0;">No dynamic QR codes yet. Create a Dynamic code in the Studio to inspect scan breakdowns.</p></div>';
       }
 
+      function downloadAnalyticsXLS(shortCode) {
+        if (!window.DYNAMIC_QR || !DYNAMIC_QR.exportXLS) return;
+        const all = window.__lastNormalizedScans || [];
+        const rows = shortCode ? all.filter(r => r.code === shortCode) : all;
+        if (!rows.length) { toast('No scan events recorded yet.', ''); return; }
+        const xml = DYNAMIC_QR.exportXLS(rows, shortCode || 'KoraQR Scans');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([xml], { type: 'application/vnd.ms-excel' }));
+        a.download = `koraqr-analytics-${shortCode || 'all'}-${new Date().toISOString().split('T')[0]}.xls`;
+        a.click();
+        toast('XLS downloaded', 'green');
+      }
+
+      async function resetCodeScans(shortCode) {
+        if (!confirm('Reset scan counter and clear scan logs for #' + shortCode + '?')) return;
+        if (window.DYNAMIC_QR) await DYNAMIC_QR.resetScans(shortCode);
+        const item = saved.find(x => x.shortCode === shortCode);
+        if (item) { item.scans_count = 0; Storage.set('qrs_min', JSON.stringify(saved)); }
+        renderDB();
+        renderStats();
+        toast('Scan counter reset to 0', 'green');
+      }
+
       const CRAFT_TEMPLATES = [
         { id: 'business_card', title: 'Editorial Contact+', desc: 'Iron Charcoal dots with Signal Vermilion eyes on Cardstock', fg: '#1C1B19', csq: '#BF3B1E', bg: '#FBF9F5', dot: 'rounded' },
         { id: 'wifi_neon', title: 'Guest Wi-Fi Card', desc: 'Mineral Spruce badge for offices, studios & cafes', fg: '#22544C', csq: '#1C1B19', bg: '#F4F1EA', dot: 'classy-rounded' },
@@ -1413,16 +2594,46 @@
         { id: 'event_promo', title: 'Event & RSVP Pass', desc: 'Clean hairline square print ticket style', fg: '#1C1B19', csq: '#22544C', bg: '#FFFFFF', dot: 'dots' }
       ];
 
-      function renderTemplates() {
+      async function renderTemplates() {
         const v = document.getElementById('view-templates');
-        if (!v || v.innerHTML !== '') return;
+        if (!v) return;
+        let customPresets = {};
+        try { customPresets = JSON.parse(Storage.get('qr_custom_presets') || '{}'); } catch (e) {}
+        if (window.DYNAMIC_QR) {
+          const sb = await DYNAMIC_QR.getSb();
+          if (sb) {
+            try {
+              const { data } = await sb.from('qr_templates').select('name, design_config').order('created_at', { ascending: false }).limit(50);
+              if (data) {
+                data.forEach(t => { if (t.name && t.design_config) customPresets[t.name] = t.design_config; });
+                Storage.set('qr_custom_presets', JSON.stringify(customPresets));
+              }
+            } catch (e) {}
+          }
+        }
+        const customNames = Object.keys(customPresets);
         v.innerHTML = `
           <div class="db-hd">
             <div class="db-hd-info">
-              <h2>Starter Templates</h2>
-              <p>Pick any editorial style and customize every frame edge, font, gradient, or logo freely.</p>
+              <h2>Templates &amp; Saved Styles</h2>
+              <p>Reuse starter presets or your saved custom brand designs across single and bulk QR creation — 100% free.</p>
             </div>
+            <a href="qr-editor" class="btn-nx">Design New Template</a>
           </div>
+          ${customNames.length ? `
+            <h3 style="margin:8px 0 12px; font-family:var(--font-display);">Your Saved Brand Templates</h3>
+            <div class="db-grid" style="margin-bottom:26px;">
+              ${customNames.map(n => {
+                const p = customPresets[n] || {};
+                const col = (p.design && p.design.color) || (p.opts && p.opts.dotsOptions && p.opts.dotsOptions.color) || '#1C1B19';
+                const bg = (p.design && p.design.cardBg) || '#FBF9F5';
+                return `<a href="qr-editor.html?template=${encodeURIComponent(n)}" class="dbc" style="text-decoration:none;color:inherit;">
+                  <div class="dbt" style="background:${escHtml(bg)};"><div style="width:76px;height:76px;border-radius:12px;border:5px solid ${escHtml(col)};background:${escHtml(bg)};display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:0.75rem;color:${escHtml(col)};">STYLE</div></div>
+                  <div class="dbb"><div class="dtyp">Saved Brand Preset</div><h3>${escHtml(n)}</h3><div class="ddt">Frame: ${escHtml(p.frame || 'none')} &middot; Type: ${escHtml(p.qrType || 'url')}</div></div>
+                </a>`;
+              }).join('')}
+            </div>` : ''}
+          <h3 style="margin:8px 0 12px; font-family:var(--font-display);">Starter Templates</h3>
           <div class="db-grid">
             ${CRAFT_TEMPLATES.map((t) => `
               <a href="qr-editor.html?template=${t.id}" class="dbc" style="text-decoration:none; color:inherit;">
@@ -1458,6 +2669,209 @@
         }).catch(function () {});
       }
 
+      async function renderTeam() {
+        const v = document.getElementById('view-team');
+        if (!v) return;
+        v.innerHTML = `
+          <div class="db-hd">
+            <div class="db-hd-info">
+              <h2>Team &amp; Contributing Users</h2>
+              <p>Invite unlimited collaborators with role-based permissions (Admin, Editor, Viewer) — completely free.</p>
+            </div>
+          </div>
+          <div id="teamBody" class="settings-card"><p style="color:var(--ink-muted);">Loading workspaces&hellip;</p></div>
+        `;
+        const sb = window.DYNAMIC_QR ? await DYNAMIC_QR.getSb() : null;
+        const body = document.getElementById('teamBody');
+        if (!sb) { body.innerHTML = '<p style="color:var(--ink-muted);">Sign in to manage team workspaces.</p>'; return; }
+        const s = await sb.auth.getSession();
+        const user = s?.data?.session?.user;
+        if (!user) {
+          body.innerHTML = '<p style="color:var(--ink-muted);margin-bottom:12px;">Sign in to create shared workspaces and invite unlimited collaborators.</p><button class="btn-nx" type="button" onclick="openLogin()">Sign In</button>';
+          return;
+        }
+        try { await sb.rpc('accept_qr_workspace_invites'); } catch (e) {}
+        const { data: spaces } = await sb.from('qr_workspaces').select('*').order('created_at', { ascending: false });
+        const { data: members } = await sb.from('qr_workspace_members').select('*').order('created_at', { ascending: false });
+        body.innerHTML = `
+          <h3>Create Shared Workspace</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 20px;">
+            <input class="mi" id="wsNameInput" placeholder="e.g. Marketing Team" style="margin:0;flex:1;min-width:200px;" />
+            <button class="btn-nx" type="button" onclick="createQrWorkspace()">Create Workspace</button>
+          </div>
+          ${(spaces && spaces.length) ? spaces.map(w => {
+            const list = (members || []).filter(m => m.workspace_id === w.id);
+            return `<div style="border-top:1px solid var(--border-subtle);padding-top:16px;margin-top:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <strong>${escHtml(w.name)}</strong>
+                <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--secondary);">${list.length + 1} member(s)</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <input class="mi" id="invEmail_${w.id}" type="email" placeholder="collaborator@example.com" style="margin:0;flex:2;min-width:180px;" />
+                <select class="db-select" id="invRole_${w.id}"><option value="editor">Editor</option><option value="admin">Admin</option><option value="viewer">Viewer</option></select>
+                <button class="btn-spruce" type="button" onclick="inviteWorkspaceMember('${w.id}')">Invite</button>
+              </div>
+              ${list.map(m => `<div class="setting-row"><div><strong>${escHtml(m.email)}</strong> <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);">(${escHtml(m.role)} &middot; ${escHtml(m.status)})</span></div><button class="dbf-btn" style="color:var(--danger);border-color:var(--danger);" type="button" onclick="removeWorkspaceMember('${m.id}')">Remove</button></div>`).join('') || '<p style="font-size:0.84rem;color:var(--ink-muted);">No invited collaborators yet.</p>'}
+            </div>`;
+          }).join('') : '<p style="font-size:0.88rem;color:var(--ink-muted);">No team workspaces created yet.</p>'}
+        `;
+      }
+
+      async function createQrWorkspace() {
+        const name = (document.getElementById('wsNameInput')?.value || '').trim();
+        if (!name) { toast('Enter a workspace name.', 'err'); return; }
+        const sb = await DYNAMIC_QR.getSb();
+        const s = await sb.auth.getSession();
+        const uid = s?.data?.session?.user?.id;
+        if (!uid) { toast('Sign in first.', 'err'); return; }
+        const { error } = await sb.from('qr_workspaces').insert([{ name, owner_id: uid }]);
+        if (error) { toast(error.message, 'err'); return; }
+        toast('Workspace created!', 'green');
+        renderTeam();
+      }
+
+      async function inviteWorkspaceMember(wsId) {
+        const email = (document.getElementById('invEmail_' + wsId)?.value || '').trim().toLowerCase();
+        const role = document.getElementById('invRole_' + wsId)?.value || 'editor';
+        if (!email || !email.includes('@')) { toast('Enter a valid email address.', 'err'); return; }
+        const sb = await DYNAMIC_QR.getSb();
+        const s = await sb.auth.getSession();
+        const uid = s?.data?.session?.user?.id;
+        const { error } = await sb.from('qr_workspace_members').upsert([{ workspace_id: wsId, email, role, status: 'invited', invited_by: uid }], { onConflict: 'workspace_id,email' });
+        if (error) { toast(error.message, 'err'); return; }
+        toast('Invited ' + email + ' as ' + role, 'green');
+        renderTeam();
+      }
+
+      async function removeWorkspaceMember(memberId) {
+        const sb = await DYNAMIC_QR.getSb();
+        await sb.from('qr_workspace_members').delete().eq('id', memberId);
+        toast('Member removed', '');
+        renderTeam();
+      }
+
+      async function renderDomains() {
+        const v = document.getElementById('view-domains');
+        if (!v) return;
+        v.innerHTML = `
+          <div class="db-hd">
+            <div class="db-hd-info">
+              <h2>Custom Domains &amp; REST API</h2>
+              <p>Connect branded CNAME short domains with SSL verification and manage REST API keys for bulk automation — free.</p>
+            </div>
+          </div>
+          <div id="domainsBody" class="settings-card"><p style="color:var(--ink-muted);">Loading domains &amp; keys&hellip;</p></div>
+        `;
+        const sb = window.DYNAMIC_QR ? await DYNAMIC_QR.getSb() : null;
+        const body = document.getElementById('domainsBody');
+        if (!sb) { body.innerHTML = '<p style="color:var(--ink-muted);">Sign in to configure custom domains and API keys.</p>'; return; }
+        const s = await sb.auth.getSession();
+        const user = s?.data?.session?.user;
+        if (!user) {
+          body.innerHTML = '<p style="color:var(--ink-muted);margin-bottom:12px;">Sign in to connect custom CNAME domains or generate REST API keys.</p><button class="btn-nx" type="button" onclick="openLogin()">Sign In</button>';
+          return;
+        }
+        const [{ data: doms }, { data: keys }] = await Promise.all([
+          sb.from('qr_custom_domains').select('*').order('created_at', { ascending: false }),
+          sb.from('qr_api_keys').select('id, name, key_prefix, last_used_at, revoked_at, created_at').is('revoked_at', null).order('created_at', { ascending: false })
+        ]);
+        const apiUrl = await DYNAMIC_QR.getFnUrl('qr-api');
+        body.innerHTML = `
+          <h3>Branded Custom Domains (CNAME + SSL)</h3>
+          <p>Point your subdomain (e.g. <code>qr.yourdomain.com</code>) via CNAME to <code>cname.vercel-dns.com</code> or add the TXT record below.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px;">
+            <input class="mi" id="newDomInput" placeholder="qr.yourdomain.com" style="margin:0;flex:1;min-width:200px;" />
+            <button class="btn-nx" type="button" onclick="addCustomDomain()">Add Domain</button>
+          </div>
+          ${(doms && doms.length) ? doms.map(d => `
+            <div class="setting-row" style="flex-wrap:wrap;gap:10px;">
+              <div>
+                <strong>${escHtml(d.domain)}</strong>
+                <span style="font-family:var(--font-mono);font-size:0.74rem;margin-left:8px;color:${d.verified ? 'var(--secondary)' : 'var(--warning)'};">${d.verified ? 'Verified &middot; SSL Active' : 'Pending DNS'}</span>
+                <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);">CNAME &rarr; ${escHtml(d.cname_target)} &nbsp;|&nbsp; TXT _koraqr.${escHtml(d.domain)} &rarr; ${escHtml(d.verification_token)}</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="dbf-btn" type="button" onclick="verifyCustomDomain('${d.id}')">Verify DNS</button>
+                <button class="dbf-btn" style="color:var(--danger);border-color:var(--danger);" type="button" onclick="deleteCustomDomain('${d.id}')">Remove</button>
+              </div>
+            </div>`).join('') : '<p style="font-size:0.86rem;color:var(--ink-muted);">No custom domains added yet.</p>'}
+
+          <hr style="border:0;border-top:1px solid var(--border-subtle);margin:24px 0;" />
+          <h3>REST API Keys (Free Bulk &amp; Programmatic QR Creation)</h3>
+          <p>Endpoint: <code>${escHtml(apiUrl)}/codes</code> &amp; <code>${escHtml(apiUrl)}/bulk</code> (Header: <code>x-api-key</code>)</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px;">
+            <input class="mi" id="newKeyName" placeholder="Key label (e.g. Storefront Server)" style="margin:0;flex:1;min-width:200px;" />
+            <button class="btn-spruce" type="button" onclick="createApiKey()">Generate API Key</button>
+          </div>
+          <div id="revealedApiKeyBox" style="display:none;margin-bottom:14px;padding:12px;background:var(--surface-subtle);border:1px solid var(--secondary);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:0.8rem;word-break:break-all;"></div>
+          ${(keys && keys.length) ? keys.map(k => `
+            <div class="setting-row">
+              <div><strong>${escHtml(k.name)}</strong> <code style="margin-left:8px;">${escHtml(k.key_prefix)}...</code></div>
+              <button class="dbf-btn" style="color:var(--danger);border-color:var(--danger);" type="button" onclick="revokeApiKey('${k.id}')">Revoke</button>
+            </div>`).join('') : '<p style="font-size:0.86rem;color:var(--ink-muted);">No active API keys.</p>'}
+        `;
+      }
+
+      async function addCustomDomain() {
+        const domain = (document.getElementById('newDomInput')?.value || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+        if (!domain || !domain.includes('.')) { toast('Enter a valid subdomain like qr.yourdomain.com', 'err'); return; }
+        const sb = await DYNAMIC_QR.getSb();
+        const s = await sb.auth.getSession();
+        const uid = s?.data?.session?.user?.id;
+        const { error } = await sb.from('qr_custom_domains').insert([{ user_id: uid, domain }]);
+        if (error) { toast(error.message, 'err'); return; }
+        toast('Domain added! Configure CNAME or TXT and click Verify.', 'green');
+        renderDomains();
+      }
+
+      async function verifyCustomDomain(domainId) {
+        const sb = await DYNAMIC_QR.getSb();
+        const s = await sb.auth.getSession();
+        const token = s?.data?.session?.access_token;
+        const url = await DYNAMIC_QR.getFnUrl('qr-api/verify-domain');
+        const r = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ domainId })
+        });
+        const res = await r.json().catch(() => ({}));
+        if (res.verified) toast('Domain verified & SSL active!', 'green');
+        else toast('DNS record not detected yet. Wait a minute after adding CNAME/TXT.', '');
+        renderDomains();
+      }
+
+      async function deleteCustomDomain(domainId) {
+        const sb = await DYNAMIC_QR.getSb();
+        await sb.from('qr_custom_domains').delete().eq('id', domainId);
+        toast('Domain removed', '');
+        renderDomains();
+      }
+
+      async function createApiKey() {
+        const name = (document.getElementById('newKeyName')?.value || '').trim() || 'KoraQR API Key';
+        const raw = 'cqr_live_' + Array.from(crypto.getRandomValues(new Uint8Array(20)), b => b.toString(16).padStart(2, '0')).join('');
+        const hash = await DYNAMIC_QR.sha256Hex(raw);
+        const sb = await DYNAMIC_QR.getSb();
+        const s = await sb.auth.getSession();
+        const uid = s?.data?.session?.user?.id;
+        const { error } = await sb.from('qr_api_keys').insert([{ user_id: uid, name, key_prefix: raw.slice(0, 14), key_hash: hash }]);
+        if (error) { toast(error.message, 'err'); return; }
+        renderDomains().then(() => {
+          const box = document.getElementById('revealedApiKeyBox');
+          if (box) {
+            box.style.display = 'block';
+            box.innerHTML = '<strong>Copy your API key now (shown once):</strong><br>' + escHtml(raw);
+          }
+        });
+      }
+
+      async function revokeApiKey(keyId) {
+        const sb = await DYNAMIC_QR.getSb();
+        await sb.from('qr_api_keys').update({ revoked_at: new Date().toISOString() }).eq('id', keyId);
+        toast('API key revoked', '');
+        renderDomains();
+      }
+
       function renderSettings() {
         var v = document.getElementById('view-settings');
         if (!v) return;
@@ -1469,13 +2883,13 @@
           <div class="db-hd">
             <div class="db-hd-info">
               <h2>Settings &amp; Backup</h2>
-              <p>Configure CraftQR export defaults and portable workspace backups.</p>
+              <p>Configure KoraQR export defaults and portable workspace backups.</p>
             </div>
           </div>
 
           <div class="settings-card">
             <h3>Default Export Preferences</h3>
-            <p>Applied when creating new QR codes in CraftQR Studio.</p>
+            <p>Applied when creating new QR codes in KoraQR Studio.</p>
             <div class="setting-row">
               <div class="setting-info"><h4>Default Resolution</h4><p>Canvas width for PNG &amp; WebP exports.</p></div>
               <select class="db-select" id="prefResolution" onchange="Storage.set('col_qr_def_sz', this.value); toast('Default resolution saved', 'green');">
@@ -1500,6 +2914,8 @@
               <select class="db-select" id="prefFmt" onchange="Storage.set('col_qr_def_fmt', this.value); toast('Default format saved', 'green');">
                 <option value="png" selected>PNG &mdash; Raster</option>
                 <option value="svg">SVG &mdash; Infinite Vector</option>
+                <option value="svg-tiny">SVG Tiny &mdash; Illustrator</option>
+                <option value="eps">EPS &mdash; Print Vector</option>
                 <option value="webp">WEBP &mdash; Compact Web</option>
                 <option value="pdf">PDF &mdash; Print Document</option>
               </select>
@@ -1538,7 +2954,7 @@
         var v = document.getElementById('view-account');
         if (!v) return;
         var u = window.colUser || curUser || null;
-        var name = (u && u.name) ? u.name : 'Local CraftQR Session';
+        var name = (u && u.name) ? u.name : 'Local KoraQR Session';
         var email = (u && u.email) ? u.email : 'Browser-only storage (sign in to sync cloud campaigns)';
         var pic = (u && u.picture) ? u.picture : '';
         var initial = name.charAt(0).toUpperCase();
@@ -1681,7 +3097,7 @@
           if (me) me.value = curUser.email || '';
         } else {
           if (mt) mt.textContent = 'Authenticate';
-          if (mSub) mSub.textContent = 'Sign in to sync CraftQR campaigns across devices.';
+          if (mSub) mSub.textContent = 'Sign in to sync KoraQR campaigns across devices.';
           if (gBtn) gBtn.parentElement.style.display = 'block';
           if (loggedInPanel) loggedInPanel.style.display = 'none';
         }
@@ -1716,7 +3132,7 @@
         if (!csv) { toast('No scan events recorded yet.', ''); return; }
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-        a.download = `craftqr-analytics-${shortCode || 'all'}-${new Date().toISOString().split('T')[0]}.csv`;
+        a.download = `koraqr-analytics-${shortCode || 'all'}-${new Date().toISOString().split('T')[0]}.csv`;
         a.click();
         toast('CSV downloaded', 'green');
       }
@@ -1743,11 +3159,11 @@
         if (!saved || !saved.length) { toast('No saved QR codes to export.', ''); return; }
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' }));
-        a.download = 'craftqr-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+        a.download = 'koraqr-backup-' + new Date().toISOString().slice(0, 10) + '.json';
         document.body.appendChild(a);
         a.click();
         a.remove();
-        toast('Exported ' + saved.length + ' CraftQR codes!', 'green');
+        toast('Exported ' + saved.length + ' KoraQR codes!', 'green');
       }
 
       function importQRsJSON(event) {
@@ -1803,6 +3219,10 @@
         loadUser();
         updatePUI();
         renderDB();
+        const vParam = new URLSearchParams(window.location.search).get('view');
+        if (vParam && ['qrs','stats','templates','team','domains','settings','account'].includes(vParam)) {
+          switchView(vParam);
+        }
         requestAnimationFrame(() => syncCloudQRs(false));
       })();
 
@@ -1830,11 +3250,16 @@
             if (interactive) toast('Sign in first to sync with cloud.', '');
             return;
           }
-          const { data, error } = await window.supabaseClient
-            .from('qr_codes')
-            .select('*')
-            .eq('user_id', user.id)
-            .order('updated_at', { ascending: false });
+          try { await window.supabaseClient.rpc('accept_qr_workspace_invites'); } catch (e) {}
+          const [qrRes, fldRes] = await Promise.all([
+            window.supabaseClient.from('qr_codes').select('*').order('updated_at', { ascending: false }),
+            window.supabaseClient.from('qr_folders').select('id, name, color').order('name')
+          ]);
+          if (fldRes.data && fldRes.data.length) {
+            qrFolders = fldRes.data;
+            Storage.set('qr_folders', JSON.stringify(qrFolders));
+          }
+          const { data, error } = qrRes;
           if (error) {
             _qrSyncBackoff = 60000;
             if (interactive) toast('Cloud sync unavailable right now.', 'err');
@@ -1846,10 +3271,15 @@
             data.forEach((row) => {
               if (row.qr_data && typeof row.qr_data === 'object') {
                 const existingIdx = saved.findIndex((x) => (row.short_code && x.shortCode === row.short_code) || x.id === row.qr_data.id);
+                const merged = Object.assign({}, row.qr_data, {
+                  scans_count: row.scans_count || 0,
+                  paused: !!row.is_paused,
+                  folderId: row.folder_id || row.qr_data.folderId || null
+                });
                 if (existingIdx > -1) {
-                  saved[existingIdx] = Object.assign({}, saved[existingIdx], row.qr_data, { scans_count: row.scans_count || 0 });
+                  saved[existingIdx] = Object.assign({}, saved[existingIdx], merged);
                 } else {
-                  saved.unshift(Object.assign({}, row.qr_data, { scans_count: row.scans_count || 0 }));
+                  saved.unshift(merged);
                 }
               }
             });
@@ -1863,8 +3293,260 @@
         }
       }
 
+      /* --- KoraQR Living Quick-Forge & Live Inspector --- */
+      var _forgeMode = 'url';
+      var _forgePresets = {
+        url: { label: 'Website URL', ph: 'https://your-site.com', sample: 'https://advancedlogiclabs.dpdns.org/qr', color: '#181512' },
+        upi: { label: 'UPI Payment', ph: 'upi://pay?pa=name@upi&pn=Merchant&cu=INR', sample: 'upi://pay?pa=koraqr@upi&pn=KoraQR%20Studio&cu=INR', color: '#22544C' },
+        wifi: { label: 'Wi-Fi Access', ph: 'WIFI:T:WPA;S:StudioGuest;P:secret123;;', sample: 'WIFI:T:WPA;S:KoraQR-Guest;P:scan2join;;', color: '#181512' },
+        menu: { label: 'Menu / Promo', ph: 'https://cafe.example.com/menu', sample: 'https://advancedlogiclabs.dpdns.org/qr-editor.html?template=minimal_menu', color: '#BF3B1E' },
+        vcard: { label: 'vCard Contact', ph: 'BEGIN:VCARD\\nVERSION:3.0\\nFN:Alex Rivera\\nEND:VCARD', sample: 'BEGIN:VCARD\nVERSION:3.0\nFN:KoraQR Concierge\nORG:Class Of Learners\nURL:https://advancedlogiclabs.dpdns.org/qr\nEND:VCARD', color: '#181512' },
+        text: { label: 'GS1 / Plain Text', ph: 'https://id.gs1.org/01/09506000134352', sample: 'https://id.gs1.org/01/09506000134352', color: '#22544C' }
+      };
+      var _forgeTimer = null;
+      var _forgeInstance = null;
+
+      function setForgeMode(mode, btn) {
+        if (!_forgePresets[mode]) return;
+        _forgeMode = mode;
+        document.querySelectorAll('.kqr-mode-pill').forEach(function (b) { b.classList.toggle('act', b === btn || b.dataset.kqrMode === mode); });
+        var inp = document.getElementById('kqrQuickInput');
+        if (inp) {
+          inp.placeholder = _forgePresets[mode].ph;
+          inp.value = _forgePresets[mode].sample;
+        }
+        var lbl = document.getElementById('kqrForgeLabel');
+        if (lbl) lbl.textContent = 'LIVE PREVIEW \u00B7 ' + mode.toUpperCase();
+        renderQuickForge(true);
+      }
+
+      function updateQuickForge() {
+        clearTimeout(_forgeTimer);
+        _forgeTimer = setTimeout(function () { renderQuickForge(true); }, 110);
+      }
+
+      function getForgePayload() {
+        var inp = document.getElementById('kqrQuickInput');
+        var val = inp ? inp.value.trim() : '';
+        return val || (_forgePresets[_forgeMode] ? _forgePresets[_forgeMode].sample : 'https://advancedlogiclabs.dpdns.org/qr');
+      }
+
+      function renderQuickForge(pop) {
+        var box = document.getElementById('kqrForgeCanvas');
+        var ped = document.getElementById('kqrForgePedestal');
+        if (!box) return;
+        var payload = getForgePayload();
+        var fgColor = (_forgePresets[_forgeMode] && _forgePresets[_forgeMode].color) || '#181512';
+        if (pop && ped) {
+          ped.classList.remove('pop');
+          void ped.offsetWidth;
+          ped.classList.add('pop');
+        }
+        loadLib('qr', 'https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js').then(function () {
+          if (typeof QRCodeStyling !== 'function') return;
+          if (!_forgeInstance) {
+            _forgeInstance = new QRCodeStyling({
+              width: 168,
+              height: 168,
+              type: 'svg',
+              data: payload,
+              margin: 2,
+              qrOptions: { errorCorrectionLevel: 'M' },
+              dotsOptions: { color: fgColor, type: 'rounded' },
+              cornersSquareOptions: { type: 'extra-rounded', color: fgColor },
+              cornersDotOptions: { type: 'dot', color: '#BF3B1E' },
+              backgroundOptions: { color: '#ffffff' }
+            });
+            box.innerHTML = '';
+            _forgeInstance.append(box);
+          } else {
+            _forgeInstance.update({
+              data: payload,
+              dotsOptions: { color: fgColor, type: 'rounded' },
+              cornersSquareOptions: { type: 'extra-rounded', color: fgColor }
+            });
+          }
+        }).catch(function () {
+          box.innerHTML = '<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#181512" stroke-width="1.5" style="opacity:0.45;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>';
+        });
+      }
+
+      function dlForge(ext) {
+        if (!_forgeInstance) { toast('Preparing vector QR...', ''); renderQuickForge(false); return; }
+        _forgeInstance.download({ name: 'koraqr-' + _forgeMode + '-' + Date.now(), extension: ext || 'png' });
+        toast('Downloaded ' + String(ext || 'png').toUpperCase() + '!', 'green');
+      }
+
+      function copyForgePayload() {
+        var val = getForgePayload();
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(val).then(function () { toast('Payload copied!', 'green'); }).catch(function () { toast('Copy failed', 'err'); });
+        }
+      }
+
+      async function saveForgeToLibrary() {
+        var val = getForgePayload();
+        var preset = _forgePresets[_forgeMode] || { label: 'Website URL', color: '#181512' };
+        var thumb = '';
+        try {
+          if (_forgeInstance && _forgeInstance.getRawData) {
+            var blob = await _forgeInstance.getRawData('png');
+            if (blob) {
+              thumb = await new Promise(function (resolve) {
+                var r = new FileReader();
+                r.onload = function () { resolve(typeof r.result === 'string' ? r.result : ''); };
+                r.onerror = function () { resolve(''); };
+                r.readAsDataURL(blob);
+              });
+            }
+          }
+        } catch (e) {}
+        var labelName = val.replace(/^https?:\/\//i, '').split('\n')[0].slice(0, 42) || preset.label;
+        var entry = {
+          id: Date.now(),
+          type: _forgeMode === 'text' ? 'text' : _forgeMode,
+          typeName: preset.label,
+          content: val,
+          fields: { f_url: val },
+          isDynamic: false,
+          date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+          thumb: thumb,
+          opts: {
+            width: 280,
+            height: 280,
+            data: val,
+            dotsOptions: { color: preset.color, type: 'rounded' },
+            cornersSquareOptions: { type: 'extra-rounded', color: preset.color },
+            cornersDotOptions: { type: 'dot', color: '#BF3B1E' },
+            backgroundOptions: { color: '#ffffff' }
+          },
+          advSettings: { name: labelName }
+        };
+        saved.unshift(entry);
+        Storage.set('qrs_min', JSON.stringify(saved));
+        renderDB();
+        toast('Saved to KoraQR Library!', 'green');
+      }
+
+      function openInspector(id) {
+        var q = saved.find(function (x) { return x.id === id; });
+        var bd = document.getElementById('kqrInspBackdrop');
+        var dr = document.getElementById('kqrInspector');
+        var body = document.getElementById('kqrInspBody');
+        var titleEl = document.getElementById('kqrInspTitle');
+        if (!q || !bd || !dr || !body) return;
+
+        var dynEntry = (q.shortCode && window.DYNAMIC_QR) ? DYNAMIC_QR.getByCode(q.shortCode) : null;
+        var isDyn = !!(q.isDynamic || q.shortCode);
+        var isPaused = !!(q.paused || (dynEntry && dynEntry.paused));
+        var scansCount = Math.max(q.scans_count || 0, (dynEntry && dynEntry.scans) || 0);
+        var rawName = (q.advSettings && q.advSettings.name) ? q.advSettings.name : (q.content || 'KoraQR Code');
+        if (titleEl) titleEl.textContent = String(rawName).split('\n')[0];
+
+        var curFld = String(q.folderId || (q.advSettings && q.advSettings.folderId) || '');
+        var fldOptions = '<option value="">No Folder</option>' + (qrFolders || []).map(function (f) {
+          return '<option value="' + escHtml(f.id) + '"' + (String(f.id) === curFld ? ' selected' : '') + '>' + escHtml(f.name) + '</option>';
+        }).join('');
+
+        var shortHref = q.shortCode ? ('q.html?id=' + encodeURIComponent(q.shortCode)) : '';
+        body.innerHTML = `
+          <div class="kqr-insp-stage">
+            <div class="kqr-insp-well" id="kqrInspPreview">
+              ${q.thumb ? `<img src="${q.thumb}" alt="${escHtml(rawName)}" />` : '<span style="color:#6b645c;font-size:0.82rem;">Generating preview...</span>'}
+            </div>
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);text-align:center;">Point any camera to test live scan</div>
+          </div>
+
+          <div class="kqr-insp-meta">
+            <div class="kqr-meta-cell"><span>Type</span><strong>${isDyn ? 'Dynamic Link' : 'Static Code'}</strong></div>
+            <div class="kqr-meta-cell"><span>Format</span><strong>${escHtml(q.typeName || q.type || 'QR Code')}</strong></div>
+            <div class="kqr-meta-cell"><span>Status</span><strong>${isPaused ? 'Paused' : 'Active'}</strong></div>
+            <div class="kqr-meta-cell"><span>Total Scans</span><strong>${scansCount.toLocaleString()}</strong></div>
+          </div>
+
+          <div class="kqr-meta-cell">
+            <span>Payload / Destination</span>
+            <strong style="font-family:var(--font-mono);font-size:0.8rem;">${escHtml(String(q.content || ''))}</strong>
+          </div>
+
+          <div class="kqr-meta-cell">
+            <span>Assign Folder</span>
+            <select class="db-select" style="width:100%;margin-top:6px;" onchange="assignQrFolder(${q.id}, this.value)">${fldOptions}</select>
+          </div>
+
+          ${isDyn ? `
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="kqr-btn-secondary" style="flex:1;" type="button" onclick="copyShortUrl('${escHtml(q.shortUrl || q.shortCode)}')">Copy Short URL</button>
+              <a class="kqr-btn-secondary" style="flex:1;justify-content:center;" href="${escHtml(shortHref)}" target="_blank" rel="noopener">Test Redirect &rarr;</a>
+            </div>
+          ` : ''}
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+            <button class="kqr-btn-primary" type="button" onclick="closeInspector(); editQR(${q.id});">Open Studio</button>
+            <button class="kqr-btn-secondary" type="button" onclick="reDL(${q.id})">Export Formats</button>
+            ${isDyn ? `<button class="kqr-btn-secondary" type="button" onclick="closeInspector(); openQuickEdit(${q.id});">Quick Edit</button>` : ''}
+            <button class="kqr-btn-secondary" type="button" onclick="duplicateQR(${q.id}); closeInspector();">Clone Code</button>
+            <button class="kqr-btn-secondary" style="color:var(--accent);" type="button" onclick="closeInspector(); delQR(${q.id});">Delete</button>
+          </div>
+        `;
+
+        bd.classList.add('open');
+        dr.classList.add('open');
+        bd.setAttribute('aria-hidden', 'false');
+        dr.setAttribute('aria-hidden', 'false');
+
+        loadLib('qr', 'https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js').then(function () {
+          var well = document.getElementById('kqrInspPreview');
+          if (!well || typeof QRCodeStyling !== 'function') return;
+          var renderOpts = Object.assign({
+            width: 192,
+            height: 192,
+            type: 'svg',
+            data: String(q.content || q.shortUrl || 'https://advancedlogiclabs.dpdns.org/qr'),
+            margin: 2,
+            backgroundOptions: { color: '#ffffff' }
+          }, q.opts || {}, { width: 192, height: 192, type: 'svg' });
+          var inspQr = new QRCodeStyling(renderOpts);
+          well.innerHTML = '';
+          inspQr.append(well);
+        }).catch(function () {});
+      }
+
+      function closeInspector() {
+        var bd = document.getElementById('kqrInspBackdrop');
+        var dr = document.getElementById('kqrInspector');
+        if (bd) { bd.classList.remove('open'); bd.setAttribute('aria-hidden', 'true'); }
+        if (dr) { dr.classList.remove('open'); dr.setAttribute('aria-hidden', 'true'); }
+      }
+
+      async function assignQrFolder(id, fldId) {
+        var q = saved.find(function (x) { return x.id === id; });
+        if (!q) return;
+        q.folderId = fldId || null;
+        if (!q.advSettings) q.advSettings = {};
+        q.advSettings.folderId = fldId || null;
+        Storage.set('qrs_min', JSON.stringify(saved));
+        renderDB();
+        toast('Folder updated!', 'green');
+        try {
+          if (window.DYNAMIC_QR) {
+            var sb = await DYNAMIC_QR.getSb();
+            if (sb && q.shortCode) {
+              await sb.from('qr_codes').update({ folder_id: fldId || null, qr_data: q }).eq('short_code', q.shortCode);
+            }
+          }
+        } catch (e) {}
+      }
+
+      (function initQuickForgeOnReady() {
+        var run = function () { renderQuickForge(false); };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+        else setTimeout(run, 40);
+      })();
+
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
+          closeInspector();
           closeQuickEdit();
           closeMo();
           document.querySelectorAll('.dropdown').forEach(function (d) {

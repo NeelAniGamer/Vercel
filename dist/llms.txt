@@ -22,7 +22,7 @@
 - [Database Logic & Query Engine](https://advancedlogiclabs.dpdns.org/Database_Logic): 50-module interactive relational database and Indian Motor Vehicles Act (MVA 2019) simulator.
 - [Cereal AI Assistant](https://advancedlogiclabs.dpdns.org/cereal): Native Android lecture transcription and task extraction app powered by Gemini 2.5 Flash.
 - [CastFlow Studio](https://advancedlogiclabs.dpdns.org/CastFlow): Low-latency wireless screen mirroring and desktop casting over local Wi-Fi via WebRTC/DLNA.
-- [CraftQR Studio](https://advancedlogiclabs.dpdns.org/qr-editor): Free all-in-one QR code studio with custom frames, typography, print sheets, UPI pay, menus, and dynamic analytics.
+- [KoraQR Studio](https://advancedlogiclabs.dpdns.org/qr-editor): Free all-in-one QR code studio with custom frames, typography, print sheets, UPI pay, menus, and dynamic analytics.
 - [Quest Master RPG](https://advancedlogiclabs.dpdns.org/rpg): 2D HTML5 Canvas retro dungeon crawler with procedural floors and WebAudio chiptune synthesis.
 
 ## Primary Pages & Resources

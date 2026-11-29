@@ -3206,35 +3206,35 @@ iframe[src*="accounts.google.com/gsi"] {
    ========================================================================== */
 .col-cookie-banner {
   position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(140%);
+  bottom: 16px;
+  left: 16px;
+  transform: translateY(140%);
   width: calc(100% - 32px);
-  max-width: 580px;
-  background: linear-gradient(165deg, rgba(17, 24, 39, 0.94) 0%, rgba(9, 13, 23, 0.98) 100%);
+  max-width: 356px;
+  background: linear-gradient(165deg, rgba(17, 24, 39, 0.96) 0%, rgba(9, 13, 23, 0.99) 100%);
   backdrop-filter: blur(28px) saturate(180%);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 22px;
-  box-shadow: 0 24px 70px -10px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 16px 44px -10px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   color: var(--ink, #e8e3d8);
   font-family: var(--sans, 'Inter'), sans-serif;
   z-index: 99998;
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
   contain: layout style;
   box-sizing: border-box;
 }
 
 .col-cookie-banner.open {
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
   opacity: 1;
   pointer-events: all;
 }
 
 .col-cookie-content {
-  padding: 20px 24px 22px;
+  padding: 13px 15px 14px;
   box-sizing: border-box;
 }
 
@@ -3242,7 +3242,7 @@ iframe[src*="accounts.google.com/gsi"] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .col-cookie-badge {
@@ -3294,12 +3294,12 @@ iframe[src*="accounts.google.com/gsi"] {
 }
 
 .col-cookie-body {
-  margin-bottom: 16px;
+  margin-bottom: 11px;
 }
 
 .col-cookie-text {
-  font-size: 0.86rem;
-  line-height: 1.5;
+  font-size: 0.78rem;
+  line-height: 1.42;
   color: var(--dim, #a1a1aa);
   margin: 0;
 }
@@ -3307,14 +3307,14 @@ iframe[src*="accounts.google.com/gsi"] {
 .col-cookie-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .col-cookie-btn {
-  padding: 10px 18px;
-  border-radius: 12px;
-  font-size: 0.86rem;
+  padding: 7px 13px;
+  border-radius: 10px;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.18s var(--ease), box-shadow 0.18s ease, background-color 0.18s ease;
@@ -3391,9 +3391,12 @@ body.lm .col-cookie-essential {
 
 @media (max-width: 540px) {
   .col-cookie-banner {
-    bottom: 16px;
-    width: calc(100% - 24px);
-    border-radius: 18px;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    border-radius: 16px;
   }
   .col-cookie-content {
     padding: 16px 18px 18px;

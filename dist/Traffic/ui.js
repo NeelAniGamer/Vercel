@@ -858,6 +858,13 @@ var ui = window.ui = Object.assign(window.ui || {}, {
     })
     this._buildSylList()
   },
+  setCategoryFilter(catKey) {
+    this._categoryFilter = catKey || 'all'
+    document.querySelectorAll('[data-cat-filter]').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-cat-filter') === this._categoryFilter)
+    })
+    this._buildSylList()
+  },
   _buildSylList() {
 
     if (typeof S === 'undefined') {
@@ -896,20 +903,20 @@ var ui = window.ui = Object.assign(window.ui || {}, {
       grand_test: 'grand', multi_modal: 'grand'
     }
     const cats = {
-      free_roam:   { title: 'Free Roam', levels: [] },
-      courtesy:    { title: 'Pedestrian Courtesy', levels: [] },
+      signals:     { title: 'Signals & Signs', levels: [] },
+      discipline:  { title: 'Road Discipline', levels: [] },
       parking:     { title: 'Parking Rules', levels: [] },
+      courtesy:    { title: 'Pedestrian Courtesy', levels: [] },
       emergency:   { title: 'Emergency Priority', levels: [] },
       weather:     { title: 'Weather Driving', levels: [] },
       silence:     { title: 'Silence Zones', levels: [] },
-      signals:     { title: 'Signals & Signs', levels: [] },
-      discipline:  { title: 'Road Discipline', levels: [] },
       nature:      { title: 'Animals & Cyclists', levels: [] },
       vehicles:    { title: 'Vehicle Etiquette', levels: [] },
       challenges:  { title: 'Driving Challenges', levels: [] },
       special:     { title: 'Special Events', levels: [] },
       grand:       { title: 'Grand Tests', levels: [] },
-      general:     { title: 'General', levels: [] }
+      general:     { title: 'General', levels: [] },
+      free_roam:   { title: 'Free Roam', levels: [] }
     }
 
     LVS.forEach((lv) => {
@@ -936,7 +943,22 @@ var ui = window.ui = Object.assign(window.ui || {}, {
 
     const BATCH = 10
     const queue = []
-    Object.values(cats).forEach((cat) => {
+    const activeCatKey = this._categoryFilter || 'all'
+    const catEntries = Object.entries(cats)
+
+    const catRail = document.getElementById('lv-cat-filters')
+    if (catRail) {
+      const chips = [`<button type="button" class="lv-cat-chip${activeCatKey === 'all' ? ' active' : ''}" data-academy-action="filter-category" data-cat-filter="all">All Topics (${LVS.length})</button>`]
+      catEntries.forEach(([k, cat]) => {
+        if (cat.levels.length > 0) {
+          chips.push(`<button type="button" class="lv-cat-chip${activeCatKey === k ? ' active' : ''}" data-academy-action="filter-category" data-cat-filter="${k}">${cat.title} (${cat.levels.length})</button>`)
+        }
+      })
+      catRail.innerHTML = chips.join('')
+    }
+
+    catEntries.forEach(([k, cat]) => {
+      if (activeCatKey !== 'all' && k !== activeCatKey) {return}
       const filtered = cat.levels.filter((lv) => {
         if (filterKey === 'all') return true
         const comp = S.comp && S.comp[lv.id]
@@ -1892,6 +1914,9 @@ if (un) {
         list.appendChild(el)
       })
     }
+    const brL = document.querySelector('#screen-briefing .br-l')
+    if (brL) {brL.classList.remove('syl-collapsed')}
+    this._initialSylSelect = true
     this._selSyl(initialStep)
     this.show('screen-briefing', { direction: 'forward', instant: Boolean(opts.fromPopstate || opts.replace) })
   },
@@ -1966,7 +1991,7 @@ if (un) {
     const ic = (name) => window.TrafficIcons ? window.TrafficIcons.svg(name, 15) : ''
     const base = [
       { id: 'intro', icon: ic('book'), label: 'Overview', sub: 'What You Will Learn' },
-      ...lv.hps.map((hp, i) => ({ id: 'rule' + i, icon: ic('scale'), label: 'Key Rule ' + (i + 1), sub: hp.split(':')[0].substring(0, 26) })),
+      ...lv.hps.map((hp, i) => ({ id: 'rule' + i, icon: ic('scale'), label: 'Key Rule ' + (i + 1), sub: hp.split(':')[0].trim() })),
       { id: 'law', icon: ic('shield'), label: 'Penalty & Law', sub: 'Traffic Act & Fine' },
       { id: 'theory', icon: ic('barChart'), label: 'Why It Matters', sub: 'Road Science & Braking' },
       { id: 'practical', icon: ic('target'), label: '2D Scenario & Drive', sub: 'Preview + 3D Test' },
@@ -2256,6 +2281,29 @@ if (un) {
 
     const c = document.getElementById('br-content')
     c.innerHTML = ''
+    const brR = document.querySelector('#screen-briefing .br-r')
+    if (brR) {brR.scrollTop = 0}
+    const brScreen = document.getElementById('screen-briefing')
+    if (brScreen && window.innerWidth > 900) {brScreen.scrollTop = 0}
+
+    const activeStep = items.find(it => it.id === id)
+    const toggleLbl = document.getElementById('br-syl-toggle-label')
+    const toggleBtn = document.getElementById('br-syl-toggle-btn')
+    if (toggleLbl && activeStep) {
+      const idx = items.indexOf(activeStep) + 1
+      toggleLbl.textContent = `Step ${idx}/${items.length}: ${activeStep.label}`
+    }
+    if (window.innerWidth <= 900 && !this._initialSylSelect) {
+      const brL = document.querySelector('#screen-briefing .br-l')
+      if (brL) {
+        brL.classList.add('syl-collapsed')
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false')
+      }
+      if (brR) {
+        requestAnimationFrame(() => brR.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+      }
+    }
+    this._initialSylSelect = false
     const card = document.createElement('div')
     card.className = 'bc-card'
 
@@ -2345,7 +2393,7 @@ if (un) {
         <div class="bc-rule-grid">
           <div class="bc-rule-do">
             <div class="bc-rule-box-hdr do">${checkIco} Safe Practice</div>
-            <div class="bc-rule-box-body">${hpDesc || hpTitle} Always scan mirrors 3 seconds ahead and signal before changing road position.</div>
+            <div class="bc-rule-box-body">Hold a 2-second safety buffer, check mirrors and blind spots 3 seconds before shifting lanes, and signal every maneuver early.</div>
           </div>
           <div class="bc-rule-avoid">
             <div class="bc-rule-box-hdr avoid">${alertIco} Common Violation</div>
@@ -2356,7 +2404,19 @@ if (un) {
         <div class="bc-rule-context-bar">
           <div class="bc-rule-ctx-left">
             ${compassIco}
-            <span><strong>Field Context:</strong> ${meta.location || 'Mumbai'} &middot; ${meta.conditionText || 'Daylight Dry Road'} &middot; Speed Limit ${meta.speedLimit || 40} km/h</span>
+            <span><strong>Field Context:</strong> ${(() => {
+              const parts = []
+              const loc = (meta.location || 'Mumbai').trim()
+              const cond = (meta.conditionText || 'Daylight Dry Road').trim()
+              const speed = `Speed Limit ${meta.speedLimit || 40} km/h`
+              parts.push(loc)
+              cond.split(/\s*[·•]\s*/).forEach(seg => {
+                const s = seg.trim()
+                if (s && !parts.some(p => p.toLowerCase() === s.toLowerCase())) parts.push(s)
+              })
+              if (!parts.some(p => /speed limit/i.test(p))) parts.push(speed)
+              return parts.join(' &middot; ')
+            })()}</span>
           </div>
           <button type="button" class="bc-rule-preview-btn" data-ui-action="sel-syl" data-syl-id="practical">Preview 2D Scenario &rarr;</button>
         </div>

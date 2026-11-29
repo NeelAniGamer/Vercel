@@ -1,4 +1,4 @@
-/* qr-skin.css — CraftQR Editorial Print Override
+/* qr-skin.css — KoraQR Editorial Print Override
    Ensures col-ui.css / liquid-glass.css ambient blurs never override the crisp Alabaster/Cardstock/Charcoal print studio. */
 
 html.lm, body.lm, [data-theme="light"] {

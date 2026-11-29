@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CraftQR Dynamic Link &amp; Micro-Landing Service by Class Of Learners." />
+  <meta name="description" content="KoraQR Dynamic Link &amp; Micro-Landing Service by Class Of Learners." />
   <meta name="google-site-verification" content="bWaer2b60VA1y3RMV48HYGPv8vlMUcvlFGxY3e6SAqU" />
-  <title>Redirecting... | CraftQR</title>
+  <title>Redirecting... | KoraQR</title>
   <link rel="icon" type="image/png" href="Icon.png">
   <link rel="preconnect" href="https://hvukxajztizsuhfubjws.supabase.co" crossorigin />
   <link rel="dns-prefetch" href="https://hvukxajztizsuhfubjws.supabase.co" />
@@ -362,20 +362,20 @@
 
   <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/q" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta property="og:title" content="CraftQR Redirect | Class Of Learners" />
-  <meta property="og:description" content="Resolving a CraftQR dynamic link." />
+  <meta property="og:title" content="KoraQR Redirect | Class Of Learners" />
+  <meta property="og:description" content="Resolving a KoraQR dynamic link." />
   <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/q" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CraftQR Redirect | Class Of Learners" />
-  <meta name="twitter:description" content="Resolving a CraftQR dynamic link." />
+  <meta name="twitter:title" content="KoraQR Redirect | Class Of Learners" />
+  <meta name="twitter:description" content="Resolving a KoraQR dynamic link." />
   <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
 </head>
 <body>
-  <div class="loader col-skeleton-screen" id="loader" role="status" aria-busy="true" aria-label="Loading CraftQR Link">
+  <div class="loader col-skeleton-screen" id="loader" role="status" aria-busy="true" aria-label="Loading KoraQR Link">
     <div class="sk-editorial-wrap" aria-hidden="true" style="justify-content: center; min-height: 88vh; padding: 24px;">
       <div class="sk-card" style="max-width: 440px; width: 100%; align-items: center; text-align: center; padding: 36px 28px; gap: 18px; border-radius: 14px;">
         <div class="sk-circle sk-shimmer-accent" style="width: 64px; height: 64px;"></div>
@@ -388,21 +388,21 @@
     <footer class="sk-status-dock" aria-hidden="true">
       <div class="sk-status-pill">
         <span class="sk-pulse-live"></span>
-        <span class="sk-status-text"><span>CraftQR</span> &middot; Resolving Link</span>
+        <span class="sk-status-text"><span>KoraQR</span> &middot; Resolving Link</span>
         <div class="sk-progress-bar"><div class="sk-progress-fill"></div></div>
       </div>
     </footer>
   </div>
 
   <main class="card" id="app">
-    <div class="brand-eyebrow">CraftQR</div>
+    <div class="brand-eyebrow">KoraQR</div>
     <div class="spinner"></div>
     <div class="title">Redirecting&hellip;</div>
     <div class="msg">Connecting to your destination</div>
   </main>
 
   <div class="foot-brand">
-    Powered by <a href="qr-editor">CraftQR</a> &middot; Free Studio by Class Of Learners
+    Powered by <a href="qr-editor">KoraQR</a> &middot; Free Studio by Class Of Learners
   </div>
 
   <script>
@@ -424,7 +424,7 @@
       function renderError(svgIcon, title, message) {
         hideLoader();
         app.innerHTML = `
-          <div class="brand-eyebrow">CraftQR</div>
+          <div class="brand-eyebrow">KoraQR</div>
           <div class="icon-container err">${svgIcon}</div>
           <div class="title">${title}</div>
           <div class="msg">${message}</div>
@@ -480,6 +480,8 @@
                 type: data.type,
                 destination: data.destination_url,
                 isDynamic: data.is_dynamic,
+                isPaused: !!data.is_paused,
+                pixelConfig: data.pixel_config || {},
                 isPasswordProtected: data.is_password_protected,
                 isExpired: data.is_expired,
                 scansCount: data.scans_count
@@ -509,7 +511,7 @@
           return;
         }
 
-        if (entry.paused) {
+        if (entry.paused || entry.isPaused) {
           renderError(ICONS.warning, 'Campaign Paused', 'This dynamic QR campaign is temporarily paused by its owner.');
           return;
         }
@@ -537,7 +539,8 @@
           p_device_type: /iPad|Tablet/i.test(UA) ? 'Tablet' : /Mobi|Android|iPhone|iPod/i.test(UA) ? 'Mobile' : 'Desktop',
           p_browser: /Edg\//.test(UA) ? 'Edge' : /OPR\/|Opera/.test(UA) ? 'Opera' : /SamsungBrowser/.test(UA) ? 'Samsung Internet' : /Firefox|FxiOS/.test(UA) ? 'Firefox' : /Chrome|CriOS/.test(UA) ? 'Chrome' : /Safari/.test(UA) ? 'Safari' : 'Other',
           p_os: /iPhone|iPad|iPod/.test(UA) ? 'iOS' : /Android/.test(UA) ? 'Android' : /Windows/.test(UA) ? 'Windows' : /Mac OS X|Macintosh/.test(UA) ? 'macOS' : /CrOS/.test(UA) ? 'ChromeOS' : /Linux/.test(UA) ? 'Linux' : 'Other',
-          p_referer: document.referrer || 'Direct'
+          p_referer: document.referrer || 'Direct',
+          p_language: (navigator.language || 'en').split(',')[0].slice(0, 16)
         };
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
         const safe = u => {
@@ -554,15 +557,77 @@
           a.click();
         };
 
+        const firePixels = (px) => {
+          if (!px || (!px.ga4 && !px.meta && !px.gtm)) return false;
+          try {
+            if (px.ga4 && /^[A-Z0-9-]+$/i.test(px.ga4)) {
+              const s = document.createElement('script');
+              s.async = true;
+              s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(px.ga4);
+              document.head.appendChild(s);
+              window.dataLayer = window.dataLayer || [];
+              window.gtag = function () { window.dataLayer.push(arguments); };
+              window.gtag('js', new Date());
+              window.gtag('config', px.ga4);
+              window.gtag('event', 'qr_scan', { qr_code: code, qr_type: entry.type || 'url' });
+            }
+            if (px.meta && /^\d{5,25}$/.test(px.meta)) {
+              !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+              window.fbq('init', px.meta);
+              window.fbq('track', 'PageView');
+              window.fbq('trackCustom', 'QRScan', { short_code: code });
+            }
+            if (px.gtm && /^GTM-[A-Z0-9]+$/i.test(px.gtm)) {
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js', qr_code: code });
+              const g = document.createElement('script');
+              g.async = true;
+              g.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(px.gtm);
+              document.head.appendChild(g);
+            }
+            return true;
+          } catch (e) { return false; }
+        };
+
         let scanned = false;
         const recordScan = async () => {
           if (scanned) return;
           scanned = true;
-          if (fromCloud && sbClient) {
-            try { await Promise.race([sbClient.rpc('record_qr_scan', Object.assign({ p_code: code }, meta)), new Promise(r => setTimeout(r, 800))]); } catch (e) {}
-          } else if (typeof DYNAMIC_QR !== 'undefined') {
-            DYNAMIC_QR.trackScan(code, { device: meta.p_device_type, os: meta.p_os, browser: meta.p_browser, referrer: meta.p_referer });
+          let geo = {};
+          if (fromCloud && typeof DYNAMIC_QR !== 'undefined') {
+            try {
+              const geoUrl = await DYNAMIC_QR.getFnUrl('qr-api/geo');
+              const ctrl = new AbortController();
+              const t = setTimeout(() => ctrl.abort(), 450);
+              const r = await fetch(geoUrl, { signal: ctrl.signal });
+              clearTimeout(t);
+              if (r.ok) geo = await r.json();
+            } catch (e) {}
           }
+          if (fromCloud && sbClient) {
+            try {
+              await Promise.race([
+                sbClient.rpc('record_qr_scan', Object.assign({
+                  p_code: code,
+                  p_country: geo.country || null,
+                  p_city: geo.city || null,
+                  p_ip_hash: geo.ipHash || null
+                }, meta)),
+                new Promise(r => setTimeout(r, 800))
+              ]);
+            } catch (e) {}
+          } else if (typeof DYNAMIC_QR !== 'undefined') {
+            DYNAMIC_QR.trackScan(code, {
+              device: meta.p_device_type,
+              os: meta.p_os,
+              browser: meta.p_browser,
+              language: meta.p_language,
+              country: geo.country || 'Local',
+              city: geo.city || 'Unknown',
+              referrer: meta.p_referer
+            });
+          }
+          firePixels(entry.pixelConfig);
         };
 
         const videoEmbedUrl = (url) => {
@@ -576,11 +641,11 @@
 
         const renderLanding = (p) => {
           hideLoader();
-          document.title = (p.title || 'CraftQR') + ' | CraftQR';
+          document.title = (p.title || 'KoraQR') + ' | KoraQR';
           const link = (label, href, cls) => `<a class="btn ${cls || 'btn-secondary'}" href="${esc(safe(href))}" rel="noopener noreferrer">${esc(label)}</a>`;
           const ic = s => String(s == null ? '' : s).replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
           const ts = s => (s || '').replace(/[-:]/g, '').replace(/^(\d{8}T\d{4})$/, '$100');
-          let body = '', after = null, desc = p.desc || '', badge = 'CraftQR Page';
+          let body = '', after = null, desc = p.desc || '', badge = 'KoraQR Page';
 
           if (p.t === 'links') {
             badge = 'Link-in-Bio';
@@ -723,9 +788,45 @@
           } else if (p.t === 'survey') {
             badge = 'Quick Survey';
             body = p.url ? link('Start Survey', p.url, 'btn-primary') : '';
+          } else if (p.t === 'landing') {
+            badge = 'Landing Page';
+            const cover = p.img ? `<img src="${esc(safe(p.img))}" alt="${esc(p.title || 'Cover')}" style="width:100%;max-height:200px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);" loading="lazy" decoding="async">` : '';
+            const bullets = (p.bullets || []).length ? `<div class="kv-box">${p.bullets.map(b => `<div class="kv-row" style="justify-content:flex-start;"><span>&#10003;</span><span class="kv-v" style="text-align:left;">${esc(b)}</span></div>`).join('')}</div>` : '';
+            body = cover + bullets +
+              (p.ctaUrl ? link(p.ctaLabel || 'Learn More', p.ctaUrl, 'btn-primary') : '') +
+              (p.cta2Url ? link(p.cta2Label || 'Contact', p.cta2Url, 'btn-secondary') : '');
+          } else if (p.t === 'mp3') {
+            badge = 'MP3 Audio';
+            desc = p.artist || desc || 'Tap play to listen';
+            const cover = p.cover ? `<img src="${esc(safe(p.cover))}" alt="${esc(p.title || 'Cover')}" style="width:120px;height:120px;object-fit:cover;border-radius:var(--radius-sm);margin:0 auto 6px;border:1px solid var(--border-subtle);" loading="lazy" decoding="async">` : '';
+            body = cover +
+              (p.url ? `<audio id="audioEl" controls preload="metadata" style="width:100%;margin:4px 0;"><source src="${esc(safe(p.url))}"></audio><a class="btn btn-secondary" href="${esc(safe(p.url))}" download rel="noopener noreferrer">Download Audio</a>` : '<div class="msg">No audio URL configured.</div>');
+            after = () => {
+              const au = document.getElementById('audioEl');
+              if (au && typeof DYNAMIC_QR !== 'undefined') au.addEventListener('play', () => DYNAMIC_QR.recordEvent(code, 'audio_play', p.title || ''), { once: true });
+            };
+          } else if (p.t === 'playlist') {
+            badge = 'Playlist';
+            const tracks = (p.tracks || []).filter(t => t && t.url);
+            body = tracks.map((t, i) => {
+              const isAudio = /\.(mp3|wav|ogg|m4a|aac)(\?|$)/i.test(t.url);
+              return `<div class="kv-box" style="gap:6px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><div style="font-weight:600;font-size:0.9rem;">${i + 1}. ${esc(t.title || 'Track')}</div>${t.artist ? `<div style="font-size:0.78rem;color:var(--ink-muted);">${esc(t.artist)}</div>` : ''}</div>${isAudio ? '' : `<a class="btn btn-secondary" style="width:auto;min-height:34px;padding:6px 12px;font-size:0.78rem;" href="${esc(safe(t.url))}" target="_blank" rel="noopener noreferrer">Play</a>`}</div>${isAudio ? `<audio controls preload="none" style="width:100%;height:34px;"><source src="${esc(safe(t.url))}"></audio>` : ''}</div>`;
+            }).join('') || '<div class="msg">No tracks added.</div>';
+          } else if (p.t === 'product') {
+            badge = 'Product Info';
+            desc = [p.sku, p.price].filter(Boolean).join(' · ') || desc;
+            const img = p.img ? `<img src="${esc(safe(p.img))}" alt="${esc(p.title || 'Product')}" style="width:100%;max-height:210px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);" loading="lazy" decoding="async">` : '';
+            const certs = (p.certs || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">${p.certs.map(c => `<span class="brand-eyebrow" style="margin:0;">${esc(c)}</span>`).join('')}</div>` : '';
+            const specs = p.specs ? `<div class="kv-box"><div class="kv-k">Ingredients / Specifications</div><div style="font-size:0.86rem;line-height:1.5;color:var(--ink-primary);white-space:pre-wrap;">${esc(p.specs)}</div></div>` : '';
+            body = img + certs + specs + (p.url ? link('Buy / Official Product Page', p.url, 'btn-primary') : '');
           }
 
           app.innerHTML = `<div class="brand-eyebrow">${esc(badge)}</div><div class="title">${esc(p.title)}</div><div class="msg">${esc(desc)}</div><div class="stack">${body}</div>`;
+          app.querySelectorAll('a.btn, button.btn').forEach(el => {
+            el.addEventListener('click', () => {
+              if (typeof DYNAMIC_QR !== 'undefined') DYNAMIC_QR.recordEvent(code, 'cta_click', (el.textContent || '').trim().slice(0, 80), { type: p.t });
+            });
+          });
           if (after) after();
         };
 
@@ -815,6 +916,10 @@
           if (!/^(https?:|mailto:|tel:|sms:|smsto:|geo:|upi:|bitcoin:|ethereum:|solana:)/i.test(target)) {
             target = 'https://' + target.replace(/^\/+/, '');
           }
+          const px = entry.pixelConfig || {};
+          if (px.ga4 || px.meta || px.gtm) {
+            await new Promise(r => setTimeout(r, 220));
+          }
           window.location.replace(target);
         };
 
@@ -827,7 +932,7 @@
         if (blob || localHash) {
           hideLoader();
           app.innerHTML = `
-            <div class="brand-eyebrow">CraftQR Lock</div>
+            <div class="brand-eyebrow">KoraQR Lock</div>
             <div class="icon-container">${ICONS.locked}</div>
             <div class="title">Protected QR Code</div>
             <div class="msg">Enter the passcode to continue.</div>
@@ -846,7 +951,7 @@
             else { ok = await DYNAMIC_QR.checkPassword(code, val); }
             btn.disabled = false;
             if (ok) {
-              app.innerHTML = '<div class="brand-eyebrow">CraftQR</div><div class="spinner"></div><div class="title">Access Verified</div><div class="msg" role="status">Redirecting&hellip;</div>';
+              app.innerHTML = '<div class="brand-eyebrow">KoraQR</div><div class="spinner"></div><div class="title">Access Verified</div><div class="msg" role="status">Redirecting&hellip;</div>';
               go(blob ? plain : undefined);
             } else {
               errText.style.display = 'block';

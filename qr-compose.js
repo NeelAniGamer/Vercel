@@ -1,4 +1,4 @@
-/* qr-compose.js — CraftQR shared composition + print-sheet + export engine
+/* qr-compose.js — KoraQR shared composition + print-sheet + export engine
    One design spec -> identical pixels across live preview, PNG/JPG/WebP, SVG, Print Sheets, and PDF. */
 (function (global) {
   'use strict'
@@ -25,7 +25,7 @@
     badge:    { pad: 12, width: 2.2, radius: 50 },
     phone:    { pad: 9,  width: 3.4, radius: 9 },
     polaroid: { pad: 6,  width: 0,   radius: 2, shadow: 1, polaroid: 1, label: 'SCAN TO OPEN' },
-    card:     { pad: 9,  width: 1.4, radius: 6, shadow: 1, label: 'CRAFTED WITH CRAFTQR' },
+    card:     { pad: 9,  width: 1.4, radius: 6, shadow: 1, label: 'CRAFTED WITH KORAQR' },
     neon:     { pad: 8,  width: 1.6, radius: 6, glow: 1 }
   }
 
@@ -292,12 +292,13 @@
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
 
-  function toSvg(built, qrSvg) {
+  function toSvg(built, qrSvg, tiny) {
     var L = built.L, defs = '', body = '', n = 0
     function svgColor(val) {
       if (!val) return 'none'
       if (typeof val === 'string') return val
       if (val.g) {
+        if (tiny) return val.g[0]
         var gid = 'gr' + (++n)
         defs += '<linearGradient id="' + gid + '" gradientUnits="userSpaceOnUse" x1="' + val.x0 + '" y1="' + val.y0 + '" x2="' + val.x1 + '" y2="' + val.y1 + '">' +
           '<stop offset="0%" stop-color="' + val.g[0] + '"/><stop offset="100%" stop-color="' + val.g[1] + '"/></linearGradient>'
@@ -313,27 +314,38 @@
             (o.cap ? ' stroke-linecap="' + o.cap + '"' : '') +
             (o.dash ? ' stroke-dasharray="' + o.dash.join(' ') + '"' : '')
         }
-        if (o.shadow) {
+        if (o.shadow && !tiny) {
           var id = 'sh' + (++n)
           defs += '<filter id="' + id + '" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="' + o.shadow.dy + '" stdDeviation="' + f2(o.shadow.blur / 2) + '" flood-color="' + o.shadow.color + '"/></filter>'
           attrs += ' filter="url(#' + id + ')"'
         }
-        if (o.clipD) {
+        if (o.clipD && !tiny) {
           var cid = 'cp' + (++n)
           defs += '<clipPath id="' + cid + '"><path d="' + o.clipD + '"/></clipPath>'
           body += '<g clip-path="url(#' + cid + ')"><path' + attrs + '/></g>'
         } else body += '<path' + attrs + '/>'
       } else if (o.t === 'img') {
-        var c2 = 'cp' + (++n)
-        defs += '<clipPath id="' + c2 + '"><path d="' + o.clipD + '"/></clipPath>'
-        body += '<g clip-path="url(#' + c2 + ')"><image href="' + o.href + '" x="' + o.x + '" y="' + o.y + '" width="' + o.w + '" height="' + o.h + '" opacity="' + o.opacity + '" preserveAspectRatio="xMidYMid slice"/></g>'
+        if (tiny) {
+          body += '<image xlink:href="' + o.href + '" x="' + o.x + '" y="' + o.y + '" width="' + o.w + '" height="' + o.h + '" opacity="' + o.opacity + '"/>'
+        } else {
+          var c2 = 'cp' + (++n)
+          defs += '<clipPath id="' + c2 + '"><path d="' + o.clipD + '"/></clipPath>'
+          body += '<g clip-path="url(#' + c2 + ')"><image href="' + o.href + '" x="' + o.x + '" y="' + o.y + '" width="' + o.w + '" height="' + o.h + '" opacity="' + o.opacity + '" preserveAspectRatio="xMidYMid slice"/></g>'
+        }
       } else if (o.t === 'text') {
-        body += '<text x="' + o.x + '" y="' + o.y + '" font-family="' + esc(o.font || FONT_MAP['IBM Plex Sans']) + '" font-size="' + o.size + '" font-weight="' + o.weight + '" fill="' + o.color + '" text-anchor="middle" dominant-baseline="central" letter-spacing="' + (o.ls || 0) + '">' + esc(o.s) + '</text>'
+        body += '<text x="' + o.x + '" y="' + o.y + '" font-family="' + esc(tiny ? 'Helvetica, Arial, sans-serif' : (o.font || FONT_MAP['IBM Plex Sans'])) + '" font-size="' + o.size + '" font-weight="' + o.weight + '" fill="' + o.color + '" text-anchor="middle" dominant-baseline="central" letter-spacing="' + (o.ls || 0) + '">' + esc(o.s) + '</text>'
       } else if (o.t === 'qr') {
-        body += '<g transform="translate(' + o.x + ' ' + o.y + ')">' + qrSvg.replace(/<\?xml[^>]*\?>/, '') + '</g>'
+        var cleanQr = qrSvg.replace(/<\?xml[^>]*\?>/, '')
+        if (tiny) {
+          cleanQr = cleanQr.replace(/<\/?defs[^>]*>/g, '').replace(/<clipPath[\s\S]*?<\/clipPath>/g, '')
+        }
+        body += '<g transform="translate(' + o.x + ' ' + o.y + ')">' + cleanQr + '</g>'
       }
     })
-    return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + L.W + '" height="' + L.H + '" viewBox="0 0 ' + L.W + ' ' + L.H + '">' +
+    var header = tiny
+      ? '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" baseProfile="tiny" width="' + L.W + '" height="' + L.H + '" viewBox="0 0 ' + L.W + ' ' + L.H + '">'
+      : '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + L.W + '" height="' + L.H + '" viewBox="0 0 ' + L.W + ' ' + L.H + '">'
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + header +
       (defs ? '<defs>' + defs + '</defs>' : '') + body + '</svg>'
   }
 
@@ -374,7 +386,43 @@
     o = o || {}; needLib()
     var d = designFor(entry, o), built = buildOps(Math.max(128, Math.min(6000, Math.round(o.size || 800))), d)
     return new global.QRCodeStyling(Object.assign(qrOptsFor(entry, built.L.S, o), { type: 'svg' })).getRawData('svg')
-      .then(function (b) { return b.text() }).then(function (t) { return toSvg(built, t) })
+      .then(function (b) { return b.text() }).then(function (t) { return toSvg(built, t, !!o.tiny) })
+  }
+
+  function makeEps(canvas) {
+    var w = canvas.width, h = canvas.height
+    var ctx = canvas.getContext('2d')
+    var data = ctx.getImageData(0, 0, w, h).data
+    var ptW = f2(w * 72 / 300), ptH = f2(h * 72 / 300)
+    var hex = '0123456789ABCDEF'
+    var lines = [
+      '%!PS-Adobe-3.0 EPSF-3.0',
+      '%%Creator: KoraQR Studio by Class Of Learners',
+      '%%BoundingBox: 0 0 ' + Math.ceil(ptW) + ' ' + Math.ceil(ptH),
+      '%%HiResBoundingBox: 0 0 ' + ptW + ' ' + ptH,
+      '%%Pages: 1',
+      '%%EndComments',
+      'gsave',
+      ptW + ' ' + ptH + ' scale',
+      '/picstr ' + (w * 3) + ' string def',
+      w + ' ' + h + ' 8',
+      '[' + w + ' 0 0 -' + h + ' 0 ' + h + ']',
+      '{ currentfile picstr readhexstring pop } false 3 colorimage'
+    ]
+    for (var y = 0; y < h; y++) {
+      var row = ''
+      for (var x = 0; x < w; x++) {
+        var i = (y * w + x) * 4
+        var a = data[i + 3] / 255
+        var r = Math.round(data[i] * a + 255 * (1 - a))
+        var g = Math.round(data[i + 1] * a + 255 * (1 - a))
+        var b = Math.round(data[i + 2] * a + 255 * (1 - a))
+        row += hex[r >> 4] + hex[r & 15] + hex[g >> 4] + hex[g & 15] + hex[b >> 4] + hex[b & 15]
+      }
+      lines.push(row)
+    }
+    lines.push('grestore', '%%EOF')
+    return new Blob([lines.join('\n')], { type: 'application/postscript' })
   }
 
   function makePdf(jpeg, pw, ph, mm) {
@@ -447,7 +495,7 @@
         }
         drawCell(W / 2, H / 2 + 40, 840, 840, false)
         ctx.fillStyle = '#5A564E'; ctx.font = '500 20px "IBM Plex Mono",monospace'; ctx.textAlign = 'center'
-        ctx.fillText('CRAFTED WITH CRAFTQR · CLASS OF LEARNERS', W / 2, H - 100)
+        ctx.fillText('CRAFTED WITH KORAQR · CLASS OF LEARNERS', W / 2, H - 100)
       }
       return sheet
     })
@@ -457,7 +505,7 @@
     return renderPrintSheetCanvas(entry, layoutType, headline, subline).then(function (sheet) {
       return canvasBlob(sheet, 'image/jpeg', 0.94).then(function (b) { return b.arrayBuffer() }).then(function (ab) {
         var pdf = makePdfFullPage(new Uint8Array(ab), sheet.width, sheet.height)
-        saveBlob(pdf, fileName(entry, 'pdf', { name: ((entry.advSettings && entry.advSettings.name) || 'craftqr') + '-' + (layoutType || 'poster') }))
+        saveBlob(pdf, fileName(entry, 'pdf', { name: ((entry.advSettings && entry.advSettings.name) || 'koraqr') + '-' + (layoutType || 'poster') }))
         return pdf
       })
     })
@@ -487,7 +535,17 @@
   function exportBlob(entry, o) {
     o = Object.assign({ format: 'png', size: 1024, quality: 0.92 }, o || {})
     var f = o.format
-    if (f === 'svg') return renderSvg(entry, o).then(function (s) { return { blob: new Blob([s], { type: 'image/svg+xml' }), ext: 'svg', text: s } })
+    if (f === 'svg' || f === 'svg-tiny') {
+      return renderSvg(entry, Object.assign({}, o, { tiny: f === 'svg-tiny' })).then(function (s) {
+        return { blob: new Blob([s], { type: 'image/svg+xml' }), ext: 'svg', text: s }
+      })
+    }
+    if (f === 'eps') {
+      var epsPx = Math.max(512, Math.min(2048, o.size || 1024))
+      return renderCanvas(entry, Object.assign({}, o, { size: epsPx, transparent: false })).then(function (cv) {
+        return { blob: makeEps(flatten(cv)), ext: 'eps' }
+      })
+    }
     if (f === 'pdf') {
       var mm = Math.max(20, Math.min(190, o.mm || 80)), px = Math.round(mm / 25.4 * 300)
       return renderCanvas(entry, Object.assign({}, o, { size: px, transparent: false })).then(function (cv) {
@@ -504,8 +562,8 @@
   }
 
   function fileName(entry, ext, o) {
-    var n = (o && o.name) || (entry.advSettings && entry.advSettings.name) || ('craftqr-' + (entry.type || 'code'))
-    n = String(n).trim().replace(/[^\w\-. ]+/g, '').replace(/\s+/g, '-').slice(0, 60) || 'craftqr-code'
+    var n = (o && o.name) || (entry.advSettings && entry.advSettings.name) || ('koraqr-' + (entry.type || 'code'))
+    n = String(n).trim().replace(/[^\w\-. ]+/g, '').replace(/\s+/g, '-').slice(0, 60) || 'koraqr-code'
     return n + '.' + ext
   }
   function saveBlob(blob, name) {
@@ -528,7 +586,7 @@
   }
   function defaults() {
     var s = parseInt(store('col_qr_def_sz'), 10), f = store('col_qr_def_fmt')
-    return { size: s >= 128 ? s : 1024, format: /^(png|jpg|webp|svg|pdf)$/.test(f) ? f : 'png' }
+    return { size: s >= 128 ? s : 1024, format: /^(png|jpg|webp|svg|svg-tiny|eps|pdf)$/.test(f) ? f : 'png' }
   }
 
   /* ---------- Export & Saved Modals ---------- */
@@ -567,20 +625,20 @@
     cfg = cfg || {}
     var D = defaults(), st = { format: D.format, size: D.size, mm: 80, quality: 0.92, transparent: false, noFrame: false, name: '', printLayout: 'single', printTitle: '' }
     st.name = (entry.advSettings && entry.advSettings.name) || ''
-    var ui = shell('qrcExport', 'CraftQR Export & Print Studio'), b = ui.body, timer = null
+    var ui = shell('qrcExport', 'KoraQR Export & Print Studio'), b = ui.body, timer = null
     b.innerHTML = '<div class="qrc-b"><div class="qrc-pv" id="qrcPv"></div><div class="qrc-f">' +
       '<div><span class="qrc-l">Export Format</span><div class="qrc-seg" id="qrcFmt"></div></div>' +
       '<div id="qrcSzBox"><span class="qrc-l">Resolution (px)</span><div class="qrc-row"><input class="qrc-in" id="qrcSz" type="number" min="128" max="6000" step="1" style="max-width:120px"><div class="qrc-seg" id="qrcPre"></div></div></div>' +
       '<div id="qrcMmBox" style="display:none"><span class="qrc-l">Print Layout (A4 PDF)</span><div class="qrc-seg" id="qrcPl"></div><div id="qrcPlTitleWrap" style="margin-top:8px"><input class="qrc-in" id="qrcPlTitle" placeholder="Poster headline (optional)"></div><div id="qrcMmWrap" style="margin-top:8px"><span class="qrc-l">Single Code Width (mm)</span><input class="qrc-in" id="qrcMm" type="number" min="20" max="190" style="max-width:120px"></div></div>' +
       '<div id="qrcQBox"><span class="qrc-l">Compression Quality <b id="qrcQv"></b></span><input type="range" id="qrcQ" min="50" max="100" style="width:100%;accent-color:var(--accent,#BF3B1E)"></div>' +
       '<div class="qrc-row"><label class="qrc-ck"><input type="checkbox" id="qrcTr"> Transparent background</label><label class="qrc-ck"><input type="checkbox" id="qrcNf"> Raw QR only (strip frame)</label></div>' +
-      '<div><span class="qrc-l">File name</span><input class="qrc-in" id="qrcName" placeholder="craftqr-code"></div>' +
+      '<div><span class="qrc-l">File name</span><input class="qrc-in" id="qrcName" placeholder="koraqr-code"></div>' +
       '<div class="qrc-note" id="qrcNote"></div></div></div>' +
       '<div class="qrc-ft"><button class="qrc-btn" id="qrcCopySvg">Copy SVG Code</button><button class="qrc-btn sec" id="qrcCopy">Copy Image</button><button class="qrc-btn pri" id="qrcGo">Download</button></div>'
     function $(i) { return b.querySelector('#' + i) }
-    ;['png', 'jpg', 'webp', 'svg', 'pdf'].forEach(function (f) {
-      var x = document.createElement('button'); x.type = 'button'; x.textContent = f.toUpperCase(); x.dataset.f = f
-      x.onclick = function () { st.format = f; sync(); prev() }; $('qrcFmt').appendChild(x)
+    ;[['png', 'PNG'], ['jpg', 'JPEG'], ['webp', 'WEBP'], ['svg', 'SVG'], ['svg-tiny', 'SVG Tiny'], ['eps', 'EPS'], ['pdf', 'PDF']].forEach(function (pair) {
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = pair[1]; x.dataset.f = pair[0]
+      x.onclick = function () { st.format = pair[0]; sync(); prev() }; $('qrcFmt').appendChild(x)
     })
     ;[512, 1024, 2048, 4096].forEach(function (n) {
       var x = document.createElement('button'); x.type = 'button'; x.textContent = n; x.className = 'qrc-chip'; x.dataset.n = n
@@ -607,13 +665,17 @@
       $('qrcPlTitleWrap').style.display = (f === 'pdf' && st.printLayout === 'single') ? '' : 'none'
       $('qrcMmWrap').style.display = 'none'
       $('qrcQBox').style.display = (f === 'jpg' || f === 'webp') ? '' : 'none'
-      var tr = $('qrcTr'); tr.disabled = f === 'jpg' || f === 'pdf'; if (tr.disabled) { tr.checked = false; st.transparent = false } else tr.checked = st.transparent
+      var tr = $('qrcTr'); tr.disabled = f === 'jpg' || f === 'pdf' || f === 'eps'; if (tr.disabled) { tr.checked = false; st.transparent = false } else tr.checked = st.transparent
       $('qrcNf').checked = st.noFrame; $('qrcName').value = st.name
       $('qrcNote').textContent = f === 'svg'
         ? 'Pure vector SVG preserves every custom frame, label, gradient, and module shape at infinite scale.'
+        : f === 'svg-tiny'
+        ? 'SVG Tiny 1.2 flattens filters & clip-paths for clean import into Adobe Illustrator and legacy vector editors.'
+        : f === 'eps'
+        ? 'Encapsulated PostScript (.eps) ready for print shops, Illustrator, CorelDraw, and InDesign.'
         : f === 'pdf'
         ? 'Generates a print-ready A4 PDF sheet with crop marks (Stickers/Labels) or fold guide (Table Tent).'
-        : f === 'jpg' ? 'JPG flattens transparency onto a crisp white sheet.' : '2048px+ is recommended for flyers and signage.'
+        : f === 'jpg' ? 'JPG flattens transparency onto a crisp white sheet.' : '2048px–4096px is recommended for flyers and signage.'
     }
     function opt() { return { format: st.format, size: st.size, mm: st.mm, quality: st.quality, transparent: st.transparent, noFrame: st.noFrame, name: st.name } }
     function prev() {
@@ -652,10 +714,10 @@
 
   function openSaved(entry, cb) {
     cb = cb || {}
-    var ui = shell('qrcSaved', 'Saved to CraftQR Library'), b = ui.body, D = defaults()
+    var ui = shell('qrcSaved', 'Saved to KoraQR Library'), b = ui.body, D = defaults()
     var link = entry.shortUrl || ''
     b.innerHTML = '<div class="qrc-b"><div class="qrc-pv" id="qrcPv2"></div><div class="qrc-f">' +
-      '<div><span class="qrc-l">Title</span><div style="font:600 1.15rem var(--font-display,Newsreader,Georgia,serif)">' + esc((entry.advSettings && entry.advSettings.name) || entry.typeName || 'CraftQR Code') + '</div></div>' +
+      '<div><span class="qrc-l">Title</span><div style="font:600 1.15rem var(--font-display,Newsreader,Georgia,serif)">' + esc((entry.advSettings && entry.advSettings.name) || entry.typeName || 'KoraQR Code') + '</div></div>' +
       (link ? '<div><span class="qrc-l">Dynamic Short Link (permanent across destination edits)</span><div class="qrc-url"><span style="flex:1">' + esc(link) + '</span><button class="qrc-btn" id="qrcCp" style="padding:6px 12px;min-height:34px">Copy</button></div></div>' : '') +
       '<div><span class="qrc-l">Quick Export</span><div class="qrc-seg" id="qrcQuick"></div></div>' +
       '<div class="qrc-note">Your custom frame, label typography, colors, and routing rules are saved together and ready for editing anytime.</div></div></div>' +

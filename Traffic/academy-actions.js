@@ -313,6 +313,16 @@
       else if (act === 'filter-level' && u && typeof u.setLevelFilter === 'function') {
         u.setLevelFilter(acTarget.getAttribute('data-level-filter') || 'all')
       }
+      else if (act === 'filter-category' && u && typeof u.setCategoryFilter === 'function') {
+        u.setCategoryFilter(acTarget.getAttribute('data-cat-filter') || 'all')
+      }
+      else if (act === 'toggle-syl-drawer') {
+        const brL = document.querySelector('#screen-briefing .br-l')
+        if (brL) {
+          const collapsed = brL.classList.toggle('syl-collapsed')
+          acTarget.setAttribute('aria-expanded', String(!collapsed))
+        }
+      }
       else if (act === 'toggle-map-dd') {
         const dd = document.getElementById('map-progress-dropdown')
         if (dd) dd.classList.toggle('show')

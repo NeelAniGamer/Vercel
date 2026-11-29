@@ -480,16 +480,17 @@
       return;
     }
 
-    const data = getWelcomeBackData();
-    if (data) {
-      setTimeout(() => createWelcomeBackPopup(data), 800);
-    }
-
-
-    const bonusInfo = checkDailyBonus();
-    if (bonusInfo) {
-      const delay = data ? 1600 : 600;
-      setTimeout(() => createDailyBonusPopup(bonusInfo, bonusInfo.isNew), delay);
+    const authGate = document.getElementById('dash-auth-gate');
+    const isGateVisible = authGate && authGate.style.display !== 'none';
+    const hasSession = !!localStorage.getItem('col_active_user');
+    const data = (hasSession && !isGateVisible) ? getWelcomeBackData() : null;
+    if (data && !document.querySelector('.col-cookie-banner.open')) {
+      setTimeout(() => {
+        if (document.querySelector('.col-cookie-banner.open')) return;
+        const gate = document.getElementById('dash-auth-gate');
+        if (gate && gate.style.display !== 'none') return;
+        createWelcomeBackPopup(data);
+      }, 900);
     }
 
     if (currentPage !== 'unknown') {
