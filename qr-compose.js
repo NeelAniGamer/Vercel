@@ -667,7 +667,10 @@
     return 'M' + f3(px) + ' ' + f3(py) + 'h' + f3(P) + 'v' + f3(P) + 'h' + f3(-P) + 'z'
   }
 
+  var _qrModelCache = Object.create(null), _qrModelKeys = []
   function extractQrModel(base, S) {
+    var key = (base.data || '') + '|' + JSON.stringify(base.qrOptions || {})
+    if (_qrModelCache[key]) return Promise.resolve(_qrModelCache[key])
     var probe = Object.assign({}, base, {
       width: S, height: S, type: 'svg', image: undefined,
       dotsOptions: { type: 'square', color: '#000' },
@@ -675,7 +678,16 @@
       cornersDotOptions: { type: 'square', color: '#000' }
     })
     var q = new global.QRCodeStyling(probe)
-    return q.getRawData('svg').then(function () { return q._qr })
+    return q.getRawData('svg').then(function () {
+      if (q._qr) {
+        if (!_qrModelCache[key]) {
+          _qrModelKeys.push(key)
+          if (_qrModelKeys.length > 16) delete _qrModelCache[_qrModelKeys.shift()]
+        }
+        _qrModelCache[key] = q._qr
+      }
+      return q._qr
+    })
   }
 
   function qrPaintForCanvas(ctx, opt, S) {
@@ -1233,8 +1245,13 @@
     var chosen = opts[sel.selectedIndex] || opts[0]
     if (lbl) lbl.textContent = chosen ? chosen.textContent : ''
     if (btn) btn.disabled = !!sel.disabled
-    if (menu) {
+    var sig = opts.map(function (op) {
+      return (op.disabled && op.hidden) ? '' : (op.value + '\x00' + op.textContent + '\x00' + (op.disabled ? '1' : '0'))
+    }).join('\x01') + '#' + sel.selectedIndex
+    if (menu && sel._kqrSig !== sig) {
+      sel._kqrSig = sig
       menu.innerHTML = ''
+      var frag = document.createDocumentFragment()
       opts.forEach(function (op, idx) {
         if (op.disabled && op.hidden) return
         var item = document.createElement('button')
@@ -1258,8 +1275,9 @@
           sel.dispatchEvent(new Event('input', { bubbles: true }))
           sel.dispatchEvent(new Event('change', { bubbles: true }))
         }
-        menu.appendChild(item)
+        frag.appendChild(item)
       })
+      menu.appendChild(frag)
     }
   }
   function enhanceSelects(root) {
@@ -1298,6 +1316,9 @@
           btn.setAttribute('aria-expanded', 'true')
           var rect = btn.getBoundingClientRect()
           wrap.classList.toggle('flip-up', rect.bottom + 240 > window.innerHeight && rect.top > 240)
+          wrap.classList.toggle('align-right', rect.left + 220 > window.innerWidth && rect.right > 220)
+          var activeOpt = menu.querySelector('.kqr-dd-opt.sel')
+          if (activeOpt && activeOpt.scrollIntoView) activeOpt.scrollIntoView({ block: 'nearest' })
         }
       }
       btn.onkeydown = function (ev) {
@@ -1333,12 +1354,32 @@
     var bootSelects = function () {
       enhanceSelects(document)
       if (typeof MutationObserver === 'function' && document.body) {
+        var pending = [], rafId = 0
+        var flushSelects = function () {
+          rafId = 0
+          var list = pending.splice(0, pending.length)
+          for (var i = 0; i < list.length; i++) {
+            var nd = list[i]
+            if (nd.isConnected) enhanceSelects(nd)
+          }
+        }
         var obs = new MutationObserver(function (muts) {
-          muts.forEach(function (m) {
-            m.addedNodes.forEach(function (nd) {
-              if (nd && nd.nodeType === 1) enhanceSelects(nd)
-            })
-          })
+          for (var i = 0; i < muts.length; i++) {
+            var added = muts[i].addedNodes
+            for (var j = 0; j < added.length; j++) {
+              var nd = added[j]
+              if (!nd || nd.nodeType !== 1) continue
+              var tn = nd.tagName
+              if (tn === 'CANVAS' || tn === 'SVG' || tn === 'PATH' || tn === 'IMG') continue
+              if (nd.classList && (nd.classList.contains('kqr-dd-wrap') || nd.classList.contains('kqr-dd-menu') || nd.classList.contains('kqr-dd-opt'))) continue
+              if (tn === 'SELECT' || (nd.querySelector && nd.querySelector('select:not(.kqr-native-hidden)'))) {
+                pending.push(nd)
+              }
+            }
+          }
+          if (pending.length && !rafId) {
+            rafId = (typeof requestAnimationFrame === 'function') ? requestAnimationFrame(flushSelects) : setTimeout(flushSelects, 16)
+          }
         })
         obs.observe(document.body, { childList: true, subtree: true })
       }

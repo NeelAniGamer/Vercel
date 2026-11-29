@@ -180,6 +180,11 @@ body.lm .top-nav.s {
   border-color: var(--border-strong, #B8B0A0);
   background: var(--surface-page, #F4F1EA);
 }
+.kqr-dd-btn:focus-visible,
+.kqr-dd-opt:focus-visible {
+  outline: 2px solid var(--accent, #BF3B1E);
+  outline-offset: 2px;
+}
 .kqr-dd-wrap.open .kqr-dd-btn {
   border-color: var(--accent, #BF3B1E);
   box-shadow: 0 0 0 2px rgba(191, 59, 30, 0.12);
@@ -208,6 +213,7 @@ body.lm .top-nav.s {
   max-width: min(320px, 86vw);
   max-height: 260px;
   overflow-y: auto;
+  scrollbar-width: thin;
   padding: 6px;
   border-radius: 12px;
   border: 1px solid var(--border-strong, #B8B0A0);
@@ -217,6 +223,10 @@ body.lm .top-nav.s {
   display: none;
   flex-direction: column;
   gap: 2px;
+}
+.kqr-dd-wrap.align-right .kqr-dd-menu {
+  left: auto;
+  right: 0;
 }
 .kqr-dd-wrap.flip-up .kqr-dd-menu {
   top: auto;
@@ -294,6 +304,28 @@ html:not(.lm) .kqr-dd-menu {
   width: 100% !important;
   max-height: none !important;
   box-shadow: var(--shadow-sm) !important;
+}
+.db-view.active,
+.kqr-page-panel:not([hidden]),
+#kqrExportPageHost:not([hidden]) {
+  animation: kqrViewIn 0.16s ease-out;
+}
+@keyframes kqrViewIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.db-card,
+.tpl-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 260px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .db-view.active,
+  .kqr-page-panel:not([hidden]),
+  #kqrExportPageHost:not([hidden]),
+  .kqr-dd-wrap.open .kqr-dd-menu {
+    animation: none !important;
+  }
 }
 @media (max-width: 720px) {
   .kqr-insp-page-grid { grid-template-columns: 1fr !important; }

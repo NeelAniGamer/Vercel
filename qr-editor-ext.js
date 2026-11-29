@@ -55,7 +55,7 @@
         t.getContext('2d').drawImage(cv, 0, 0)
         if (typeof window.syncMobileThumb === 'function') window.syncMobileThumb()
       }).catch(function (e) { console.warn('KoraQR preview', e) })
-    }, 80)
+    }, 45)
   }
 
   var P = window.QRCodeStyling && QRCodeStyling.prototype
