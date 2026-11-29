@@ -721,7 +721,7 @@
       (link ? '<div><span class="qrc-l">Dynamic Short Link (permanent across destination edits)</span><div class="qrc-url"><span style="flex:1">' + esc(link) + '</span><button class="qrc-btn" id="qrcCp" style="padding:6px 12px;min-height:34px">Copy</button></div></div>' : '') +
       '<div><span class="qrc-l">Quick Export</span><div class="qrc-seg" id="qrcQuick"></div></div>' +
       '<div class="qrc-note">Your custom frame, label typography, colors, and routing rules are saved together and ready for editing anytime.</div></div></div>' +
-      '<div class="qrc-ft"><button class="qrc-btn" id="qrcKeep">Keep Editing</button><button class="qrc-btn pri" id="qrcDash">Open Dashboard</button></div>'
+      '<div class="qrc-ft"><button class="qrc-btn" id="qrcKeep">Keep Editing</button><button class="qrc-btn pri" id="qrcDash">Open Library</button></div>'
     function $(i) { return b.querySelector('#' + i) }
     renderCanvas(entry, { size: 440 }).then(function (cv) { var pv = $('qrcPv2'); if (pv) pv.appendChild(cv) })
     ;[['png', 'PNG'], ['svg', 'SVG'], ['pdf', 'Print PDF']].forEach(function (a) {

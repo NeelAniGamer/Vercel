@@ -195,12 +195,37 @@
 
     /* Step Rail */
     .steps-bar {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 18px;
+      --step-pct: 0%;
+    }
+    .steps-bar::before,
+    .steps-bar::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: calc(16.666% + 8px);
+      height: 2px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .steps-bar::before {
+      right: calc(16.666% + 8px);
+      background: var(--border-subtle);
+    }
+    .steps-bar::after {
+      width: var(--step-pct);
+      max-width: calc(66.666% - 16px);
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .si {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -209,12 +234,15 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease;
     }
-    .si:hover { border-color: var(--border-strong); }
+    .si:hover { border-color: var(--border-strong); transform: translateY(-1px); }
     .si.act {
       border-color: var(--accent);
-      box-shadow: inset 0 0 0 1px var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent), var(--shadow-sm);
+    }
+    .si.done {
+      border-color: rgba(34, 84, 76, 0.42);
     }
     .sn {
       width: 30px;
@@ -224,16 +252,20 @@
       color: var(--ink-muted);
       font-family: var(--font-mono);
       font-size: 0.82rem;
-      font-weight: 500;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
-    .si.act .sn { background: var(--accent); color: var(--accent-contrast); }
-    .si.done .sn { background: var(--tint); color: var(--secondary); }
+    .si.act .sn { background: var(--accent); color: var(--accent-contrast); transform: scale(1.04); }
+    .si.done .sn { background: var(--tint); color: var(--secondary); border: 1px solid rgba(34, 84, 76, 0.3); }
     .st p { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--ink-primary); }
     .st span { font-size: 0.75rem; color: var(--ink-muted); }
+    @media (max-width: 820px) {
+      .steps-bar::before, .steps-bar::after { display: none; }
+    }
 
     .sp { display: none; flex-direction: column; gap: 18px; }
     .sp.act { display: flex; }
@@ -464,9 +496,109 @@
     .logo-p {
       width: 44px; height: 44px; border-radius: 8px;
       border: 1px solid var(--border-subtle); background: var(--surface-page);
+      color: var(--ink-primary); overflow: hidden; padding: 0;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
     }
+    .logo-p:hover { border-color: var(--border-strong); background: var(--surface-subtle); }
     .logo-p.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--surface-card); }
+    .logo-p img { width: 22px; height: 22px; display: block; object-fit: contain; pointer-events: none; }
+
+    /* Modal & Scanner Theme Polish */
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      background: rgba(21, 20, 18, 0.62) !important;
+    }
+    .modal-card.kqr-modal-themed {
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+    }
+    .kqr-modal-close {
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-subtle);
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .kqr-modal-close:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .kqr-seg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+    .kqr-seg-btn {
+      min-height: 40px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-main);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+    .kqr-seg-btn:hover { color: var(--ink-primary); }
+    .kqr-seg-btn.act {
+      background: var(--surface-card);
+      color: var(--accent);
+      border-color: rgba(191, 59, 30, 0.35);
+      box-shadow: var(--shadow-sm);
+    }
+    .kqr-scan-stage {
+      position: relative;
+      width: 100%;
+      height: 248px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #1A1816;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kqr-scan-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--accent);
+      border-style: solid;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+    .kqr-scan-corner.tl { top: 12px; left: 12px; border-width: 2.5px 0 0 2.5px; border-radius: 4px 0 0 0; }
+    .kqr-scan-corner.tr { top: 12px; right: 12px; border-width: 2.5px 2.5px 0 0; border-radius: 0 4px 0 0; }
+    .kqr-scan-corner.bl { bottom: 12px; left: 12px; border-width: 0 0 2.5px 2.5px; border-radius: 0 0 0 4px; }
+    .kqr-scan-corner.br { bottom: 12px; right: 12px; border-width: 0 2.5px 2.5px 0; border-radius: 0 0 4px 0; }
+    .kqr-sb-count {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-secondary);
+    }
     .logo-up {
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius-sm);
@@ -604,7 +736,6 @@
       <div class="nav-user-profile" id="navUserProfile" onclick="if(window.openGlobalLogin)window.openGlobalLogin();">
         <div class="nav-user-avatar" id="navUserAv">?</div><span class="nun" id="navUserName">User</span>
       </div>
-      <a href="download" class="nav-dl-btn desktop-dl">Downloads Hub</a>
       <button class="mmb" id="mmb" aria-label="Toggle menu" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M3 6H21M3 12H21M3 18H21" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     </div>
   </nav>
@@ -621,10 +752,21 @@
         </div>
       </div>
 
+      <div class="sb-lbl">Dashboard</div>
+      <a href="qr.html?view=qrs" class="sb-btn">
+        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></span>
+        Saved Library
+        <span class="kqr-sb-count" id="kqrSbCount">0</span>
+      </a>
+      <a href="qr.html?view=stats" class="sb-btn">
+        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+        Scan Analytics
+      </a>
+
       <div class="sb-lbl">Create</div>
       <a href="qr-editor" class="sb-btn act">
         <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-        New QR Code
+        New QR Studio
       </a>
       <a href="#" onclick="openBulkModal(); return false;" class="sb-btn">
         <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
@@ -636,14 +778,6 @@
       </a>
 
       <div class="sb-lbl">Manage</div>
-      <a href="qr.html?view=qrs" class="sb-btn">
-        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
-        Saved Library
-      </a>
-      <a href="qr.html?view=stats" class="sb-btn">
-        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
-        Scan Analytics
-      </a>
       <a href="qr.html?view=templates" class="sb-btn">
         <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>
         Templates
@@ -659,6 +793,14 @@
       <a href="qr-compare" class="sb-btn">
         <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg></span>
         Market Benchmark
+      </a>
+      <a href="qr.html?view=settings" class="sb-btn">
+        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        Settings &amp; Backup
+      </a>
+      <a href="qr.html?view=account" class="sb-btn">
+        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        Account &amp; Sync
       </a>
 
       <div class="sb-foot">
@@ -702,16 +844,16 @@
       </header>
 
       <div class="panel act" id="pNew">
-        <div class="steps-bar">
-          <div class="si act" id="si1" onclick="goStep(1)" role="button" tabindex="0">
+        <div class="steps-bar" id="stepsBar" style="--step-pct:0%;">
+          <div class="si act" id="si1" onclick="goStep(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goStep(1);}" role="button" tabindex="0">
             <div class="sn" id="sn1">1</div>
             <div class="st"><p>Choose Format</p><span>Static or dynamic page</span></div>
           </div>
-          <div class="si" id="si2" onclick="goStep(2)" role="button" tabindex="0">
+          <div class="si" id="si2" onclick="goStep(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goStep(2);}" role="button" tabindex="0">
             <div class="sn" id="sn2">2</div>
             <div class="st"><p>Content &amp; Rules</p><span>Data, lock &amp; routing</span></div>
           </div>
-          <div class="si" id="si3" onclick="goStep(3)" role="button" tabindex="0">
+          <div class="si" id="si3" onclick="goStep(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goStep(3);}" role="button" tabindex="0">
             <div class="sn" id="sn3">3</div>
             <div class="st"><p>Craft &amp; Frame</p><span>Full style freedom</span></div>
           </div>
@@ -1133,11 +1275,11 @@
             </div>
           </div>
           <nav class="sf-nav-links" aria-label="Footer Navigation">
-            <a href="about">About</a><a href="making">Making</a><a href="download">Downloads</a><a href="mailto:neelgbadri@col.dpdns.org">Contact Us</a><a href="feedback">Feedback</a><a href="privacy">Privacy</a><a href="terms">Terms</a>
+            <a href="about">About</a><a href="making">Making</a><a href="mailto:neelgbadri@col.dpdns.org">Contact Us</a><a href="feedback">Feedback</a><a href="privacy">Privacy</a><a href="terms">Terms</a>
           </nav>
           <div class="sf-secondary-row">
-            <div class="sf-founders-text">&copy; 2026 Class Of Learners &middot; KoraQR Studio. Built in Mumbai, India.</div>
-            <div class="sf-meta">Editorial Print &amp; Dynamic Matrix Engine</div>
+            <div class="sf-founders-text">&copy; 2026 Class Of Learners. Built with pride in Mumbai, India.</div>
+            <div class="sf-meta">KoraQR All-in-One Studio &bull; Zero Paywalls</div>
           </div>
         </div>
       </footer>
@@ -1187,17 +1329,19 @@
           </select>
         </div>
         <button type="button" class="btn btn-outline" id="exportOpts" style="width:100%;">Print Sheets, SVG, PDF &amp; Copy&hellip;</button>
-        <button type="button" class="sv-btn" onclick="saveQR(false)" style="width:100%;">Save to Dashboard</button>
+        <button type="button" class="sv-btn" onclick="saveQR(false)" style="width:100%;">Save to Library</button>
       </div>
     </aside>
   </div>
 
   <!-- BULK MODAL (Supports Sequential Ranges + CSV + Full Frame Composition) -->
   <div class="modal-backdrop" id="bulkModal" role="dialog" aria-modal="true" aria-labelledby="bulkModalTitle">
-    <div class="modal-card">
+    <div class="modal-card kqr-modal-themed">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h2 class="modal-title" id="bulkModalTitle" style="margin:0;">Bulk KoraQR Studio (Up to 500)</h2>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="closeBulkModal()" aria-label="Close">&times;</button>
+        <button type="button" class="kqr-modal-close" onclick="closeBulkModal()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 14px;">Every generated file preserves your active frame, label, colors, and logo. Paste lines (<code>name,URL</code>) or generate sequential serials.</p>
 
@@ -1243,25 +1387,42 @@
 
   <!-- SCANNER MODAL -->
   <div class="modal-backdrop" id="scannerModal" role="dialog" aria-modal="true" aria-labelledby="scannerModalTitle">
-    <div class="modal-card" style="max-width:540px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h2 class="modal-title" id="scannerModalTitle" style="margin:0;">QR Decoder &amp; Scanner</h2>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="closeScannerModal()" aria-label="Close modal">&times;</button>
+    <div class="modal-card kqr-modal-themed" style="max-width:540px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="dsi" style="width:34px; height:34px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+          </div>
+          <h2 class="modal-title" id="scannerModalTitle" style="margin:0;">QR Decoder &amp; Scanner</h2>
+        </div>
+        <button type="button" class="kqr-modal-close" onclick="closeScannerModal()" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 14px;">Decode any QR code from your webcam or an image file, then inspect or import into KoraQR.</p>
 
-      <div style="display:flex; gap:8px; margin-bottom:14px;">
-        <button type="button" class="btn btn-outline" id="scanTabCam" onclick="switchScanTab('camera')" style="flex:1;">Webcam Stream</button>
-        <button type="button" class="btn btn-outline" id="scanTabFile" onclick="switchScanTab('file')" style="flex:1;">Upload Image</button>
+      <div class="kqr-seg-tabs" role="tablist" aria-label="Scanner Source">
+        <button type="button" class="kqr-seg-btn act" id="scanTabCam" onclick="switchScanTab('camera')" role="tab" aria-selected="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Webcam Stream
+        </button>
+        <button type="button" class="kqr-seg-btn" id="scanTabFile" onclick="switchScanTab('file')" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Upload Image
+        </button>
       </div>
 
       <div id="scanCamSection" style="display:flex; flex-direction:column; align-items:center; gap:8px;">
-        <div style="position:relative; width:100%; height:240px; overflow:hidden; border-radius:10px; background:#151412; border:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:center;">
+        <div class="kqr-scan-stage">
+          <span class="kqr-scan-corner tl" aria-hidden="true"></span>
+          <span class="kqr-scan-corner tr" aria-hidden="true"></span>
+          <span class="kqr-scan-corner bl" aria-hidden="true"></span>
+          <span class="kqr-scan-corner br" aria-hidden="true"></span>
           <video id="scanVideo" playsinline autoplay muted style="width:100%; height:100%; object-fit:cover; display:none;"></video>
           <canvas id="scanCanvas" style="display:none;"></canvas>
-          <div id="scanOverlay" style="position:absolute; inset:18px; border:2px dashed #E65C3E; border-radius:10px; pointer-events:none; display:none;"></div>
+          <div id="scanOverlay" style="position:absolute; inset:22px; border:2px dashed #E65C3E; border-radius:10px; pointer-events:none; display:none;"></div>
           <div id="camPrompt" style="padding:24px; text-align:center; color:#F4F1EA;">
-            <p style="margin:0 0 12px; font-size:0.88rem;">Start camera to scan live QR codes</p>
+            <p style="margin:0 0 12px; font-size:0.88rem; color:#D4CEC2;">Start camera to scan live QR codes</p>
             <button type="button" class="btn btn-primary btn-sm" onclick="startCamScanner()">Start Camera</button>
           </div>
         </div>
@@ -1663,15 +1824,20 @@ function buildCF() {
   }
 }
 
+const CHECK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
 function goStep(n) {
+  const bar = document.getElementById('stepsBar');
+  if (bar) bar.style.setProperty('--step-pct', n === 1 ? '0%' : (n === 2 ? '33.333%' : '66.666%'));
   [1, 2, 3].forEach(i => {
-    const pEl = document.getElementById('sp' + i), sEl = document.getElementById('si' + i);
+    const pEl = document.getElementById('sp' + i), sEl = document.getElementById('si' + i), snEl = document.getElementById('sn' + i);
     if (pEl) pEl.classList.toggle('act', i === n);
     if (sEl) {
       sEl.classList.toggle('act', i === n);
       sEl.classList.toggle('done', i < n);
       if (i === n) sEl.setAttribute('aria-current', 'step'); else sEl.removeAttribute('aria-current');
     }
+    if (snEl) snEl.innerHTML = i < n ? CHECK_SVG : String(i);
   });
   currentStep = n;
   if (n === 2) {
@@ -1789,35 +1955,42 @@ const DOTS = [
   { id: 'rounded', label: 'Soft' }, { id: 'extra-rounded', label: 'Pill' },
   { id: 'classy', label: 'Tech' }, { id: 'classy-rounded', label: 'Liquid' }
 ];
+function dotPrevSvg(style) {
+  const grid = [[1,0,1,0],[0,1,0,1],[1,1,0,1],[0,1,1,0]];
+  const cs = 9, pad = 6, w = 7.4;
+  let shapes = '';
+  grid.forEach((row, r) => row.forEach((v, c) => {
+    if (!v) return;
+    const x = +(pad + c * cs + 0.8).toFixed(2), y = +(pad + r * cs + 0.8).toFixed(2);
+    if (style === 'dots') {
+      shapes += `<circle cx="${+(x + w / 2).toFixed(2)}" cy="${+(y + w / 2).toFixed(2)}" r="${+(w / 2).toFixed(2)}"/>`;
+    } else if (style === 'rounded') {
+      shapes += `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="2.1"/>`;
+    } else if (style === 'extra-rounded') {
+      shapes += `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="3.5"/>`;
+    } else if (style === 'classy') {
+      const k = +(w * 0.34).toFixed(2);
+      shapes += `<path d="M${x + k},${y} H${x + w} V${y + w} H${x} V${y + k} Z"/>`;
+    } else if (style === 'classy-rounded') {
+      const r2 = +(w * 0.45).toFixed(2);
+      shapes += `<path d="M${x + r2},${y} H${x + w} V${y + w - r2} Q${x + w},${y + w} ${x + w - r2},${y + w} H${x} V${y + r2} Q${x},${y} ${x + r2},${y} Z"/>`;
+    } else {
+      shapes += `<rect x="${x}" y="${y}" width="${w}" height="${w}"/>`;
+    }
+  }));
+  return `<svg width="42" height="42" viewBox="0 0 48 48" fill="var(--accent, #BF3B1E)" aria-hidden="true">${shapes}</svg>`;
+}
 function buildDotGrid() {
   const g = document.getElementById('dotG'); if (!g) return; g.innerHTML = '';
   DOTS.forEach(d => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'vb' + (d.id === 'square' ? ' sel' : ''); b.dataset.dt = d.id;
     b.onclick = function () { setDot(d.id); };
-    const cv = document.createElement('canvas'); cv.width = 48; cv.height = 48;
-    drawDotPrev(cv, d.id, '#BF3B1E'); b.appendChild(cv);
+    b.innerHTML = dotPrevSvg(d.id);
     const s = document.createElement('span'); s.textContent = d.label; b.appendChild(s);
     g.appendChild(b);
   });
 }
-function drawDotPrev(cv, style, col) {
-  const ctx = cv.getContext('2d'), sz = cv.width, grid = [[1,0,1,0],[0,1,0,1],[1,1,0,1],[0,1,1,0]], cs = sz / 5, pad = cs * 0.5;
-  ctx.clearRect(0, 0, sz, sz); ctx.fillStyle = col;
-  grid.forEach((row, r) => row.forEach((v, c) => {
-    if (!v) return;
-    const x = pad + c * cs + cs * 0.08, y = pad + r * cs + cs * 0.08, w = cs * 0.82, h = cs * 0.82;
-    ctx.beginPath();
-    if (style === 'dots') ctx.arc(x + w / 2, y + h / 2, w / 2, 0, Math.PI * 2);
-    else if (style === 'rounded') rrp(ctx, x, y, w, h, w * 0.3);
-    else if (style === 'extra-rounded') rrp(ctx, x, y, w, h, w * 0.5);
-    else if (style === 'classy') { ctx.moveTo(x + w * 0.3, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.lineTo(x, y + h * 0.3); ctx.closePath(); }
-    else if (style === 'classy-rounded') rrp(ctx, x, y, w, h, w * 0.22);
-    else ctx.rect(x, y, w, h);
-    ctx.fill();
-  }));
-}
-function rrp(ctx, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 function setDot(s) {
   document.querySelectorAll('#dotG .vb').forEach(b => b.classList.toggle('sel', b.dataset.dt === s));
   opts.dotsOptions = Object.assign({}, opts.dotsOptions, { type: s });
@@ -1826,6 +1999,28 @@ function setDot(s) {
 
 const CSQ = [{ id: 'square', l: 'Block' }, { id: 'extra-rounded', l: 'Soft' }, { id: 'dot', l: 'Ring' }, { id: 'classy', l: 'Classy' }, { id: 'classy-rounded', l: 'Smooth' }];
 const CDT = [{ id: 'square', l: 'Cube' }, { id: 'dot', l: 'Dot' }];
+function cornerSvg(pfx, style) {
+  if (pfx === 'cd') {
+    const outer = '<rect x="8" y="8" width="32" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="4" opacity="0.28"/>';
+    const pupil = style === 'dot'
+      ? '<circle cx="24" cy="24" r="8" fill="var(--accent, #BF3B1E)"/>'
+      : '<rect x="16" y="16" width="16" height="16" rx="1.5" fill="var(--accent, #BF3B1E)"/>';
+    return `<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true">${outer}${pupil}</svg>`;
+  }
+  if (style === 'dot') {
+    return '<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="5.2"/><circle cx="24" cy="24" r="6.8" fill="var(--accent, #BF3B1E)"/></svg>';
+  }
+  if (style === 'extra-rounded') {
+    return '<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="10" fill="none" stroke="currentColor" stroke-width="5.2"/><rect x="17.5" y="17.5" width="13" height="13" rx="4" fill="var(--accent, #BF3B1E)"/></svg>';
+  }
+  if (style === 'classy') {
+    return '<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><path d="M18,8 H40 V30 L30,40 H8 V18 Z" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linejoin="miter"/><rect x="18" y="18" width="12" height="12" rx="2" fill="var(--accent, #BF3B1E)"/></svg>';
+  }
+  if (style === 'classy-rounded') {
+    return '<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><path d="M22,8 H38 Q40,8 40,10 V26 Q40,40 26,40 H10 Q8,40 8,38 V22 Q8,8 22,8 Z" fill="none" stroke="currentColor" stroke-width="5.2"/><path d="M22,18 H30 V26 A6,6 0 0 1 24,30 H18 V24 A6,6 0 0 1 22,18 Z" fill="var(--accent, #BF3B1E)"/></svg>';
+  }
+  return '<svg width="42" height="42" viewBox="0 0 48 48" style="color:var(--ink-primary);" aria-hidden="true"><rect x="8" y="8" width="32" height="32" fill="none" stroke="currentColor" stroke-width="5.2"/><rect x="17.5" y="17.5" width="13" height="13" fill="var(--accent, #BF3B1E)"/></svg>';
+}
 function buildCornerGrids() { buildCG('csqG', CSQ, 'csq'); buildCG('cdG', CDT, 'cd'); }
 function buildCG(gid, styles, pfx) {
   const g = document.getElementById(gid); if (!g) return; g.innerHTML = '';
@@ -1833,28 +2028,10 @@ function buildCG(gid, styles, pfx) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'vb' + (i === 0 ? ' sel' : ''); b.dataset[pfx] = s.id;
     b.onclick = function () { setCrn(pfx, s.id, gid); };
-    const cv = document.createElement('canvas'); cv.width = 48; cv.height = 48;
-    drawCrnPrev(cv, s.id); b.appendChild(cv);
+    b.innerHTML = cornerSvg(pfx, s.id);
     const sp = document.createElement('span'); sp.textContent = s.l; b.appendChild(sp);
     g.appendChild(b);
   });
-}
-function drawCrnPrev(cv, style) {
-  const ctx = cv.getContext('2d'), sz = cv.width, p = 7, s = sz - p * 2, cx = sz / 2, cy = sz / 2;
-  ctx.clearRect(0, 0, sz, sz); ctx.fillStyle = '#1C1B19';
-  if (style === 'dot') {
-    ctx.beginPath(); ctx.arc(cx, cy, s / 2, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#FBF9F5'; ctx.beginPath(); ctx.arc(cx, cy, s * 0.34, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#BF3B1E'; ctx.beginPath(); ctx.arc(cx, cy, s * 0.18, 0, Math.PI * 2); ctx.fill();
-  } else if (style === 'extra-rounded') {
-    ctx.beginPath(); rrp(ctx, p, p, s, s, s * 0.3); ctx.fill();
-    ctx.fillStyle = '#FBF9F5'; ctx.beginPath(); rrp(ctx, p + s * 0.14, p + s * 0.14, s * 0.72, s * 0.72, s * 0.22); ctx.fill();
-    ctx.fillStyle = '#BF3B1E'; ctx.beginPath(); rrp(ctx, p + s * 0.32, p + s * 0.32, s * 0.36, s * 0.36, s * 0.1); ctx.fill();
-  } else {
-    ctx.fillRect(p, p, s, s);
-    ctx.fillStyle = '#FBF9F5'; ctx.fillRect(p + s * 0.14, p + s * 0.14, s * 0.72, s * 0.72);
-    ctx.fillStyle = '#BF3B1E'; ctx.fillRect(p + s * 0.32, p + s * 0.32, s * 0.36, s * 0.36);
-  }
 }
 function setCrn(pfx, style, gid) {
   document.querySelectorAll('#' + gid + ' .vb').forEach(b => b.classList.toggle('sel', b.dataset[pfx] === style));
@@ -1921,32 +2098,53 @@ function applyQS(style) {
   updateScannability();
 }
 
+function svgUri(raw) {
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(raw);
+}
 const SVG_LOGOS = {
-  wa: 'data:image/svg+xml;utf8,<svg fill="%2325D366" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.8 5.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884z"/></svg>',
-  ig: 'data:image/svg+xml;utf8,<svg fill="%23E4405F" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 3.675c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162z"/></svg>',
-  yt: 'data:image/svg+xml;utf8,<svg fill="%23FF0000" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>',
-  wifi: 'data:image/svg+xml;utf8,<svg fill="%2322544C" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C7.2 3 2.8 4.7 0 7.5L2 9.5C4.4 7 8.1 5.5 12 5.5s7.6 1.5 10 4l2-2C21.2 4.7 16.8 3 12 3zm0 5C8.5 8 5.3 9.3 3.1 11.3l2 2C6.8 11.8 9.2 10.7 12 10.7s5.2 1.1 6.9 2.6l2-2C18.7 9.3 15.5 8 12 8zm0 5c-1.3 0-2.6.4-3.6 1.1l2 2c.5-.3 1-.5 1.6-.5s1.1.2 1.6.5l2-2c-1-.7-2.3-1.1-3.6-1.1zm0 5c-.8 0-1.5.7-1.5 1.5S11.2 21 12 21s1.5-.7 1.5-1.5S12.8 18 12 18z"/></svg>',
-  upi: 'data:image/svg+xml;utf8,<svg fill="%23BF3B1E" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 4H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4H3V6h18v2zm0 10H3v-6h18v6z"/></svg>',
-  link: 'data:image/svg+xml;utf8,<svg fill="%231C1B19" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>',
-  star: 'data:image/svg+xml;utf8,<svg fill="%23BF3B1E" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>'
+  wa: svgUri('<svg fill="#25D366" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.8 5.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884z"/></svg>'),
+  ig: svgUri('<svg fill="#E4405F" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 3.675c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162z"/></svg>'),
+  yt: svgUri('<svg fill="#FF0000" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>'),
+  wifi: svgUri('<svg fill="#22544C" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C7.2 3 2.8 4.7 0 7.5L2 9.5C4.4 7 8.1 5.5 12 5.5s7.6 1.5 10 4l2-2C21.2 4.7 16.8 3 12 3zm0 5C8.5 8 5.3 9.3 3.1 11.3l2 2C6.8 11.8 9.2 10.7 12 10.7s5.2 1.1 6.9 2.6l2-2C18.7 9.3 15.5 8 12 8zm0 5c-1.3 0-2.6.4-3.6 1.1l2 2c.5-.3 1-.5 1.6-.5s1.1.2 1.6.5l2-2c-1-.7-2.3-1.1-3.6-1.1zm0 5c-.8 0-1.5.7-1.5 1.5S11.2 21 12 21s1.5-.7 1.5-1.5S12.8 18 12 18z"/></svg>'),
+  upi: svgUri('<svg fill="#BF3B1E" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 4H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4H3V6h18v2zm0 10H3v-6h18v6z"/></svg>'),
+  link: svgUri('<svg fill="#4A463E" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>'),
+  star: svgUri('<svg fill="#BF3B1E" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>')
 };
 function buildLogoPresets() {
   const w = document.getElementById('logoPs'); if (!w) return; w.innerHTML = '';
   const list = [
-    { id: 'none', lbl: 'None', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>' },
-    { id: 'wa', lbl: 'WhatsApp', icon: `<img src="${SVG_LOGOS.wa}" width="20" height="20" alt="WhatsApp" loading="lazy" decoding="async">` },
-    { id: 'ig', lbl: 'Instagram', icon: `<img src="${SVG_LOGOS.ig}" width="20" height="20" alt="Instagram" loading="lazy" decoding="async">` },
-    { id: 'yt', lbl: 'YouTube', icon: `<img src="${SVG_LOGOS.yt}" width="20" height="20" alt="YouTube" loading="lazy" decoding="async">` },
-    { id: 'wifi', lbl: 'Wi-Fi', icon: `<img src="${SVG_LOGOS.wifi}" width="20" height="20" alt="Wi-Fi" loading="lazy" decoding="async">` },
-    { id: 'upi', lbl: 'Pay', icon: `<img src="${SVG_LOGOS.upi}" width="20" height="20" alt="Pay" loading="lazy" decoding="async">` },
-    { id: 'link', lbl: 'Link', icon: `<img src="${SVG_LOGOS.link}" width="20" height="20" alt="Link" loading="lazy" decoding="async">` },
-    { id: 'star', lbl: 'Review', icon: `<img src="${SVG_LOGOS.star}" width="20" height="20" alt="Review" loading="lazy" decoding="async">` }
+    { id: 'none', lbl: 'None' },
+    { id: 'wa', lbl: 'WhatsApp' },
+    { id: 'ig', lbl: 'Instagram' },
+    { id: 'yt', lbl: 'YouTube' },
+    { id: 'wifi', lbl: 'Wi-Fi' },
+    { id: 'upi', lbl: 'Pay' },
+    { id: 'link', lbl: 'Link' },
+    { id: 'star', lbl: 'Review' }
   ];
   list.forEach((p, i) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'logo-p' + (i === 0 ? ' sel' : ''); b.title = p.lbl; b.innerHTML = p.icon;
+    b.type = 'button';
+    b.className = 'logo-p' + (i === 0 ? ' sel' : '');
+    b.title = p.lbl;
+    b.setAttribute('aria-label', p.lbl + ' center logo');
+    b.setAttribute('aria-pressed', String(i === 0));
+    if (p.id === 'none') {
+      b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>';
+    } else {
+      const img = document.createElement('img');
+      img.src = SVG_LOGOS[p.id];
+      img.width = 20;
+      img.height = 20;
+      img.alt = p.lbl;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      b.appendChild(img);
+    }
     b.onclick = function () {
-      document.querySelectorAll('.logo-p').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+      document.querySelectorAll('.logo-p').forEach(x => { x.classList.remove('sel'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('sel');
+      b.setAttribute('aria-pressed', 'true');
       if (p.id === 'none') rmL(); else applyLogo(SVG_LOGOS[p.id]);
     };
     w.appendChild(b);
@@ -2320,14 +2518,12 @@ function closeScannerModal() {
 function switchScanTab(tab) {
   const camSec = document.getElementById('scanCamSection'), fileSec = document.getElementById('scanFileSection');
   const tc = document.getElementById('scanTabCam'), tf = document.getElementById('scanTabFile');
-  if (tab === 'camera') {
-    if (camSec) camSec.style.display = 'flex'; if (fileSec) fileSec.style.display = 'none';
-    if (tc) tc.style.borderColor = 'var(--accent)'; if (tf) tf.style.borderColor = 'var(--border-subtle)';
-  } else {
-    stopCamScanner();
-    if (camSec) camSec.style.display = 'none'; if (fileSec) fileSec.style.display = 'flex';
-    if (tf) tf.style.borderColor = 'var(--accent)'; if (tc) tc.style.borderColor = 'var(--border-subtle)';
-  }
+  const isCam = tab === 'camera';
+  if (camSec) camSec.style.display = isCam ? 'flex' : 'none';
+  if (fileSec) fileSec.style.display = isCam ? 'none' : 'flex';
+  if (!isCam) stopCamScanner();
+  if (tc) { tc.classList.toggle('act', isCam); tc.setAttribute('aria-selected', String(isCam)); }
+  if (tf) { tf.classList.toggle('act', !isCam); tf.setAttribute('aria-selected', String(!isCam)); }
 }
 async function startCamScanner() {
   if (typeof jsQR === 'undefined') { toast('Scanner loading…', ''); return; }
@@ -2561,6 +2757,8 @@ function loadEditData() {
 }
 
 (function boot() {
+  const sbCnt = document.getElementById('kqrSbCount');
+  if (sbCnt) sbCnt.textContent = Array.isArray(saved) ? saved.length : 0;
   buildTypeGrids();
   const _tz = document.getElementById('advTzNote');
   if (_tz) _tz.textContent = 'Timezone: ' + Intl.DateTimeFormat().resolvedOptions().timeZone;

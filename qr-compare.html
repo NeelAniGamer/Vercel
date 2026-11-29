@@ -52,11 +52,31 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" /></noscript>
 
+    <script defer src="col-auth.js"></script>
     <link rel="stylesheet" href="qr-tokens.css" />
     <link rel="stylesheet" href="qr-layout.css" />
     <link rel="stylesheet" href="qr-components.css" />
     <link rel="stylesheet" href="col-ui.css?v=20260923-nav3" />
+    <link rel="stylesheet" href="col-skeleton.css?v=20261125" />
     <link rel="stylesheet" href="qr-skin.css" />
+    <script>
+      ;(function () {
+        var isM = (window.innerWidth <= 1024) ||
+          (window.matchMedia && window.matchMedia('(max-width: 1024px), (pointer: coarse)').matches) ||
+          /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        function loadM() {
+          if (document.querySelector('link[href*="col-mobile.css"]')) return;
+          var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/col-mobile.css'; document.head.appendChild(l);
+        }
+        if (isM) loadM();
+        else if (window.matchMedia) {
+          var mql = window.matchMedia('(max-width: 1024px)');
+          var onR = function (e) { if (e.matches) { loadM(); } };
+          if (mql.addEventListener) mql.addEventListener('change', onR);
+          else if (mql.addListener) mql.addListener(onR);
+        }
+      })();
+    </script>
 
     <style>
       .cmp-wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
@@ -105,7 +125,7 @@
       .cmp-card h2 { font-size: 1.45rem; margin: 0 0 8px; }
       .cmp-card > p { color: var(--ink-muted); font-size: 0.9rem; margin: 0 0 16px; line-height: 1.5; }
 
-      .cmp-table-wrap { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
+      .cmp-table-wrap { overflow-x: auto; padding-bottom: 8px; scrollbar-gutter: stable; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
       .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 820px; }
       .cmp-table th {
         font-family: var(--font-mono);
@@ -163,15 +183,31 @@
     </style>
   </head>
   <body class="lm">
-    <nav class="top-nav" id="topNav">
-      <div class="nav-left">
-        <a href="home" class="logo-link"><img src="Class.png" alt="Class Of Learners" /></a>
-        <div class="nav-links" id="navLinks">
-          <a href="home">Home</a>
-          <a href="qr-editor">QR Studio</a>
-          <a href="qr">Library</a>
-          <a href="qr-compare" class="active">Benchmark</a>
-          <a href="about">About</a>
+    <div class="top-nav-shield" aria-hidden="true"></div>
+    <nav class="top-nav" id="topNav" data-page="projects">
+      <a href="/" class="nav-brand"><img src="Class.png" alt="Class Of Learners" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" /><span class="brand-name">Class Of Learners</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="/" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+        <a href="about" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>About</a>
+        <a href="school" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>School</a>
+        <a href="sneh-asha" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>Sneh Asha</a>
+        <a href="making" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Making</a>
+        <div class="dropdown" id="projDD">
+          <button class="dropdown-btn act" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Projects
+          </button>
+          <div class="dropdown-content"><div class="dropdown-content-inner">
+            <a href="ati">Typing Instructor</a>
+            <a href="solar">Solar Engine</a>
+            <a href="gesture">Perceptus Flow</a>
+            <a href="rpg">RPG Game</a>
+            <a href="qr" class="act">KoraQR</a>
+            <a href="Terra3D/">Terra3D Atlas</a>
+            <a href="Career">Career Compass</a>
+            <a href="Database_Logic">Database Logic DB</a>
+            <a href="CastFlow">CastFlow Studio</a>
+            <a href="cereal">Cereal AI App</a>
+          </div></div>
         </div>
       </div>
       <div class="nav-actions">
@@ -180,10 +216,15 @@
           <span>Search</span><kbd class="col-os-key">Ctrl K</kbd>
         </button>
         <div class="hz-toggle" onclick="hzToggle()" title="Toggle Appearance"><div class="hz-clouds"></div><div class="hz-stars"></div><div class="hz-orb"></div></div>
-        <a href="qr-editor" class="nav-dl-btn desktop-dl">Open Studio &rarr;</a>
+        <button class="nav-login-btn" id="navLoginBtn" onclick="if(window.openGlobalLogin)window.openGlobalLogin();" type="button">Sign In</button>
+        <div class="nav-user-profile" id="navUserProfile" onclick="if(window.openGlobalLogin)window.openGlobalLogin();">
+          <div class="nav-user-avatar" id="navUserAv">?</div><span class="nun" id="navUserName">User</span>
+        </div>
         <button class="mmb" id="mmb" aria-label="Toggle menu" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M3 6H21M3 12H21M3 18H21" stroke-width="1.5" stroke-linecap="round"/></svg></button>
       </div>
     </nav>
+
+    <div class="cd" id="cDot"></div><div class="cr" id="cRing"></div>
 
     <div class="qr-app dashboard" role="main">
       <aside class="app-sb">
@@ -196,10 +237,16 @@
             <div class="sb-top-sub">Market Benchmark</div>
           </div>
         </div>
-        <div class="sb-lbl">Workspace</div>
-        <a href="qr-editor" class="sb-btn">QR Studio (32 Types)</a>
-        <a href="qr" class="sb-btn">Saved Library</a>
-        <a href="qr-compare" class="sb-btn act">Market Comparison</a>
+        <div class="sb-lbl">Dashboard</div>
+        <a href="qr.html?view=qrs" class="sb-btn"><span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></span>Saved Library</a>
+        <a href="qr.html?view=stats" class="sb-btn"><span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Scan Analytics</a>
+
+        <div class="sb-lbl">Create</div>
+        <a href="qr-editor" class="sb-btn"><span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>New QR Studio</a>
+        <a href="qr-editor.html?action=bulk" class="sb-btn"><span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg></span>Bulk Studio (500)</a>
+
+        <div class="sb-lbl">Manage &amp; Report</div>
+        <a href="qr-compare" class="sb-btn act"><span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg></span>Market Benchmark</a>
         <div class="sb-lbl">Jump To</div>
         <a href="#sec-calc" class="sb-btn">Cost Calculator</a>
         <a href="#sec-matrix" class="sb-btn">Feature Matrix</a>
@@ -475,20 +522,29 @@
                 <span class="sf-status-pill"><span class="m-dot m-emerald"></span> 100% Free &amp; Open</span>
               </div>
               <div class="sf-btn-wrap">
-                <a href="qr-editor" class="sf-cmd-btn no-cap" style="text-decoration:none;">Open KoraQR Studio</a>
+                <button type="button" class="sf-cmd-btn no-cap" onclick="if(window.openColCmdPalette)window.openColCmdPalette();else window.location.href='/?search=true'" title="Press Ctrl+K or / to search applications">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <span>Quick Launcher</span>
+                  <kbd class="col-os-key">Ctrl K</kbd>
+                </button>
               </div>
             </div>
             <nav class="sf-nav-links" aria-label="Footer Navigation">
-              <a href="about">About</a><a href="making">Making</a><a href="download">Downloads</a><a href="feedback">Feedback</a><a href="privacy">Privacy</a><a href="terms">Terms</a>
+              <a href="about">About</a><a href="making">Making</a><a href="mailto:neelgbadri@col.dpdns.org">Contact Us</a><a href="feedback">Feedback</a><a href="privacy">Privacy</a><a href="terms">Terms</a>
             </nav>
             <div class="sf-secondary-row">
-              <div class="sf-founders-text">&copy; 2026 Class Of Learners &middot; KoraQR Benchmark.</div>
-              <div class="sf-meta">Verified November 2026 Comparison</div>
+              <div class="sf-founders-text">&copy; 2026 Class Of Learners. Built with pride in Mumbai, India.</div>
+              <div class="sf-meta">KoraQR All-in-One Studio &bull; Zero Paywalls</div>
             </div>
           </div>
         </footer>
       </div>
     </div>
+    <nav class="mobile-bottom-bar" aria-label="Mobile Navigation">
+      <a href="qr-editor" class="mob-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Studio</span></a>
+      <a href="qr" class="mob-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Library</span></a>
+      <a href="qr-compare" class="mob-nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg><span>Compare</span></a>
+    </nav>
 
     <script>
       const PLATFORMS = [

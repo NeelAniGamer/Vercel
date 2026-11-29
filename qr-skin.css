@@ -64,6 +64,11 @@ body.lm .top-nav.s {
 .top-nav::before {
   display: none !important;
 }
+.qr-app,
+.qr-app.dashboard,
+.qr-app.kqr-shell {
+  margin-top: 0 !important;
+}
 
 /* Custom Frame & Layout Studio controls */
 .ly-grid {
@@ -114,6 +119,14 @@ body.lm .top-nav.s {
 .sf.site-footer .sf-founders-text,
 .sf.site-footer .sf-meta {
   color: var(--ink-muted) !important;
+}
+
+/* Hide global bottom bar when KoraQR workspace provides its own mobile bar, and ensure Downloads Hub never appears on KoraQR routes */
+@media (max-width: 1024px) {
+  .col-bottom-bar { display: none !important; }
+}
+.top-nav .nav-dl-btn[href*="download"] {
+  display: none !important;
 }
 
 @media (max-width: 560px) {

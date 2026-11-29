@@ -596,7 +596,7 @@
       .qr-app.kqr-shell {
         display: grid;
         grid-template-columns: 256px minmax(0, 1fr);
-        min-height: calc(100vh - 64px);
+        min-height: calc(100dvh - var(--nav-h, 60px));
         position: relative;
       }
       .kqr-workspace {
@@ -606,7 +606,7 @@
       }
       .kqr-ambient {
         position: fixed;
-        inset: 64px 0 0 256px;
+        inset: var(--nav-h, 60px) 0 0 256px;
         pointer-events: none;
         z-index: 0;
         overflow: hidden;
@@ -639,7 +639,7 @@
         max-width: 1280px;
         margin: 0 auto;
         width: 100%;
-        padding: 26px 28px 64px;
+        padding: 20px 26px 56px;
       }
       .db-view.kqr-view-enter {
         animation: kqrViewIn 0.34s var(--kqr-ease) both;
@@ -648,12 +648,12 @@
       /* Studio Sidebar */
       .app-sb.kqr-sb {
         position: sticky;
-        top: 64px;
-        height: calc(100vh - 64px);
+        top: var(--nav-h, 60px);
+        height: calc(100dvh - var(--nav-h, 60px));
         overflow-y: auto;
         background: var(--kqr-glass-bg) !important;
         border-right: 1px solid var(--border-subtle);
-        padding: 20px 14px;
+        padding: 18px 14px;
         gap: 4px;
         z-index: 3;
       }
@@ -718,15 +718,40 @@
       .kqr-hero {
         position: relative;
         display: grid;
-        grid-template-columns: minmax(0, 1.35fr) 316px;
-        gap: 26px;
-        padding: 26px 28px;
-        margin-bottom: 22px;
-        border-radius: 20px;
+        grid-template-columns: minmax(0, 1.45fr) 264px;
+        gap: 18px;
+        padding: 18px 22px;
+        margin-bottom: 14px;
+        border-radius: 18px;
         background: var(--surface-card);
         border: 1px solid var(--border-subtle);
         box-shadow: var(--shadow-md);
         overflow: hidden;
+        transition: padding 0.22s var(--kqr-ease);
+      }
+      .kqr-hero.collapsed {
+        grid-template-columns: 1fr;
+        padding: 14px 20px;
+        gap: 0;
+      }
+      .kqr-hero.collapsed .kqr-hero-sub,
+      .kqr-hero.collapsed .kqr-forge-box,
+      .kqr-hero.collapsed .kqr-stage,
+      .kqr-hero.collapsed #cloudSyncHint {
+        display: none;
+      }
+      .kqr-hero.collapsed .kqr-hero-main {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 14px;
+      }
+      .kqr-hero.collapsed .kqr-hero-title {
+        font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+      }
+      .kqr-hero.collapsed .kqr-hero-badges {
+        width: 100%;
       }
       .kqr-hero::before {
         content: '';
@@ -739,7 +764,7 @@
       .kqr-hero-main {
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 10px;
         min-width: 0;
       }
       .kqr-hero-badges {
@@ -747,6 +772,27 @@
         align-items: center;
         gap: 8px;
         flex-wrap: wrap;
+      }
+      .kqr-collapse-btn {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 30px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border-subtle);
+        background: var(--surface-subtle);
+        color: var(--ink-secondary);
+        font-family: var(--font-mono);
+        font-size: 0.69rem;
+        cursor: pointer;
+        transition: border-color 0.16s, color 0.16s, background 0.16s;
+      }
+      .kqr-collapse-btn:hover {
+        border-color: var(--border-strong);
+        color: var(--ink-primary);
+        background: var(--surface-hover);
       }
       .kqr-live-pill {
         display: inline-flex;
@@ -776,7 +822,7 @@
       }
       .kqr-hero-title {
         font-family: var(--font-display);
-        font-size: clamp(1.75rem, 2.7vw, 2.45rem);
+        font-size: clamp(1.55rem, 2.35vw, 2.15rem);
         font-weight: 600;
         letter-spacing: -0.025em;
         line-height: 1.08;
@@ -790,8 +836,8 @@
       }
       .kqr-hero-sub {
         margin: 0;
-        font-size: 0.94rem;
-        line-height: 1.5;
+        font-size: 0.9rem;
+        line-height: 1.46;
         color: var(--ink-secondary);
         max-width: 58ch;
       }
@@ -800,9 +846,9 @@
       .kqr-forge-box {
         display: flex;
         flex-direction: column;
-        gap: 10px;
-        padding: 14px;
-        border-radius: 14px;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 13px;
         background: var(--surface-subtle);
         border: 1px solid var(--border-subtle);
       }
@@ -917,9 +963,9 @@
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        padding: 16px;
-        border-radius: 16px;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 14px;
         background: var(--surface-subtle);
         border: 1px solid var(--border-subtle);
       }
@@ -936,10 +982,10 @@
       }
       .kqr-pedestal {
         position: relative;
-        width: 196px;
-        height: 196px;
-        padding: 12px;
-        border-radius: 16px;
+        width: 158px;
+        height: 158px;
+        padding: 10px;
+        border-radius: 14px;
         background: #ffffff;
         box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
         display: grid;
@@ -984,8 +1030,8 @@
         animation: kqrSweep 2.1s ease-in-out infinite;
       }
       #kqrForgeCanvas {
-        width: 168px;
-        height: 168px;
+        width: 136px;
+        height: 136px;
         display: grid;
         place-items: center;
       }
@@ -1023,16 +1069,16 @@
       .kqr-kpis {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
-        margin-bottom: 20px;
+        gap: 10px;
+        margin-bottom: 14px;
       }
       .kqr-kpi {
         position: relative;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        padding: 16px 18px;
+        gap: 10px;
+        padding: 12px 15px;
         border-radius: 14px;
         background: var(--surface-card);
         border: 1px solid var(--border-subtle);
@@ -1070,11 +1116,17 @@
       }
       .kqr-kpi-val {
         font-family: var(--font-display);
-        font-size: 1.65rem;
+        font-size: 1.55rem;
         font-weight: 600;
-        line-height: 1.1;
+        line-height: 1.15;
         color: var(--ink-primary);
         font-variant-numeric: tabular-nums;
+      }
+      .kqr-kpi-val.is-empty {
+        font-family: var(--font-main);
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: var(--ink-muted);
       }
       .kqr-kpi-ico {
         width: 40px;
@@ -1090,24 +1142,29 @@
 
       /* Toolbar Upgrade */
       .kqr-toolbar {
-        padding: 14px 16px;
+        width: 100%;
+        padding: 12px 15px;
         border-radius: 16px;
         background: var(--surface-card);
         border: 1px solid var(--border-subtle);
         box-shadow: var(--shadow-sm);
-        margin-bottom: 20px;
+        margin-bottom: 16px;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        align-items: stretch !important;
+        gap: 10px;
       }
       .kqr-toolbar .db-top-row {
+        width: 100%;
         display: flex;
         gap: 10px;
         flex-wrap: wrap;
         align-items: center;
+        justify-content: space-between;
       }
       .kqr-toolbar .db-search-wrap {
-        flex: 1 1 250px;
+        flex: 1 1 280px;
+        max-width: none !important;
         position: relative;
         display: flex;
         align-items: center;
@@ -1146,7 +1203,9 @@
         border-radius: 10px;
       }
       .kqr-toolbar .db-filt {
+        width: 100%;
         display: flex;
+        justify-content: flex-start;
         gap: 7px;
         overflow-x: auto;
         padding-bottom: 2px;
@@ -1184,10 +1243,13 @@
         background: var(--surface-card);
         border: 1px solid var(--border-subtle);
         box-shadow: var(--shadow-sm);
-        overflow: hidden;
+        overflow: visible;
         animation: kqrCardIn 0.42s var(--kqr-ease) both;
         animation-delay: calc(min(var(--kqr-i, 0), 14) * 34ms);
         transition: transform 0.24s var(--kqr-ease), border-color 0.24s, box-shadow 0.24s;
+      }
+      .dbc.kqr-card.menu-open {
+        z-index: 30;
       }
       .dbc.kqr-card:hover {
         transform: translateY(-4px);
@@ -1196,23 +1258,28 @@
       }
       .dbc.kqr-card .dbt {
         position: relative;
-        padding: 20px 16px 16px;
-        min-height: 184px;
+        aspect-ratio: auto;
+        padding: 40px 16px 16px;
+        min-height: 174px;
+        border-radius: 16px 16px 0 0;
         display: flex;
         align-items: center;
         justify-content: center;
-        background: var(--surface-subtle);
+        background-color: var(--surface-subtle);
+        background-image: radial-gradient(var(--kqr-grid-dot) 1.1px, transparent 1.1px);
+        background-size: 16px 16px;
         border-bottom: 1px solid var(--border-subtle);
         cursor: pointer;
         overflow: hidden;
       }
       .kqr-thumb-well {
         position: relative;
-        width: 132px;
-        height: 132px;
-        padding: 9px;
+        width: 128px;
+        height: 128px;
+        padding: 8px;
         border-radius: 12px;
         background: #ffffff;
+        border: 1px solid var(--border-strong);
         box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
         display: grid;
         place-items: center;
@@ -1294,10 +1361,13 @@
         flex: 1;
       }
       .dbc.kqr-card .dba {
-        padding: 10px 12px 12px;
+        position: relative;
+        padding: 10px 12px;
         border-top: 1px solid var(--border-subtle);
+        border-radius: 0 0 16px 16px;
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
+        align-items: center;
         gap: 6px;
         background: var(--surface-subtle);
       }
@@ -1305,10 +1375,16 @@
         min-height: 36px;
         padding: 5px 10px;
         border-radius: 8px;
-        font-size: 0.77rem;
-        flex: 1 1 auto;
+        font-size: 0.78rem;
+        flex: 1 1 0;
         text-align: center;
         transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.16s;
+      }
+      .dbc.kqr-card .dba-btn.more {
+        flex: 0 0 38px;
+        width: 38px;
+        padding: 0;
+        font-weight: 700;
       }
       .dbc.kqr-card .dba-btn:hover {
         transform: translateY(-1px);
@@ -1318,6 +1394,56 @@
         border-color: rgba(191, 59, 30, 0.35);
         color: var(--accent);
         font-weight: 600;
+      }
+      .kqr-card-menu {
+        position: absolute;
+        right: 10px;
+        bottom: calc(100% + 6px);
+        min-width: 186px;
+        padding: 6px;
+        border-radius: 12px;
+        background: var(--surface-card);
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-lg);
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+        z-index: 50;
+      }
+      .kqr-card-menu.open {
+        display: flex;
+      }
+      .kqr-card-menu-item {
+        width: 100%;
+        min-height: 36px;
+        padding: 7px 10px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--ink-primary);
+        font-family: var(--font-main);
+        font-size: 0.82rem;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.14s, color 0.14s;
+      }
+      .kqr-card-menu-item:hover {
+        background: var(--surface-subtle);
+      }
+      .kqr-card-menu-item.danger {
+        color: var(--danger);
+      }
+      .kqr-card-menu-item.danger:hover {
+        background: var(--danger-soft);
+      }
+      .kqr-menu-sep {
+        height: 1px;
+        background: var(--border-subtle);
+        margin: 4px 6px;
       }
 
       /* Horizontal List Mode */
@@ -1329,6 +1455,7 @@
         width: 120px;
         min-height: 108px;
         padding: 12px;
+        border-radius: 16px 0 0 16px;
         border-bottom: none;
         border-right: 1px solid var(--border-subtle);
         flex-shrink: 0;
@@ -1344,9 +1471,10 @@
       }
       .db-grid.list-view .dbc.kqr-card .dba {
         border-top: none;
+        border-radius: 0 16px 16px 0;
         background: transparent;
         justify-content: flex-end;
-        max-width: 380px;
+        min-width: 230px;
       }
 
       /* Live Inspector Slide-Over Drawer */
@@ -1600,7 +1728,6 @@
           <div class="nav-user-avatar" id="navUserAv">?</div>
           <span class="nun" id="navUserName">User</span>
         </div>
-        <a href="download" class="nav-dl-btn desktop-dl">Downloads Hub</a>
         <button class="mmb" id="mmb" aria-label="Toggle menu" type="button">
           <svg viewBox="0 0 24 24" fill="none"><path d="M3 6H21M3 12H21M3 18H21" stroke-width="1.5" stroke-linecap="round" /></svg>
         </button>
@@ -1619,12 +1746,7 @@
           <div class="kqr-sb-sub"><span class="kqr-pulse-dot" aria-hidden="true"></span><span>32 Formats &middot; Zero Paywalls</span></div>
         </div>
 
-        <div class="sb-lbl">Create</div>
-        <a href="qr-editor" class="sb-btn"><span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>New QR Studio</a>
-        <a href="qr-editor.html?action=bulk" class="sb-btn"><span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>Bulk Generator</a>
-        <a href="qr-editor.html?action=scan" class="sb-btn"><span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg></span>Decode Scanner</a>
-
-        <div class="sb-lbl" style="margin-top:10px;">Manage &amp; Telemetry</div>
+        <div class="sb-lbl">Dashboard</div>
         <a href="#" class="sb-btn act" id="sbtn-qrs" onclick="switchView('qrs'); return false;">
           <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></span>
           Saved Library
@@ -1634,6 +1756,13 @@
           <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
           Scan Analytics
         </a>
+
+        <div class="sb-lbl" style="margin-top:10px;">Create</div>
+        <a href="qr-editor" class="sb-btn"><span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>New QR Studio</a>
+        <a href="qr-editor.html?action=bulk" class="sb-btn"><span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>Bulk Generator</a>
+        <a href="qr-editor.html?action=scan" class="sb-btn"><span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg></span>Decode Scanner</a>
+
+        <div class="sb-lbl" style="margin-top:10px;">Manage</div>
         <a href="#" class="sb-btn" id="sbtn-templates" onclick="switchView('templates'); return false;">
           <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg></span>
           Templates
@@ -1678,11 +1807,12 @@
         <div class="kqr-ambient" aria-hidden="true"></div>
         <div class="db-container">
           <div id="view-qrs" class="db-view kqr-view-enter">
-            <section class="kqr-hero" aria-label="KoraQR Live Quick-Forge & Command Hub">
+            <section class="kqr-hero" id="kqrHero" aria-label="KoraQR Live Quick-Forge & Command Hub">
               <div class="kqr-hero-main">
                 <div class="kqr-hero-badges">
                   <span class="kqr-live-pill"><span class="kqr-pulse-dot" aria-hidden="true"></span>KoraQR Command Hub</span>
                   <span class="kqr-sync-chip" id="driveStatus">Local Storage Active</span>
+                  <button type="button" class="kqr-collapse-btn" id="kqrHeroToggle" onclick="toggleHeroCollapse()" aria-expanded="true">Hide Quick-Forge &uarr;</button>
                 </div>
                 <h1 class="kqr-hero-title">Craft &amp; command every <em>scannable</em> link.</h1>
                 <p class="kqr-hero-sub" id="dbSub">Edit dynamic redirects live, organize campaigns into folders, and export print-ready vector codes &mdash; 100% free with zero paywalls.</p>
@@ -1827,7 +1957,7 @@
             <div class="sf-primary-row">
               <div class="fb sf-brand-wrap">
                 <span class="sf-brand-name">Class Of Learners <span class="sf-brand-dot">&bull;</span> KoraQR</span>
-                <span class="sf-status-pill"><span class="m-dot m-emerald"></span> All Systems Operational</span>
+                <span class="sf-status-pill"><span class="m-dot m-emerald"></span> 100% Free &amp; Open</span>
               </div>
               <div class="sf-btn-wrap">
                 <button type="button" class="sf-cmd-btn no-cap" onclick="if(window.openColCmdPalette)window.openColCmdPalette();else window.location.href='/?search=true'" title="Press Ctrl+K or / to search applications">
@@ -1840,14 +1970,13 @@
             <nav class="sf-nav-links" aria-label="Footer Navigation">
               <a href="about">About</a>
               <a href="making">Making</a>
-              <a href="download">Downloads</a>
               <a href="mailto:neelgbadri@col.dpdns.org">Contact Us</a>
               <a href="feedback">Feedback</a>
               <a href="privacy">Privacy</a>
               <a href="terms">Terms</a>
             </nav>
             <div class="sf-secondary-row">
-              <div class="sf-founders-text">&copy; 2026 Class Of Learners. Built with pride by Neel, Ansh, &amp; Aarush in Mumbai, India.</div>
+              <div class="sf-founders-text">&copy; 2026 Class Of Learners. Built with pride in Mumbai, India.</div>
               <div class="sf-meta">KoraQR All-in-One Studio &bull; Zero Paywalls</div>
             </div>
           </div>
@@ -2124,9 +2253,28 @@
           const dynEntry = (q.shortCode && window.DYNAMIC_QR) ? DYNAMIC_QR.getByCode(q.shortCode) : null;
           totalScansAll += Math.max(q.scans_count || 0, (dynEntry && dynEntry.scans) || 0);
         });
-        animateKqrNum(document.getElementById('stScansTotal'), totalScansAll);
+        const scansEl = document.getElementById('stScansTotal');
+        if (scansEl) {
+          if (totalScansAll === 0) {
+            scansEl.dataset.val = '0';
+            scansEl.textContent = 'No scans yet';
+            scansEl.classList.add('is-empty');
+          } else {
+            scansEl.classList.remove('is-empty');
+            animateKqrNum(scansEl, totalScansAll);
+          }
+        }
         animateKqrNum(document.getElementById('stTypes'), uniqueTypes.length);
-        document.getElementById('stLast').textContent = saved.length > 0 ? (saved[0].date || 'Today') : '—';
+        const lastEl = document.getElementById('stLast');
+        if (lastEl) {
+          if (saved.length > 0) {
+            lastEl.classList.remove('is-empty');
+            lastEl.textContent = saved[0].date || 'Today';
+          } else {
+            lastEl.classList.add('is-empty');
+            lastEl.textContent = 'None yet';
+          }
+        }
 
         const dbs = document.getElementById('dbSub');
         if (curUser && dbs) dbs.textContent = `Library synced. ${saved.length} KoraQR assets ready across ${uniqueTypes.length} formats.`;
@@ -2196,17 +2344,42 @@
             </div>
             <div class="dba">
               <button class="dba-btn inspect" onclick="openInspector(${q.id})" type="button">Inspect</button>
-              <button class="dba-btn" onclick="editQR(${q.id})" type="button">Editor</button>
-              ${isDyn ? `<button class="dba-btn" onclick="openQuickEdit(${q.id})" type="button">Quick Edit</button>` : ''}
-              ${isDyn ? `<button class="dba-btn" onclick="copyShortUrl('${escHtml(q.shortUrl || q.shortCode)}')" type="button">Copy Link</button>` : ''}
-              <button class="dba-btn" onclick="duplicateQR(${q.id})" type="button">Clone</button>
-              <button class="dba-btn" onclick="reDL(${q.id})" type="button">Export</button>
-              <button class="dba-btn del" onclick="delQR(${q.id})" type="button">Delete</button>
+              <button class="dba-btn" onclick="editQR(${q.id})" type="button">Edit</button>
+              <button class="dba-btn more" onclick="toggleCardMenu(${q.id}, this, event)" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false">&#8943;</button>
+              <div class="kqr-card-menu" id="kqrCardMenu_${q.id}" role="menu" aria-label="QR actions">
+                ${isDyn ? `<button class="kqr-card-menu-item" role="menuitem" onclick="closeAllCardMenus(); openQuickEdit(${q.id});" type="button">Quick Edit URL</button>` : ''}
+                ${isDyn ? `<button class="kqr-card-menu-item" role="menuitem" onclick="closeAllCardMenus(); copyShortUrl('${escHtml(q.shortUrl || q.shortCode)}');" type="button">Copy Short Link</button>` : ''}
+                ${isDyn ? '<div class="kqr-menu-sep" role="separator"></div>' : ''}
+                <button class="kqr-card-menu-item" role="menuitem" onclick="closeAllCardMenus(); duplicateQR(${q.id});" type="button">Clone Code</button>
+                <button class="kqr-card-menu-item" role="menuitem" onclick="closeAllCardMenus(); reDL(${q.id});" type="button">Export Formats</button>
+                <div class="kqr-menu-sep" role="separator"></div>
+                <button class="kqr-card-menu-item danger" role="menuitem" onclick="closeAllCardMenus(); delQR(${q.id});" type="button">Delete Code</button>
+              </div>
             </div>
           `;
           frag.appendChild(c);
         });
         g.appendChild(frag);
+      }
+
+      function closeAllCardMenus() {
+        document.querySelectorAll('.kqr-card-menu.open').forEach(function (m) { m.classList.remove('open'); });
+        document.querySelectorAll('.dbc.kqr-card.menu-open').forEach(function (c) { c.classList.remove('menu-open'); });
+        document.querySelectorAll('.dba-btn.more[aria-expanded="true"]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      }
+
+      function toggleCardMenu(id, btn, ev) {
+        if (ev) ev.stopPropagation();
+        var menu = document.getElementById('kqrCardMenu_' + id);
+        if (!menu) return;
+        var willOpen = !menu.classList.contains('open');
+        closeAllCardMenus();
+        if (willOpen) {
+          menu.classList.add('open');
+          var card = btn && btn.closest('.dbc.kqr-card');
+          if (card) card.classList.add('menu-open');
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+        }
       }
 
       function fDB(type, btn) {
@@ -3056,13 +3229,16 @@
       function updatePUI() {
         const nlb = document.getElementById('navLoginBtn'), nup = document.getElementById('navUserProfile');
         const sbBtn = document.getElementById('sbSignBtn'), pCard = document.getElementById('pCard');
+        const hintEl = document.getElementById('cloudSyncHint');
         if (!curUser) {
           if (nlb) nlb.style.display = 'flex';
           if (nup) nup.style.display = 'none';
           if (sbBtn) sbBtn.style.display = 'flex';
           if (pCard) pCard.style.display = 'none';
+          if (hintEl) hintEl.style.display = '';
           return;
         }
+        if (hintEl) hintEl.style.display = 'none';
         if (nlb) nlb.style.display = 'none';
         if (nup) nup.style.display = 'flex';
         if (sbBtn) sbBtn.style.display = 'none';
@@ -3204,7 +3380,26 @@
         }
       }
 
-      window.onclick = (e) => {
+      function applyHeroCollapsed(collapsed) {
+        const hero = document.getElementById('kqrHero'), btn = document.getElementById('kqrHeroToggle');
+        if (!hero) return;
+        hero.classList.toggle('collapsed', !!collapsed);
+        if (btn) {
+          btn.setAttribute('aria-expanded', String(!collapsed));
+          btn.innerHTML = collapsed ? 'Expand Quick-Forge &darr;' : 'Hide Quick-Forge &uarr;';
+        }
+      }
+      function toggleHeroCollapse() {
+        const hero = document.getElementById('kqrHero');
+        const next = hero ? !hero.classList.contains('collapsed') : false;
+        applyHeroCollapsed(next);
+        try { localStorage.setItem('kqr_hero_collapsed', next ? '1' : '0'); } catch (e) {}
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.dba-btn.more') && !e.target.closest('.kqr-card-menu')) {
+          closeAllCardMenus();
+        }
         if (!e.target.matches('.dropdown-btn') && !e.target.closest('.dropdown-btn')) {
           document.querySelectorAll('.dropdown').forEach((d) => {
             d.classList.remove('active');
@@ -3212,9 +3407,12 @@
             if (b) b.setAttribute('aria-expanded', 'false');
           });
         }
-      };
+      });
 
       ;(function () {
+        try {
+          if (localStorage.getItem('kqr_hero_collapsed') === '1') applyHeroCollapsed(true);
+        } catch (e) {}
         checkURLForToken();
         loadUser();
         updatePUI();
@@ -3346,8 +3544,8 @@
           if (typeof QRCodeStyling !== 'function') return;
           if (!_forgeInstance) {
             _forgeInstance = new QRCodeStyling({
-              width: 168,
-              height: 168,
+              width: 136,
+              height: 136,
               type: 'svg',
               data: payload,
               margin: 2,
@@ -3546,6 +3744,7 @@
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
+          closeAllCardMenus();
           closeInspector();
           closeQuickEdit();
           closeMo();
