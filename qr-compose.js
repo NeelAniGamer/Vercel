@@ -27,7 +27,7 @@
     scan:          { pad: 8,  width: 2.2, radius: 4, label: 'SCAN NOW' },
     ribbon:        { pad: 9,  width: 1.8, radius: 6, label: 'SCAN ME', barRadius: 50 },
     ticket:        { pad: 8,  width: 1.8, radius: 3, dash: 1, dashStyle: 'dashed' },
-    badge:         { pad: 12, width: 2.2, radius: 50 },
+    badge:         { pad: 24, width: 2.4, radius: 50 },
     phone:         { pad: 9,  width: 3.4, radius: 9 },
     polaroid:      { pad: 6,  width: 0,   radius: 2, shadow: 1, polaroid: 1, label: 'SCAN TO OPEN' },
     card:          { pad: 9,  width: 1.4, radius: 6, shadow: 1, label: 'CRAFTED WITH KORAQR' },
@@ -831,10 +831,7 @@
     var fontP = (document.fonts && document.fonts.load)
       ? Promise.all(fontsToLoad.map(function (f) { return document.fonts.load(f).catch(function () {}) }))
       : Promise.resolve()
-    var baseOpts = qrOptsFor(entry, L.S, o)
-    var qrP = needsCustomQr(baseOpts)
-      ? renderCustomQrCanvas(entry, L.S, o)
-      : new global.QRCodeStyling(baseOpts).getRawData('png').then(blobToImg)
+    var qrP = renderCustomQrCanvas(entry, L.S, o)
     var bgP = d.bgImage ? loadImg(d.bgImage).catch(function () { return null }) : Promise.resolve(null)
     return Promise.all([qrP, bgP, fontP]).then(function (r) {
       var cv = document.createElement('canvas'); cv.width = L.W; cv.height = L.H
@@ -846,12 +843,7 @@
   function renderSvg(entry, o) {
     o = o || {}; needLib()
     var d = designFor(entry, o), built = buildOps(Math.max(128, Math.min(6000, Math.round(o.size || 800))), d)
-    var baseOpts = qrOptsFor(entry, built.L.S, o)
-    if (needsCustomQr(baseOpts)) {
-      return renderCustomQrSvg(entry, built.L.S, o, !!o.tiny).then(function (t) { return toSvg(built, t, !!o.tiny) })
-    }
-    return new global.QRCodeStyling(Object.assign(baseOpts, { type: 'svg' })).getRawData('svg')
-      .then(function (b) { return b.text() }).then(function (t) { return toSvg(built, t, !!o.tiny) })
+    return renderCustomQrSvg(entry, built.L.S, o, !!o.tiny).then(function (t) { return toSvg(built, t, !!o.tiny) })
   }
 
   function makeEps(canvas) {
@@ -1075,6 +1067,29 @@
   }
   function shell(id, title) {
     ensureUI(); var old = document.getElementById(id); if (old) old.remove()
+    var host = document.getElementById('kqrExportPageHost')
+    if (host) {
+      var prevSibling = host.dataset.prevHide ? document.getElementById(host.dataset.prevHide) : null
+      if (prevSibling) prevSibling.style.display = 'none'
+      host.innerHTML = ''
+      host.style.display = 'block'
+      var card = document.createElement('div')
+      card.id = id
+      card.className = 'qrc-m qrc-page-card'
+      card.innerHTML = '<div class="qrc-h"><div style="display:flex;align-items:center;gap:12px;"><button type="button" class="qrc-btn qrc-back" style="padding:7px 12px;min-height:36px;">&larr; Back</button><h2>' + esc(title) + '</h2></div></div><div class="qrc-content"></div>'
+      host.appendChild(card)
+      function closePage() {
+        host.style.display = 'none'
+        host.innerHTML = ''
+        if (prevSibling) prevSibling.style.display = ''
+        document.removeEventListener('keydown', keyPage)
+      }
+      function keyPage(e) { if (e.key === 'Escape') closePage() }
+      card.querySelector('.qrc-back').onclick = closePage
+      document.addEventListener('keydown', keyPage)
+      try { host.scrollIntoView({ behavior: 'smooth', block: 'start' }) } catch (_e) {}
+      return { bd: host, body: card.querySelector('.qrc-content'), close: closePage }
+    }
     var bd = document.createElement('div'); bd.className = 'qrc-bd'; bd.id = id; bd.setAttribute('role', 'dialog'); bd.setAttribute('aria-modal', 'true')
     bd.innerHTML = '<div class="qrc-m"><div class="qrc-h"><h2>' + esc(title) + '</h2><button class="qrc-x" aria-label="Close">&times;</button></div><div class="qrc-content"></div></div>'
     document.body.appendChild(bd)
@@ -1203,10 +1218,140 @@
 
   function thumb(entry, px) { return renderCanvas(entry, { size: px || 220 }).then(function (cv) { return cv.toDataURL('image/png') }) }
 
+  /* ---------- Custom Theme-Matched Select Dropdowns ---------- */
+  function closeAllDD(except) {
+    document.querySelectorAll('.kqr-dd-wrap.open').forEach(function (w) {
+      if (w === except) return
+      w.classList.remove('open', 'flip-up')
+      var b = w.querySelector('.kqr-dd-btn'); if (b) b.setAttribute('aria-expanded', 'false')
+    })
+  }
+  function syncSelectEl(sel) {
+    var wrap = sel._kqrWrap; if (!wrap) return
+    var btn = wrap.querySelector('.kqr-dd-btn'), lbl = wrap.querySelector('.kqr-dd-lbl'), menu = wrap.querySelector('.kqr-dd-menu')
+    var opts = Array.prototype.slice.call(sel.options || [])
+    var chosen = opts[sel.selectedIndex] || opts[0]
+    if (lbl) lbl.textContent = chosen ? chosen.textContent : ''
+    if (btn) btn.disabled = !!sel.disabled
+    if (menu) {
+      menu.innerHTML = ''
+      opts.forEach(function (op, idx) {
+        if (op.disabled && op.hidden) return
+        var item = document.createElement('button')
+        item.type = 'button'
+        item.className = 'kqr-dd-opt' + (idx === sel.selectedIndex ? ' sel' : '')
+        item.setAttribute('role', 'option')
+        item.setAttribute('aria-selected', String(idx === sel.selectedIndex))
+        if (op.disabled) item.disabled = true
+        var sp = document.createElement('span'); sp.textContent = op.textContent
+        item.appendChild(sp)
+        if (idx === sel.selectedIndex) {
+          var chk = document.createElement('span'); chk.className = 'kqr-dd-chk'; chk.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
+          item.appendChild(chk)
+        }
+        item.onclick = function (ev) {
+          ev.stopPropagation()
+          sel.selectedIndex = idx
+          sel.value = op.value
+          syncSelectEl(sel)
+          closeAllDD()
+          sel.dispatchEvent(new Event('input', { bubbles: true }))
+          sel.dispatchEvent(new Event('change', { bubbles: true }))
+        }
+        menu.appendChild(item)
+      })
+    }
+  }
+  function enhanceSelects(root) {
+    var scope = root || document
+    if (!scope || !scope.querySelectorAll) return
+    scope.querySelectorAll('select').forEach(function (sel) {
+      if (sel.dataset.native === '1') return
+      if (sel._kqrWrap) { syncSelectEl(sel); return }
+      var wrap = document.createElement('div')
+      wrap.className = 'kqr-dd-wrap'
+      if (sel.style && sel.style.width) wrap.style.width = sel.style.width
+      if (sel.style && sel.style.flex) wrap.style.flex = sel.style.flex
+      if (sel.classList.contains('dl-sz')) wrap.classList.add('kqr-dd-compact')
+      sel.parentNode.insertBefore(wrap, sel)
+      wrap.appendChild(sel)
+      sel.classList.add('kqr-native-hidden')
+      sel.tabIndex = -1
+      sel._kqrWrap = wrap
+      var btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'kqr-dd-btn'
+      btn.setAttribute('aria-haspopup', 'listbox')
+      btn.setAttribute('aria-expanded', 'false')
+      if (sel.getAttribute('aria-label')) btn.setAttribute('aria-label', sel.getAttribute('aria-label'))
+      btn.innerHTML = '<span class="kqr-dd-lbl"></span><svg class="kqr-dd-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>'
+      var menu = document.createElement('div')
+      menu.className = 'kqr-dd-menu'
+      menu.setAttribute('role', 'listbox')
+      btn.onclick = function (ev) {
+        ev.stopPropagation()
+        var isOpen = wrap.classList.contains('open')
+        closeAllDD(isOpen ? null : wrap)
+        if (!isOpen) {
+          syncSelectEl(sel)
+          wrap.classList.add('open')
+          btn.setAttribute('aria-expanded', 'true')
+          var rect = btn.getBoundingClientRect()
+          wrap.classList.toggle('flip-up', rect.bottom + 240 > window.innerHeight && rect.top > 240)
+        }
+      }
+      btn.onkeydown = function (ev) {
+        if (ev.key === 'Escape') closeAllDD()
+        else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+          ev.preventDefault()
+          var dir = ev.key === 'ArrowDown' ? 1 : -1
+          var next = Math.max(0, Math.min(sel.options.length - 1, sel.selectedIndex + dir))
+          if (next !== sel.selectedIndex) {
+            sel.selectedIndex = next
+            syncSelectEl(sel)
+            sel.dispatchEvent(new Event('change', { bubbles: true }))
+          }
+        }
+      }
+      wrap.appendChild(btn)
+      wrap.appendChild(menu)
+      sel.addEventListener('change', function () { syncSelectEl(sel) })
+      syncSelectEl(sel)
+    })
+  }
+  function syncSelects(root) {
+    var scope = root || document
+    if (!scope || !scope.querySelectorAll) return
+    scope.querySelectorAll('select').forEach(function (sel) {
+      if (sel._kqrWrap) syncSelectEl(sel)
+      else enhanceSelects(sel.parentNode || document)
+    })
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('click', function () { closeAllDD() })
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAllDD() })
+    var bootSelects = function () {
+      enhanceSelects(document)
+      if (typeof MutationObserver === 'function' && document.body) {
+        var obs = new MutationObserver(function (muts) {
+          muts.forEach(function (m) {
+            m.addedNodes.forEach(function (nd) {
+              if (nd && nd.nodeType === 1) enhanceSelects(nd)
+            })
+          })
+        })
+        obs.observe(document.body, { childList: true, subtree: true })
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootSelects)
+    else bootSelects()
+  }
+
   global.QRC = {
     norm: norm, defaultsFor: defaultsFor, layout: layout, buildOps: buildOps, toSvg: toSvg, needsCustomQr: needsCustomQr,
     renderCanvas: renderCanvas, renderSvg: renderSvg, renderPrintSheetCanvas: renderPrintSheetCanvas,
     downloadPrintSheet: downloadPrintSheet, exportBlob: exportBlob, download: download, copy: copy,
-    openExport: openExport, openSaved: openSaved, thumb: thumb, FRAME_DEF: FRAME_DEF, FONT_MAP: FONT_MAP
+    openExport: openExport, openSaved: openSaved, thumb: thumb, enhanceSelects: enhanceSelects, syncSelects: syncSelects,
+    FRAME_DEF: FRAME_DEF, FONT_MAP: FONT_MAP
   }
 })(typeof window !== 'undefined' ? window : globalThis)

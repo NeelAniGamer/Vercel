@@ -1805,7 +1805,7 @@
 
       <div class="workspace kqr-workspace">
         <div class="kqr-ambient" aria-hidden="true"></div>
-        <div class="db-container">
+        <div class="db-container" id="kqrViewsWrap">
           <div id="view-qrs" class="db-view kqr-view-enter">
             <section class="kqr-hero" id="kqrHero" aria-label="KoraQR Live Quick-Forge & Command Hub">
               <div class="kqr-hero-main">
@@ -1950,7 +1950,10 @@
           <div id="view-domains" class="db-view" style="display: none"></div>
           <div id="view-settings" class="db-view" style="display: none"></div>
           <div id="view-account" class="db-view" style="display: none"></div>
+          <div id="view-inspect" class="db-view" style="display: none"></div>
+          <div id="view-quickedit" class="db-view" style="display: none"></div>
         </div>
+        <div id="kqrExportPageHost" data-prev-hide="kqrViewsWrap" style="display:none; padding:24px; max-width:1180px; margin:0 auto;"></div>
 
         <footer class="sf site-footer" style="content-visibility:auto; contain-intrinsic-size: auto 200px">
           <div class="fi">
@@ -1981,29 +1984,6 @@
             </div>
           </div>
         </footer>
-      </div>
-    </div>
-
-    <!-- Quick Edit Destination Modal -->
-    <div class="mo" id="quickEditMo" role="dialog" aria-modal="true" aria-labelledby="qeTitle">
-      <div class="md">
-        <div class="md-hd">
-          <h2 id="qeTitle">Quick-Edit Dynamic Code</h2>
-          <p id="qeSub">Update the live redirect URL or pause this campaign without reprinting.</p>
-        </div>
-        <div class="md-body">
-          <input type="hidden" id="qeId" />
-          <label class="ml" for="qeName">Title / Label</label>
-          <input class="mi" id="qeName" type="text" placeholder="Campaign name..." />
-          <label class="ml" for="qeDest">Destination URL / Payload</label>
-          <input class="mi" id="qeDest" type="text" placeholder="https://example.com" />
-          <label style="display:flex; align-items:center; gap:8px; margin:4px 0 14px; font-size:0.88rem; cursor:pointer;">
-            <input type="checkbox" id="qePaused" style="width:17px; height:17px; accent-color:var(--accent);" />
-            <span>Pause scans on this short link</span>
-          </label>
-          <button class="ms" onclick="saveQuickEdit()" type="button">Save Changes Live</button>
-          <button class="msk" onclick="closeQuickEdit()" type="button">Cancel</button>
-        </div>
       </div>
     </div>
 
@@ -2038,16 +2018,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Live QR Inspector Drawer -->
-    <div class="kqr-drawer-backdrop" id="kqrInspBackdrop" onclick="closeInspector()" aria-hidden="true"></div>
-    <aside class="kqr-drawer" id="kqrInspector" role="dialog" aria-modal="true" aria-labelledby="kqrInspTitle" aria-hidden="true">
-      <div class="kqr-drawer-hd">
-        <h2 id="kqrInspTitle">QR Inspector</h2>
-        <button class="kqr-close-btn" type="button" onclick="closeInspector()" aria-label="Close inspector">&times;</button>
-      </div>
-      <div class="kqr-drawer-body" id="kqrInspBody"></div>
-    </aside>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2142,6 +2112,10 @@
       }
 
       function switchView(viewId) {
+        var expHost = document.getElementById('kqrExportPageHost');
+        var wrap = document.getElementById('kqrViewsWrap');
+        if (expHost) { expHost.style.display = 'none'; expHost.innerHTML = ''; }
+        if (wrap) wrap.style.display = '';
         document.querySelectorAll('.db-view').forEach((v) => {
           v.style.display = 'none';
           v.classList.remove('kqr-view-enter');
@@ -2163,6 +2137,8 @@
         if (viewId === 'domains') renderDomains();
         if (viewId === 'settings') renderSettings();
         if (viewId === 'account') renderAccount();
+        if (window.QRC && QRC.syncSelects) QRC.syncSelects();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function renderFolderSelect() {
@@ -2171,6 +2147,7 @@
         sel.innerHTML = '<option value="">All Folders</option>' +
           (qrFolders || []).map(f => `<option value="${escHtml(f.id)}">${escHtml(f.name)}</option>`).join('');
         sel.value = dbFolderFilter || '';
+        if (window.QRC && QRC.syncSelects) QRC.syncSelects();
       }
 
       function filterByFolder(fid) {
@@ -2390,19 +2367,43 @@
 
       function openQuickEdit(id) {
         const q = saved.find((x) => x.id === id);
-        if (!q) return;
+        const view = document.getElementById('view-quickedit');
+        if (!q || !view) return;
         const dynEntry = (q.shortCode && window.DYNAMIC_QR) ? DYNAMIC_QR.getByCode(q.shortCode) : null;
-        document.getElementById('qeId').value = String(id);
-        document.getElementById('qeName').value = (q.advSettings && q.advSettings.name) || '';
         const decoded = (dynEntry && window.DYNAMIC_QR) ? DYNAMIC_QR.decodePayload(dynEntry.destination || '') : null;
-        document.getElementById('qeDest').value = (decoded && decoded.url) ? decoded.url : ((dynEntry && dynEntry.destination) || q.content || '');
-        document.getElementById('qePaused').checked = !!(q.paused || (dynEntry && dynEntry.paused));
-        document.getElementById('quickEditMo').classList.add('open');
+        const curName = (q.advSettings && q.advSettings.name) || '';
+        const curDest = (decoded && decoded.url) ? decoded.url : ((dynEntry && dynEntry.destination) || q.content || '');
+        const isPaused = !!(q.paused || (dynEntry && dynEntry.paused));
+        view.innerHTML = `
+          <section class="kqr-page-panel" style="max-width:680px; margin:0 auto;">
+            <div class="kqr-page-hd">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <button class="kqr-btn-secondary" type="button" onclick="closeQuickEdit()">&larr; Back to Library</button>
+                <h2>Quick-Edit Dynamic Code</h2>
+              </div>
+              <span class="kqr-sync-chip">${q.shortCode ? escHtml(q.shortCode) : 'Live Redirect'}</span>
+            </div>
+            <p style="font-size:0.88rem; color:var(--ink-muted); margin:0 0 18px;">Update the live redirect URL or pause this campaign without reprinting.</p>
+            <input type="hidden" id="qeId" value="${String(id)}" />
+            <label class="ml" for="qeName">Title / Label</label>
+            <input class="mi" id="qeName" type="text" value="${escHtml(curName)}" placeholder="Campaign name..." />
+            <label class="ml" for="qeDest">Destination URL / Payload</label>
+            <input class="mi" id="qeDest" type="text" value="${escHtml(curDest)}" placeholder="https://example.com" />
+            <label style="display:flex; align-items:center; gap:8px; margin:8px 0 18px; font-size:0.9rem; cursor:pointer;">
+              <input type="checkbox" id="qePaused" ${isPaused ? 'checked' : ''} style="width:18px; height:18px; accent-color:var(--accent);" />
+              <span>Pause scans on this short link</span>
+            </label>
+            <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+              <button class="kqr-btn-secondary" onclick="closeQuickEdit()" type="button">Cancel</button>
+              <button class="kqr-btn-primary" onclick="saveQuickEdit()" type="button">Save Changes Live</button>
+            </div>
+          </section>
+        `;
+        switchView('quickedit');
       }
 
       function closeQuickEdit() {
-        const mo = document.getElementById('quickEditMo');
-        if (mo) mo.classList.remove('open');
+        switchView('qrs');
       }
 
       async function saveQuickEdit() {
@@ -3628,18 +3629,14 @@
 
       function openInspector(id) {
         var q = saved.find(function (x) { return x.id === id; });
-        var bd = document.getElementById('kqrInspBackdrop');
-        var dr = document.getElementById('kqrInspector');
-        var body = document.getElementById('kqrInspBody');
-        var titleEl = document.getElementById('kqrInspTitle');
-        if (!q || !bd || !dr || !body) return;
+        var view = document.getElementById('view-inspect');
+        if (!q || !view) return;
 
         var dynEntry = (q.shortCode && window.DYNAMIC_QR) ? DYNAMIC_QR.getByCode(q.shortCode) : null;
         var isDyn = !!(q.isDynamic || q.shortCode);
         var isPaused = !!(q.paused || (dynEntry && dynEntry.paused));
         var scansCount = Math.max(q.scans_count || 0, (dynEntry && dynEntry.scans) || 0);
         var rawName = (q.advSettings && q.advSettings.name) ? q.advSettings.name : (q.content || 'KoraQR Code');
-        if (titleEl) titleEl.textContent = String(rawName).split('\n')[0];
 
         var curFld = String(q.folderId || (q.advSettings && q.advSettings.folderId) || '');
         var fldOptions = '<option value="">No Folder</option>' + (qrFolders || []).map(function (f) {
@@ -3647,51 +3644,62 @@
         }).join('');
 
         var shortHref = q.shortCode ? ('q.html?id=' + encodeURIComponent(q.shortCode)) : '';
-        body.innerHTML = `
-          <div class="kqr-insp-stage">
-            <div class="kqr-insp-well" id="kqrInspPreview">
-              ${q.thumb ? `<img src="${q.thumb}" alt="${escHtml(rawName)}" />` : '<span style="color:#6b645c;font-size:0.82rem;">Generating preview...</span>'}
+        view.innerHTML = `
+          <section class="kqr-page-panel">
+            <div class="kqr-page-hd">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <button class="kqr-btn-secondary" type="button" onclick="closeInspector()">&larr; Back to Library</button>
+                <h2 id="kqrInspTitle">${escHtml(String(rawName).split('\n')[0])}</h2>
+              </div>
+              <span class="kqr-sync-chip">${isDyn ? 'Dynamic Link' : 'Static Code'}</span>
             </div>
-            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);text-align:center;">Point any camera to test live scan</div>
-          </div>
 
-          <div class="kqr-insp-meta">
-            <div class="kqr-meta-cell"><span>Type</span><strong>${isDyn ? 'Dynamic Link' : 'Static Code'}</strong></div>
-            <div class="kqr-meta-cell"><span>Format</span><strong>${escHtml(q.typeName || q.type || 'QR Code')}</strong></div>
-            <div class="kqr-meta-cell"><span>Status</span><strong>${isPaused ? 'Paused' : 'Active'}</strong></div>
-            <div class="kqr-meta-cell"><span>Total Scans</span><strong>${scansCount.toLocaleString()}</strong></div>
-          </div>
+            <div class="kqr-insp-page-grid" style="display:grid; grid-template-columns:minmax(220px,300px) minmax(0,1fr); gap:24px; align-items:start;">
+              <div class="kqr-insp-stage">
+                <div class="kqr-insp-well" id="kqrInspPreview">
+                  ${q.thumb ? `<img src="${q.thumb}" alt="${escHtml(rawName)}" />` : '<span style="color:#6b645c;font-size:0.82rem;">Generating preview...</span>'}
+                </div>
+                <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);text-align:center;">Point any camera to test live scan</div>
+              </div>
 
-          <div class="kqr-meta-cell">
-            <span>Payload / Destination</span>
-            <strong style="font-family:var(--font-mono);font-size:0.8rem;">${escHtml(String(q.content || ''))}</strong>
-          </div>
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div class="kqr-insp-meta">
+                  <div class="kqr-meta-cell"><span>Type</span><strong>${isDyn ? 'Dynamic Link' : 'Static Code'}</strong></div>
+                  <div class="kqr-meta-cell"><span>Format</span><strong>${escHtml(q.typeName || q.type || 'QR Code')}</strong></div>
+                  <div class="kqr-meta-cell"><span>Status</span><strong>${isPaused ? 'Paused' : 'Active'}</strong></div>
+                  <div class="kqr-meta-cell"><span>Total Scans</span><strong>${scansCount.toLocaleString()}</strong></div>
+                </div>
 
-          <div class="kqr-meta-cell">
-            <span>Assign Folder</span>
-            <select class="db-select" style="width:100%;margin-top:6px;" onchange="assignQrFolder(${q.id}, this.value)">${fldOptions}</select>
-          </div>
+                <div class="kqr-meta-cell">
+                  <span>Payload / Destination</span>
+                  <strong style="font-family:var(--font-mono);font-size:0.82rem;word-break:break-all;">${escHtml(String(q.content || ''))}</strong>
+                </div>
 
-          ${isDyn ? `
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="kqr-btn-secondary" style="flex:1;" type="button" onclick="copyShortUrl('${escHtml(q.shortUrl || q.shortCode)}')">Copy Short URL</button>
-              <a class="kqr-btn-secondary" style="flex:1;justify-content:center;" href="${escHtml(shortHref)}" target="_blank" rel="noopener">Test Redirect &rarr;</a>
+                <div class="kqr-meta-cell">
+                  <span>Assign Folder</span>
+                  <select class="db-select" style="width:100%;margin-top:6px;" onchange="assignQrFolder(${q.id}, this.value)">${fldOptions}</select>
+                </div>
+
+                ${isDyn ? `
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="kqr-btn-secondary" style="flex:1;" type="button" onclick="copyShortUrl('${escHtml(q.shortUrl || q.shortCode)}')">Copy Short URL</button>
+                    <a class="kqr-btn-secondary" style="flex:1;justify-content:center;" href="${escHtml(shortHref)}" target="_blank" rel="noopener">Test Redirect &rarr;</a>
+                  </div>
+                ` : ''}
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:4px;">
+                  <button class="kqr-btn-primary" type="button" onclick="editQR(${q.id});">Open Studio</button>
+                  <button class="kqr-btn-secondary" type="button" onclick="reDL(${q.id})">Export Formats</button>
+                  ${isDyn ? `<button class="kqr-btn-secondary" type="button" onclick="openQuickEdit(${q.id});">Quick Edit</button>` : ''}
+                  <button class="kqr-btn-secondary" type="button" onclick="duplicateQR(${q.id}); closeInspector();">Clone Code</button>
+                  <button class="kqr-btn-secondary" style="color:var(--accent);" type="button" onclick="closeInspector(); delQR(${q.id});">Delete</button>
+                </div>
+              </div>
             </div>
-          ` : ''}
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
-            <button class="kqr-btn-primary" type="button" onclick="closeInspector(); editQR(${q.id});">Open Studio</button>
-            <button class="kqr-btn-secondary" type="button" onclick="reDL(${q.id})">Export Formats</button>
-            ${isDyn ? `<button class="kqr-btn-secondary" type="button" onclick="closeInspector(); openQuickEdit(${q.id});">Quick Edit</button>` : ''}
-            <button class="kqr-btn-secondary" type="button" onclick="duplicateQR(${q.id}); closeInspector();">Clone Code</button>
-            <button class="kqr-btn-secondary" style="color:var(--accent);" type="button" onclick="closeInspector(); delQR(${q.id});">Delete</button>
-          </div>
+          </section>
         `;
 
-        bd.classList.add('open');
-        dr.classList.add('open');
-        bd.setAttribute('aria-hidden', 'false');
-        dr.setAttribute('aria-hidden', 'false');
+        switchView('inspect');
 
         loadLib('qr', 'https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js').then(function () {
           var well = document.getElementById('kqrInspPreview');
@@ -3699,12 +3707,12 @@
           if (window.QRC && typeof window.QRC.renderCanvas === 'function') {
             var inspEntry = Object.assign({}, q, {
               opts: Object.assign({
-                width: 220, height: 220,
+                width: 240, height: 240,
                 data: String(q.content || q.shortUrl || 'https://advancedlogiclabs.dpdns.org/qr'),
                 margin: 2, backgroundOptions: { color: '#ffffff' }
               }, q.opts || {})
             });
-            window.QRC.renderCanvas(inspEntry, { size: 220 }).then(function (cv) {
+            window.QRC.renderCanvas(inspEntry, { size: 240 }).then(function (cv) {
               cv.style.maxWidth = '100%';
               cv.style.height = 'auto';
               cv.style.borderRadius = '10px';
@@ -3728,10 +3736,7 @@
       }
 
       function closeInspector() {
-        var bd = document.getElementById('kqrInspBackdrop');
-        var dr = document.getElementById('kqrInspector');
-        if (bd) { bd.classList.remove('open'); bd.setAttribute('aria-hidden', 'true'); }
-        if (dr) { dr.classList.remove('open'); dr.setAttribute('aria-hidden', 'true'); }
+        switchView('qrs');
       }
 
       async function assignQrFolder(id, fldId) {

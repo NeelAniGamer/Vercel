@@ -112,6 +112,7 @@
     setV('lyBgOp', Math.round((d.bgOpacity !== undefined ? d.bgOpacity : 1) * 100))
     setV('lyBgBlur', d.bgBlur || 0)
     labels()
+    if (typeof window.QRC !== 'undefined' && typeof window.QRC.syncSelects === 'function') window.QRC.syncSelects()
   }
 
   function labels() {
@@ -226,7 +227,7 @@
       design[p] = k[p]
     })
     design.label.color = k.label.color
-    design.label.pos = k.label.pos
+    if (!(QRC.FRAME_DEF[id] || {}).labelPos) design.label.pos = k.label.pos
     design.label.font = k.label.font
     design.label.weight = k.label.weight
     design.label.subtext = k.label.subtext

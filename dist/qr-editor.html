@@ -765,15 +765,15 @@
       </a>
 
       <div class="sb-lbl">Create</div>
-      <a href="qr-editor" class="sb-btn act">
+      <a href="qr-editor" id="sbStudioBtn" onclick="if(window.switchEditorView){switchEditorView('studio');return false;}" class="sb-btn act">
         <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
         New QR Studio
       </a>
-      <a href="#" onclick="openBulkModal(); return false;" class="sb-btn">
+      <a href="#" id="sbBulkBtn" onclick="openBulkModal(); return false;" class="sb-btn">
         <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
         Bulk Studio (500)
       </a>
-      <a href="#" onclick="openScannerModal(); return false;" class="sb-btn">
+      <a href="#" id="sbScanBtn" onclick="openScannerModal(); return false;" class="sb-btn">
         <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="3" y1="12" x2="21" y2="12"/></svg></span>
         Decoder &amp; Scanner
       </a>
@@ -828,6 +828,7 @@
         <button type="button" class="btn btn-primary btn-sm" id="btnOpenSheet" onclick="togglePrevSheet(true)">Preview &amp; Export</button>
       </div>
 
+      <div id="editorStudioPane">
       <header class="cqr-hero">
         <div class="cqr-hero-top">
           <div>
@@ -1284,6 +1285,122 @@
           </div>
         </div>
       </div>
+      </div>
+
+      <!-- IN-PAGE EXPORT / SAVED WORKSPACE HOST -->
+      <div id="kqrExportPageHost" data-prev-hide="editorStudioPane" style="display:none; margin-bottom:24px;"></div>
+
+      <!-- IN-PAGE BULK STUDIO (Up to 500) -->
+      <section class="kqr-page-panel" id="bulkPage" style="display:none; margin-bottom:24px;" aria-labelledby="bulkModalTitle">
+        <div class="kqr-page-hd">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeBulkModal()">&larr; Back to Studio</button>
+            <h2 id="bulkModalTitle">Bulk KoraQR Studio (Up to 500)</h2>
+          </div>
+          <span class="cqr-tag">FULL FRAME &amp; VECTOR EXPORT</span>
+        </div>
+        <p style="font-size:0.88rem; color:var(--ink-muted); margin:0 0 16px;">Every generated file preserves your active frame, label, colors, and logo. Paste lines (<code>name,URL</code>) or generate sequential serials.</p>
+
+        <div style="padding:14px; background:var(--surface-page); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); margin-bottom:16px;">
+          <span class="fl">Quick Sequential Number Generator</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="seqTemplate" class="fi" placeholder="table-{n},https://example.com/menu?t={n}" style="flex:2; min-width:180px;" />
+            <input type="number" id="seqStart" class="fi" value="1" min="1" max="500" style="width:78px;" aria-label="Start number" />
+            <input type="number" id="seqEnd" class="fi" value="20" min="1" max="500" style="width:78px;" aria-label="End number" />
+            <button type="button" class="btn btn-secondary btn-sm" onclick="fillBulkSequence()">Generate List</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <label class="fl" for="bulkFormat" style="margin:0;">Format:</label>
+            <select id="bulkFormat" class="fi" style="min-height:38px; padding:4px 10px;">
+              <option value="png">PNG (1024px)</option>
+              <option value="svg">SVG (Vector)</option>
+              <option value="svg-tiny">SVG Tiny (Illustrator)</option>
+              <option value="eps">EPS (Print)</option>
+            </select>
+            <label class="ly-ck" style="margin-left:6px;">
+              <input type="checkbox" id="bulkDynamicMode" /> Save as Dynamic Trackable QRs
+            </label>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('bulkFileInput').click()">Upload CSV / TXT</button>
+          <input type="file" id="bulkFileInput" accept=".txt,.csv" style="display:none;" onchange="handleBulkFileUpload(event)" />
+        </div>
+
+        <textarea class="fi" id="bulkData" rows="8" style="width:100%; font-family:var(--font-mono); font-size:0.82rem; margin-bottom:12px;" placeholder="promo-1,https://example.com/promo-1&#10;promo-2,https://example.com/promo-2"></textarea>
+        <div id="bulkPreview" style="display:none; max-height:150px; overflow:auto; margin-bottom:14px; border:1px solid var(--border-subtle); border-radius:8px;"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <span id="bulkProgress" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--secondary); opacity:0;">Ready</span>
+          <div style="display:flex; gap:10px;">
+            <button type="button" class="btn btn-outline" onclick="closeBulkModal()">&larr; Studio</button>
+            <button type="button" class="btn btn-primary" id="bulkGenBtn" onclick="runBulkGeneration()">Generate ZIP</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- IN-PAGE DECODER & SCANNER -->
+      <section class="kqr-page-panel" id="scannerPage" style="display:none; margin-bottom:24px;" aria-labelledby="scannerModalTitle">
+        <div class="kqr-page-hd">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeScannerModal()">&larr; Back to Studio</button>
+            <h2 id="scannerModalTitle">QR Decoder &amp; Scanner</h2>
+          </div>
+          <span class="cqr-tag">LOCAL JSQR ENGINE</span>
+        </div>
+        <p style="font-size:0.88rem; color:var(--ink-muted); margin:0 0 16px;">Decode any QR code from your webcam or an image file, then inspect or import directly into KoraQR Studio.</p>
+
+        <div class="kqr-seg-tabs" role="tablist" aria-label="Scanner Source" style="max-width:420px;">
+          <button type="button" class="kqr-seg-btn act" id="scanTabCam" onclick="switchScanTab('camera')" role="tab" aria-selected="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Webcam Stream
+          </button>
+          <button type="button" class="kqr-seg-btn" id="scanTabFile" onclick="switchScanTab('file')" role="tab" aria-selected="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Upload Image
+          </button>
+        </div>
+
+        <div id="scanCamSection" style="display:flex; flex-direction:column; align-items:center; gap:10px; max-width:520px;">
+          <div class="kqr-scan-stage">
+            <span class="kqr-scan-corner tl" aria-hidden="true"></span>
+            <span class="kqr-scan-corner tr" aria-hidden="true"></span>
+            <span class="kqr-scan-corner bl" aria-hidden="true"></span>
+            <span class="kqr-scan-corner br" aria-hidden="true"></span>
+            <video id="scanVideo" playsinline autoplay muted style="width:100%; height:100%; object-fit:cover; display:none;"></video>
+            <canvas id="scanCanvas" style="display:none;"></canvas>
+            <div id="scanOverlay" style="position:absolute; inset:22px; border:2px dashed #E65C3E; border-radius:10px; pointer-events:none; display:none;"></div>
+            <div id="camPrompt" style="padding:24px; text-align:center; color:#F4F1EA;">
+              <p style="margin:0 0 12px; font-size:0.88rem; color:#D4CEC2;">Start camera to scan live QR codes</p>
+              <button type="button" class="btn btn-primary btn-sm" onclick="startCamScanner()">Start Camera</button>
+            </div>
+          </div>
+          <div id="camStatus" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-muted);">Standby</div>
+        </div>
+
+        <div id="scanFileSection" style="display:none; flex-direction:column; max-width:520px;">
+          <div class="logo-up" onclick="document.getElementById('scanImageInput').click()" style="justify-content:center; padding:32px;">
+            <div style="text-align:center;">
+              <strong>Click to Upload QR Image</strong>
+              <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:4px;">Supports PNG, JPG, WebP, SVG</div>
+            </div>
+            <input type="file" id="scanImageInput" accept="image/*" style="display:none;" onchange="handleScanFile(this)" />
+          </div>
+        </div>
+
+        <div id="scanResultBox" style="display:none; margin-top:16px; padding:16px; background:var(--surface-page); border:1px solid var(--secondary); border-radius:10px; max-width:560px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span class="cqr-tag">Decoded Payload</span>
+            <span id="scanResultType" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-muted);"></span>
+          </div>
+          <div id="scanResultText" style="word-break:break-all; font-family:var(--font-mono); font-size:0.82rem; padding:10px; background:var(--surface-card); border:1px solid var(--border-subtle); border-radius:6px; margin-bottom:12px; max-height:110px; overflow-y:auto;"></div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="importScannedPayload()">Import into Editor</button>
+            <button type="button" class="btn btn-outline btn-sm" id="scanOpenBtn" onclick="openScannedUrl()">Open Link</button>
+          </div>
+        </div>
+      </section>
 
       <footer class="sf site-footer" style="margin-top:32px;">
         <div class="fi">
@@ -1326,11 +1443,12 @@
         <span id="scannabilityScore">Optimal Contrast &bull; Ready</span>
       </div>
 
-      <div style="display:flex; flex-direction:column; gap:6px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="if(window.QRX&&QRX.testScan)QRX.testScan()">
+      <div style="display:flex; flex-direction:column; gap:5px;">
+        <button type="button" class="btn btn-outline btn-sm" title="Renders your customized QR on an offscreen canvas and runs a live jsQR decode check to confirm cameras can scan it" onclick="if(window.QRX&&QRX.testScan)QRX.testScan()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><polyline points="9 12 11 14 15 10"/></svg>
           Verify Scan on Canvas
         </button>
+        <div style="font-size:0.71rem; color:var(--ink-muted); text-align:center; line-height:1.3;">Tests whether cameras can decode your styled QR</div>
         <div id="scanProofResult" style="font-family:var(--font-mono); font-size:0.7rem; color:var(--ink-muted); text-align:center;"></div>
       </div>
 
@@ -1354,125 +1472,6 @@
         <button type="button" class="sv-btn" onclick="saveQR(false)" style="width:100%;">Save to Library</button>
       </div>
     </aside>
-  </div>
-
-  <!-- BULK MODAL (Supports Sequential Ranges + CSV + Full Frame Composition) -->
-  <div class="modal-backdrop" id="bulkModal" role="dialog" aria-modal="true" aria-labelledby="bulkModalTitle">
-    <div class="modal-card kqr-modal-themed">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 class="modal-title" id="bulkModalTitle" style="margin:0;">Bulk KoraQR Studio (Up to 500)</h2>
-        <button type="button" class="kqr-modal-close" onclick="closeBulkModal()" aria-label="Close">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 14px;">Every generated file preserves your active frame, label, colors, and logo. Paste lines (<code>name,URL</code>) or generate sequential serials.</p>
-
-      <div style="padding:12px; background:var(--surface-page); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); margin-bottom:14px;">
-        <span class="fl">Quick Sequential Number Generator</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <input type="text" id="seqTemplate" class="fi" placeholder="table-{n},https://example.com/menu?t={n}" style="flex:2; min-width:180px;" />
-          <input type="number" id="seqStart" class="fi" value="1" min="1" max="500" style="width:74px;" aria-label="Start number" />
-          <input type="number" id="seqEnd" class="fi" value="20" min="1" max="500" style="width:74px;" aria-label="End number" />
-          <button type="button" class="btn btn-secondary btn-sm" onclick="fillBulkSequence()">Generate List</button>
-        </div>
-      </div>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;">
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <label class="fl" for="bulkFormat" style="margin:0;">Format:</label>
-          <select id="bulkFormat" class="fi" style="min-height:36px; padding:4px 10px;">
-            <option value="png">PNG (1024px)</option>
-            <option value="svg">SVG (Vector)</option>
-            <option value="svg-tiny">SVG Tiny (Illustrator)</option>
-            <option value="eps">EPS (Print)</option>
-          </select>
-          <label class="ly-ck" style="margin-left:6px;">
-            <input type="checkbox" id="bulkDynamicMode" /> Save as Dynamic Trackable QRs
-          </label>
-        </div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('bulkFileInput').click()">Upload CSV / TXT</button>
-        <input type="file" id="bulkFileInput" accept=".txt,.csv" style="display:none;" onchange="handleBulkFileUpload(event)" />
-      </div>
-
-      <textarea class="fi" id="bulkData" rows="7" style="width:100%; font-family:var(--font-mono); font-size:0.82rem; margin-bottom:10px;" placeholder="promo-1,https://example.com/promo-1&#10;promo-2,https://example.com/promo-2"></textarea>
-      <div id="bulkPreview" style="display:none; max-height:130px; overflow:auto; margin-bottom:12px; border:1px solid var(--border-subtle); border-radius:8px;"></div>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-        <span id="bulkProgress" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--secondary); opacity:0;">Ready</span>
-        <div style="display:flex; gap:10px;">
-          <button type="button" class="btn btn-outline" onclick="closeBulkModal()">Cancel</button>
-          <button type="button" class="btn btn-primary" id="bulkGenBtn" onclick="runBulkGeneration()">Generate ZIP</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SCANNER MODAL -->
-  <div class="modal-backdrop" id="scannerModal" role="dialog" aria-modal="true" aria-labelledby="scannerModalTitle">
-    <div class="modal-card kqr-modal-themed" style="max-width:540px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <div class="dsi" style="width:34px; height:34px;">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
-          </div>
-          <h2 class="modal-title" id="scannerModalTitle" style="margin:0;">QR Decoder &amp; Scanner</h2>
-        </div>
-        <button type="button" class="kqr-modal-close" onclick="closeScannerModal()" aria-label="Close modal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 14px;">Decode any QR code from your webcam or an image file, then inspect or import into KoraQR.</p>
-
-      <div class="kqr-seg-tabs" role="tablist" aria-label="Scanner Source">
-        <button type="button" class="kqr-seg-btn act" id="scanTabCam" onclick="switchScanTab('camera')" role="tab" aria-selected="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          Webcam Stream
-        </button>
-        <button type="button" class="kqr-seg-btn" id="scanTabFile" onclick="switchScanTab('file')" role="tab" aria-selected="false">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          Upload Image
-        </button>
-      </div>
-
-      <div id="scanCamSection" style="display:flex; flex-direction:column; align-items:center; gap:8px;">
-        <div class="kqr-scan-stage">
-          <span class="kqr-scan-corner tl" aria-hidden="true"></span>
-          <span class="kqr-scan-corner tr" aria-hidden="true"></span>
-          <span class="kqr-scan-corner bl" aria-hidden="true"></span>
-          <span class="kqr-scan-corner br" aria-hidden="true"></span>
-          <video id="scanVideo" playsinline autoplay muted style="width:100%; height:100%; object-fit:cover; display:none;"></video>
-          <canvas id="scanCanvas" style="display:none;"></canvas>
-          <div id="scanOverlay" style="position:absolute; inset:22px; border:2px dashed #E65C3E; border-radius:10px; pointer-events:none; display:none;"></div>
-          <div id="camPrompt" style="padding:24px; text-align:center; color:#F4F1EA;">
-            <p style="margin:0 0 12px; font-size:0.88rem; color:#D4CEC2;">Start camera to scan live QR codes</p>
-            <button type="button" class="btn btn-primary btn-sm" onclick="startCamScanner()">Start Camera</button>
-          </div>
-        </div>
-        <div id="camStatus" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-muted);">Standby</div>
-      </div>
-
-      <div id="scanFileSection" style="display:none; flex-direction:column;">
-        <div class="logo-up" onclick="document.getElementById('scanImageInput').click()" style="justify-content:center; padding:28px;">
-          <div style="text-align:center;">
-            <strong>Click to Upload QR Image</strong>
-            <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:4px;">Supports PNG, JPG, WebP, SVG</div>
-          </div>
-          <input type="file" id="scanImageInput" accept="image/*" style="display:none;" onchange="handleScanFile(this)" />
-        </div>
-      </div>
-
-      <div id="scanResultBox" style="display:none; margin-top:14px; padding:14px; background:var(--surface-page); border:1px solid var(--secondary); border-radius:10px;">
-        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <span class="cqr-tag">Decoded Payload</span>
-          <span id="scanResultType" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-muted);"></span>
-        </div>
-        <div id="scanResultText" style="word-break:break-all; font-family:var(--font-mono); font-size:0.82rem; padding:8px; background:var(--surface-card); border:1px solid var(--border-subtle); border-radius:6px; margin-bottom:10px; max-height:90px; overflow-y:auto;"></div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="importScannedPayload()">Import into Editor</button>
-          <button type="button" class="btn btn-outline btn-sm" id="scanOpenBtn" onclick="openScannedUrl()">Open Link</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <nav class="mobile-bottom-bar" aria-label="Mobile Navigation">
@@ -2617,9 +2616,28 @@ function saveQR(silent = false) {
   }, 180);
 }
 
+/* In-Page View Switcher (Studio | Bulk | Scanner) */
+function switchEditorView(view) {
+  const studio = document.getElementById('editorStudioPane');
+  const bulk = document.getElementById('bulkPage');
+  const scan = document.getElementById('scannerPage');
+  const expHost = document.getElementById('kqrExportPageHost');
+  if (expHost) { expHost.style.display = 'none'; expHost.innerHTML = ''; }
+  if (studio) studio.style.display = view === 'studio' ? 'block' : 'none';
+  if (bulk) bulk.style.display = view === 'bulk' ? 'block' : 'none';
+  if (scan) scan.style.display = view === 'scan' ? 'block' : 'none';
+  if (view !== 'scan') stopCamScanner();
+  const sbS = document.getElementById('sbStudioBtn'), sbB = document.getElementById('sbBulkBtn'), sbSc = document.getElementById('sbScanBtn');
+  if (sbS) sbS.classList.toggle('act', view === 'studio');
+  if (sbB) sbB.classList.toggle('act', view === 'bulk');
+  if (sbSc) sbSc.classList.toggle('act', view === 'scan');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+window.switchEditorView = switchEditorView;
+
 /* Bulk Studio */
-function openBulkModal() { const m = document.getElementById('bulkModal'); if (m) { m.classList.add('open'); m.classList.add('active'); } }
-function closeBulkModal() { const m = document.getElementById('bulkModal'); if (m) { m.classList.remove('open'); m.classList.remove('active'); } }
+function openBulkModal() { switchEditorView('bulk'); }
+function closeBulkModal() { switchEditorView('studio'); }
 function fillBulkSequence() {
   const tpl = (g('seqTemplate') || 'code-{n},https://advancedlogiclabs.dpdns.org/?ref={n}').trim();
   const s = Math.max(1, parseInt(g('seqStart'), 10) || 1);
@@ -2726,14 +2744,11 @@ async function runBulkGeneration() {
 /* Scanner Controller */
 let scanStream = null, scanAnimationId = null, lastScannedPayload = '';
 function openScannerModal() {
-  const m = document.getElementById('scannerModal');
-  if (m) { m.classList.add('open'); m.classList.add('active'); }
+  switchEditorView('scan');
   switchScanTab('camera');
 }
 function closeScannerModal() {
-  const m = document.getElementById('scannerModal');
-  if (m) { m.classList.remove('open'); m.classList.remove('active'); }
-  stopCamScanner();
+  switchEditorView('studio');
 }
 function switchScanTab(tab) {
   const camSec = document.getElementById('scanCamSection'), fileSec = document.getElementById('scanFileSection');
