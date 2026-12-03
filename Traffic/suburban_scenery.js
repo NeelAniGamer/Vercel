@@ -3314,9 +3314,9 @@
     // Initial culling at spawn
     updateCulling(pWalkX, pWalkZ);
 
-    // Active tracking loop (100ms interval, negligible CPU usage)
+    // Active tracking loop (100ms interval, pause-safe + negligible CPU usage)
     game._mumbaiCullTimer = setInterval(() => {
-      if (!game.playing) {return;}
+      if (!game.playing || game.pause) {return;}
       const cam = game.camera;
       const target = (game.inVehicle && game.vehicle) ? game.vehicle : (game.player || game.vehicle);
       const isHighAltitude = !!(cam && cam.position && cam.position.y > 150);

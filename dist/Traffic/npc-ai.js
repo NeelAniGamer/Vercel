@@ -1329,6 +1329,15 @@ class NPCAI {
         }
       }
     } else {
+      // Anti-gridlock box-blocking check: if entering on green but exit lane is stopped inside junction bounds, hold before stop line
+      if (signalAhead && signalAhead.state === 'green' && aheadVehicle && aheadVehicle.position && !this._committedToIntersection) {
+        const distToJunction = this._distanceToSignal(signalAhead);
+        const rwHalf = (signalAhead.userData?.roadWidth || 12) / 2;
+        const aheadSpd = aheadVehicle.npcAI ? (aheadVehicle.npcAI.currentSpeed || 0) : 5;
+        if (distToJunction < rwHalf + 18.0 && distToJunction > rwHalf + 1.5 && aheadSpd < 0.8 && this.vehicle.position.distanceTo(aheadVehicle.position) < rwHalf * 2 + 8.0) {
+          virtualObstacleDist = Math.min(virtualObstacleDist, Math.max(0.5, distToJunction - rwHalf - 2.6));
+        }
+      }
       if (this._committedToIntersection || this._clearingIntersection) {
         const distToJunction = signalAhead ? this._distanceToSignal(signalAhead) : 25;
         const roadW = signalAhead?.userData?.roadWidth || 12;
@@ -1672,6 +1681,26 @@ class NPCAI {
     this.vehicle.rotation.y += steering.yawRate * dt;
     while (this.vehicle.rotation.y > Math.PI) {this.vehicle.rotation.y -= Math.PI * 2;}
     while (this.vehicle.rotation.y < -Math.PI) {this.vehicle.rotation.y += Math.PI * 2;}
+
+    // Predictive pre-turn amber indicator ~25m (~1.8s) before intersection turns
+    this._upcomingTurnSide = null;
+    if (dist < 28 && this.vehicle.route && this.vehicle.route.length > 0) {
+      const nextIdx = (this.vehicle.routeIndex || 0) + 1;
+      const nextNode = this.vehicle.route[nextIdx];
+      if (nextNode && nextNode.position) {
+        const curDx = this.targetNode.position.x - this.vehicle.position.x;
+        const curDz = this.targetNode.position.z - this.vehicle.position.z;
+        const nxtDx = nextNode.position.x - this.targetNode.position.x;
+        const nxtDz = nextNode.position.z - this.targetNode.position.z;
+        const cLen = Math.hypot(curDx, curDz) || 1;
+        const nLen = Math.hypot(nxtDx, nxtDz) || 1;
+        const dot = (curDx * nxtDx + curDz * nxtDz) / (cLen * nLen);
+        if (dot < 0.86) {
+          const crossY = curDz * nxtDx - curDx * nxtDz;
+          this._upcomingTurnSide = crossY > 0 ? 'R' : 'L';
+        }
+      }
+    }
   }
 
   _maintainLane(dt) {
@@ -2854,8 +2883,11 @@ class PedestrianAI {
       const jx = sg.userData.junctionX !== undefined ? sg.userData.junctionX : (sg.position ? sg.position.x : 0);
       const jz = sg.userData.junctionZ !== undefined ? sg.userData.junctionZ : (sg.position ? sg.position.z : 0);
       if (Math.hypot(px - jx, pz - jz) > 30) {continue;}
+      if (sg.pedState || sg.userData.pedState) {
+        return (sg.pedState || sg.userData.pedState) === 'WALK';
+      }
       const st = sg.state || sg.userData.st || 'green';
-      if (st === 'green') {return false;}
+      if (st === 'green' || st === 'yellow') {return false;}
     }
     return true;
   }

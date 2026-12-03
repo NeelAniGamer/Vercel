@@ -428,8 +428,11 @@
     const doContinue = () => {
       hide();
       if (data.canContinue && data.route) {
-        try { sessionStorage.setItem('wb_just_continued', '1'); } catch (e) {}
-        window.location.href = data.route;
+        const rawRoute = String(data.route).trim();
+        if (/^[a-zA-Z0-9_./-]+\.html(\?[a-zA-Z0-9_=&%-]*)?$/.test(rawRoute) && !rawRoute.startsWith('//')) {
+          try { sessionStorage.setItem('wb_just_continued', '1'); } catch (e) {}
+          window.location.href = rawRoute;
+        }
       }
     };
 

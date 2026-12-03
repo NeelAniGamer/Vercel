@@ -11,14 +11,14 @@
   <meta name="theme-color" content="#F4F1EA" id="themeMeta" />
   <meta property="og:site_name" content="Class Of Learners" />
   <meta property="og:title" content="KoraQR Studio | Free Print &amp; Dynamic QR Code Maker" />
-  <meta property="og:description" content="Create custom-framed QR codes with typography, print sheets, UPI pay, digital menus, smart routing, and unlimited SVG/PNG/PDF exports — 100% free." />
+  <meta property="og:description" content="Create custom-framed QR codes with typography, print sheets, UPI pay, digital menus, smart routing, and unlimited SVG/PNG/PDF exports â€” 100% free." />
   <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/qr-editor" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/qr.jpg" />
   <meta property="og:image:alt" content="KoraQR Studio editorial QR code maker from Class Of Learners" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="KoraQR Studio | Free Print &amp; Dynamic QR Code Maker" />
-  <meta name="twitter:description" content="Create custom-framed QR codes with typography, print sheets, UPI pay, digital menus, smart routing, and unlimited SVG/PNG/PDF exports — 100% free." />
+  <meta name="twitter:description" content="Create custom-framed QR codes with typography, print sheets, UPI pay, digital menus, smart routing, and unlimited SVG/PNG/PDF exports â€” 100% free." />
   <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/qr.jpg" />
   <meta name="twitter:image:alt" content="KoraQR Studio editorial QR code maker from Class Of Learners" />
   <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/qr-editor" />
@@ -100,7 +100,7 @@
   <link rel="stylesheet" href="qr-layout.css" />
   <link rel="stylesheet" href="qr-components.css" />
   <link rel="stylesheet" href="col-ui.css?v=20260923-nav3" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261125" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
   <link rel="stylesheet" href="liquid-glass.css" />
   <link rel="stylesheet" href="qr-skin.css" />
 
@@ -136,9 +136,9 @@
   </script>
   <noscript><link rel="stylesheet" href="/col-mobile.css" media="(max-width: 1024px)" /></noscript>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js" integrity="sha384-50pczvCB0no/P1Foou0eD0Bul/9JKfIgx04I0bMpay6npYYwWTUgQxlGS5T7yKmn" crossorigin="anonymous"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" integrity="sha384-hStSInNIZ8ljtOVrmrgf7zdHMapaLBWoSnPTtF0nzsybp4+LuhDz6sHuEVpWIX8o" crossorigin="anonymous"></script>
   <script defer src="qr-dynamic.js"></script>
   <script defer src="col-router.js"></script>
   <script defer src="col-ui.js"></script>
@@ -1512,7 +1512,7 @@ const opts = {
 
 const DYN = [
   { id: 'url', cat: 'dynamic', name: 'Website Link', desc: 'Editable URL with analytics & smart rules', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>' },
-  { id: 'menu', cat: 'payments', name: 'Digital Menu', desc: 'Full café/restaurant menu card with prices', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>' },
+  { id: 'menu', cat: 'payments', name: 'Digital Menu', desc: 'Full cafÃ©/restaurant menu card with prices', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>' },
   { id: 'vcard+', cat: 'contact', name: 'Contact+ Card', desc: 'Mobile digital business card + .vcf save', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M19 11v6m-3-3h6"/></svg>' },
   { id: 'links', cat: 'dynamic', name: 'Link-in-Bio', desc: 'Branded multi-button link hub', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>' },
   { id: 'feedback', cat: 'payments', name: 'Review Gate', desc: '4-5 Stars to Google Reviews, 1-3 Stars private note', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' },
@@ -1550,10 +1550,10 @@ const STA = [
 
 const FORMS = {
   url: `<div><label class="fl" for="f0">Destination URL *</label><input class="fi" id="f0" type="url" placeholder="https://example.com" oninput="lu()" style="width:100%"></div>`,
-  menu: `<div><label class="fl" for="mn0">Restaurant / Café Name *</label><input class="fi" id="mn0" placeholder="Artisan Roasters" oninput="lu()" style="width:100%"></div>
-    <div class="fr2"><div><label class="fl" for="mn1">Tagline / Hours</label><input class="fi" id="mn1" placeholder="Open 8am – 10pm" oninput="lu()" style="width:100%"></div>
+  menu: `<div><label class="fl" for="mn0">Restaurant / CafÃ© Name *</label><input class="fi" id="mn0" placeholder="Artisan Roasters" oninput="lu()" style="width:100%"></div>
+    <div class="fr2"><div><label class="fl" for="mn1">Tagline / Hours</label><input class="fi" id="mn1" placeholder="Open 8am â€“ 10pm" oninput="lu()" style="width:100%"></div>
     <div><label class="fl" for="mn2">Order / Reserve URL (optional)</label><input class="fi" id="mn2" type="url" placeholder="https://..." oninput="lu()" style="width:100%"></div></div>
-    <div><label class="fl" for="mn3">Menu Items * (Category | Dish Name | Price | Note)</label><textarea class="fi" id="mn3" rows="6" placeholder="Coffee | Pour Over Single Origin | ₹240 | Ethiopian&#10;Coffee | Cold Brew Tonic | ₹260 | Citrus&#10;Pastry | Almond Croissant | ₹190 | Freshly baked" oninput="lu()" style="width:100%"></textarea></div>`,
+    <div><label class="fl" for="mn3">Menu Items * (Category | Dish Name | Price | Note)</label><textarea class="fi" id="mn3" rows="6" placeholder="Coffee | Pour Over Single Origin | â‚¹240 | Ethiopian&#10;Coffee | Cold Brew Tonic | â‚¹260 | Citrus&#10;Pastry | Almond Croissant | â‚¹190 | Freshly baked" oninput="lu()" style="width:100%"></textarea></div>`,
   'vcard+': `<div class="fr2"><div><label class="fl" for="vp0">Full Name *</label><input class="fi" id="vp0" placeholder="Aarav Mehta" oninput="lu()" style="width:100%"></div><div><label class="fl" for="vp1">Company</label><input class="fi" id="vp1" placeholder="KoraQR Studio" oninput="lu()" style="width:100%"></div></div>
     <div class="fr2"><div><label class="fl" for="vp2">Job Title</label><input class="fi" id="vp2" placeholder="Product Lead" oninput="lu()" style="width:100%"></div><div><label class="fl" for="vp3">Phone</label><input class="fi" id="vp3" type="tel" placeholder="+91 98765 43210" oninput="lu()" style="width:100%"></div></div>
     <div class="fr2"><div><label class="fl" for="vp4">Email</label><input class="fi" id="vp4" type="email" placeholder="hello@example.com" oninput="lu()" style="width:100%"></div><div><label class="fl" for="vp5">Website</label><input class="fi" id="vp5" type="url" placeholder="https://..." oninput="lu()" style="width:100%"></div></div>
@@ -1562,16 +1562,16 @@ const FORMS = {
   links: `<div><label class="fl" for="hb0">Page Title *</label><input class="fi" id="hb0" placeholder="My Links" oninput="lu()" style="width:100%"></div>
     <div><label class="fl" for="hb1">Bio / Subtitle</label><input class="fi" id="hb1" placeholder="Designer & Developer" oninput="lu()" style="width:100%"></div>
     <div><label class="fl" for="hb2">Buttons * (one per line: Label | URL)</label><textarea class="fi" id="hb2" rows="5" placeholder="Portfolio | https://example.com&#10;YouTube | https://youtube.com/@you&#10;GitHub | https://github.com/you" oninput="lu()" style="width:100%"></textarea></div>`,
-  feedback: `<div><label class="fl" for="fb0">Business Name *</label><input class="fi" id="fb0" placeholder="Café Solis" oninput="lu()" style="width:100%"></div>
-    <div><label class="fl" for="fb1">Public Google / Trustpilot Review URL (4–5 Stars) *</label><input class="fi" id="fb1" type="url" placeholder="https://g.page/r/..." oninput="lu()" style="width:100%"></div>
-    <div><label class="fl" for="fb2">Private Feedback Form / Mailto (1–3 Stars optional)</label><input class="fi" id="fb2" placeholder="https://forms.gle/... or mailto:care@example.com" oninput="lu()" style="width:100%"></div>`,
+  feedback: `<div><label class="fl" for="fb0">Business Name *</label><input class="fi" id="fb0" placeholder="CafÃ© Solis" oninput="lu()" style="width:100%"></div>
+    <div><label class="fl" for="fb1">Public Google / Trustpilot Review URL (4â€“5 Stars) *</label><input class="fi" id="fb1" type="url" placeholder="https://g.page/r/..." oninput="lu()" style="width:100%"></div>
+    <div><label class="fl" for="fb2">Private Feedback Form / Mailto (1â€“3 Stars optional)</label><input class="fi" id="fb2" placeholder="https://forms.gle/... or mailto:care@example.com" oninput="lu()" style="width:100%"></div>`,
   coupon: `<div class="fr2"><div><label class="fl" for="cp0">Coupon Code *</label><input class="fi" id="cp0" placeholder="CRAFT25" oninput="lu()" style="width:100%"></div><div><label class="fl" for="cp1">Brand / Store Name</label><input class="fi" id="cp1" placeholder="Class Of Learners" oninput="lu()" style="width:100%"></div></div>
     <div class="fr2"><div><label class="fl" for="cp2">Discount (%)</label><input class="fi" id="cp2" type="number" min="1" max="100" placeholder="25" oninput="lu()" style="width:100%"></div><div><label class="fl" for="cp3">Valid Until</label><input class="fi" id="cp3" type="date" oninput="lu()" style="width:100%"></div></div>
     <div><label class="fl" for="cp4">Redeem Online URL (optional)</label><input class="fi" id="cp4" type="url" placeholder="https://store.example.com" oninput="lu()" style="width:100%"></div>
-    <div><label class="fl" for="cp5">Terms / Note</label><input class="fi" id="cp5" placeholder="Valid on orders above ₹500" oninput="lu()" style="width:100%"></div>`,
+    <div><label class="fl" for="cp5">Terms / Note</label><input class="fi" id="cp5" placeholder="Valid on orders above â‚¹500" oninput="lu()" style="width:100%"></div>`,
   payment: `<div><label class="fl" for="pm0">Checkout / Payment URL *</label><input class="fi" id="pm0" type="url" placeholder="https://buy.stripe.com/..." oninput="lu()" style="width:100%"></div>
     <div class="fr2"><div><label class="fl" for="pm1">Amount (optional)</label><input class="fi" id="pm1" type="number" step="0.01" placeholder="499.00" oninput="lu()" style="width:100%"></div>
-    <div><label class="fl" for="pm2">Currency</label><select class="fi" id="pm2" onchange="lu()" style="width:100%"><option value="INR">INR (₹)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></div></div>
+    <div><label class="fl" for="pm2">Currency</label><select class="fi" id="pm2" onchange="lu()" style="width:100%"><option value="INR">INR (â‚¹)</option><option value="USD">USD ($)</option><option value="EUR">EUR (â‚¬)</option><option value="GBP">GBP (Â£)</option></select></div></div>
     <div><label class="fl" for="pm3">Merchant / Item Description</label><input class="fi" id="pm3" placeholder="Studio Pro Workshop Pass" oninput="lu()" style="width:100%"></div>`,
   appstore: `<div><label class="fl" for="f0">iOS App Store URL *</label><input class="fi" id="f0" type="url" placeholder="https://apps.apple.com/app/id..." oninput="lu()" style="width:100%"></div><div><label class="fl" for="f1">Google Play Store URL *</label><input class="fi" id="f1" type="url" placeholder="https://play.google.com/store/apps/details?id=..." oninput="lu()" style="width:100%"></div>`,
   calendar: `<div><label class="fl" for="f0">Event Title *</label><input class="fi" id="f0" placeholder="Design Review" oninput="lu()" style="width:100%"></div><div class="fr2"><div><label class="fl" for="f1">Start *</label><input class="fi" id="f1" type="datetime-local" oninput="lu()" style="width:100%"></div><div><label class="fl" for="f2">End</label><input class="fi" id="f2" type="datetime-local" oninput="lu()" style="width:100%"></div></div><div><label class="fl" for="f4">Location / Meet Link</label><input class="fi" id="f4" placeholder="Auditorium / Zoom" oninput="lu()" style="width:100%"></div><div><label class="fl" for="f3">Description</label><textarea class="fi" id="f3" rows="3" oninput="lu()" style="width:100%"></textarea></div>`,
@@ -1582,7 +1582,7 @@ const FORMS = {
   landing: `<div><label class="fl" for="lp0">Page Headline *</label><input class="fi" id="lp0" placeholder="Welcome to Our Studio" oninput="lu()" style="width:100%"></div>
     <div><label class="fl" for="lp1">Subtitle / Intro</label><textarea class="fi" id="lp1" rows="2" placeholder="Everything you need in one scannable page." oninput="lu()" style="width:100%"></textarea></div>
     <div><label class="fl" for="lp2">Cover Image URL (optional) <button type="button" class="btn btn-outline btn-sm" style="margin-left:8px;padding:2px 8px;min-height:24px;font-size:0.72rem;" onclick="pickMediaUpload('lp2','image/*',false)">Upload Cover</button></label><input class="fi" id="lp2" type="url" placeholder="https://..." oninput="lu()" style="width:100%"></div>
-    <div><label class="fl" for="lp3">Highlights (one per line)</label><textarea class="fi" id="lp3" rows="3" placeholder="Free shipping on orders above ₹999&#10;24/7 customer support" oninput="lu()" style="width:100%"></textarea></div>
+    <div><label class="fl" for="lp3">Highlights (one per line)</label><textarea class="fi" id="lp3" rows="3" placeholder="Free shipping on orders above â‚¹999&#10;24/7 customer support" oninput="lu()" style="width:100%"></textarea></div>
     <div class="fr2"><div><label class="fl" for="lp4">Primary CTA Label *</label><input class="fi" id="lp4" placeholder="Explore Now" oninput="lu()" style="width:100%"></div><div><label class="fl" for="lp5">Primary CTA URL *</label><input class="fi" id="lp5" type="url" placeholder="https://..." oninput="lu()" style="width:100%"></div></div>
     <div class="fr2"><div><label class="fl" for="lp6">Secondary CTA Label</label><input class="fi" id="lp6" placeholder="Contact Us" oninput="lu()" style="width:100%"></div><div><label class="fl" for="lp7">Secondary CTA URL</label><input class="fi" id="lp7" type="url" placeholder="https://..." oninput="lu()" style="width:100%"></div></div>`,
   mp3: `<div><label class="fl" for="mp0">Track Title *</label><input class="fi" id="mp0" placeholder="Morning Acoustic Mix" oninput="lu()" style="width:100%"></div>
@@ -1593,18 +1593,18 @@ const FORMS = {
     <div><label class="fl" for="pl1">Curator / Description</label><input class="fi" id="pl1" placeholder="Curated weekly tracks" oninput="lu()" style="width:100%"></div>
     <div><label class="fl" for="pl2">Tracks * (Title | Artist | Audio or Stream URL)</label><textarea class="fi" id="pl2" rows="5" placeholder="Golden Hour | Indie Folk | https://example.com/1.mp3&#10;Night Drive | Synthwave | https://open.spotify.com/track/..." oninput="lu()" style="width:100%"></textarea></div>`,
   product: `<div class="fr2"><div><label class="fl" for="pr0">Product Name *</label><input class="fi" id="pr0" placeholder="Single Origin Matcha Tin" oninput="lu()" style="width:100%"></div><div><label class="fl" for="pr1">Brand / SKU</label><input class="fi" id="pr1" placeholder="SKU-MTC-100" oninput="lu()" style="width:100%"></div></div>
-    <div class="fr2"><div><label class="fl" for="pr2">Price / Pack Size</label><input class="fi" id="pr2" placeholder="₹899 · 100g" oninput="lu()" style="width:100%"></div><div><label class="fl" for="pr3">Certifications (comma-separated)</label><input class="fi" id="pr3" placeholder="USDA Organic, Vegan, FSSAI" oninput="lu()" style="width:100%"></div></div>
+    <div class="fr2"><div><label class="fl" for="pr2">Price / Pack Size</label><input class="fi" id="pr2" placeholder="â‚¹899 Â· 100g" oninput="lu()" style="width:100%"></div><div><label class="fl" for="pr3">Certifications (comma-separated)</label><input class="fi" id="pr3" placeholder="USDA Organic, Vegan, FSSAI" oninput="lu()" style="width:100%"></div></div>
     <div><label class="fl" for="pr4">Ingredients / Technical Specs *</label><textarea class="fi" id="pr4" rows="3" placeholder="100% First-Harvest Uji Matcha Green Tea Powder. Zero additives." oninput="lu()" style="width:100%"></textarea></div>
     <div><label class="fl" for="pr5">Product Image URL <button type="button" class="btn btn-outline btn-sm" style="margin-left:8px;padding:2px 8px;min-height:24px;font-size:0.72rem;" onclick="pickMediaUpload('pr5','image/*',false)">Upload Image</button></label><input class="fi" id="pr5" type="url" placeholder="https://..." oninput="lu()" style="width:100%"></div>
     <div><label class="fl" for="pr6">Official Buy / Reorder URL</label><input class="fi" id="pr6" type="url" placeholder="https://..." oninput="lu()" style="width:100%"></div>`,
   gs1: `<div class="fr2"><div><label class="fl" for="gs0">GTIN (8, 12, 13, or 14 digits) *</label><input class="fi" id="gs0" placeholder="09506000134352" oninput="lu()" style="width:100%;font-family:var(--font-mono);"></div><div><label class="fl" for="gs1">Batch / Lot (AI 10)</label><input class="fi" id="gs1" placeholder="LOT2026A" oninput="lu()" style="width:100%;font-family:var(--font-mono);"></div></div>
     <div class="fr2"><div><label class="fl" for="gs2">Expiry YYMMDD (AI 17)</label><input class="fi" id="gs2" placeholder="271231" maxlength="6" oninput="lu()" style="width:100%;font-family:var(--font-mono);"></div><div><label class="fl" for="gs3">Serial Number (AI 21)</label><input class="fi" id="gs3" placeholder="SN98765" oninput="lu()" style="width:100%;font-family:var(--font-mono);"></div></div>
     <div><label class="fl" for="gs4">GS1 Digital Link Resolver Domain</label><input class="fi" id="gs4" type="url" value="https://id.gs1.org" oninput="lu()" style="width:100%"></div>`,
-  business: `<div><label class="fl" for="bz0">Business Name *</label><input class="fi" id="bz0" placeholder="KoraQR Print Shop" oninput="lu()" style="width:100%"></div><div class="fr2"><div><label class="fl" for="bz1">Tagline</label><input class="fi" id="bz1" placeholder="Custom Packaging & Print" oninput="lu()" style="width:100%"></div><div><label class="fl" for="bz2">Opening Hours</label><input class="fi" id="bz2" placeholder="Mon–Sat, 9am–8pm" oninput="lu()" style="width:100%"></div></div><div class="fr2"><div><label class="fl" for="bz3">Phone</label><input class="fi" id="bz3" type="tel" placeholder="+91 ..." oninput="lu()" style="width:100%"></div><div><label class="fl" for="bz4">Website *</label><input class="fi" id="bz4" type="url" placeholder="https://..." oninput="lu()" style="width:100%"></div></div>`,
+  business: `<div><label class="fl" for="bz0">Business Name *</label><input class="fi" id="bz0" placeholder="KoraQR Print Shop" oninput="lu()" style="width:100%"></div><div class="fr2"><div><label class="fl" for="bz1">Tagline</label><input class="fi" id="bz1" placeholder="Custom Packaging & Print" oninput="lu()" style="width:100%"></div><div><label class="fl" for="bz2">Opening Hours</label><input class="fi" id="bz2" placeholder="Monâ€“Sat, 9amâ€“8pm" oninput="lu()" style="width:100%"></div></div><div class="fr2"><div><label class="fl" for="bz3">Phone</label><input class="fi" id="bz3" type="tel" placeholder="+91 ..." oninput="lu()" style="width:100%"></div><div><label class="fl" for="bz4">Website *</label><input class="fi" id="bz4" type="url" placeholder="https://..." oninput="lu()" style="width:100%"></div></div>`,
   social: `<div><label class="fl" for="f0">Social Profile URL *</label><input class="fi" id="f0" type="url" placeholder="https://instagram.com/..." oninput="lu()" style="width:100%"></div>`,
   maps: `<div><label class="fl" for="f0">Google Maps / Location URL *</label><input class="fi" id="f0" type="url" placeholder="https://maps.google.com/?q=..." oninput="lu()" style="width:100%"></div>`,
   survey: `<div><label class="fl" for="sv0">Survey Form URL *</label><input class="fi" id="sv0" type="url" placeholder="https://forms.gle/..." oninput="lu()" style="width:100%"></div><div><label class="fl" for="sv1">Headline</label><input class="fi" id="sv1" placeholder="Quick 30-Second Feedback" oninput="lu()" style="width:100%"></div><div><label class="fl" for="sv2">Reward / Incentive (optional)</label><input class="fi" id="sv2" placeholder="Get 10% off after completing" oninput="lu()" style="width:100%"></div>`,
-  upi: `<div class="fr2"><div><label class="fl" for="up0">UPI ID (VPA) *</label><input class="fi" id="up0" placeholder="merchant@okicici" oninput="lu()" style="width:100%"></div><div><label class="fl" for="up1">Payee Name *</label><input class="fi" id="up1" placeholder="Class Of Learners" oninput="lu()" style="width:100%"></div></div><div class="fr2"><div><label class="fl" for="up2">Fixed Amount in ₹ (optional)</label><input class="fi" id="up2" type="number" step="0.01" placeholder="Leave blank for any amount" oninput="lu()" style="width:100%"></div><div><label class="fl" for="up3">Payment Note</label><input class="fi" id="up3" placeholder="Order #104" oninput="lu()" style="width:100%"></div></div>`,
+  upi: `<div class="fr2"><div><label class="fl" for="up0">UPI ID (VPA) *</label><input class="fi" id="up0" placeholder="merchant@okicici" oninput="lu()" style="width:100%"></div><div><label class="fl" for="up1">Payee Name *</label><input class="fi" id="up1" placeholder="Class Of Learners" oninput="lu()" style="width:100%"></div></div><div class="fr2"><div><label class="fl" for="up2">Fixed Amount in â‚¹ (optional)</label><input class="fi" id="up2" type="number" step="0.01" placeholder="Leave blank for any amount" oninput="lu()" style="width:100%"></div><div><label class="fl" for="up3">Payment Note</label><input class="fi" id="up3" placeholder="Order #104" oninput="lu()" style="width:100%"></div></div>`,
   wifi: `<div><label class="fl" for="wf0">Network Name (SSID) *</label><input class="fi" id="wf0" placeholder="Guest_WiFi_5G" oninput="lu()" style="width:100%"></div>
     <div><label class="fl" for="wf1">Password</label><div style="display:flex; gap:8px;"><input class="fi" id="wf1" type="password" placeholder="Enter Wi-Fi password" oninput="lu()" style="flex:1;"><button type="button" class="btn btn-outline btn-sm" onclick="const w=document.getElementById('wf1'); w.type=w.type==='password'?'text':'password'; this.textContent=w.type==='password'?'Show':'Hide';">Show</button></div></div>
     <div><label class="fl" for="wf2">Encryption</label><select class="fi" id="wf2" onchange="lu()" style="width:100%"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP (Legacy)</option><option value="">Open Network (No Password)</option></select></div>
@@ -1663,7 +1663,7 @@ function getContent() {
       case 'event': return DYNAMIC_QR.encodePayload({ t: 'event', title: g('ev0'), start: g('ev1'), loc: g('ev2'), url: g('ev3'), desc: g('ev4') });
       case 'coupon': return DYNAMIC_QR.encodePayload({ t: 'coupon', title: g('cp1') || 'Special Offer', code: g('cp0'), off: g('cp2'), expiry: g('cp3'), url: g('cp4'), desc: g('cp5') });
       case 'links': return DYNAMIC_QR.encodePayload({ t: 'links', title: g('hb0') || 'My Links', desc: g('hb1'), links: g('hb2').split('\n').map(l => { const i = l.indexOf('|'); return i > 0 ? { label: l.slice(0, i).trim(), url: l.slice(i + 1).trim() } : { label: l.trim(), url: l.trim() }; }).filter(l => l.url) });
-      case 'vcard+': return DYNAMIC_QR.encodePayload({ t: 'vcard', title: g('vp0'), desc: g('vp7') || [g('vp1'), g('vp2')].filter(Boolean).join(' · '), name: g('vp0'), org: g('vp1'), role: g('vp2'), phone: g('vp3'), email: g('vp4'), url: g('vp5'), adr: g('vp6') });
+      case 'vcard+': return DYNAMIC_QR.encodePayload({ t: 'vcard', title: g('vp0'), desc: g('vp7') || [g('vp1'), g('vp2')].filter(Boolean).join(' Â· '), name: g('vp0'), org: g('vp1'), role: g('vp2'), phone: g('vp3'), email: g('vp4'), url: g('vp5'), adr: g('vp6') });
       case 'menu': return DYNAMIC_QR.encodePayload({ t: 'menu', title: g('mn0') || 'Digital Menu', desc: g('mn1'), url: g('mn2'), items: g('mn3').split('\n').map(l => l.split('|').map(s => s.trim())).filter(a => a[0] || a[1]) });
       case 'feedback': return DYNAMIC_QR.encodePayload({ t: 'feedback', title: g('fb0') || 'Share Your Experience', url: g('fb1'), fbUrl: g('fb2') });
       case 'payment': return DYNAMIC_QR.encodePayload({ t: 'payment', title: g('pm3') || 'Complete Payment', url: g('pm0'), amount: g('pm1'), currency: g('pm2') });
@@ -1741,7 +1741,7 @@ function updateInfo() {
   const c = getQRDataString();
   const piSz = document.getElementById('piSz');
   if (piSz) { try { piSz.textContent = unescape(encodeURIComponent(c)).length + ' B'; } catch (e) { piSz.textContent = c.length + ' B'; } }
-  const cm = { L: 'L · 7%', M: 'M · 15%', Q: 'Q · 25%', H: 'H · 30%' };
+  const cm = { L: 'L Â· 7%', M: 'M Â· 15%', Q: 'Q Â· 25%', H: 'H Â· 30%' };
   const errLvl = (opts.qrOptions && opts.qrOptions.errorCorrectionLevel) || 'H';
   const piCr = document.getElementById('piCr'); if (piCr) piCr.textContent = cm[errLvl];
   const piFmt = document.getElementById('piFmt'); if (piFmt) piFmt.textContent = STATIC_IDS.indexOf(selType) !== -1 ? 'Static' : 'Dynamic';
@@ -1757,14 +1757,14 @@ function quickGenerateUrl() {
   buildCF();
   const f0 = document.getElementById('f0'); if (f0) f0.value = val;
   lu(); goStep(3);
-  toast('Instant QR ready — customize or download!', 'green');
+  toast('Instant QR ready â€” customize or download!', 'green');
 }
 
 function fillSampleData() {
   const samples = {
     url: { f0: 'https://advancedlogiclabs.dpdns.org' },
     upi: { up0: 'koraqr@okaxis', up1: 'Class Of Learners', up2: '199', up3: 'Workshop Pass' },
-    menu: { mn0: 'Alabaster Coffee Co.', mn1: 'Daily 8:00 AM – 10:00 PM', mn2: 'https://advancedlogiclabs.dpdns.org', mn3: 'Espresso | Single Origin Pour Over | ₹240 | Floral\nBakery | Almond Croissant | ₹190 | Baked fresh\nCold | Iced Matcha Tonic | ₹260 | Ceremonial grade' },
+    menu: { mn0: 'Alabaster Coffee Co.', mn1: 'Daily 8:00 AM â€“ 10:00 PM', mn2: 'https://advancedlogiclabs.dpdns.org', mn3: 'Espresso | Single Origin Pour Over | â‚¹240 | Floral\nBakery | Almond Croissant | â‚¹190 | Baked fresh\nCold | Iced Matcha Tonic | â‚¹260 | Ceremonial grade' },
     vcard: { vc0: 'Neel Badri', vc1: 'Class Of Learners', vc2: '+91 84336 14159', vc3: 'neelgbadri@col.dpdns.org', vc4: 'https://advancedlogiclabs.dpdns.org', vc5: 'Mumbai, India' },
     'vcard+': { vp0: 'Neel Badri', vp1: 'Class Of Learners', vp2: 'Founder & Lead Engineer', vp3: '+91 84336 14159', vp4: 'neelgbadri@col.dpdns.org', vp5: 'https://advancedlogiclabs.dpdns.org', vp6: 'Mumbai, India', vp7: 'Building open educational apps & KoraQR.' },
     wifi: { wf0: 'KoraQR_Guest_5G', wf1: 'PrintShop2026!', wf2: 'WPA' },
@@ -1774,7 +1774,7 @@ function fillSampleData() {
     landing: { lp0: 'KoraQR Print Studio', lp1: 'Design dynamic & static QR codes completely free.', lp3: 'Unlimited dynamic edits\nNo watermarks or scan limits\nSVG, SVG Tiny, EPS & PDF exports', lp4: 'Launch Studio', lp5: 'https://advancedlogiclabs.dpdns.org/qr-editor' },
     mp3: { mp0: 'Ambient Focus Loop', mp1: 'Class Of Learners Audio', mp2: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
     playlist: { pl0: 'Studio Coding Mix', pl1: 'Curated focus tracks', pl2: 'SoundHelix One | Demo Artist | https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3\nSoundHelix Two | Demo Artist | https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
-    product: { pr0: 'Artisan Matcha Tin', pr1: 'SKU-MTC-100', pr2: '₹899 · 100g', pr3: 'Organic, Vegan, Recyclable', pr4: '100% Ceremonial Grade Uji Matcha Green Tea. Zero sugar or fillers.', pr6: 'https://advancedlogiclabs.dpdns.org' },
+    product: { pr0: 'Artisan Matcha Tin', pr1: 'SKU-MTC-100', pr2: 'â‚¹899 Â· 100g', pr3: 'Organic, Vegan, Recyclable', pr4: '100% Ceremonial Grade Uji Matcha Green Tea. Zero sugar or fillers.', pr6: 'https://advancedlogiclabs.dpdns.org' },
     gs1: { gs0: '09506000134352', gs1: 'LOT2026A', gs2: '271231', gs3: 'SN10042', gs4: 'https://id.gs1.org' }
   };
   const s = samples[selType] || { f0: 'https://advancedlogiclabs.dpdns.org' };
@@ -2448,23 +2448,41 @@ function renderCustomPresetsGrid() {
     grid.innerHTML = `<div class="cqr-card" style="grid-column:1/-1; text-align:center; color:var(--ink-muted);">No saved custom styles yet. Configure any frame, font, and colors, then click <strong>+ Save Current Style</strong>.</div>`;
     return;
   }
-  grid.innerHTML = names.map(n => {
+  grid.innerHTML = names.map((n, idx) => {
     const p = presets[n];
     const col = (p.design && p.design.color) || (p.opts && p.opts.dotsOptions && p.opts.dotsOptions.color) || '#1C1B19';
     const bg = (p.design && p.design.cardBg) || '#FBF9F5';
-    const safeN = n.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-    const jsN = JSON.stringify(n).replace(/"/g, '&quot;');
+    const escAttr = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    const safeN = escAttr(n);
+    const safeFrame = escAttr(p.frame || 'none');
+    const safeCol = /^#[0-9a-f]{3,8}$/i.test(String(col)) ? col : '#1C1B19';
+    const safeBg = /^#[0-9a-f]{3,8}$/i.test(String(bg)) ? bg : '#FBF9F5';
     return `<div class="cqr-preset-card">
       <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-        <div class="cqr-swatch" style="background:${bg}; border:3px solid ${col};"></div>
-        <div style="min-width:0;"><div style="font-weight:600; font-size:0.88rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${safeN}</div><div style="font-family:var(--font-mono); font-size:0.68rem; color:var(--ink-muted);">Frame: ${p.frame || 'none'}</div></div>
+        <div class="cqr-swatch" style="background:${safeBg}; border:3px solid ${safeCol};"></div>
+        <div style="min-width:0;"><div style="font-weight:600; font-size:0.88rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${safeN}</div><div style="font-family:var(--font-mono); font-size:0.68rem; color:var(--ink-muted);">Frame: ${safeFrame}</div></div>
       </div>
       <div style="display:flex; gap:6px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="applyCustomPreset(${jsN})">Apply</button>
-        <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteCustomPreset(${jsN})">&times;</button>
+        <button type="button" class="btn btn-primary btn-sm" data-preset-apply="${idx}">Apply</button>
+        <button type="button" class="btn btn-danger-outline btn-sm" data-preset-del="${idx}">&times;</button>
       </div>
     </div>`;
   }).join('');
+  if (!grid.dataset.presetBound) {
+    grid.dataset.presetBound = '1';
+    grid.addEventListener('click', ev => {
+      const a = ev.target.closest('[data-preset-apply]');
+      const d = ev.target.closest('[data-preset-del]');
+      const curNames = Object.keys(getCustomPresets());
+      if (a) {
+        const name = curNames[parseInt(a.getAttribute('data-preset-apply'), 10)];
+        if (name !== undefined) applyCustomPreset(name);
+      } else if (d) {
+        const name = curNames[parseInt(d.getAttribute('data-preset-del'), 10)];
+        if (name !== undefined) deleteCustomPreset(name);
+      }
+    });
+  }
 }
 
 function validateContent() {
@@ -2479,7 +2497,7 @@ function validateContent() {
   if (selType === 'mp3' && (!(g('mp0') || '').trim() || !(g('mp2') || '').trim())) return { ok: false, msg: 'Track title and Audio URL are required.', fieldId: 'mp0' };
   if (selType === 'playlist' && (!(g('pl0') || '').trim() || !g('pl2').split('\n').some(l => l.trim()))) return { ok: false, msg: 'Playlist title and at least one track are required.', fieldId: 'pl2' };
   if (selType === 'product' && (!(g('pr0') || '').trim() || !(g('pr4') || '').trim())) return { ok: false, msg: 'Product name and ingredients/specs are required.', fieldId: 'pr0' };
-  if (selType === 'gs1' && !/^\d{8,14}$/.test(g('gs0').replace(/\D/g, ''))) return { ok: false, msg: 'Enter a valid 8–14 digit GTIN.', fieldId: 'gs0' };
+  if (selType === 'gs1' && !/^\d{8,14}$/.test(g('gs0').replace(/\D/g, ''))) return { ok: false, msg: 'Enter a valid 8â€“14 digit GTIN.', fieldId: 'gs0' };
   if (selType === 'text' && !(g('f0') || '').trim()) return { ok: false, msg: 'Please enter text.', fieldId: 'f0' };
   if (selType === 'upi' && (!(g('up0') || '').trim() || !(g('up1') || '').trim())) return { ok: false, msg: 'UPI ID and Payee Name are required.', fieldId: 'up0' };
   if (selType === 'vcard' && !(g('vc0') || '').trim()) return { ok: false, msg: 'Full name is required.', fieldId: 'vc0' };
@@ -2581,7 +2599,7 @@ function saveQR(silent = false) {
     const idx = saved.findIndex(x => x.id === idToSave);
     if (idx > -1) saved[idx] = entry; else saved.unshift(entry);
     if (saved.length > 500) saved.length = 500;
-    if (!Storage.set('qrs_min', JSON.stringify(saved)) && !silent) toast('Storage full — delete old QR codes.', 'err');
+    if (!Storage.set('qrs_min', JSON.stringify(saved)) && !silent) toast('Storage full â€” delete old QR codes.', 'err');
 
     if (isDynamic && shortCode && typeof DYNAMIC_QR !== 'undefined') {
       await DYNAMIC_QR.save(Object.assign({
@@ -2727,7 +2745,7 @@ async function runBulkGeneration() {
       }
     }
     if (!_bulkCancelled) {
-      prog.textContent = 'Packaging ZIP…';
+      prog.textContent = 'Packaging ZIPâ€¦';
       const content = await zip.generateAsync({ type: 'blob' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(content); a.download = isDynBulk ? 'KoraQR_Dynamic_Bulk.zip' : 'KoraQR_Bulk_Batch.zip'; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -2761,13 +2779,13 @@ function switchScanTab(tab) {
   if (tf) { tf.classList.toggle('act', !isCam); tf.setAttribute('aria-selected', String(!isCam)); }
 }
 async function startCamScanner() {
-  if (typeof jsQR === 'undefined') { toast('Scanner loading…', ''); return; }
+  if (typeof jsQR === 'undefined') { toast('Scanner loadingâ€¦', ''); return; }
   const video = document.getElementById('scanVideo'), prompt = document.getElementById('camPrompt'), ov = document.getElementById('scanOverlay'), st = document.getElementById('camStatus');
   try {
     scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
     if (video) { video.srcObject = scanStream; video.style.display = 'block'; await video.play(); }
     if (prompt) prompt.style.display = 'none'; if (ov) ov.style.display = 'block';
-    if (st) st.textContent = 'Scanning…';
+    if (st) st.textContent = 'Scanningâ€¦';
     scanAnimationFrame();
   } catch (err) { if (st) st.textContent = 'Camera unavailable'; toast('Camera permission denied.', 'err'); }
 }
@@ -2852,7 +2870,7 @@ function updateScannability() {
       if (md) md.style.background = 'var(--warning)'; if (mt) mt.textContent = `Good (${ratio.toFixed(1)}:1)`;
     } else {
       badge.style.background = 'var(--danger-soft)'; badge.style.color = 'var(--danger)';
-      scoreEl.textContent = `Low Contrast (${ratio.toFixed(1)}:1) — May fail scan`;
+      scoreEl.textContent = `Low Contrast (${ratio.toFixed(1)}:1) â€” May fail scan`;
       if (md) md.style.background = 'var(--danger)'; if (mt) mt.textContent = `Low (${ratio.toFixed(1)}:1)`;
     }
   } catch (e) {}
@@ -2880,7 +2898,7 @@ function pickMediaUpload(targetInputId, accept, appendLine) {
     const file = inp.files && inp.files[0];
     if (!file) return;
     if (file.size > 50 * 1024 * 1024) { toast('Max file size is 50 MB.', 'err'); return; }
-    toast('Uploading to KoraQR Cloud…', '');
+    toast('Uploading to KoraQR Cloudâ€¦', '');
     try {
       const publicUrl = await DYNAMIC_QR.uploadMedia(file);
       const target = document.getElementById(targetInputId);
@@ -2904,8 +2922,13 @@ async function loadEditorCloudMeta() {
     const populateFolders = list => {
       if (!fSel) return;
       const cur = fSel.value || (window.__editEntry && (window.__editEntry.folderId || window.__editEntry.advSettings?.folderId)) || '';
-      fSel.innerHTML = '<option value="">Unfiled / Root Library</option>' +
-        list.map(f => `<option value="${f.id}">${String(f.name || '').replace(/[<>&"]/g, '')}</option>`).join('');
+      fSel.innerHTML = '<option value="">Unfiled / Root Library</option>';
+      list.forEach(f => {
+        const opt = document.createElement('option');
+        opt.value = String(f.id || '');
+        opt.textContent = String(f.name || '');
+        fSel.appendChild(opt);
+      });
       if (cur) fSel.value = cur;
     };
     if (Array.isArray(localFolders) && localFolders.length) populateFolders(localFolders);
@@ -2924,8 +2947,14 @@ async function loadEditorCloudMeta() {
     const dSel = document.getElementById('advDomainId');
     if (dSel && dRes.data && dRes.data.length) {
       const curD = dSel.value || (window.__editEntry && window.__editEntry.advSettings?.domainId) || '';
-      dSel.innerHTML = '<option value="">Default (advancedlogiclabs.dpdns.org)</option>' +
-        dRes.data.map(d => `<option value="${d.id}" data-domain="${String(d.domain).replace(/["<>]/g, '')}">${String(d.domain).replace(/[<>&"]/g, '')} (Verified)</option>`).join('');
+      dSel.innerHTML = '<option value="">Default (advancedlogiclabs.dpdns.org)</option>';
+      dRes.data.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = String(d.id || '');
+        opt.dataset.domain = String(d.domain || '');
+        opt.textContent = String(d.domain || '') + ' (Verified)';
+        dSel.appendChild(opt);
+      });
       if (curD) { dSel.value = curD; lu(); }
     }
     if (tRes.data && tRes.data.length) {

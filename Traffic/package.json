@@ -83,5 +83,9 @@
   },
   "allowScripts": {
     "electron@44.4.5": true
+  },
+  "overrides": {
+    "tar": "^8.1.0",
+    "minimatch": "^11.0.10"
   }
 }

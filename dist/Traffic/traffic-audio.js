@@ -26,6 +26,11 @@ class TrafficAudioEngine {
 
     // Distortion curve for warm, smooth acoustic engine growl
     this._distortionCurve = this._makeDistortionCurve(4);
+    this._paused = false;
+    this._loadingLocked = false;
+    this._birdsWereOnBeforePause = false;
+    this._activeCollisionVoices = 0;
+    this._lastImpactBySurface = {};
   }
 
   get isEngineRunning() {
@@ -142,9 +147,38 @@ class TrafficAudioEngine {
   }
 
   _ensureUnlocked() {
+    if (this._paused || this._loadingLocked) {return;}
     this._initContext();
     if (this.ctx && this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
+    }
+  }
+
+  setLoadingLocked(locked) {
+    this._loadingLocked = !!locked;
+    if (this._loadingLocked && this.ctx && this.ctx.state === 'running') {
+      this.ctx.suspend().catch(() => {});
+    }
+  }
+
+  pauseAll() {
+    this._paused = true;
+    this._birdsWereOnBeforePause = this._birdsOn;
+    if (this._birdsOn) { this.setDayAmbience(false); }
+    if (this.ctx && this.ctx.state === 'running') {
+      this.ctx.suspend().catch(() => {});
+    }
+  }
+
+  resumeAll() {
+    this._paused = false;
+    if (this._loadingLocked) {return;}
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    if (this._birdsWereOnBeforePause) {
+      this._birdsWereOnBeforePause = false;
+      this.setDayAmbience(true);
     }
   }
 
@@ -156,6 +190,10 @@ class TrafficAudioEngine {
   // else), capped quiet — air, not a soundtrack.
   setDayAmbience(on) {
     on = !!on;
+    if (on && (this._paused || this._loadingLocked)) {
+      this._birdsWereOnBeforePause = true;
+      if (this._birdsOn) { on = false; } else { return; }
+    }
     if (on === this._birdsOn) {return;}
     this._birdsOn = on;
     if (on) {
@@ -247,6 +285,7 @@ class TrafficAudioEngine {
   };
 
   startEngine(initialRpm = 0.20, vehicleType = 'car') {
+    if (this._paused || this._loadingLocked) {return;}
     this._ensureUnlocked();
     if (!this.ctx || this._engineRunning) {return;}
 
@@ -887,58 +926,117 @@ class TrafficAudioEngine {
     } catch (e) {}
   }
 
-  // ── 9. IMPACT CRASH & DEFORMATION ──
+  // ── 9. SURFACE-, SPEED- & ANGLE-AWARE COLLISION AUDIO ──
   playCrash(intensity = 1.0) {
+    return this.playCollision({ surface: 'vehicle', intensity });
+  }
+
+  playCollision(opts = {}) {
+    if (this._paused || this._loadingLocked) {return;}
     this._ensureUnlocked();
-    if (!this.ctx) {return;}
-    try {
-      const now = this.ctx.currentTime;
-      // Sub-bass heavy thump
-      const sub = this.ctx.createOscillator();
-      const subG = this.ctx.createGain();
-      sub.type = 'triangle';
-      sub.frequency.setValueAtTime(105, now);
-      sub.frequency.exponentialRampToValueAtTime(22, now + 0.38);
-      subG.gain.setValueAtTime(0.90 * intensity, now);
-      subG.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-      sub.connect(subG);
-      subG.connect(this.worldGain);
-      sub.start(now);
-      sub.stop(now + 0.42);
 
-      // Metal crumple noise burst
-      const bufferSize = this.ctx.sampleRate * 0.42;
-      const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-      const data = noiseBuffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.11));
+    const surface = String(opts.surface || 'vehicle').toLowerCase();
+    const intensity = Math.max(0.12, Math.min(1.5, typeof opts.intensity === 'number' ? opts.intensity : 0.8));
+    const relTangent = opts.tangentSpeed || 0;
+    const isScraping = opts.scrape === true || (relTangent > 2.2 && intensity < 0.35);
+
+    const nowMs = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    const minSurfaceGapMs = isScraping ? 700 : 120;
+    if (this._lastImpactBySurface[surface] && nowMs - this._lastImpactBySurface[surface] < minSurfaceGapMs) {
+      return;
+    }
+    this._lastImpactBySurface[surface] = nowMs;
+
+    // Limit concurrent active Web Audio impact voices to prevent clipping/buzzing
+    if (this._activeCollisionVoices < 3 && this.ctx && this.ctx.state === 'running') {
+      this._activeCollisionVoices++;
+      setTimeout(() => { this._activeCollisionVoices = Math.max(0, this._activeCollisionVoices - 1); }, 380);
+      try {
+        const now = this.ctx.currentTime;
+        const pitchJitter = 0.88 + Math.random() * 0.24; // +-12% pitch diversity
+
+        if (surface === 'pothole' || surface === 'curb' || intensity < 0.30) {
+          // Soft suspension bump / curb thud (no metal boom, no glass)
+          const thud = this.ctx.createOscillator();
+          const thudG = this.ctx.createGain();
+          thud.type = 'sine';
+          thud.frequency.setValueAtTime(82 * pitchJitter, now);
+          thud.frequency.exponentialRampToValueAtTime(28, now + 0.16);
+          thudG.gain.setValueAtTime(Math.min(0.6, 0.35 + intensity * 0.45), now);
+          thudG.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+          thud.connect(thudG); thudG.connect(this.worldGain);
+          thud.start(now); thud.stop(now + 0.19);
+        } else if (isScraping || surface === 'metal' || surface === 'pole' || surface === 'guardrail') {
+          // Metallic resonant scrape / pole clang
+          const dur = isScraping ? 0.32 : 0.24;
+          [310, 540, 890].forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = idx === 0 ? 'triangle' : 'sawtooth';
+            osc.frequency.setValueAtTime(f * pitchJitter, now);
+            osc.frequency.exponentialRampToValueAtTime(f * pitchJitter * 0.82, now + dur);
+            g.gain.setValueAtTime((0.18 - idx * 0.04) * intensity, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            osc.connect(g); g.connect(this.worldGain);
+            osc.start(now); osc.stop(now + dur + 0.02);
+          });
+        } else {
+          // Masonry/wall crunch vs metallic car body impact
+          const isWall = (surface === 'wall' || surface === 'building' || surface === 'barrier');
+          const sub = this.ctx.createOscillator();
+          const subG = this.ctx.createGain();
+          sub.type = 'triangle';
+          sub.frequency.setValueAtTime((isWall ? 88 : 112) * pitchJitter, now);
+          sub.frequency.exponentialRampToValueAtTime(isWall ? 20 : 26, now + 0.34);
+          subG.gain.setValueAtTime(Math.min(0.95, 0.72 * intensity), now);
+          subG.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          sub.connect(subG); subG.connect(this.worldGain);
+          sub.start(now); sub.stop(now + 0.37);
+
+          const bufDur = isWall ? 0.26 : 0.36;
+          const bSize = Math.floor(this.ctx.sampleRate * bufDur);
+          const nBuf = this.ctx.createBuffer(1, bSize, this.ctx.sampleRate);
+          const data = nBuf.getChannelData(0);
+          const decay = isWall ? 0.075 : 0.11;
+          for (let i = 0; i < bSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * decay));
+          }
+          const nSrc = this.ctx.createBufferSource();
+          nSrc.buffer = nBuf;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(isWall ? 1600 : 3200, now);
+          filter.frequency.exponentialRampToValueAtTime(isWall ? 220 : 380, now + bufDur);
+
+          const nGain = this.ctx.createGain();
+          nGain.gain.setValueAtTime(Math.min(0.85, 0.62 * intensity), now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + bufDur);
+          nSrc.connect(filter); filter.connect(nGain); nGain.connect(this.worldGain);
+          nSrc.start(now); nSrc.stop(now + bufDur + 0.02);
+        }
+      } catch (e) {}
+    }
+
+    // Recorded sample selection by surface & impact severity (with playbackRate variance)
+    const rate = 0.88 + Math.random() * 0.24;
+    if (isScraping || surface === 'metal' || surface === 'pole' || surface === 'guardrail') {
+      this._sample('sfx_metal_scrape', { gain: Math.min(0.9, 0.45 + intensity * 0.45), rate });
+    } else if (surface === 'wall' || surface === 'building' || surface === 'barrier') {
+      this._sample('sfx_crash_wall', { gain: Math.min(0.95, 0.50 + intensity * 0.45), rate });
+    } else if (surface === 'pothole' || surface === 'curb' || intensity < 0.30) {
+      // Soft pothole/curb hits skip heavy car crash & shattered glass samples
+      if (intensity >= 0.24) {
+        this._sample('sfx_crash_wall', { gain: 0.28, rate: 0.78 });
       }
-      const noise = this.ctx.createBufferSource();
-      noise.buffer = noiseBuffer;
-      const filter = this.ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(3600, now);
-      filter.frequency.exponentialRampToValueAtTime(350, now + 0.42);
-
-      const nGain = this.ctx.createGain();
-      nGain.gain.setValueAtTime(0.80 * intensity, now);
-      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-
-      noise.connect(filter);
-      filter.connect(nGain);
-      nGain.connect(this.worldGain);
-
-      noise.start(now);
-      noise.stop(now + 0.42);
-    } catch (e) {}
-
-    // Recorded layer (story/samples.js). The synthesised crash above is a
-    // sub-bass thump and a filtered noise burst, which is the right SHAPE but has
-    // no car in it — there is no distinction between hitting a wall and hitting
-    // another car, because both are the same two oscillators. The recorded take
-    // supplies the difference, underneath rather than instead.
-    this._sample('sfx_crash_car', { gain: 0.85 * (intensity || 1) });
-    this._sample('sfx_windscreen', { gain: 0.45 * (intensity || 1) });
+    } else {
+      this._sample('sfx_crash_car', { gain: Math.min(0.95, 0.55 + intensity * 0.40), rate });
+      if (intensity >= 0.72) {
+        this._sample('sfx_tyre_burst', { gain: Math.min(0.7, 0.35 + intensity * 0.25), rate: 0.92 + Math.random() * 0.16 });
+      }
+      if (intensity >= 0.92) {
+        this._sample('sfx_windscreen', { gain: 0.55, rate: 0.95 + Math.random() * 0.12 });
+      }
+    }
   }
 
   /**

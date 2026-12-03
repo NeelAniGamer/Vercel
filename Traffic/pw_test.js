@@ -56,15 +56,16 @@ function isForbiddenCdn(url) {
 //   - Supabase / Google Identity : sign-in cannot work offline regardless
 //   - Vercel Speed Insights      : injected by the Vercel platform, not shipped
 //                                  in the app, so it 404s in any local harness
-const BY_DESIGN_REMOTE = [
-  /supabase/i,
-  /accounts\.google\.com/i,
-  /_vercel\/speed-insights/i,
-  /csp\.withgoogle\.com/i,
-];
-
 function isByDesignRemote(url) {
-  return BY_DESIGN_REMOTE.some((re) => re.test(url));
+  let host = '', pathname = '';
+  try { ({ hostname: host, pathname } = new URL(url)); } catch (e) { return false; }
+  return (
+    host === 'supabase.co' ||
+    host.endsWith('.supabase.co') ||
+    host === 'accounts.google.com' ||
+    host === 'csp.withgoogle.com' ||
+    pathname.startsWith('/_vercel/speed-insights')
+  );
 }
 
 // Remote webfonts. These degrade to the system UI font offline (the CSS already
@@ -95,7 +96,7 @@ const AUTH_NOISE = /GSI_LOGGER|navigator\.credentials|FedCM|NotAllowedError/i;
 // so widening this cannot mask a genuine first-party CSP problem.
 const CSP_NOISE =
   /report-only Content Security Policy[\s\S]*frame-ancestors[\s\S]*|frame-ancestors[\s\S]*report-only/i;
-const CSP_NOISE_HOSTS = /google\.com|googlesyndication\.com|doubleclick\.net|googleapis\.com/i;
+const CSP_NOISE_HOSTS = /(?:^|[\s/."'])([a-z0-9-]+\.)*(google\.com|googlesyndication\.com|doubleclick\.net|googleapis\.com)(?:$|[\s/:"'])/i;
 
 function isCspNoise(entry) {
   return CSP_NOISE.test(entry) && CSP_NOISE_HOSTS.test(entry);

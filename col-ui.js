@@ -1736,6 +1736,177 @@ document.addEventListener('keydown', function (e) {
   }
 })
 
+// ==========================================================================
+// Progressive Scroll-Triggered Section & Media Skeletons (WhatsApp-style)
+// ==========================================================================
+;(function () {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return
+  if (navigator.webdriver || /[?&]noskel(=|&|$)/i.test(window.location.search)) return
+
+  var lastScrollY = window.scrollY || 0
+  var lastScrollTs = performance.now()
+  var scrollVelocity = 0
+  var velocityDecayTimer = null
+
+  window.addEventListener(
+    'scroll',
+    function () {
+      var now = performance.now()
+      var y = window.scrollY || 0
+      var dt = Math.max(8, now - lastScrollTs)
+      scrollVelocity = Math.abs(y - lastScrollY) / (dt / 1000)
+      lastScrollY = y
+      lastScrollTs = now
+      if (velocityDecayTimer) clearTimeout(velocityDecayTimer)
+      velocityDecayTimer = setTimeout(function () {
+        scrollVelocity = 0
+      }, 110)
+    },
+    { passive: true }
+  )
+
+  function createOverlay() {
+    var overlay = document.createElement('div')
+    overlay.className = 'col-scroll-skel-overlay'
+    overlay.setAttribute('aria-hidden', 'true')
+    overlay.innerHTML =
+      '<div class="col-scroll-skel-head">' +
+      '<div class="col-scroll-skel-title col-scroll-shimmer"></div>' +
+      '<div class="col-scroll-skel-sub col-scroll-shimmer"></div>' +
+      '</div>' +
+      '<div class="col-scroll-skel-grid">' +
+      '<div class="col-scroll-skel-card"><div class="col-scroll-skel-thumb col-scroll-shimmer"></div><div class="col-scroll-skel-line col-scroll-shimmer"></div><div class="col-scroll-skel-line short col-scroll-shimmer"></div></div>' +
+      '<div class="col-scroll-skel-card"><div class="col-scroll-skel-thumb col-scroll-shimmer"></div><div class="col-scroll-skel-line col-scroll-shimmer"></div><div class="col-scroll-skel-line short col-scroll-shimmer"></div></div>' +
+      '</div>'
+    return overlay
+  }
+
+  function wireMediaPreview(img) {
+    if (!img || img.dataset.colMediaWired) return
+    img.dataset.colMediaWired = '1'
+    var box = img.closest('.pv')
+    if (!box) return
+
+    function markLoaded() {
+      box.classList.remove('col-media-loading')
+      box.classList.add('col-media-loaded')
+    }
+
+    if (img.complete && img.naturalWidth > 0) {
+      markLoaded()
+      return
+    }
+
+    box.classList.add('col-media-loading')
+    img.addEventListener('load', markLoaded, { once: true })
+    img.addEventListener('error', markLoaded, { once: true })
+    if (typeof img.decode === 'function' && img.getAttribute('src')) {
+      img.decode().then(markLoaded, function () {})
+    }
+  }
+
+  function hydrateSection(section) {
+    if (!section || section.dataset.colHydrated === '1') return
+    section.dataset.colHydrated = '1'
+
+    var deferredImgs = section.querySelectorAll('img[data-src]')
+    var pendingPromises = []
+    deferredImgs.forEach(function (img) {
+      var src = img.getAttribute('data-src')
+      if (src) {
+        img.setAttribute('src', src)
+        img.removeAttribute('data-src')
+      }
+      wireMediaPreview(img)
+      if (!img.complete) {
+        pendingPromises.push(
+          new Promise(function (resolve) {
+            var done = function () {
+              resolve()
+            }
+            img.addEventListener('load', done, { once: true })
+            img.addEventListener('error', done, { once: true })
+            setTimeout(done, 450)
+          })
+        )
+      }
+    })
+
+    section.querySelectorAll('.pv img').forEach(wireMediaPreview)
+
+    var reveal = function () {
+      section.classList.remove('col-scroll-skel-pending')
+      section.classList.add('col-scroll-skel-ready')
+      var ov = section.querySelector(':scope > .col-scroll-skel-overlay')
+      if (ov) {
+        setTimeout(function () {
+          if (ov.parentNode) ov.parentNode.removeChild(ov)
+        }, 300)
+      }
+    }
+
+    if (pendingPromises.length > 0) {
+      Promise.all(pendingPromises).then(function () {
+        requestAnimationFrame(reveal)
+      })
+    } else {
+      requestAnimationFrame(reveal)
+    }
+  }
+
+  function initProgressiveScrollSkeletons() {
+    var sections = document.querySelectorAll('section.ps, section.arch-section, [data-col-progressive]')
+    document.querySelectorAll('.pv img').forEach(wireMediaPreview)
+    if (!sections.length || !('IntersectionObserver' in window)) return
+
+    var vh = window.innerHeight || 800
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return
+          var target = entry.target
+          io.unobserve(target)
+
+          // WhatsApp-style fast-scroll protection: wait briefly if flick-scrolling
+          if (scrollVelocity > 1800) {
+            setTimeout(function () {
+              hydrateSection(target)
+            }, 95)
+          } else {
+            hydrateSection(target)
+          }
+        })
+      },
+      { rootMargin: '240px 0px 240px 0px', threshold: 0.01 }
+    )
+
+    sections.forEach(function (sec) {
+      if (sec.dataset.colHydrated === '1') return
+      var rect = sec.getBoundingClientRect()
+      if (rect.top <= vh * 0.92) {
+        sec.dataset.colHydrated = '1'
+        return
+      }
+      sec.classList.add('col-scroll-skel-host', 'col-scroll-skel-pending')
+      if (!sec.querySelector(':scope > .col-scroll-skel-overlay')) {
+        sec.insertBefore(createOverlay(), sec.firstChild)
+      }
+      io.observe(sec)
+    })
+  }
+
+  window.ColProgressiveLoader = {
+    refresh: initProgressiveScrollSkeletons,
+    hydrate: hydrateSection
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProgressiveScrollSkeletons)
+  } else {
+    initProgressiveScrollSkeletons()
+  }
+})()
+
 
 
 

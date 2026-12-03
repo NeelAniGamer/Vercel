@@ -8,17 +8,17 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Class Of Learners" />
     <meta name="theme-color" content="#070a14" id="themeMeta" />
-    <title>Cereal — AI Lecture &amp; Meeting Assistant | CoL</title>
+    <title>Cereal â€” AI Lecture &amp; Meeting Assistant | CoL</title>
     <meta name="description" content="Never miss a classroom lecture again. Cereal records audio in the background, extracts structured notes with Gemini 2.5 Flash, and syncs to Google Calendar." />
     <meta name="keywords" content="Cereal, AI note taker, lecture recorder, Gemini 2.5 Flash, Android AI assistant, student notes, automated minutes, Google Calendar sync, Class Of Learners" />
     <meta property="og:site_name" content="Class Of Learners" />
-    <meta property="og:title" content="Cereal — AI Lecture &amp; Meeting Assistant" />
+    <meta property="og:title" content="Cereal â€” AI Lecture &amp; Meeting Assistant" />
     <meta property="og:description" content="Background audio lecture recording, multimodal Gemini 2.5 Flash notes, and instant Google Calendar/Tasks sync. 100% Free &amp; Open Source." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/cereal" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Cereal — AI Lecture &amp; Meeting Assistant" />
+    <meta name="twitter:title" content="Cereal â€” AI Lecture &amp; Meeting Assistant" />
     <meta name="twitter:description" content="Background audio lecture recording, multimodal Gemini 2.5 Flash notes, and instant Google Calendar/Tasks sync. 100% Free." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
     <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/cereal" />
@@ -54,7 +54,7 @@
       })()
     </script>
     <link rel="stylesheet" href="col-ui.css?v=20260923-nav3" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261125" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -2463,9 +2463,9 @@
             currentMode = pill.dataset.mode
             var statusEl = document.getElementById('audioEngineStatus')
             if (statusEl) {
-              if (currentMode === 'siri') statusEl.textContent = '60 FPS Continuous Siri Ribbons • 44.1 kHz DSP'
-              else if (currentMode === 'harmonics') statusEl.textContent = 'Multi-Beam Neural Sine Lines • Oscilloscope Active'
-              else statusEl.textContent = '72-Band Continuous Equalizer Spectrum • High Dynamic Range'
+              if (currentMode === 'siri') statusEl.textContent = '60 FPS Continuous Siri Ribbons â€¢ 44.1 kHz DSP'
+              else if (currentMode === 'harmonics') statusEl.textContent = 'Multi-Beam Neural Sine Lines â€¢ Oscilloscope Active'
+              else statusEl.textContent = '72-Band Continuous Equalizer Spectrum â€¢ High Dynamic Range'
             }
             if (reduceMotion) renderAudioLines()
           })
@@ -2495,7 +2495,7 @@
                 micBtn.style.background = 'rgba(0, 240, 255, 0.18)'
                 micBtn.style.borderColor = 'var(--ion)'
                 var statusEl = document.getElementById('audioEngineStatus')
-                if (statusEl) statusEl.textContent = 'LIVE MICROPHONE ACTIVE • Real-Time Voice Wave Reactive'
+                if (statusEl) statusEl.textContent = 'LIVE MICROPHONE ACTIVE â€¢ Real-Time Voice Wave Reactive'
               }).catch(function (err) {
                 console.warn('Microphone permission denied or unavailable:', err)
                 alert('Microphone permission was not granted. The simulator will continue with simulated vocal harmonics.')
@@ -2510,7 +2510,7 @@
               micBtn.style.background = 'transparent'
               micBtn.style.borderColor = 'rgba(0, 240, 255, 0.4)'
               var statusEl = document.getElementById('audioEngineStatus')
-              if (statusEl) statusEl.textContent = '60 FPS Continuous Motion • Active Harmonics'
+              if (statusEl) statusEl.textContent = '60 FPS Continuous Motion â€¢ Active Harmonics'
             }
           })
         }
@@ -2530,7 +2530,7 @@
 
             var statusEl = document.getElementById('audioEngineStatus')
             if (isPlaying) {
-              if (statusEl) statusEl.textContent = 'GEMINI 2.5 FLASH RECORDING • Real-Time Vocal Frequency Synthesis'
+              if (statusEl) statusEl.textContent = 'GEMINI 2.5 FLASH RECORDING â€¢ Real-Time Vocal Frequency Synthesis'
               demoText.innerHTML = '<b style="color: var(--plasma); font-family: var(--mono)">[Gemini 2.5 Flash Synthesizing...]</b><br/><br/>' +
                 '<b>1. Executive Summary:</b> Deep-dive discussion on Virtual Memory, Multilevel Page Tables, and TLB Thrashing in modern x86-64 microarchitectures.<br/><br/>' +
                 '<b>2. Critical Exam Formula:</b> Effective Access Time (EAT) = <code>Hit_Time + (Miss_Rate &times; Page_Fault_Penalty)</code>.<br/><br/>' +
@@ -2554,7 +2554,7 @@
               }, 1000)
             } else {
               clearInterval(timerInterval)
-              if (statusEl) statusEl.textContent = '60 FPS Continuous Motion • Standby Fluid Audio Stream'
+              if (statusEl) statusEl.textContent = '60 FPS Continuous Motion â€¢ Standby Fluid Audio Stream'
               demoText.innerHTML = '<p style="color: var(--dim)">Lecture synthesis completed and encrypted in local SQLite database.</p>'
               if (dbEl) dbEl.textContent = '-48 dBFS'
             }

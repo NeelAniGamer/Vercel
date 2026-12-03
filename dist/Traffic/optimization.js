@@ -54,26 +54,33 @@ const Optimization = {
     }
   },
   
-  // ─── Frustum Culling System ───
-  frustum: new THREE.Frustum(),
-  projScreenMatrix: new THREE.Matrix4(),
+  // ─── Frustum Culling System (Zero-GC Scratch Math) ───
+  frustum: typeof THREE !== 'undefined' ? new THREE.Frustum() : null,
+  projScreenMatrix: typeof THREE !== 'undefined' ? new THREE.Matrix4() : null,
+  _scratchSphere: typeof THREE !== 'undefined' ? new THREE.Sphere() : null,
+  _scratchNpcList: [],
+  _scratchObsList: [],
+  obstacleGrid: new Map(),
+  obstacleGridSize: 24,
   
   updateFrustum(camera) {
+    if (!this.frustum || !this.projScreenMatrix || !camera) return;
     this.projScreenMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     this.frustum.setFromProjectionMatrix(this.projScreenMatrix);
   },
   
   isVisible(object, padding = 20) {
-    if (!object.geometry || !object.geometry.boundingSphere) {
+    if (!this.frustum || !object || !object.geometry) return true;
+    if (!object.geometry.boundingSphere) {
       object.geometry.computeBoundingSphere();
     }
-    const sphere = object.geometry.boundingSphere.clone();
-    sphere.applyMatrix4(object.matrixWorld);
-    sphere.radius += padding;
-    return this.frustum.intersectsSphere(sphere);
+    this._scratchSphere.copy(object.geometry.boundingSphere);
+    this._scratchSphere.applyMatrix4(object.matrixWorld);
+    this._scratchSphere.radius += padding;
+    return this.frustum.intersectsSphere(this._scratchSphere);
   },
   
-  // ─── Spatial Grid for NPCs ───
+  // ─── Spatial Grid for NPCs & Static Obstacles ───
   spatialGrid: new Map(),
   gridSize: 100,
   
@@ -100,8 +107,9 @@ const Optimization = {
     }
   },
   
-  getNearbyNPCs(x, z, radius = 150) {
-    const result = [];
+  getNearbyNPCs(x, z, radius = 150, out = null) {
+    const result = out || this._scratchNpcList;
+    result.length = 0;
     const cellRadius = Math.ceil(radius / this.gridSize);
     const cx = Math.floor(x / this.gridSize);
     const cz = Math.floor(z / this.gridSize);
@@ -110,7 +118,48 @@ const Optimization = {
       for (let dz = -cellRadius; dz <= cellRadius; dz++) {
         const key = `${cx + dx},${cz + dz}`;
         const cell = this.spatialGrid.get(key);
-        if (cell) result.push(...cell);
+        if (cell) {
+          for (let i = 0; i < cell.length; i++) result.push(cell[i]);
+        }
+      }
+    }
+    return result;
+  },
+
+  buildObstacleGrid(obstacles) {
+    this.obstacleGrid.clear();
+    if (!Array.isArray(obstacles)) return;
+    const gs = this.obstacleGridSize;
+    for (let i = 0; i < obstacles.length; i++) {
+      const o = obstacles[i];
+      if (!o || !o.position) continue;
+      const ox = (o.userData && o.userData._cachedWorldX !== undefined) ? o.userData._cachedWorldX : o.position.x;
+      const oz = (o.userData && o.userData._cachedWorldZ !== undefined) ? o.userData._cachedWorldZ : o.position.z;
+      const gx = Math.floor(ox / gs);
+      const gz = Math.floor(oz / gs);
+      const key = `${gx},${gz}`;
+      let cell = this.obstacleGrid.get(key);
+      if (!cell) {
+        cell = [];
+        this.obstacleGrid.set(key, cell);
+      }
+      cell.push(o);
+    }
+  },
+
+  queryNearbyObstacles(x, z, radius = 24, out = null) {
+    const result = out || this._scratchObsList;
+    result.length = 0;
+    const gs = this.obstacleGridSize;
+    const cr = Math.max(1, Math.ceil(radius / gs));
+    const cx = Math.floor(x / gs);
+    const cz = Math.floor(z / gs);
+    for (let dx = -cr; dx <= cr; dx++) {
+      for (let dz = -cr; dz <= cr; dz++) {
+        const cell = this.obstacleGrid.get(`${cx + dx},${cz + dz}`);
+        if (cell) {
+          for (let i = 0; i < cell.length; i++) result.push(cell[i]);
+        }
       }
     }
     return result;
@@ -441,20 +490,24 @@ const Optimization = {
 };
 
 // Export for global access
-window.Optimization = Optimization;
+if (typeof window !== 'undefined') {
+  window.Optimization = Optimization;
+}
 
 // ─── Auto-Init Hook ───
-document.addEventListener('DOMContentLoaded', () => {
-  // Wait for game to initialize
-  const checkGame = setInterval(() => {
-    if (window.game && window.game.renderCore) {
-      clearInterval(checkGame);
-      Optimization.init(window.game);
-      if (window._trafficDebug) {
-        Optimization.createDebugPanel();
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', () => {
+    // Wait for game to initialize
+    const checkGame = setInterval(() => {
+      if (typeof window !== 'undefined' && window.game && window.game.renderCore) {
+        clearInterval(checkGame);
+        Optimization.init(window.game);
+        if (window._trafficDebug) {
+          Optimization.createDebugPanel();
+        }
       }
-    }
-  }, 100);
-});
+    }, 100);
+  });
+}
 
 if (typeof module !== 'undefined' && module.exports) { module.exports = Optimization; }

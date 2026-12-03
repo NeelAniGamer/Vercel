@@ -95,10 +95,15 @@
     generateShortCode: function () {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       const taken = new Set(this.getAll().map(q => q.shortCode));
+      const maxValid = Math.floor(256 / chars.length) * chars.length;
       for (let n = 0; n < 20; n++) {
-        const r = globalThis.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint8Array(7)) : Array.from({ length: 7 }, () => Math.floor(Math.random() * 256));
         let code = '';
-        for (let i = 0; i < 7; i++) {code += chars[r[i] % chars.length];}
+        while (code.length < 7) {
+          const r = globalThis.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint8Array(16)) : Array.from({ length: 16 }, () => Math.floor(Math.random() * 256));
+          for (let i = 0; i < r.length && code.length < 7; i++) {
+            if (r[i] < maxValid) { code += chars[r[i] % chars.length]; }
+          }
+        }
         if (!taken.has(code)) {return code;}
       }
       return 'Q' + Date.now().toString(36).toUpperCase();
@@ -345,7 +350,7 @@
 
     // Export scan rows as Excel SpreadsheetML (.xls)
     exportXLS: function (rows, sheetTitle) {
-      const escXml = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const escXml = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       const cols = ['Code', 'Time', 'Country', 'City', 'Device', 'OS', 'Browser', 'Language', 'Referrer', 'Visitor'];
       const headerXml = '<Row>' + cols.map(c => `<Cell><Data ss:Type="String">${escXml(c)}</Data></Cell>`).join('') + '</Row>';
       const bodyXml = (rows || []).map(r => {
@@ -452,7 +457,15 @@
         }
         if (!cfg || !cfg.auth || !cfg.auth.url) {return null;}
         if (!window.supabase) {
-          await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+          await new Promise((res, rej) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.1/dist/umd/supabase.js';
+            s.integrity = 'sha384-EjUdIVmzWliPzdzhxZ9ZoO0etXLKWuUPUftAGxP6qH6Lm4oLwoLaJR0Ba4pIDiDL';
+            s.crossOrigin = 'anonymous';
+            s.onload = res;
+            s.onerror = rej;
+            document.head.appendChild(s);
+          });
         }
         window.supabaseClient = window.supabase.createClient(cfg.auth.url, cfg.auth.key);
       } catch (e) {}

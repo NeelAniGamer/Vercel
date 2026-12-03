@@ -973,7 +973,16 @@ var ui = window.ui = Object.assign(window.ui || {}, {
 
       const hdr = document.createElement('div')
       hdr.className = 'category-header'
-      hdr.innerHTML = (window.TrafficIcons ? window.TrafficIcons.forCategory(cat.title) + ' ' : '') + '<span>' + cat.title + '</span><span class="cat-count-pill">' + filtered.length + '</span>'
+      if (window.TrafficIcons) {
+        hdr.innerHTML = window.TrafficIcons.forCategory(cat.title) + ' '
+      }
+      const titleSpan = document.createElement('span')
+      titleSpan.textContent = cat.title
+      const countPill = document.createElement('span')
+      countPill.className = 'cat-count-pill'
+      countPill.textContent = String(filtered.length)
+      hdr.appendChild(titleSpan)
+      hdr.appendChild(countPill)
       const grid = document.createElement('div')
       grid.className = 'category-grid'
 
@@ -4681,22 +4690,31 @@ ${stats?.fineAmt ? `<div class="rr"><span class="rl" style="color:#ff3b30">Fines
       if (history.length === 0) {
         list.innerHTML = '<div class="chm-empty">No violations recorded yet. Keep driving safely!</div>'
       } else {
-        list.innerHTML = history.map((item, idx) => {
-          const num = parseInt(String(item.amt || '').replace(/[^0-9]/g, '')) || 500
+        list.replaceChildren()
+        history.forEach((item, idx) => {
+          const num = parseInt(String(item.amt || '').replace(/[^0-9]/g, ''), 10) || 500
           totalAmt += num
-          return `
-            <div class="chm-item">
-              <div class="chm-item-header">
-                <span class="chm-item-off">#${idx + 1}. ${item.off}</span>
-                <span class="chm-item-amt">${item.amt || '₹500'}</span>
-              </div>
-              <div class="chm-item-meta">
-                <span> ${item.sec || 'Traffic Regulation'}</span>
-                <span>${item.time || ''} • ${item.loc || 'Mumbai'}</span>
-              </div>
-            </div>
-          `
-        }).join('')
+          const row = document.createElement('div')
+          row.className = 'chm-item'
+          const header = document.createElement('div')
+          header.className = 'chm-item-header'
+          const offEl = document.createElement('span')
+          offEl.className = 'chm-item-off'
+          offEl.textContent = '#' + (idx + 1) + '. ' + (item.off || '')
+          const amtEl = document.createElement('span')
+          amtEl.className = 'chm-item-amt'
+          amtEl.textContent = item.amt || '₹500'
+          header.append(offEl, amtEl)
+          const meta = document.createElement('div')
+          meta.className = 'chm-item-meta'
+          const secEl = document.createElement('span')
+          secEl.textContent = ' ' + (item.sec || 'Traffic Regulation')
+          const locEl = document.createElement('span')
+          locEl.textContent = (item.time || '') + ' • ' + (item.loc || 'Mumbai')
+          meta.append(secEl, locEl)
+          row.append(header, meta)
+          list.appendChild(row)
+        })
       }
     }
     if (totalValEl) {totalValEl.textContent = '₹' + totalAmt.toLocaleString('en-IN')}
@@ -6048,18 +6066,15 @@ const _buildHuman = (isPlayer = false, appearance) => {
     return _buildSampleGLBPlayer(isPlayer, app)
   }
 
-  // ── NPC Pedestrians using 3D Hero/Citizen mesh ─────────────────────────
-// Random, and only for ANONYMOUS pedestrians.
-//
-// `app.deterministic` opts out, and named film actors set it. This branch rolls a
-// fresh random character on every single call, which is correct for a footpath —
-// nobody looks twice — and wrong for a film: `_buildCutsceneArjun` calls this to
-// build Inspector Kadam, and a 35% chance that the inspector who opens the case
-// is a different model on the next load is a different actor playing the same
-// part. A recurring character has to be the same character.
-  if (!isPlayer && !app.deterministic && Math.random() < 0.35) {
-    const npcSample = _buildSampleGLBPlayer(false, { variant })
-    if (npcSample) {return npcSample}
+  // ── NPC Pedestrians: systematic diversity via VariationKit ──────────────────
+  // Keep sample.glb reserved for the player & deterministic film actors rather than
+  // cloning the identical green-tunic hero onto 35% of random sidewalk crowds.
+  if (!isPlayer && !app.deterministic && typeof window.VariationKit !== 'undefined') {
+    const picked = window.VariationKit.pickPedAppearance((window._pedSeedSeq = (window._pedSeedSeq || 0) + 1), variant);
+    if (!app.gender) { app.gender = picked.gender; }
+    if (!app.shirt) { app.shirt = picked.shirt; }
+    if (!app.pants) { app.pants = picked.pants; }
+    if (!app.preferredModelKey) { app.preferredModelKey = picked.modelKey; }
   }
 
   const PM = window.PRELOADED_MODELS || {}
@@ -6170,7 +6185,7 @@ const _buildHuman = (isPlayer = false, appearance) => {
     const femaleKeys = ['char_f_a','char_f_b','char_f_c','char_f_d','char_f_e','char_f_f']
     const isFemale = app.gender === 'female' || Math.random() < 0.45
     const charKeys = isFemale ? femaleKeys : maleKeys
-    const preferredKey = charKeys[Math.floor(Math.random() * charKeys.length)]
+    const preferredKey = app.preferredModelKey || charKeys[Math.floor(Math.random() * charKeys.length)]
     const charGLB = PM[preferredKey]
     const hasAnimations = charGLB && charGLB.animations && charGLB.animations.length > 0
     if (!app.procedural && !app.seated && charGLB && charGLB.scene && hasAnimations) {

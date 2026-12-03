@@ -194,12 +194,36 @@ function createWindow(): void {
   mainWindow.on('move', scheduleStateSave);
   mainWindow.on('close', () => saveWindowState(mainWindow!));
 
-  // Block navigation away from the app
-  mainWindow.webContents.on('will-navigate', (e, url) => {
-    if (!url.startsWith('http://localhost:5173') && !url.startsWith('file://')) {
-      e.preventDefault();
-      shell.openExternal(url);
+  function isAllowedExternalUrl(rawUrl: string): boolean {
+    try {
+      const parsed = new URL(rawUrl);
+      return parsed.protocol === 'https:';
+    } catch {
+      return false;
     }
+  }
+
+  function isAllowedInternalUrl(rawUrl: string): boolean {
+    try {
+      const parsed = new URL(rawUrl);
+      if (isDev && parsed.origin === 'http://localhost:5173') return true;
+      return parsed.protocol === 'file:';
+    } catch {
+      return false;
+    }
+  }
+
+  // Block navigation away from the app; only open verified https: links externally
+  mainWindow.webContents.on('will-navigate', (e, url) => {
+    if (!isAllowedInternalUrl(url)) {
+      e.preventDefault();
+      if (isAllowedExternalUrl(url)) shell.openExternal(url);
+    }
+  });
+
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (isAllowedExternalUrl(url)) shell.openExternal(url);
+    return { action: 'deny' };
   });
 
   mainWindow.on('closed', () => { mainWindow = null; });

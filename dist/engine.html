@@ -3,7 +3,7 @@
   <head>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995"
      crossorigin="anonymous"></script>
-    <meta name="description" content="Solar System Visualization Engine — 3D interactive solar system with realistic orbits, planet data, and space exploration." />
+    <meta name="description" content="Solar System Visualization Engine â€” 3D interactive solar system with realistic orbits, planet data, and space exploration." />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Solar System Visualization Engine v3.3</title>
@@ -28,7 +28,7 @@
 
     <script defer src="col-router.js"></script>
     <link rel="stylesheet" href="col-ui.css?v=1782446126.5715783" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261125" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -76,7 +76,7 @@
   
     <meta name="robots" content="noindex, nofollow" />
     <meta property="og:title" content="Solar System Visualization Engine v3.3" />
-    <meta property="og:description" content="The interactive solar system engine — Keplerian orbital mechanics, live telemetry, and planetary-scale rendering." />
+    <meta property="og:description" content="The interactive solar system engine â€” Keplerian orbital mechanics, live telemetry, and planetary-scale rendering." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/solar" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/solar.jpg" />
@@ -84,7 +84,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Solar System Visualization Engine v3.3" />
-    <meta name="twitter:description" content="The interactive solar system engine — Keplerian orbital mechanics, live telemetry, and planetary-scale rendering." />
+    <meta name="twitter:description" content="The interactive solar system engine â€” Keplerian orbital mechanics, live telemetry, and planetary-scale rendering." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/solar.jpg" />
   
     <style>
@@ -177,7 +177,7 @@
 
     <div id="measure-display" style="display: none">
       <span id="measure-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M7 7l5-5 5 5M7 17l5 5 5-5"/></svg></span>
-      <span id="measure-text">Select first object⬦</span>
+      <span id="measure-text">Select first objectâ¬¦</span>
       <button id="measure-close" onclick="window.toggleMeasure && window.toggleMeasure()" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
 
@@ -197,7 +197,7 @@
       <div id="home-content">
         <div id="home-badge">
           <span class="badge-dot"></span>
-          SOLAR ENGINE · v3.4
+          SOLAR ENGINE Â· v3.4
           <span class="badge-dot"></span>
         </div>
 
@@ -218,7 +218,7 @@
           <div class="hs-divider"></div>
           <div class="hs-item" data-count="20" data-label="MOONS" data-suffix="+"></div>
           <div class="hs-divider"></div>
-          <div class="hs-item" data-count="∞" data-label="DISCOVERY"></div>
+          <div class="hs-item" data-count="âˆž" data-label="DISCOVERY"></div>
         </div>
 
         <div id="home-features">
@@ -261,15 +261,15 @@
 
         <div id="home-keys">
           <span>SCROLL to zoom</span>
-          <span class="hk-dot">·</span>
+          <span class="hk-dot">Â·</span>
           <span>DRAG to orbit</span>
-          <span class="hk-dot">·</span>
+          <span class="hk-dot">Â·</span>
           <span>CLICK to explore</span>
           <button class="tab-btn" data-tab="discover">DISCOVER.</button>
         </div>
       </div>
 
-      <div id="home-credits">Engine Architecture · Neel, Ansh &amp; Aarush</div>
+      <div id="home-credits">Engine Architecture Â· Neel, Ansh &amp; Aarush</div>
     </div>
 
     <div id="top-bar">
@@ -284,7 +284,7 @@
         <span class="search-icon">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </span>
-        <input id="search-input" type="text" placeholder="Search planets, stars, anomalies⬦" autocomplete="off" spellcheck="false" />
+        <input id="search-input" type="text" placeholder="Search planets, stars, anomaliesâ¬¦" autocomplete="off" spellcheck="false" />
         <div id="search-results"></div>
       </div>
 
@@ -538,14 +538,14 @@
       <span class="sb-sep">|</span>
       <span id="sb-selected">No object selected</span>
       <span class="sb-sep" style="margin-left: auto">|</span>
-      <span id="sb-hint">Click object to explore · ? for shortcuts</span>
+      <span id="sb-hint">Click object to explore Â· ? for shortcuts</span>
     </div>
 
-    <div id="dev-credits">Engine Architecture · Neel, Ansh &amp; Aarush</div>
+    <div id="dev-credits">Engine Architecture Â· Neel, Ansh &amp; Aarush</div>
 
     <div id="galaxy-label">
       <div id="gl-name">MILKY WAY GALAXY</div>
-      <div id="gl-sub">Diameter: ~105,700 light-years · ~400 billion stars</div>
+      <div id="gl-sub">Diameter: ~105,700 light-years Â· ~400 billion stars</div>
       <div id="gl-you">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         Our Solar System
@@ -597,18 +597,18 @@
       </div>
       <div id="tp-body">
         <div class="tp-scale-title">THE COSMIC SCALE</div>
-        <div class="tp-scale-row"><span class="tp-icon">&bull;</span><span class="tp-label">SUBATOMIC</span><span class="tp-val">~10⁻¹⁵ m - Quarks, protons, neutrons</span></div>
-        <div class="tp-scale-row"><span class="tp-icon">&bull;</span><span class="tp-label">ATOMIC</span><span class="tp-val">~10⁻¹⁰ m - Atoms, molecules</span></div>
-        <div class="tp-scale-row"><span class="tp-icon">&bull;</span><span class="tp-label">BIOLOGICAL</span><span class="tp-val">~10⁻⁶ m - Cells, organisms</span></div>
-        <div class="tp-scale-row tp-highlight"><span class="tp-icon">&bull;</span><span class="tp-label">PLANETARY</span><span class="tp-val">~10⁷ m - Moons, planets, dwarf planets</span></div>
-        <div class="tp-scale-row tp-highlight"><span class="tp-icon">&bull;</span><span class="tp-label">STELLAR</span><span class="tp-val">~10⁹ m - Stars, star systems, nebulae</span></div>
-        <div class="tp-scale-row tp-highlight"><span class="tp-icon">&bull;</span><span class="tp-label">GALACTIC</span><span class="tp-val">~10²⁰ m - Galaxies (Milky Way: 10²¹ m)</span></div>
-        <div class="tp-scale-row"><span class="tp-icon">&bull;</span><span class="tp-label">SUPERCLUSTER</span><span class="tp-val">~10²³ m - Laniakea: 520M light-years</span></div>
-        <div class="tp-scale-row"><span class="tp-icon">&infin;</span><span class="tp-label">OBSERVABLE UNIVERSE</span><span class="tp-val">~8.8×10²⁶ m - 93 billion light-years</span></div>
+        <div class="tp-scale-row"><span class="tp-icon">&bull;</span><span class="tp-label">SUBATOMIC</span><span class="tp-val">~10â»Â¹âµ m - Quarks, protons, neutrons</span></div>
+        <div class="tp-scale-row"><span class="tp-icon">&bull;</span><span class="tp-label">ATOMIC</span><span class="tp-val">~10â»Â¹â° m - Atoms, molecules</span></div>
+        <div class="tp-scale-row"><span class="tp-icon">&bull;</span><span class="tp-label">BIOLOGICAL</span><span class="tp-val">~10â»â¶ m - Cells, organisms</span></div>
+        <div class="tp-scale-row tp-highlight"><span class="tp-icon">&bull;</span><span class="tp-label">PLANETARY</span><span class="tp-val">~10â· m - Moons, planets, dwarf planets</span></div>
+        <div class="tp-scale-row tp-highlight"><span class="tp-icon">&bull;</span><span class="tp-label">STELLAR</span><span class="tp-val">~10â¹ m - Stars, star systems, nebulae</span></div>
+        <div class="tp-scale-row tp-highlight"><span class="tp-icon">&bull;</span><span class="tp-label">GALACTIC</span><span class="tp-val">~10Â²â° m - Galaxies (Milky Way: 10Â²Â¹ m)</span></div>
+        <div class="tp-scale-row"><span class="tp-icon">&bull;</span><span class="tp-label">SUPERCLUSTER</span><span class="tp-val">~10Â²Â³ m - Laniakea: 520M light-years</span></div>
+        <div class="tp-scale-row"><span class="tp-icon">&infin;</span><span class="tp-label">OBSERVABLE UNIVERSE</span><span class="tp-val">~8.8Ã—10Â²â¶ m - 93 billion light-years</span></div>
         <div class="tp-divider"></div>
         <div class="tp-scale-title">UNIVERSE HISTORY</div>
         <div class="tp-time-row"><span class="tp-time">t = 0</span><span class="tp-event">Big Bang - all energy in a single point</span></div>
-        <div class="tp-time-row"><span class="tp-time">10⁻³⁵ s</span><span class="tp-event">Cosmic Inflation - universe expands faster than light</span></div>
+        <div class="tp-time-row"><span class="tp-time">10â»Â³âµ s</span><span class="tp-event">Cosmic Inflation - universe expands faster than light</span></div>
         <div class="tp-time-row"><span class="tp-time">3 min</span><span class="tp-event">Big Bang Nucleosynthesis - H, He, Li nuclei form</span></div>
         <div class="tp-time-row"><span class="tp-time">380,000 yr</span><span class="tp-event">Recombination - CMB released; universe becomes transparent</span></div>
         <div class="tp-time-row"><span class="tp-time">200M yr</span><span class="tp-event">First Stars (Population III) ignite - end of the Cosmic Dark Ages</span></div>
@@ -618,11 +618,11 @@
         <div class="tp-time-row"><span class="tp-time">9.6B yr</span><span class="tp-event">Earth forms; Moon-forming giant impact ~30M yr later</span></div>
         <div class="tp-time-row"><span class="tp-time">10.1B yr</span><span class="tp-event">First life on Earth - simple prokaryotes</span></div>
         <div class="tp-time-row"><span class="tp-time">13.5B yr</span><span class="tp-event">Homo sapiens evolve; first astronomy begins</span></div>
-        <div class="tp-time-row tp-now"><span class="tp-time">13.8B yr</span><span class="tp-event">⬤ NOW - You are here, reading this</span></div>
+        <div class="tp-time-row tp-now"><span class="tp-time">13.8B yr</span><span class="tp-event">â¬¤ NOW - You are here, reading this</span></div>
         <div class="tp-time-row"><span class="tp-time">+4.5B yr</span><span class="tp-event">Andromeda-Milky Way collision begins</span></div>
         <div class="tp-time-row"><span class="tp-time">+5B yr</span><span class="tp-event">Sun becomes red giant; Earth's surface sterilized</span></div>
-        <div class="tp-time-row"><span class="tp-time">+10¹⁴ yr</span><span class="tp-event">Last stars exhaust fuel; universe goes dark</span></div>
-        <div class="tp-time-row"><span class="tp-time">+10¹⁰⁰ yr</span><span class="tp-event">Proton decay - all ordinary matter gone</span></div>
+        <div class="tp-time-row"><span class="tp-time">+10Â¹â´ yr</span><span class="tp-event">Last stars exhaust fuel; universe goes dark</span></div>
+        <div class="tp-time-row"><span class="tp-time">+10Â¹â°â° yr</span><span class="tp-event">Proton decay - all ordinary matter gone</span></div>
       </div>
     </div>
 
@@ -646,7 +646,7 @@
 
     <script id="patch-hud-image">
       /**
-       * Generates a 400×160 canvas thumbnail for any celestial object.
+       * Generates a 400Ã—160 canvas thumbnail for any celestial object.
        * Used by openHUD when data.texture is absent.
        */
       function generateHudImage(data) {
@@ -825,8 +825,8 @@
           const cnt = el.dataset.count
           const lbl = el.dataset.label
           const sfx = el.dataset.suffix || ''
-          if (cnt === '∞') {
-            el.innerHTML = `<div class="hs-num">∞</div><div class="hs-label">${lbl}</div>`
+          if (cnt === 'âˆž') {
+            el.innerHTML = `<div class="hs-num">âˆž</div><div class="hs-label">${lbl}</div>`
             return
           }
           let cur = 0
@@ -925,12 +925,12 @@
           .map(([name, d]) => {
             const period = d.period > 0 ? d.period.toFixed(d.period < 10 ? 2 : 0) + (d.period < 2 ? ' Earth days' : ' Earth days') : '-'
             const dia = (d.stats && (d.stats['Diameter'] || d.stats['Dimensions'])) || '-'
-            const summary = d.overview ? d.overview.slice(0, 120) + '⬦' : '-'
+            const summary = d.overview ? d.overview.slice(0, 120) + 'â¬¦' : '-'
             return `<div class="moon-entry">
       <span class="moon-entry-name" onclick="if(window._searchSelect)window._searchSelect('${name}')">${name}</span>
       <span class="moon-entry-badge">${d.typeBadge || 'MOON'}</span>
       <div class="moon-entry-facts">
-        <b>Diameter:</b> ${dia} &nbsp;·&nbsp; <b>Period:</b> ${period}<br>
+        <b>Diameter:</b> ${dia} &nbsp;Â·&nbsp; <b>Period:</b> ${period}<br>
         ${summary}
       </div>
     </div>`

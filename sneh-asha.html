@@ -128,7 +128,7 @@
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" /></noscript>
     <link rel="stylesheet" href="col-ui.css?v=20260923-nav3" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261125" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -1402,7 +1402,7 @@
         }
       }
 
-      /* ──── SNEH ASHA LIGHT MODE (WCAG 2.2 AA COMPLIANT) ──── */
+      /* â”€â”€â”€â”€ SNEH ASHA LIGHT MODE (WCAG 2.2 AA COMPLIANT) â”€â”€â”€â”€ */
       body.lm {
         --void: #f0ede4;
         --void2: #e6e2d8;
@@ -2088,7 +2088,7 @@ body.lm .ack-av { color: #ffffff !important; }
     <!-- AUTH MODAL -->
 
     <!-- 3D WARM PARTICLE BACKGROUND -->
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
     <script>
       document.addEventListener('DOMContentLoaded', function () {
         ;(function () {
@@ -2108,7 +2108,7 @@ body.lm .ack-av { color: #ffffff !important; }
             camera.updateProjectionMatrix()
           })
 
-          // Stars — warm tone bias
+          // Stars â€” warm tone bias
           ;[
             [0xfff5e0, 0.9, 2200, 0.5],
             [0xffddaa, 0.7, 800, 0.35],
@@ -2126,7 +2126,7 @@ body.lm .ack-av { color: #ffffff !important; }
             scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: s[0], size: s[1], transparent: true, opacity: s[3] })))
           })
 
-          // Nebula — warm social-impact hues
+          // Nebula â€” warm social-impact hues
           function makeNeb(cr, cg, cb, op) {
             var nc = document.createElement('canvas')
             nc.width = nc.height = 128
@@ -2378,7 +2378,7 @@ body.lm .ack-av { color: #ffffff !important; }
         }, { passive: true })
       })
 
-      // 4. Unified Theme Controller — syncs BOTH <html> and <body>
+      // 4. Unified Theme Controller â€” syncs BOTH <html> and <body>
       function applyTheme(isLight) {
         document.documentElement.classList.toggle('lm', isLight)
         document.body.classList.toggle('lm', isLight)

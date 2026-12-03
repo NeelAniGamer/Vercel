@@ -10,9 +10,12 @@
 
 'use strict';
 
+const fs = require('fs');
 const path = require('path');
 const compass = require(path.join(__dirname, '..', 'compass-scoring.js'));
-const CAREERS = require(path.join(__dirname, '..', 'careers-data.js')).CAREERS_ALL;
+const careersSrc = fs.readFileSync(path.join(__dirname, '..', 'careers-data.js'), 'utf8');
+const sandbox = { window: {}, global: {} };
+const CAREERS = new Function('window', 'global', careersSrc + '\n; return window.CAREERS_ALL || global.CAREERS_ALL;')(sandbox.window, sandbox.global);
 
 const { runCompass } = compass;
 

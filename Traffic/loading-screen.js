@@ -21,17 +21,41 @@
   let tipTimer = null;
   let tipIdx = 0;
   let currentPct = 0;
+  let _isVisible = false;
+  let _isComplete = false;
+  const _completeWaiters = [];
 
   function el(id) {
     return typeof document !== 'undefined' ? document.getElementById(id) : null;
   }
 
+  function _lockAudioGate(locked) {
+    try {
+      if (root.TrafficAudio && typeof root.TrafficAudio.setLoadingLocked === 'function') {
+        root.TrafficAudio.setLoadingLocked(locked);
+      }
+    } catch (e) {}
+  }
+
   function show(opts) {
     const o = opts || {};
+    const preserve = !!(o.preserveProgress || (_isVisible && !_isComplete && currentPct > 0 && o.reset !== true));
+    if (!preserve) {
+      currentPct = 0;
+      _completeWaiters.length = 0;
+    }
+    _isComplete = false;
+    _isVisible = true;
+    _lockAudioGate(true);
+
     const rootEl = el('col-loading-screen');
     if (!rootEl) return;
     rootEl.classList.remove('is-hidden');
     rootEl.style.display = 'flex';
+    const fill = el('col-ls-fill');
+    if (fill && !preserve) fill.style.width = '0%';
+    const pctEl = el('col-ls-pct');
+    if (pctEl && !preserve) pctEl.textContent = '0%';
 
     const titleEl = el('col-ls-title');
     if (titleEl && o.title) titleEl.textContent = o.title;
@@ -80,13 +104,29 @@
       tipTimer = null;
     }
     const rootEl = el('col-loading-screen');
-    if (!rootEl) return;
-    setTimeout(() => {
-      rootEl.classList.add('is-hidden');
+    return new Promise((resolve) => {
+      const finish = () => {
+        _isVisible = false;
+        _isComplete = true;
+        _lockAudioGate(false);
+        while (_completeWaiters.length) {
+          const cb = _completeWaiters.shift();
+          try { cb(); } catch (e) {}
+        }
+        resolve();
+      };
+      if (!rootEl) {
+        finish();
+        return;
+      }
       setTimeout(() => {
-        rootEl.style.display = 'none';
-      }, 380);
-    }, 120);
+        rootEl.classList.add('is-hidden');
+        setTimeout(() => {
+          rootEl.style.display = 'none';
+          finish();
+        }, 380);
+      }, 120);
+    });
   }
 
   function fail(message, retryFn) {
@@ -94,6 +134,9 @@
       clearInterval(tipTimer);
       tipTimer = null;
     }
+    _isVisible = true;
+    _isComplete = false;
+    _lockAudioGate(true);
     const errEl = el('col-ls-error');
     const msgEl = el('col-ls-error-msg');
     const btn = el('col-ls-retry');
@@ -104,10 +147,20 @@
     }
   }
 
+  function onComplete(cb) {
+    if (typeof cb !== 'function') return;
+    if (_isComplete) cb();
+    else _completeWaiters.push(cb);
+  }
+
   root.LoadingScreen = {
     show,
     setStage,
     complete,
-    fail
+    fail,
+    onComplete,
+    isComplete: () => _isComplete,
+    isVisible: () => _isVisible,
+    getProgress: () => currentPct
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" /></noscript>
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.1/dist/umd/supabase.js" integrity="sha384-EjUdIVmzWliPzdzhxZ9ZoO0etXLKWuUPUftAGxP6qH6Lm4oLwoLaJR0Ba4pIDiDL" crossorigin="anonymous"></script>
   <script defer src="qr-dynamic.js"></script>
   <script>
     (function () {
@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="qr-tokens.css" />
   <link rel="stylesheet" href="qr-components.css" />
   <link rel="stylesheet" href="col-ui.css" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261125" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
   <link rel="stylesheet" href="qr-skin.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -814,7 +814,7 @@
             }).join('') || '<div class="msg">No tracks added.</div>';
           } else if (p.t === 'product') {
             badge = 'Product Info';
-            desc = [p.sku, p.price].filter(Boolean).join(' · ') || desc;
+            desc = [p.sku, p.price].filter(Boolean).join(' Â· ') || desc;
             const img = p.img ? `<img src="${esc(safe(p.img))}" alt="${esc(p.title || 'Product')}" style="width:100%;max-height:210px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);" loading="lazy" decoding="async">` : '';
             const certs = (p.certs || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">${p.certs.map(c => `<span class="brand-eyebrow" style="margin:0;">${esc(c)}</span>`).join('')}</div>` : '';
             const specs = p.specs ? `<div class="kv-box"><div class="kv-k">Ingredients / Specifications</div><div style="font-size:0.86rem;line-height:1.5;color:var(--ink-primary);white-space:pre-wrap;">${esc(p.specs)}</div></div>` : '';
@@ -841,7 +841,8 @@
           const page = typeof DYNAMIC_QR !== 'undefined' ? DYNAMIC_QR.decodePayload(target) : null;
           if (page) {
             const now = Date.now();
-            const fb = page.fb ? (/^https?:\/\//i.test(page.fb) ? page.fb : 'https://' + page.fb) : null;
+            const rawFb = page.fb ? safe(page.fb) : '';
+            const fb = /^https?:\/\//i.test(rawFb) ? rawFb : null;
             const deny = (icon, title, msg) => { if (fb) { window.location.replace(fb); } else { renderError(icon, title, msg); } };
             const used = entry.scansCount != null ? entry.scansCount : (entry.scans || 0);
             if (page.paused) { deny(ICONS.warning, 'Campaign Paused', 'This dynamic QR campaign is temporarily paused.'); return; }

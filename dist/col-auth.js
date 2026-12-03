@@ -116,11 +116,17 @@ window.closeMo = function () {
 
   function getSecureRandomInt(min, max) {
     const range = max - min + 1
+    if (range <= 1) return min
     const cryptoObj = globalThis.crypto
     if (cryptoObj && typeof cryptoObj.getRandomValues === 'function') {
+      const limit = Math.floor(0x100000000 / range) * range
       const buf = new Uint32Array(1)
-      cryptoObj.getRandomValues(buf)
-      return min + (buf[0] % range)
+      let val = 0
+      do {
+        cryptoObj.getRandomValues(buf)
+        val = buf[0]
+      } while (val >= limit)
+      return min + (val % range)
     }
     return Math.floor(min + Math.random() * range)
   }
@@ -203,7 +209,9 @@ window.closeMo = function () {
     const existing = document.querySelector('script[src*="@supabase"]')
     if (!existing) {
       const script = document.createElement('script')
-      script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'
+      script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.1/dist/umd/supabase.js'
+      script.integrity = 'sha384-EjUdIVmzWliPzdzhxZ9ZoO0etXLKWuUPUftAGxP6qH6Lm4oLwoLaJR0Ba4pIDiDL'
+      script.crossOrigin = 'anonymous'
       script.onload = function () { initSupabase(authConfig.url, authConfig.key) }
       document.head.appendChild(script)
     } else {
@@ -1122,7 +1130,11 @@ window.closeMo = function () {
       const val = cells.map(function (c) { return c.value }).join('')
       if (hiddenToken) hiddenToken.value = val
       cells.forEach(function (c) { c.classList.toggle('filled', Boolean(c.value)) })
-      if (autoSubmit && val.length === 6 && typeof window._handleColOtpVerify === 'function') {
+      if (!autoSubmit || val.length !== 6) return
+      const form = document.getElementById('colAuthOtpVerifyForm')
+      if (form && typeof form.requestSubmit === 'function') {
+        form.requestSubmit()
+      } else if (typeof window._handleColOtpVerify === 'function') {
         window._handleColOtpVerify()
       }
     }

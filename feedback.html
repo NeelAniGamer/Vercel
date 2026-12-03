@@ -56,7 +56,7 @@
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" /></noscript>
     <link rel="stylesheet" href="col-ui.css?v=20260923-nav3">
-  <link rel="stylesheet" href="col-skeleton.css?v=20261125" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -2233,13 +2233,13 @@
         <span id="toastMsg">Feedback submitted securely.</span>
     </div>
 
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
     <script defer src="col-3d.js"></script>
     <script>
         // Loader dismissal is managed centrally by col-ui.js.
       if (document.body) document.body.classList.add('hero-ready');
 
-        // 2. Unified Theme Controller — syncs both documentElement and body
+        // 2. Unified Theme Controller â€” syncs both documentElement and body
         function applyTheme(isLight) {
           document.documentElement.classList.toggle('lm', isLight)
           document.body.classList.toggle('lm', isLight)
@@ -2596,7 +2596,7 @@
             html += '    <div style="display:flex;align-items:center;gap:6px">'
             html += '      <span class="fbi-date">' + dateStr + '</span>'
             if (refId) {
-              html += '      <button type="button" class="fbi-del-btn" onclick="deleteLocalFb(\'' + refId + '\')" title="Remove local entry" aria-label="Remove entry"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>'
+              html += '      <button type="button" class="fbi-del-btn" data-fb-del="' + refId + '" title="Remove local entry" aria-label="Remove entry"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>'
             }
             html += '    </div>'
             html += '  </div>'
@@ -2606,8 +2606,20 @@
             html += '    <div class="fbi-meta-left">'
             html += '      <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:' + urgColor + ';box-shadow:0 0 6px ' + urgColor + '"></span>' + urgText + '</span>'
             if (f.file || f.has_file || f.file_preview) {
+              var safePreview = '';
               if (f.file_preview) {
-                html += '      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg><a href="' + f.file_preview + '" target="_blank" style="color:inherit;text-decoration:underline">Evidence</a></span>'
+                var rawPrev = String(f.file_preview).trim();
+                if (/^data:image\/(?:png|jpe?g|webp|gif);/i.test(rawPrev)) {
+                  safePreview = rawPrev;
+                } else {
+                  try {
+                    var parsedPrev = new URL(rawPrev, window.location.origin);
+                    if (parsedPrev.protocol === 'https:' || parsedPrev.protocol === 'http:') safePreview = parsedPrev.href;
+                  } catch (_e) {}
+                }
+              }
+              if (safePreview) {
+                html += '      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg><a href="' + escapeHtml(safePreview) + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Evidence</a></span>'
               } else {
                 html += '      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Image</span>'
               }
@@ -2617,13 +2629,22 @@
             }
             html += '    </div>'
             if (refId) {
-              html += '    <span class="fbi-id-copy" onclick="copyRefId(\'' + refId + '\')" title="Click to copy tracking ID">Ref #' + refId.substring(0, 6) + '</span>'
+              html += '    <span class="fbi-id-copy" data-fb-copy="' + refId + '" title="Click to copy tracking ID">Ref #' + refId.substring(0, 6) + '</span>'
             }
             html += '  </div>'
             html += '</div>'
           })
 
           ls.innerHTML = html
+          if (!ls.dataset.fbBound) {
+            ls.dataset.fbBound = '1'
+            ls.addEventListener('click', function (ev) {
+              var del = ev.target.closest('[data-fb-del]')
+              if (del) { deleteLocalFb(del.getAttribute('data-fb-del')); return }
+              var cp = ev.target.closest('[data-fb-copy]')
+              if (cp) { copyRefId(cp.getAttribute('data-fb-copy')) }
+            })
+          }
         }
 
         window.copyRefId = function (id) {

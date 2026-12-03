@@ -142,12 +142,20 @@ function mapCareerRow(c: Record<string, any>, idx: number) {
   };
 }
 
+function jsonResp(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") {
-    return new Response(JSON.stringify({ error: "Method not allowed" }), {
-      status: 405,
-      headers: { "Content-Type": "application/json" },
-    });
+    return jsonResp({ error: "Method not allowed" }, 405);
   }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -169,37 +177,28 @@ Deno.serve(async (req: Request) => {
     const totalMatch = contentRange.match(/\/(\d+)$/);
     const existingCount = totalMatch ? parseInt(totalMatch[1], 10) : 0;
     if (existingCount > 0) {
-      return new Response(
-        JSON.stringify({ error: "Catalog already seeded; service_role required to re-sync", count: existingCount }),
-        { status: 403, headers: { "Content-Type": "application/json" } }
+      return jsonResp(
+        { error: "Catalog already seeded; service_role required to re-sync", count: existingCount },
+        403
       );
     }
   }
 
-  const res = await fetch(CATALOG_URL);
+  const res = await fetch(CATALOG_URL, { signal: AbortSignal.timeout(15000) });
   if (!res.ok) {
-    return new Response(JSON.stringify({ error: `Failed to fetch catalog: ${res.status}` }), {
-      status: 502,
-      headers: { "Content-Type": "application/json" },
-    });
+    return jsonResp({ error: `Failed to fetch catalog: ${res.status}` }, 502);
   }
 
   const src = await res.text();
   const start = src.indexOf("[");
   const end = src.lastIndexOf("]");
   if (start === -1 || end === -1 || end <= start) {
-    return new Response(JSON.stringify({ error: "Invalid catalog payload" }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
-    });
+    return jsonResp({ error: "Invalid catalog payload" }, 500);
   }
 
   const parsed = JSON.parse(src.slice(start, end + 1));
   if (!Array.isArray(parsed) || parsed.length < 100) {
-    return new Response(JSON.stringify({ error: "Unexpected catalog length" }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
-    });
+    return jsonResp({ error: "Unexpected catalog length" }, 500);
   }
 
   const rows = parsed.map((c, idx) => mapCareerRow(c, idx));
@@ -220,15 +219,10 @@ Deno.serve(async (req: Request) => {
     });
     if (!up.ok) {
       const errText = await up.text();
-      return new Response(
-        JSON.stringify({ error: `Upsert failed at batch ${i}`, detail: errText }),
-        { status: 500, headers: { "Content-Type": "application/json" } }
-      );
+      return jsonResp({ error: `Upsert failed at batch ${i}`, detail: errText }, 500);
     }
     synced += batch.length;
   }
 
-  return new Response(JSON.stringify({ ok: true, synced }), {
-    headers: { "Content-Type": "application/json" },
-  });
+  return jsonResp({ ok: true, synced });
 });

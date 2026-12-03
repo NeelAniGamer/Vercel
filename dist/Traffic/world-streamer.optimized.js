@@ -248,40 +248,168 @@ class OptimizedCityChunk {
   }
 
   finalizeInstanced() {
-    // Create InstancedMesh for each type
+    if (this._workerHydrated) return;
+    // Group per (type + assetKey) instead of collapsing every asset to index 0,
+    // and never mutate/dispose shared PRELOADED_MODELS geometries or materials.
     for (const [type, data] of this.instanceData) {
       if (data.positions.length === 0) continue;
-      
-      // Get a sample mesh for geometry/material
-      const sampleKey = WorldStreamer.ASSETS[type === 'building' ? 'buildings' : type === 'foliage' ? 'foliage' : 'props'][0];
-      const sample = window.PRELOADED_MODELS?.[sampleKey];
-      if (!sample) continue;
-      
-      const count = data.positions.length / 3;
-      const geometry = sample.geometry.clone();
-      const material = sample.material.clone();
-      
-      const instancedMesh = new THREE.InstancedMesh(geometry, material, count);
-      instancedMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      instancedMesh.frustumCulled = true;
-      instancedMesh.castShadow = type === 'building';
-      instancedMesh.receiveShadow = true;
-      
-      const dummy = new THREE.Object3D();
-      for (let i = 0; i < count; i++) {
-        dummy.position.set(data.positions[i*3], data.positions[i*3+1], data.positions[i*3+2]);
-        dummy.rotation.y = data.rotations[i];
-        dummy.scale.setScalar(data.scales[i]);
-        dummy.updateMatrix();
-        instancedMesh.setMatrixAt(i, dummy.matrix);
+
+      const byKey = new Map();
+      const total = data.positions.length / 3;
+      const list = WorldStreamer.ASSETS[type === 'building' ? 'buildings' : type === 'foliage' ? 'foliage' : 'props'] || [];
+      const fallbackKey = list[0];
+
+      for (let i = 0; i < total; i++) {
+        const assetKey = data.assetKeys?.[i] || fallbackKey;
+        if (!assetKey) continue;
+        if (!byKey.has(assetKey)) byKey.set(assetKey, []);
+        byKey.get(assetKey).push(i);
       }
-      instancedMesh.instanceMatrix.needsUpdate = true;
-      
-      this.group.add(instancedMesh);
-      this.instancedMeshes.set(type, { mesh: instancedMesh, count });
+
+      for (const [assetKey, indices] of byKey) {
+        const sample = window.PRELOADED_MODELS?.[assetKey];
+        if (!sample || !sample.geometry) continue;
+
+        const count = indices.length;
+        const geometry = sample.geometry;
+        const material = sample.material;
+
+        const instancedMesh = new THREE.InstancedMesh(geometry, material, count);
+        instancedMesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+        instancedMesh.frustumCulled = true;
+        instancedMesh.castShadow = type === 'building';
+        instancedMesh.receiveShadow = true;
+
+        const dummy = new THREE.Object3D();
+        for (let j = 0; j < count; j++) {
+          const i = indices[j];
+          dummy.position.set(data.positions[i * 3], data.positions[i * 3 + 1], data.positions[i * 3 + 2]);
+          dummy.rotation.y = data.rotations[i];
+          dummy.scale.setScalar(data.scales[i]);
+          dummy.updateMatrix();
+          instancedMesh.setMatrixAt(j, dummy.matrix);
+        }
+        instancedMesh.instanceMatrix.needsUpdate = true;
+
+        this.group.add(instancedMesh);
+        this.instancedMeshes.set(type + ':' + assetKey, { mesh: instancedMesh, count, shared: true });
+      }
     }
-    
+
     this.instanceData.clear();
+  }
+
+  hydrateFromWorkerPayload(payload) {
+    if (this.disposed || !payload || !payload.data || !payload.count) return;
+    this._workerHydrated = true;
+    this._payload = payload;
+    const isNight = !!(this.game && this.game.mapCfg && this.game.mapCfg.isNight);
+    const reg = this.game && this.game.assetRegistry;
+    const kit = (typeof window.VariationKit !== 'undefined')
+      ? window.VariationKit.getSharedKit(THREE, reg, isNight)
+      : null;
+    const folKit = (typeof window.VariationKit !== 'undefined')
+      ? window.VariationKit.createFoliagePrototypes(THREE, reg)
+      : null;
+
+    if (!kit || !folKit) return;
+
+    const stride = payload.stride || 12;
+    const buf = payload.data;
+    const buckets = new Map();
+    const pushBucket = (key, geo, mat, matrix, colorHex, castShadow) => {
+      let b = buckets.get(key);
+      if (!b) {
+        b = { geo, mat, matrices: [], colors: [], castShadow };
+        buckets.set(key, b);
+      }
+      b.matrices.push(matrix);
+      b.colors.push(colorHex);
+    };
+
+    const dummy = new THREE.Object3D();
+    for (let i = 0; i < payload.count; i++) {
+      const o = i * stride;
+      const kind = buf[o];
+      const variant = Math.round(buf[o + 1]);
+      const lx = buf[o + 2] - this.worldX;
+      const ly = buf[o + 3];
+      const lz = buf[o + 4] - this.worldZ;
+      const rotY = buf[o + 5];
+      const sx = buf[o + 6];
+      const sy = buf[o + 7];
+      const sz = buf[o + 8];
+      const colorHex = buf[o + 9];
+
+      if (kind === 0) {
+        // Buildings mapped to varied shared UV-atlas geometries
+        const geoMap = [kit.unitPlaster, kit.unitBrick, kit.unitDeco, kit.unitGlass, kit.unitDeco, kit.unitBrick];
+        const bGeo = geoMap[variant % geoMap.length] || kit.unitPlaster;
+        dummy.position.set(lx, ly + sy * 0.5 + 0.35, lz);
+        dummy.rotation.set(0, rotY, 0);
+        dummy.scale.set(sx, sy, sz);
+        dummy.updateMatrix();
+        pushBucket('bldg_' + variant, bGeo, kit.atlasMat, dummy.matrix.clone(), colorHex, false);
+
+        // Pitched terracotta roofs on bungalow/civic plots (variant 0, 2) vs parapet on towers
+        if (variant === 0 || variant === 3) {
+          dummy.position.set(lx, ly + sy + 1.55, lz);
+          dummy.rotation.set(0, rotY + Math.PI * 0.25, 0);
+          dummy.scale.set(Math.max(sx, sz) * 1.08, 2.4, Math.max(sx, sz) * 1.08);
+          dummy.updateMatrix();
+          pushBucket('roof_clay', kit.unitRoof, kit.atlasMat, dummy.matrix.clone(), 0xffffff, false);
+        } else {
+          dummy.position.set(lx, ly + sy + 0.52, lz);
+          dummy.rotation.set(0, rotY, 0);
+          dummy.scale.set(sx + 0.5, 0.38, sz + 0.5);
+          dummy.updateMatrix();
+          pushBucket('parapet', kit.unitStone, kit.atlasMat, dummy.matrix.clone(), 0x94a3b8, false);
+        }
+      } else if (kind === 1) {
+        // Diverse urban trees & shrubs
+        const treeH = variant === 3 ? 0.6 * sy : 3.2 * sy;
+        if (variant !== 3) {
+          dummy.position.set(lx, 1.8 * sy, lz);
+          dummy.rotation.set(0, rotY, 0);
+          dummy.scale.set(sx * 0.9, sy, sz * 0.9);
+          dummy.updateMatrix();
+          pushBucket('trunk', folKit.trunkGeo, folKit.mTrunk, dummy.matrix.clone(), 0x5c4033, false);
+        }
+        const canGeo = variant === 1 ? folKit.canopyPalm : variant === 2 ? folKit.canopyGulmohar : variant === 3 ? folKit.canopyShrub : folKit.canopyBanyan;
+        const canMat = variant === 1 ? folKit.mPalm : variant === 2 ? folKit.mGulmohar : folKit.mBanyan;
+        dummy.position.set(lx, treeH + 0.8 * sy, lz);
+        dummy.rotation.set(0, rotY, 0);
+        dummy.scale.set(sx, sy * (variant === 1 ? 0.75 : 1.0), sz);
+        dummy.updateMatrix();
+        pushBucket('fol_' + variant, canGeo, canMat, dummy.matrix.clone(), 0xffffff, false);
+      } else if (kind === 2) {
+        // Sidewalk street props (benches/bollards/bins)
+        dummy.position.set(lx, 0.45, lz);
+        dummy.rotation.set(0, rotY, 0);
+        dummy.scale.set(variant === 0 ? 1.8 : 0.65, variant === 2 ? 0.9 : 0.6, 0.7);
+        dummy.updateMatrix();
+        pushBucket('prop_' + variant, kit.unitStone, kit.atlasMat, dummy.matrix.clone(), colorHex, false);
+      }
+    }
+
+    for (const [bKey, b] of buckets) {
+      const cnt = b.matrices.length;
+      if (!cnt) continue;
+      const im = new THREE.InstancedMesh(b.geo, b.mat, cnt);
+      im.frustumCulled = true;
+      im.castShadow = !!b.castShadow;
+      im.receiveShadow = true;
+      for (let i = 0; i < cnt; i++) {
+        im.setMatrixAt(i, b.matrices[i]);
+      }
+      im.instanceMatrix.needsUpdate = true;
+      this.group.add(im);
+      this.instancedMeshes.set(bKey, { mesh: im, count: cnt, shared: true });
+    }
+
+    if (this.game && this.game.scene && !this.group.parent) {
+      this.game.scene.add(this.group);
+    }
   }
 
   updateVisibility(camera) {
@@ -306,12 +434,23 @@ class OptimizedCityChunk {
 
   dispose() {
     this.disposed = true;
-    this.game.scene.remove(this.group);
-    
-    // Clean up instanced meshes
-    for (const [type, inst] of this.instancedMeshes) {
-      inst.mesh.geometry.dispose();
-      inst.mesh.material.dispose();
+    if (this.game && this.game.scene) {
+      this.game.scene.remove(this.group);
+    }
+
+    // Preserve compact layout in warm LRU cache & NEVER dispose shared pooled geometries/materials
+    if (this._payload && this.game && this.game.assetRegistry) {
+      this.game.assetRegistry.cacheWarmChunk(this.cx + ',' + this.cz, this._payload);
+    }
+
+    for (const [, inst] of this.instancedMeshes) {
+      if (typeof inst.mesh.dispose === 'function') {
+        inst.mesh.dispose();
+      }
+      if (!inst.shared) {
+        if (inst.mesh.geometry && typeof inst.mesh.geometry.dispose === 'function') inst.mesh.geometry.dispose();
+        if (inst.mesh.material && typeof inst.mesh.material.dispose === 'function') inst.mesh.material.dispose();
+      }
     }
     this.instancedMeshes.clear();
     this.instanceData.clear();
@@ -321,111 +460,150 @@ class OptimizedCityChunk {
 class OptimizedWorldStreamer {
   constructor(game, options = {}) {
     this.game = game;
-    this.chunkSize = options.chunkSize || 40;
-    this.renderDistance = options.renderDistance || 8;
-    this.bufferDistance = options.bufferDistance || 12;
-    this.loadedChunks = new Map();
+    this.chunkSize = options.chunkSize || 48;
+    this.renderDistance = options.renderDistance || 4;
+    this.bufferDistance = options.bufferDistance || 6;
+    this.loadedChunks = new Map(); // chunkKey -> OptimizedCityChunk
+    this._inFlight = new Set();
     this.lastCenterX = null;
     this.lastCenterZ = null;
-    this.updateInterval = 0.5;
+    this.updateInterval = 0.25;
     this.timeSinceUpdate = 0;
-    this.maxChunksPerFrame = options.maxChunksPerFrame || 1; // Reduced for performance
+    this.maxChunksPerFrame = options.maxChunksPerFrame || 2;
+    this.flatRoads = options.flatRoads || null;
+    this.mapSeed = options.mapSeed || 1337;
+    this.density = options.density || 1.0;
+    this.useVariationKit = options.useVariationKit !== false;
     this._enabled = true;
-    
-    // Pre-generate chunk grid for faster lookups
-    this._chunkGrid = new Map();
   }
 
   update(playerPos, dt) {
-    if (!this._enabled || !window.PRELOADED_MODELS) {
-      if (this._enabled && !window.PRELOADED_MODELS) {
-        console.warn('[WorldStreamer] No PRELOADED_MODELS available');
-      }
-      return;
-    }
+    if (!this._enabled || !playerPos) return;
+    if (!this.useVariationKit && !window.PRELOADED_MODELS) return;
 
     this.timeSinceUpdate += dt;
     if (this.timeSinceUpdate < this.updateInterval) return;
     this.timeSinceUpdate = 0;
 
-    // Predictive Mapping: bias chunk center 2.5s ahead along player velocity/heading
+    // Predictive trajectory focus (velocity + turn rate lookahead)
     let predX = playerPos.x;
     let predZ = playerPos.z;
-    if (this.game && this.game.player && this.game.speed) {
+    if (this.game && this.game.player) {
       const yaw = this.game.player.rotation ? this.game.player.rotation.y : 0;
+      const yawRate = this.game._yawRate || 0;
       const speedMs = window.TrafficUnits
-        ? window.TrafficUnits.playerSpeedToMs(this.game.speed)
-        : this.game.speed * 30;
-      const leadDist = Math.max(-40, Math.min(80, speedMs * 2.5));
-      predX += Math.sin(yaw) * leadDist * 0.5;
-      predZ += Math.cos(yaw) * leadDist * 0.5;
+        ? window.TrafficUnits.playerSpeedToMs(this.game.speed || 0)
+        : (this.game.speed || 0) * 30;
+      if (window.PredictionSystem && typeof window.PredictionSystem.predictStreamingFocus === 'function') {
+        const pred = window.PredictionSystem.predictStreamingFocus(playerPos, yaw, yawRate, speedMs);
+        predX = pred.x;
+        predZ = pred.z;
+      }
     }
 
     const cx = Math.floor(predX / this.chunkSize);
     const cz = Math.floor(predZ / this.chunkSize);
+    const curCx = Math.floor(playerPos.x / this.chunkSize);
+    const curCz = Math.floor(playerPos.z / this.chunkSize);
+
+    const reg = this.game && this.game.assetRegistry;
+    const budget = reg ? reg.getBudget() : { maxActiveChunks: 49 };
+    const maxChunks = budget.maxActiveChunks || 49;
+    const rDist = Math.min(this.renderDistance, maxChunks <= 25 ? 2 : maxChunks <= 49 ? 3 : 4);
 
     const needed = new Set();
     const toLoad = [];
-    const toUnload = [];
-
-    // Circular render distance
-    const renderDistSq = this.renderDistance * this.renderDistance;
-    for (let dx = -this.renderDistance; dx <= this.renderDistance; dx++) {
-      for (let dz = -this.renderDistance; dz <= this.renderDistance; dz++) {
-        if (dx * dx + dz * dz > renderDistSq) continue;
-        const key = `${cx + dx},${cz + dz}`;
+    const rDistSq = rDist * rDist;
+    for (let dx = -rDist; dx <= rDist; dx++) {
+      for (let dz = -rDist; dz <= rDist; dz++) {
+        if (dx * dx + dz * dz > rDistSq) continue;
+        const tx = cx + dx;
+        const tz = cz + dz;
+        const key = `${tx},${tz}`;
         needed.add(key);
-        if (!this.loadedChunks.has(key)) {
-          toLoad.push([cx + dx, cz + dz]);
+        if (!this.loadedChunks.has(key) && !this._inFlight.has(key)) {
+          toLoad.push([tx, tz]);
         }
       }
     }
 
-    if (cx === this.lastCenterX && cz === this.lastCenterZ && toLoad.length === 0) return;
     this.lastCenterX = cx;
     this.lastCenterZ = cz;
 
-    for (const [key, chunk] of this.loadedChunks) {
+    // Sort closest to prediction anchor first
+    toLoad.sort((a, b) => {
+      const da = (a[0] - cx) * (a[0] - cx) + (a[1] - cz) * (a[1] - cz);
+      const db = (b[0] - cx) * (b[0] - cx) + (b[1] - cz) * (b[1] - cz);
+      return da - db;
+    });
+
+    let queued = 0;
+    for (const [lx, lz] of toLoad) {
+      if (queued >= this.maxChunksPerFrame) break;
+      this._loadChunk(lx, lz);
+      queued++;
+    }
+
+    // Evict chunks outside bufferDistance OR enforce strict LRU ceiling on RAM
+    for (const [key] of this.loadedChunks) {
       if (!needed.has(key)) {
-        const [chunkX, chunkZ] = key.split(',').map(Number);
-        const dist = Math.max(Math.abs(chunkX - cx), Math.abs(chunkZ - cz));
-        if (dist > this.bufferDistance) {
-          toUnload.push(key);
+        const [kx, kz] = key.split(',').map(Number);
+        const dCur = Math.max(Math.abs(kx - curCx), Math.abs(kz - curCz));
+        if (dCur > this.bufferDistance) {
+          this._unloadChunk(key);
         }
       }
     }
 
-    // Sort by distance (closest first)
-    toLoad.sort((a, b) => {
-      const da = Math.abs(a[0] - cx) + Math.abs(a[1] - cz);
-      const db = Math.abs(b[0] - cx) + Math.abs(b[1] - cz);
-      return da - db;
-    });
-
-    let loaded = 0;
-    for (const [lx, lz] of toLoad) {
-      if (loaded >= this.maxChunksPerFrame) break;
-      this._loadChunk(lx, lz);
-      loaded++;
-    }
-
-    for (const key of toUnload) {
-      this._unloadChunk(key);
+    if (this.loadedChunks.size > maxChunks) {
+      const entries = Array.from(this.loadedChunks.entries()).sort((a, b) => {
+        const da = Math.hypot(a[1].cx - curCx, a[1].cz - curCz);
+        const db = Math.hypot(b[1].cx - curCx, b[1].cz - curCz);
+        return db - da; // Furthest behind/away first
+      });
+      const excess = this.loadedChunks.size - maxChunks;
+      for (let i = 0; i < excess; i++) {
+        this._unloadChunk(entries[i][0]);
+      }
     }
   }
 
   _loadChunk(cx, cz) {
     const key = `${cx},${cz}`;
-    if (this.loadedChunks.has(key)) return;
+    if (this.loadedChunks.has(key) || this._inFlight.has(key)) return;
 
+    if (this.useVariationKit && typeof window.VariationKit !== 'undefined') {
+      const reg = this.game && this.game.assetRegistry;
+      const warm = reg ? reg.takeWarmChunk(key) : null;
+      if (warm) {
+        const chunk = new OptimizedCityChunk(cx, cz, this.chunkSize, this.game);
+        chunk.hydrateFromWorkerPayload(warm);
+        this.loadedChunks.set(key, chunk);
+        return;
+      }
+
+      const pool = this.game && this.game.workerPool;
+      const req = { cx, cz, chunkSize: this.chunkSize, mapSeed: this.mapSeed, density: this.density, flatRoads: this.flatRoads };
+      if (pool && pool.dispatchWorld) {
+        this._inFlight.add(key);
+        pool.dispatchWorld('generateChunk', req)
+          .then(payload => {
+            this._inFlight.delete(key);
+            if (!this._enabled || this.loadedChunks.has(key)) return;
+            const chunk = new OptimizedCityChunk(cx, cz, this.chunkSize, this.game);
+            chunk.hydrateFromWorkerPayload(payload);
+            this.loadedChunks.set(key, chunk);
+          })
+          .catch(() => { this._inFlight.delete(key); });
+        return;
+      }
+    }
+
+    // Legacy GLB fallback (useLowPolyCity)
     const chunk = new OptimizedCityChunk(cx, cz, this.chunkSize, this.game);
     chunk.generate();
     chunk.finalizeInstanced();
     this.loadedChunks.set(key, chunk);
-    
-    if (chunk.instancedMeshes.size > 0) {
-      console.log(`[WorldStreamer] Chunk (${cx},${cz}) generated with ${chunk.instancedMeshes.size} instanced groups`);
-    }
   }
 
   _unloadChunk(key) {

@@ -51,7 +51,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" /></noscript>
     <link rel="stylesheet" href="col-ui.css?v=20260923-nav3" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261125" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -494,7 +494,7 @@
         }
       }
 
-      /* ──── DASHBOARD LIGHT MODE (WCAG 2.2 AA COMPLIANT) ──── */
+      /* â”€â”€â”€â”€ DASHBOARD LIGHT MODE (WCAG 2.2 AA COMPLIANT) â”€â”€â”€â”€ */
       body.lm {
         --void: #f0ede4;
         --void2: #e6e2d8;
@@ -574,7 +574,7 @@
     <link rel="icon" type="image/png" href="Icon.png" />
   
     <meta property="og:title" content="User Dashboard | Class Of Learners" />
-    <meta property="og:description" content="Your Class Of Learners dashboard — progress, certificates, achievements, and synced simulator state." />
+    <meta property="og:description" content="Your Class Of Learners dashboard â€” progress, certificates, achievements, and synced simulator state." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/dashboard" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
@@ -582,7 +582,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="User Dashboard | Class Of Learners" />
-    <meta name="twitter:description" content="Your Class Of Learners dashboard — progress, certificates, achievements, and synced simulator state." />
+    <meta name="twitter:description" content="Your Class Of Learners dashboard â€” progress, certificates, achievements, and synced simulator state." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
   </head>
   <body>
@@ -868,8 +868,16 @@
         roleBadge.textContent = role === 'parent_teacher' ? 'Parent / Teacher' : role.charAt(0).toUpperCase() + role.slice(1);
         
         const av = document.getElementById('user-avatar');
-        if (verifiedUser.picture) {
-          av.innerHTML = `<img src="${verifiedUser.picture}" alt="User Avatar" style="width:100%; height:100%; object-fit:cover;" loading="lazy" decoding="async">`;
+        av.textContent = '';
+        const safePic = getSafeImageUrl(verifiedUser.picture);
+        if (safePic) {
+          const img = document.createElement('img');
+          img.src = safePic;
+          img.alt = 'User Avatar';
+          img.style.cssText = 'width:100%; height:100%; object-fit:cover;';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          av.appendChild(img);
         } else {
           av.textContent = (verifiedUser.name || 'U').charAt(0).toUpperCase();
         }
@@ -883,6 +891,26 @@
         }
 
         await loadLeaderboard();
+      }
+
+      function escHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getSafeImageUrl(value) {
+        if (!value) return '';
+        const raw = String(value).trim();
+        if (/^data:image\/(?:png|jpe?g|webp|gif);/i.test(raw)) return raw;
+        try {
+          const parsed = new URL(raw, window.location.origin);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
+        } catch (_e) {}
+        return '';
       }
 
       async function renderLinkedStudents() {
@@ -904,10 +932,17 @@
         linked.forEach(uid => {
           const btn = document.createElement('div');
           btn.className = `student-tab ${uid === currentSelectedStudent ? 'active' : ''}`;
-          btn.innerHTML = `
-            <span>UID: ${uid.substring(0, 8)}...</span>
-            <button class="btn-danger" onclick="removeStudent('${uid}'); event.stopPropagation();">Remove</button>
-          `;
+          const lbl = document.createElement('span');
+          lbl.textContent = 'UID: ' + String(uid).substring(0, 8) + '...';
+          const rmBtn = document.createElement('button');
+          rmBtn.className = 'btn-danger';
+          rmBtn.type = 'button';
+          rmBtn.textContent = 'Remove';
+          rmBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            removeStudent(uid);
+          });
+          btn.append(lbl, rmBtn);
           btn.onclick = () => {
             currentSelectedStudent = uid;
             renderLinkedStudents();
@@ -1054,7 +1089,10 @@
 
       function renderTrophies(data, error, grid) {
         if (error) {
-          grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: #ef4444;">Error loading progress: ${error.message}</div>`;
+          const errDiv = document.createElement('div');
+          errDiv.style.cssText = 'grid-column: 1/-1; text-align: center; color: #ef4444;';
+          errDiv.textContent = 'Error loading progress: ' + (error.message || 'Unknown error');
+          grid.replaceChildren(errDiv);
           return;
         }
 
@@ -1072,18 +1110,25 @@
           const card = document.createElement('div');
           card.className = `trophy-card ${isCompleted ? 'unlocked' : 'locked'}`;
 
+          const safeIcon = (def.icon && /^<svg[\s\S]*<\/svg>$/i.test(String(def.icon).trim()) && !/on\w+\s*=|<script/i.test(def.icon))
+            ? def.icon
+            : '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>';
           card.innerHTML = `
-            <span class="trophy-icon">${def.icon || '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>'}</span>
-            <h3 class="trophy-name">${def.name}</h3>
-            <p class="trophy-desc">${def.description}</p>
+            <span class="trophy-icon">${safeIcon}</span>
+            <h3 class="trophy-name">${escHtml(def.name)}</h3>
+            <p class="trophy-desc">${escHtml(def.description)}</p>
             ${isCompleted
-              ? `<button class="btn-share" onclick="shareAchievement('${def.slug}', '${item.token}')">
+              ? `<button class="btn-share" type="button">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
                   Share
                 </button>`
               : `<button class="btn-locked" disabled aria-disabled="true">Locked</button>`
             }
           `;
+          if (isCompleted) {
+            const shareBtn = card.querySelector('.btn-share');
+            if (shareBtn) shareBtn.addEventListener('click', () => shareAchievement(def.slug, item.token));
+          }
           grid.appendChild(card);
         });
       }
@@ -1099,7 +1144,13 @@
           : await window.getCategoryLeaderboard(cat);
 
         if (error) {
-          body.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#ef4444;">Error loading leaderboard: ${error.message}</td></tr>`;
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 3;
+          td.style.cssText = 'text-align:center; color:#ef4444;';
+          td.textContent = 'Error loading leaderboard: ' + (error.message || 'Unknown error');
+          tr.appendChild(td);
+          body.replaceChildren(tr);
           return;
         }
 
@@ -1111,15 +1162,18 @@
 
         data.forEach((entry, idx) => {
           const row = document.createElement('tr');
+          const safeAv = getSafeImageUrl(entry.avatar_url);
+          const safeName = escHtml(entry.username || entry.name || entry.full_name || 'Anonymous');
+          const safeScore = escHtml(entry.score || entry.total_score || 0);
           row.innerHTML = `
             <td class="lb-rank">${idx + 1}</td>
             <td>
               <div class="lb-user">
-                <div class="lb-avatar">${entry.avatar_url ? `<img src="${entry.avatar_url}" alt="Leaderboard Player Avatar" style="width:100%; height:100%; object-fit:cover;" loading="lazy" decoding="async">` : ''}</div>
-                <span>${entry.username || entry.name || entry.full_name || 'Anonymous'}</span>
+                <div class="lb-avatar">${safeAv ? `<img src="${escHtml(safeAv)}" alt="Leaderboard Player Avatar" style="width:100%; height:100%; object-fit:cover;" loading="lazy" decoding="async">` : ''}</div>
+                <span>${safeName}</span>
               </div>
             </td>
-            <td class="lb-score">${entry.score || entry.total_score || 0}</td>
+            <td class="lb-score">${safeScore}</td>
           `;
           body.appendChild(row);
         });

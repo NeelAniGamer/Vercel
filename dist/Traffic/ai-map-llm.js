@@ -781,7 +781,11 @@
       if (typeof document === 'undefined') {return;}
       const cotEl = document.getElementById('ai-cot-stream');
       if (cotEl) {
-        cotEl.innerHTML = this.cotLog.map(line => `<div>${line}</div>`).join('');
+        cotEl.replaceChildren(...this.cotLog.map(line => {
+          const d = document.createElement('div');
+          d.textContent = String(line ?? '');
+          return d;
+        }));
       }
     }
 

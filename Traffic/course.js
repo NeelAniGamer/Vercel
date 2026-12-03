@@ -980,7 +980,7 @@ function checkCampaignPrerequisites(userData, campaignId) {
 const MODE_CONFIG = {
   LEARN: {
     timeLimitMult: 1.5,
-    npcDensityMult: 0.3,
+    npcDensityMult: 0.68,
     passThreshold: 0.6,
     xpBase: 50,
     badge: null,
@@ -991,7 +991,7 @@ const MODE_CONFIG = {
   },
   PRACTICE: {
     timeLimitMult: 1.0,
-    npcDensityMult: 0.7,
+    npcDensityMult: 0.90,
     passThreshold: 0.75,
     xpBase: 100,
     badge: 'practice',

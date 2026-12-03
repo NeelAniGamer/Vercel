@@ -66,6 +66,11 @@ function loadCareers() {
   return fn(sandbox.window, sandbox.global);
 }
 
+function sqlNum(val) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return 'null';
+  return String(Number(val));
+}
+
 function sqlLit(val) {
   if (val === null || val === undefined) return 'null';
   if (typeof val === 'boolean') return val ? 'true' : 'false';
@@ -84,15 +89,15 @@ function sqlJsonb(obj) {
 }
 
 function buildRow(c, idx) {
-  const salary = String(c.salary || '');
+  const salary = String(c.salary_display || c.salary || '');
   const minM = salary.match(/\$(\d+)/);
-  const salaryMinK = minM ? parseInt(minM[1], 10) : 0;
   const maxNums = (salary.match(/\$(\d+)K/g) || []).map(s => parseInt(s.replace(/\D/g, ''), 10));
-  const salaryMaxK = maxNums.length ? Math.max(...maxNums) : salaryMinK;
+  const salaryMinK = typeof c.salary_min === 'number' ? Math.trunc(c.salary_min) : (minM ? parseInt(minM[1], 10) : 0);
+  const salaryMaxK = typeof c.salary_max === 'number' ? Math.trunc(c.salary_max) : (maxNums.length ? Math.max(...maxNums) : salaryMinK);
 
   const growth = String(c.growth || '');
   const gM = growth.match(/(-?\d+)%/);
-  const growthPct = gM ? parseInt(gM[1], 10) : 0;
+  const growthPct = typeof c.growth_pct === 'number' ? Math.trunc(c.growth_pct) : (gM ? parseInt(gM[1], 10) : null);
 
   const isFlagship = !String(c.id || '').startsWith('ooh-') && !c.compact;
 
@@ -158,7 +163,28 @@ function buildRow(c, idx) {
     c.openings ? sqlLit(c.openings) : 'null',
     typeof c.medianPay === 'number' ? Math.trunc(c.medianPay) : 'null',
     sqlJsonb(extras),
-    sqlLit(searchText)
+    sqlLit(searchText),
+    sqlNum(c.salary_min),
+    sqlNum(c.salary_max),
+    sqlLit(c.salary_display || salary),
+    sqlJsonb(c.pay_by_region || {}),
+    c.growth_label ? sqlLit(c.growth_label) : 'null',
+    sqlLit(c.demand_tier || 'Steady'),
+    typeof c.ai_score === 'number' ? Math.trunc(c.ai_score) : 'null',
+    c.ai_label ? sqlLit(c.ai_label) : 'null',
+    sqlTextArray(Array.isArray(c.regions) && c.regions.length ? c.regions : ['global']),
+    sqlLit(c.stream_code || 'any'),
+    sqlLit(c.edu_code || 'bachelors'),
+    c.bls_code ? sqlLit(c.bls_code) : 'null',
+    sqlJsonb(Array.isArray(c.exams) ? c.exams : []),
+    sqlTextArray(Array.isArray(c.skills_list) ? c.skills_list : hardSkills.slice(0, 8)),
+    sqlTextArray(Array.isArray(c.roles_list) ? c.roles_list : []),
+    Array.isArray(c.tools) ? sqlTextArray(c.tools) : 'null',
+    sqlTextArray(c.stream_code ? [c.stream_code] : []),
+    sqlTextArray(degrees),
+    sqlTextArray(interests),
+    sqlTextArray(c.edu_code ? [c.edu_code] : []),
+    sqlTextArray(c.cat ? [c.cat] : [])
   ];
 }
 
@@ -168,7 +194,11 @@ const COLS = [
   'ai_impact', 'ai_tag', 'edu', 'is_flagship', 'compact', 'degrees', 'interests', 'aka',
   'overview', 'education', 'roadmap', 'skills', 'roles', 'decision_fit',
   'reflection_questions', 'resources', 'bls', 'bls_url', 'growth_years', 'openings',
-  'median_pay', 'extras', 'search_text'
+  'median_pay', 'extras', 'search_text',
+  'salary_min', 'salary_max', 'salary_display', 'pay_by_region', 'growth_label',
+  'demand_tier', 'ai_score', 'ai_label', 'regions', 'stream_code', 'edu_code',
+  'bls_code', 'exams', 'skills_list', 'roles_list', 'tools',
+  'match_streams', 'match_degrees', 'match_interests', 'match_edu', 'match_fields'
 ];
 
 const UPDATE_SET = COLS.filter(c => c !== 'id')

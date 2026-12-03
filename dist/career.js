@@ -151,7 +151,14 @@
           if (!c) return;
           const tag = document.createElement('div');
           tag.className = 'cmp-tag';
-          tag.innerHTML = '<span>' + c.title + '</span><span class="cmp-tag-remove" onclick="toggleCompare(\'' + c.id + '\')" aria-label="Remove"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>';
+          const titleSpan = document.createElement('span');
+          titleSpan.textContent = c.title;
+          const rmSpan = document.createElement('span');
+          rmSpan.className = 'cmp-tag-remove';
+          rmSpan.setAttribute('aria-label', 'Remove');
+          rmSpan.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+          rmSpan.addEventListener('click', () => toggleCompare(c.id));
+          tag.append(titleSpan, rmSpan);
           list.appendChild(tag);
         });
 
@@ -1951,7 +1958,12 @@
         }
       }
       function escHtml(s) {
-        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
       // Internships Modal

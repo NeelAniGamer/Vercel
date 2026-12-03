@@ -4456,10 +4456,17 @@ function toggleFavorite() {
 function renderFavBar() {
     const bar = document.getElementById('favorites-bar');
     if (!bar) {return;}
-    bar.innerHTML = [...favorites]
-        .map(n =>
-            `<button class="fav-btn" onclick="window._searchSelect && window._searchSelect('${n.replace(/'/g,"\\'")}')">${n}</button>`
-        ).join('');
+    bar.replaceChildren();
+    for (const n of favorites) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fav-btn';
+        btn.textContent = n;
+        btn.addEventListener('click', () => {
+            if (window._searchSelect) window._searchSelect(n);
+        });
+        bar.appendChild(btn);
+    }
     bar.style.display = favorites.size ? 'flex' : 'none';
 }
 

@@ -333,8 +333,25 @@
           var displayName = user.user_metadata && user.user_metadata.full_name ? user.user_metadata.full_name : (user.email ? user.email.split('@')[0] : 'User');
           if (nameSpan) nameSpan.textContent = displayName;
           if (av) {
-            if (user.user_metadata && user.user_metadata.avatar_url) {
-              av.innerHTML = '<img src="' + user.user_metadata.avatar_url + '" alt="' + displayName + '" />';
+            av.textContent = '';
+            var rawAvUrl = user.user_metadata && user.user_metadata.avatar_url ? String(user.user_metadata.avatar_url).trim() : '';
+            var safeAvUrl = '';
+            try {
+              if (rawAvUrl) {
+                var parsedAv = new URL(rawAvUrl, window.location.origin);
+                if (parsedAv.protocol === 'https:' || parsedAv.protocol === 'http:') safeAvUrl = parsedAv.href;
+              }
+            } catch (_urlErr) {}
+            if (safeAvUrl) {
+              var avImg = document.createElement('img');
+              avImg.src = safeAvUrl;
+              avImg.alt = displayName;
+              avImg.referrerPolicy = 'no-referrer';
+              avImg.addEventListener('error', function () {
+                avImg.remove();
+                av.textContent = displayName.charAt(0).toUpperCase();
+              });
+              av.appendChild(avImg);
             } else {
               av.textContent = displayName.charAt(0).toUpperCase();
             }

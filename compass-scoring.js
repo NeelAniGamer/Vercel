@@ -32,11 +32,15 @@
 // directly. Instead each answer declares which degree families are realistic
 // from that stream, and that feeds the same degree scoring as question 2.
 const STREAMS = {
-  pcm:      { label: 'Science (PCM / Maths)', degrees: ['engineering', 'science', 'computing'] },
-  pcb:      { label: 'Science (PCB / Biology)', degrees: ['health', 'science', 'any'] },
-  commerce: { label: 'Commerce & Maths', degrees: ['commerce', 'management', 'any'] },
-  arts:     { label: 'Arts & Humanities', degrees: ['arts', 'design', 'law', 'any'] },
-  voc:      { label: 'Vocational / Any Stream', degrees: ['vocational', 'any', 'design'] },
+  school:     { label: 'School (Class 8–10)', degrees: ['any', 'science', 'commerce', 'arts', 'vocational'] },
+  pcm:        { label: 'Science (PCM / Maths)', degrees: ['engineering', 'science', 'computing'] },
+  pcb:        { label: 'Science (PCB / Biology)', degrees: ['health', 'science', 'any'] },
+  commerce:   { label: 'Commerce & Maths', degrees: ['commerce', 'management', 'any'] },
+  arts:       { label: 'Arts & Humanities', degrees: ['arts', 'design', 'law', 'any'] },
+  voc:        { label: 'Vocational / Any Stream', degrees: ['vocational', 'any', 'design'] },
+  college:    { label: 'College / Undergraduate', degrees: ['engineering', 'computing', 'science', 'commerce', 'management', 'arts', 'health', 'law'] },
+  university: { label: 'University / Postgrad', degrees: ['engineering', 'computing', 'science', 'commerce', 'management', 'health', 'law', 'education'] },
+  working:    { label: 'Working / Career Switcher', degrees: ['any', 'management', 'computing', 'vocational', 'commerce'] },
 };
 
 // --- question 2: degree direction -------------------------------------------

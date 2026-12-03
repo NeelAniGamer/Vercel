@@ -1423,3 +1423,166 @@ body:not(.dark-mode) .loader.col-skeleton-screen.sk-classic-hub .sk-progress-bar
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Progressive Scroll-Triggered Section & Media Skeletons (WhatsApp-style)
+   ========================================================================== */
+.col-scroll-skel-host {
+  position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+.col-scroll-skel-host.col-scroll-skel-pending > :not(.col-scroll-skel-overlay) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.col-scroll-skel-host.col-scroll-skel-ready > :not(.col-scroll-skel-overlay) {
+  opacity: 1;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.col-scroll-skel-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 28px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.col-scroll-skel-host.col-scroll-skel-ready > .col-scroll-skel-overlay {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.col-scroll-skel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.col-scroll-skel-title {
+  width: min(360px, 70%);
+  height: 32px;
+  border-radius: 10px;
+}
+
+.col-scroll-skel-sub {
+  width: min(280px, 55%);
+  height: 16px;
+  border-radius: 8px;
+}
+
+.col-scroll-skel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.col-scroll-skel-card {
+  border-radius: 18px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 280px;
+}
+
+.col-scroll-skel-thumb {
+  width: 100%;
+  height: 170px;
+  border-radius: 12px;
+}
+
+.col-scroll-skel-line {
+  height: 14px;
+  border-radius: 7px;
+  width: 82%;
+}
+
+.col-scroll-skel-line.short {
+  width: 54%;
+}
+
+.col-scroll-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(var(--sk-a, 242, 184, 75), 0.14) 50%,
+    rgba(255, 255, 255, 0.05) 80%
+  );
+  background-size: 200% 100%;
+  animation: colSkeletonShimmer 1.35s infinite linear;
+}
+
+/* Media container shimmer while lazy images fetch/decode */
+.pv.col-media-loading {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 20%,
+    rgba(var(--sk-b, 94, 212, 245), 0.14) 50%,
+    rgba(255, 255, 255, 0.04) 80%
+  );
+  background-size: 200% 100%;
+  animation: colSkeletonShimmer 1.35s infinite linear;
+}
+
+.pv.col-media-loading > img {
+  opacity: 0;
+}
+
+.pv.col-media-loaded > img {
+  opacity: 1;
+  transition: opacity 0.25s ease-out;
+}
+
+html.lm .col-scroll-skel-card,
+body.lm .col-scroll-skel-card,
+body.light-mode .col-scroll-skel-card {
+  background: rgba(15, 23, 42, 0.03);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html.lm .col-scroll-shimmer,
+body.lm .col-scroll-shimmer,
+body.light-mode .col-scroll-shimmer,
+html.lm .pv.col-media-loading,
+body.lm .pv.col-media-loading,
+body.light-mode .pv.col-media-loading {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.06) 20%,
+    rgba(15, 23, 42, 0.12) 50%,
+    rgba(15, 23, 42, 0.06) 80%
+  );
+  background-size: 200% 100%;
+}
+
+@media (max-width: 768px) {
+  .col-scroll-skel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .col-scroll-shimmer,
+  .pv.col-media-loading {
+    animation: none !important;
+  }
+  .col-scroll-skel-host.col-scroll-skel-ready > :not(.col-scroll-skel-overlay),
+  .col-scroll-skel-overlay,
+  .pv.col-media-loaded > img {
+    transition: none !important;
+  }
+}

@@ -59,16 +59,8 @@ window.LVS.push({
     { type: 'h', z: 0, x1: -100, x2: 100, lanes: 4, width: 18, speedLimit: 40, roadType: 'arterial', name: 'Signal Junction Road' },
     { type: 'h', z: 100, x1: -100, x2: 100, lanes: 2, width: 12, speedLimit: 30, roadType: 'collector', name: 'Bazaar Road' }
   ],
-  // Lesson junction only: the Linking Road x Signal Junction signal is what
-  // this lesson teaches. The Colony Cross Lane and Bazaar Road crossings stay
-  // unsignalized so traffic flows and NPCs queue only where the player must.
-  signalizedJunctions: [[0, 0]],
-  // Hold the Linking Road red for the player's approach so Lesson 1 always
-  // teaches the thing it is named for. The authored phase is a 15s cycle that
-  // starts green, so without this the player can arrive on green and the
-  // `wait_red` objective can never complete. The player's axis stays red while
-  // they approach, releases `waitAfterStop` seconds after they stop at the
-  // line, and never holds again once they cross. Consumed by `_usigs()`.
+  // Multi-way intersections auto-signalize with coordinated 4-phase & pedestrian lights;
+  // signalHold on [0, 0] still ensures Linking Road greets the player with Red for Lesson 1.
   signalHold: {
     junction: [0, 0],
     axis: 'v',

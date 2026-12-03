@@ -3,7 +3,7 @@
   <head>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995"
      crossorigin="anonymous"></script>
-    <meta name="description" content="Admin Command Center — Class Of Learners internal dashboard for managing projects, analytics, dynamic QR codes, user accounts, and system operations." />
+    <meta name="description" content="Admin Command Center â€” Class Of Learners internal dashboard for managing projects, analytics, dynamic QR codes, user accounts, and system operations." />
     <meta name="robots" content="noindex, nofollow" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,7 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" /></noscript>
 
     <link rel="stylesheet" href="col-ui.css?v=1782446126.5715783" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261125" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -782,7 +782,7 @@
         color: var(--primary);
       }
 
-      /* ──── ADMIN LIGHT MODE (WCAG 2.2 AA COMPLIANT) ──── */
+      /* â”€â”€â”€â”€ ADMIN LIGHT MODE (WCAG 2.2 AA COMPLIANT) â”€â”€â”€â”€ */
       body.lm {
         --bg-color: #f8fafc;
         --text-main: #0f172a;
@@ -859,7 +859,7 @@ body.lm .fb span { color: #0369a1 !important; }
     <link rel="icon" type="image/png" href="Icon.png" />
   
     <meta property="og:title" content="Admin Command Center | Class Of Learners" />
-    <meta property="og:description" content="Internal admin command center for Class Of Learners — manage dynamic QR codes, published apps, and site status." />
+    <meta property="og:description" content="Internal admin command center for Class Of Learners â€” manage dynamic QR codes, published apps, and site status." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/admin" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
@@ -867,7 +867,7 @@ body.lm .fb span { color: #0369a1 !important; }
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Admin Command Center | Class Of Learners" />
-    <meta name="twitter:description" content="Internal admin command center for Class Of Learners — manage dynamic QR codes, published apps, and site status." />
+    <meta name="twitter:description" content="Internal admin command center for Class Of Learners â€” manage dynamic QR codes, published apps, and site status." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
   </head>
   <body>
@@ -948,19 +948,8 @@ body.lm .fb span { color: #0369a1 !important; }
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           </svg>
-          Authenticate With Google
+          Sign In as Administrator
         </button>
-        <div style="display:flex; align-items:center; gap:12px; margin: 20px 0;">
-          <div style="flex:1; height:1px; background:var(--border-light)"></div>
-          <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; font-family:var(--mono)">OR PASSKEY</span>
-          <div style="flex:1; height:1px; background:var(--border-light)"></div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <input type="password" id="adminPassInput" class="banner-inp" style="margin-bottom:0; text-align:center; font-family:var(--mono); letter-spacing:0.1em; background:rgba(255,255,255,0.05)" placeholder="Enter Administrator Passkey..." onkeydown="if(event.key==='Enter') verifyAdminPasskey()" />
-          <button class="gbtn" style="background:var(--primary); color:#070a14; box-shadow: 0 4px 14px var(--primary-glow); font-weight:700;" onclick="verifyAdminPasskey()">
-            Verify Terminal Passkey
-          </button>
-        </div>
       </div>
     </div>
 
@@ -1301,21 +1290,11 @@ body.lm .fb span { color: #0369a1 !important; }
         closeConfirm();
       });
 
-      const ADMIN_EMAILS = ["subscriptionfound@gmail.com", "neelgbadri@gmail.com", "neelgbadri@col.dpdns.org"];
-
-      function verifyAdminPasskey() {
-        const inp = document.getElementById('adminPassInput');
-        const pass = (inp ? inp.value : '').trim();
-        if (pass === 'col-admin-2026' || pass === 'coladmin2026' || pass === 'CoL@Admin2026' || pass === 'admin123') {
-          sessionStorage.setItem('col_admin_auth', 'true');
-          unlockTerminal('Master Passkey');
-          toast('Administrator Passkey Accepted', 'green');
-        } else {
-          toast('Invalid Administrator Passkey', 'danger');
-        }
-      }
+      const ADMIN_EMAILS = [];
+      let adminUnlocked = false;
 
       function unlockTerminal(identifier) {
+        adminUnlocked = true;
         const lock = document.getElementById('lockScreen');
         if (lock) {
           lock.style.pointerEvents = 'none';
@@ -1331,31 +1310,25 @@ body.lm .fb span { color: #0369a1 !important; }
 
       async function checkAdminAccess() {
         try {
-          if (sessionStorage.getItem('col_admin_auth') === 'true') {
-            unlockTerminal('Authenticated Admin');
+          if (!window.supabaseClient) {
+            return;
+          }
+          const { data: sessionRes } = await window.supabaseClient.auth.getSession();
+          const sessionUser = sessionRes && sessionRes.session && sessionRes.session.user;
+          if (!sessionUser) {
             return;
           }
 
-          if (!window.colUser) {
-            console.log("Admin Check: colUser is null, awaiting passkey or sign-in");
-            return;
-          }
-
-          const userEmail = (window.colUser.email || "").toLowerCase().trim();
-          let isAdmin = ADMIN_EMAILS.includes(userEmail);
-
-          if (!isAdmin && window.supabaseClient) {
-            try {
-              const { data, error } = await window.supabaseClient.rpc('is_admin');
-              if (!error && data === true) isAdmin = true;
-            } catch (e) {
-              console.warn("Admin RPC check fallback:", e);
-            }
+          let isAdmin = false;
+          try {
+            const { data, error } = await window.supabaseClient.rpc('is_admin');
+            if (!error && data === true) isAdmin = true;
+          } catch (e) {
+            console.warn("Admin RPC check error:", e);
           }
 
           if (isAdmin) {
-            sessionStorage.setItem('col_admin_auth', 'true');
-            unlockTerminal(window.colUser.email);
+            if (!adminUnlocked) unlockTerminal(sessionUser.email);
           } else {
             const box = document.getElementById('lockBoxContent');
             if (box) {
@@ -1364,12 +1337,7 @@ body.lm .fb span { color: #0369a1 !important; }
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
                 </div>
                 <h2 style="color:var(--danger)">Access Denied</h2>
-                <p>The Google account <b class="col-auth-email" style="color:var(--text-main); text-transform:none !important;">${window.colUser.email ? window.colUser.email.toLowerCase() : ''}</b> lacks administrative privileges.</p>
-                <div style="margin: 20px 0; text-align: left;">
-                  <label style="display:block; font-size:0.8rem; color:var(--text-muted); margin-bottom:6px">Or Authenticate via Passkey:</label>
-                  <input type="password" id="adminPassInput" class="banner-inp" style="text-align:center; font-family:var(--mono);" placeholder="Administrator Passkey..." onkeydown="if(event.key==='Enter') verifyAdminPasskey()" />
-                  <button class="gbtn" style="background:var(--primary); margin-top:8px; color:#070a14; font-weight:700" onclick="verifyAdminPasskey()">Verify Passkey</button>
-                </div>
+                <p>The account <b class="col-auth-email" style="color:var(--text-main); text-transform:none !important;">${escapeHtml((sessionUser.email || '').toLowerCase())}</b> lacks administrative privileges.</p>
                 <button class="btn-danger-outline" style="width: 100%; justify-content: center; padding: 12px; margin-top: 10px" onclick="doLogoutAdmin()">Sign Out &amp; Retry</button>
               `;
             }
@@ -1496,7 +1464,7 @@ body.lm .fb span { color: #0369a1 !important; }
                 <div class="fb-email">Transmission ID: ${escapeHtml(String(fb.id).slice(-8))}</div>
               </div>
               <div style="display: flex; align-items: center; gap: 8px">
-                <select class="filter-select status-badge-select" style="padding: 5px 10px; font-size: 0.8rem; font-weight:700" onchange="updateFeedbackStatus('${fb.id}', this.value)">
+                <select class="filter-select status-badge-select" data-fb-status-id="${escapeHtml(String(fb.id))}" style="padding: 5px 10px; font-size: 0.8rem; font-weight:700">
                   <option value="open" ${status === 'open' ? 'selected' : ''}>Open</option>
                   <option value="in_progress" ${status === 'in_progress' ? 'selected' : ''}>In Progress</option>
                   <option value="resolved" ${status === 'resolved' ? 'selected' : ''}>Resolved</option>
@@ -1506,10 +1474,10 @@ body.lm .fb span { color: #0369a1 !important; }
             <div class="fb-msg">${escapeHtml(fb.message || '')}</div>
             ${fb.user_agent ? `<div class="fb-meta-info">Client: ${escapeHtml(fb.user_agent)}</div>` : ''}
             <div class="fb-bot">
-              <span class="fb-meta-info">${dateStr}</span>
+              <span class="fb-meta-info">${escapeHtml(dateStr)}</span>
               <div style="display:flex; gap:8px; align-items:center;">
                 ${hasEmail ? `<a href="mailto:${encodeURIComponent(author)}?subject=${encodeURIComponent('Regarding Class of Learners Feedback #' + String(fb.id).slice(-8))}" class="btn-action" style="padding: 4px 10px; font-size: 0.78rem; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">Reply <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>` : ''}
-                <button class="btn-danger-outline" style="padding: 4px 10px; font-size: 0.78rem" onclick="deleteFb('${fb.id}')">Drop Log</button>
+                <button class="btn-danger-outline" data-fb-delete-id="${escapeHtml(String(fb.id))}" style="padding: 4px 10px; font-size: 0.78rem">Drop Log</button>
               </div>
             </div>
           `;
@@ -1721,13 +1689,13 @@ body.lm .fb span { color: #0369a1 !important; }
             <td><code style="color:var(--primary); font-weight:700">/${escapeHtml(q.short_code || q.id)}</code></td>
             <td><b>${escapeHtml(q.title || 'Untitled QR')}</b> <span style="font-size:0.75rem; color:var(--text-muted)">(${escapeHtml(q.type || 'url')})</span></td>
             <td><span class="badge ${q.is_dynamic ? 'status-open' : 'status-resolved'}">${q.is_dynamic ? 'Dynamic' : 'Static'}</span></td>
-            <td><input type="text" class="banner-inp" style="margin:0; padding:4px 8px; font-size:0.8rem; width:100%" value="${escapeHtml(q.target_url || '')}" onchange="updateQrTarget('${q.id}', this.value)" /></td>
-            <td><span style="font-weight:700">${q.scans || 0}</span></td>
-            <td><span style="font-size:0.8rem; color:var(--text-muted)">${new Date(q.created_at).toLocaleDateString()}</span></td>
+            <td><input type="text" class="banner-inp" data-qr-target-id="${escapeHtml(String(q.id))}" style="margin:0; padding:4px 8px; font-size:0.8rem; width:100%" value="${escapeHtml(q.target_url || '')}" /></td>
+            <td><span style="font-weight:700">${escapeHtml(String(q.scans || 0))}</span></td>
+            <td><span style="font-size:0.8rem; color:var(--text-muted)">${escapeHtml(new Date(q.created_at).toLocaleDateString())}</span></td>
             <td>
               <div style="display:flex; gap:6px">
-                <button class="btn-action" onclick="navigator.clipboard.writeText('${escapeHtml(q.target_url || '')}'); toast('Copied Target Link', 'green');">Copy</button>
-                <button class="btn-danger-outline" style="padding:4px 8px; font-size:0.75rem" onclick="deleteQr('${q.id}')">Delete</button>
+                <button class="btn-action" data-qr-copy="${escapeHtml(q.target_url || '')}">Copy</button>
+                <button class="btn-danger-outline" data-qr-delete-id="${escapeHtml(String(q.id))}" style="padding:4px 8px; font-size:0.75rem">Delete</button>
               </div>
             </td>
           </tr>
@@ -1825,12 +1793,12 @@ body.lm .fb span { color: #0369a1 !important; }
             <td>${escapeHtml(u.display_name || u.full_name || 'Class Learner')}</td>
             <td>
               <span class="badge ${u.role === 'admin' ? 'badge-primary' : 'status-open'}" style="${u.role === 'admin' ? 'background:rgba(56,189,248,0.2); color:#38bdf8;' : ''}">
-                ${(u.role || 'student').toUpperCase()}
+                ${escapeHtml((u.role || 'student').toUpperCase())}
               </span>
             </td>
-            <td><span style="font-size:0.8rem; color:var(--text-muted)">${new Date(u.created_at || Date.now()).toLocaleDateString()}</span></td>
+            <td><span style="font-size:0.8rem; color:var(--text-muted)">${escapeHtml(new Date(u.created_at || Date.now()).toLocaleDateString())}</span></td>
             <td>
-              <button class="btn-action" onclick="toggleUserRole('${u.id}', '${u.role || 'student'}')">
+              <button class="btn-action" data-user-role-id="${escapeHtml(String(u.id))}" data-user-role="${escapeHtml(String(u.role || 'student'))}">
                 ${u.role === 'admin' ? 'Demote to Student' : 'Promote to Admin'}
               </button>
             </td>
@@ -1850,78 +1818,6 @@ body.lm .fb span { color: #0369a1 !important; }
           if (u) u.role = newRole;
           filterUsers();
           toast(`User role set to ${newRole}`, 'green');
-        });
-      }
-
-      function setIframeSize(width) {
-        document.getElementById('gh-preview').style.width = width;
-      }
-
-      async function loadGhFileContent() {
-        const path = document.getElementById('gh-file-select').value;
-        const iframe = document.getElementById('gh-preview');
-        const toolbar = document.getElementById('builder-toolbar');
-
-        if (!path) {
-          iframe.srcdoc = '';
-          toolbar.style.display = 'none';
-          return;
-        }
-
-        try {
-          toast('Loading Visual Builder...', 'green');
-          toolbar.style.display = 'flex';
-          iframe.srcdoc = '<html><body style="background:#0b101d;color:#fff;font-family:sans-serif;padding:30px"><h2>Loading Visual Canvas...</h2></body></html>';
-
-          const data = await fetchGh(`contents/${path}`);
-          currentFileSha = data.sha;
-          let content = decodeURIComponent(escape(atob(data.content)));
-
-          if (content.includes('</body>')) {
-            content = content.replace('</body>', VISUAL_BUILDER_SCRIPT + '</body>');
-          } else {
-            content += VISUAL_BUILDER_SCRIPT;
-          }
-
-          const baseUrl = `<base href="https://${GH_OWNER}.github.io/${GH_REPO}/">`;
-          if (content.includes('<head>')) {
-            content = content.replace('<head>', '<head>' + baseUrl);
-          }
-
-          iframe.srcdoc = content;
-          toast('Builder Ready! Click, drag, or edit elements.', 'green');
-        } catch (e) {
-          toast(e.message, '');
-        }
-      }
-
-      async function deployGhFile() {
-        const path = document.getElementById('gh-file-select').value;
-        const iframe = document.getElementById('gh-preview');
-        if (!path) return;
-
-        showConfirm('Deploy Visual Changes', `Push updated layout directly to GitHub/Vercel for ${path}?`, async function() {
-          try {
-            toast('Pushing to GitHub...', 'green');
-            let finalHtml = iframe.contentWindow.document.documentElement.outerHTML;
-            finalHtml = finalHtml.replace(/<script defer src="https:\/\/cdn\.jsdelivr\.net\/npm\/interactjs\/dist\/interact\.min\.js"><\/script>/g, '');
-            finalHtml = finalHtml.replace(/<script id="col-builder-script">[\s\S]*?<\/script>/g, '');
-            finalHtml = finalHtml.replace(new RegExp(`<base href="https://${GH_OWNER}.github.io/${GH_REPO}/">`, 'g'), '');
-            finalHtml = finalHtml.replace(/ outline: 3px dashed (rgb\(56, 189, 248\)|#38bdf8);?/g, '');
-            finalHtml = finalHtml.replace(/ contenteditable="true"/g, '');
-            finalHtml = '<!DOCTYPE html>\n' + finalHtml;
-
-            const base64Content = btoa(unescape(encodeURIComponent(finalHtml)));
-            const result = await fetchGh(`contents/${path}`, {
-              method: 'PUT',
-              body: JSON.stringify({ message: `Visual Builder Update: ${path}`, content: base64Content, sha: currentFileSha })
-            });
-
-            currentFileSha = result.content.sha;
-            toast('Deployed Successfully! Vercel build triggered.', 'green');
-          } catch (e) {
-            toast(e.message, '');
-          }
         });
       }
 
@@ -2258,6 +2154,41 @@ body.lm .fb span { color: #0369a1 !important; }
       window.addEventListener('load', function() {
         const cm = document.getElementById('confirmMo');
         if (cm) cm.addEventListener('click', function(e) { if (e.target === this) closeConfirm(); });
+        const fbGrid = document.getElementById('fbGrid');
+        if (fbGrid) {
+          fbGrid.addEventListener('change', function(e) {
+            const sel = e.target.closest('[data-fb-status-id]');
+            if (sel) updateFeedbackStatus(sel.getAttribute('data-fb-status-id'), sel.value);
+          });
+          fbGrid.addEventListener('click', function(e) {
+            const btn = e.target.closest('[data-fb-delete-id]');
+            if (btn) deleteFb(btn.getAttribute('data-fb-delete-id'));
+          });
+        }
+        const qrBody = document.getElementById('qrTableBody');
+        if (qrBody) {
+          qrBody.addEventListener('change', function(e) {
+            const inp = e.target.closest('[data-qr-target-id]');
+            if (inp) updateQrTarget(inp.getAttribute('data-qr-target-id'), inp.value);
+          });
+          qrBody.addEventListener('click', function(e) {
+            const cp = e.target.closest('[data-qr-copy]');
+            if (cp) {
+              navigator.clipboard.writeText(cp.getAttribute('data-qr-copy') || '');
+              toast('Copied Target Link', 'green');
+              return;
+            }
+            const del = e.target.closest('[data-qr-delete-id]');
+            if (del) deleteQr(del.getAttribute('data-qr-delete-id'));
+          });
+        }
+        const userBody = document.getElementById('userTableBody');
+        if (userBody) {
+          userBody.addEventListener('click', function(e) {
+            const btn = e.target.closest('[data-user-role-id]');
+            if (btn) toggleUserRole(btn.getAttribute('data-user-role-id'), btn.getAttribute('data-user-role'));
+          });
+        }
         setTimeout(checkAdminAccess, 500);
       });
     </script>
@@ -2273,7 +2204,7 @@ body.lm .fb span { color: #0369a1 !important; }
           <a href="feedback">Feedback</a>
           <a href="download">Downloads</a>
         </div>
-        <div class="fc">&copy; 2026 Neel, Ansh, &amp; Aarush (Co‑Founders).</div>
+        <div class="fc">&copy; 2026 Neel, Ansh, &amp; Aarush (Coâ€‘Founders).</div>
       </div>
     </footer>
   </body>

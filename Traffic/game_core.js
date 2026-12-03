@@ -1314,6 +1314,17 @@ class Game {
         
         // Initialize global Three.js object pools (zero-GC gameplay)
         if (window.ThreePools) {ThreePools.init(this);}
+
+        // Multi-core worker pool, ref-counted RAM cache, unified pause controller & collision latch
+        this.workerPool = (typeof window.getTrafficWorkerPool === 'function') ? window.getTrafficWorkerPool() : null;
+        this.assetRegistry = (typeof window.getAssetPoolRegistry === 'function') ? window.getAssetPoolRegistry() : null;
+        this.pauseController = (typeof window.getPauseController === 'function') ? window.getPauseController() : null;
+        if (this.pauseController) {this.pauseController.attachGame(this);}
+        this.predictionSystem = (typeof window.PredictionSystem === 'function') ? new window.PredictionSystem(this) : null;
+        this._activeCollisions = new Map();
+        this._readyToPlay = false;
+        this._physicsAccum = 0;
+        this._fixedStep = 1 / 60;
         
         // ─── WORLD STREAMING + FLOATING ORIGIN ───
         this._streaming = {
@@ -1916,50 +1927,73 @@ class Game {
         // Continuous Direct Mouse Pointer Following & Pointer Lock (Hidden & Centered Cursor)
         this._lastPointerUnlock = 0;
         this.isPointerLocked = false;
+        this._camZoom = 1.0;
+        this._targetCamZoom = 1.0;
+        this._dragLastX = 0;
+        this._dragLastY = 0;
+        this._mouseSteerEnabled = localStorage.getItem('traffic_mouse_steer') === '1';
 
         const _bindPointerLockCanvas = () => {
           const cvs = this.renderCore?.renderer?.domElement || document.querySelector('canvas');
           if (cvs && !cvs._pointerLockBound) {
             cvs._pointerLockBound = true;
-            cvs.addEventListener('click', () => {
-              if (!document.pointerLockElement && this.playing && !this.pause) {
-                this._safeRequestPointerLock(cvs);
-              }
-            });
+            // Cursor-free mouse drag orbit (left or right drag) + double-click reset + scroll zoom.
+            // Does NOT trap cursor in Pointer Lock unless the user explicitly presses 'L' for Free-Look Lock.
             cvs.addEventListener('mousedown', (e) => {
-              if (!document.pointerLockElement && this.playing && !this.pause) {
-                this._safeRequestPointerLock(cvs);
-              }
-              if (e.button === 0 && (!e.pointerType || e.pointerType === 'mouse')) {
-                this._isDraggingLeft = true;
-                this._isDraggingCamera = true;
-              }
-              if (e.button === 2) {
-                this._isDraggingRight = true;
+              if (!this.playing || this.pause) return;
+              if ((e.button === 0 || e.button === 2) && (!e.pointerType || e.pointerType === 'mouse')) {
+                this._dragLastX = e.clientX;
+                this._dragLastY = e.clientY;
+                if (e.button === 0) this._isDraggingLeft = true;
+                if (e.button === 2) this._isDraggingRight = true;
                 this._isDraggingCamera = true;
               }
             });
+            cvs.addEventListener('dblclick', () => {
+              if (!this.playing || this.pause) return;
+              this.targetCamYaw = 0;
+              this.targetCamPitch = 0;
+              this._targetCamZoom = 1.0;
+            });
+            cvs.addEventListener('wheel', (e) => {
+              if (!this.playing || this.pause || this.firstPersonMode) return;
+              const step = Math.sign(e.deltaY || 0) * 0.1;
+              if (step !== 0) {
+                this._targetCamZoom = Math.max(0.72, Math.min(1.85, (this._targetCamZoom || 1.0) + step));
+                e.preventDefault();
+              }
+            }, { passive: false });
           }
         };
         _bindPointerLockCanvas();
 
+        document.addEventListener('keydown', (e) => {
+          if (e.key && e.key.toLowerCase() === 'l' && this.playing && !this.pause) {
+            const cvs = this.renderCore?.renderer?.domElement || document.querySelector('canvas');
+            if (document.pointerLockElement) { document.exitPointerLock?.(); }
+            else { this._safeRequestPointerLock(cvs); }
+          }
+        });
+
         document.addEventListener('mousemove', (e) => {
           const isLocked = !!document.pointerLockElement || this.isPointerLocked;
-          const isFullscreen = !!document.fullscreenElement;
-          const shouldFollow = isLocked || isFullscreen || this._isDraggingCamera;
+          const shouldFollow = isLocked || this._isDraggingCamera;
           
           if (shouldFollow && this.playing && !this.pause) {
+            // Respect opt-in mouse steering only if user enabled it
+            if (this._mouseSteerEnabled && this._isDraggingLeft && !this._isDraggingRight && !isLocked) {return;}
             this._lastMouseMoveTime = Date.now();
-            // Direct 360-degree mouse-look in Third Person Mode without clicking
-            const cSens = this.camSensitivity || 1.0;
-            const sensX = 0.0032 * cSens;
-            const sensY = 0.0024 * cSens;
-            this.targetCamYaw = (this.targetCamYaw || 0) - (e.movementX || 0) * sensX;
-            
-            // Natural vertical pitch tilting (looking up/down smoothly clamped)
-            this.targetCamPitch = Math.max(-0.45, Math.min(0.65, (this.targetCamPitch || 0) - (e.movementY || 0) * sensY));
+            const rawDx = e.movementX || (this._isDraggingCamera ? (e.clientX - this._dragLastX) : 0);
+            const rawDy = e.movementY || (this._isDraggingCamera ? (e.clientY - this._dragLastY) : 0);
+            this._dragLastX = e.clientX;
+            this._dragLastY = e.clientY;
 
-            // In first person mode only, player character model directly tracks mouse heading
+            const cSens = this.camSensitivity || 1.0;
+            const sensX = 0.0042 * cSens;
+            const sensY = 0.0030 * cSens;
+            this.targetCamYaw = (this.targetCamYaw || 0) - rawDx * sensX;
+            this.targetCamPitch = Math.max(-0.42, Math.min(0.78, (this.targetCamPitch || 0) - rawDy * sensY));
+
             if (this.firstPersonMode && this.isPedestrian && this.player) {
               this.player.rotation.y = this.targetCamYaw;
             }
@@ -2578,8 +2612,8 @@ class Game {
         let mouseActive = false;
 
         canvas.addEventListener('mousedown', (e) => {
-          if (e.button === 0 && this.playing && !this.pause && this.player) {
-            // Enable mouse steering when clicking on canvas in pedestrian mode or stationary
+          if (this._mouseSteerEnabled && e.button === 0 && this.playing && !this.pause && this.player) {
+            // Only active when opt-in Mouse Steering setting is toggled ON
             if (this.isPedestrian || Math.abs(this.speed) < 0.1) {
               mouseActive = true;
             }
@@ -2660,12 +2694,12 @@ class Game {
         if (this._camJoyActive) {return;}
         if (this._isDraggingCamera) {return;}
 
-        // In vehicle mode with pointer lock, keep camera angle unless idle for 2.0s while actively driving forward
+        // Keep user orbit angle until idle >= 2.2s while actively driving (> ~8 km/h)
         const now = Date.now();
-        const mouseIdle = (now - (this._lastMouseMoveTime || 0)) > 2000;
-        const isDriving = Math.abs(this.speed || 0) > 0.5;
-        if (this.isPointerLocked && (!mouseIdle || !isDriving)) {return;}
-        const decayRate = this._camJoyEverUsed ? 0.15 : 0.8;
+        const mouseIdle = (now - (this._lastMouseMoveTime || 0)) > 2200;
+        const isDriving = Math.abs(this.speed || 0) > 0.18;
+        if (!mouseIdle || !isDriving) {return;}
+        const decayRate = this._camJoyEverUsed ? 0.3 : 1.15;
         const threshold = 0.005;
         if (Math.abs(this.camYaw) > threshold || Math.abs(this.camPitch) > threshold) {
           const factor = Math.max(0, 1 - decayRate * dt);
@@ -3912,17 +3946,17 @@ class Game {
         }
         document.querySelectorAll('canvas[style*="z-index: 10000"], canvas[style*="z-index:10000"]').forEach(c => c.remove());
 
-        const cd = document.getElementById('cdown');
-        if (cd) {cd.classList.add('on');}
-        setTimeout(() => {
-          if (cd) {cd.classList.remove('on');}
-          try {
-            Promise.resolve(this._actualStart(ui.cur)).catch(err => this._onActualStartFailed(err));
-          } catch (e) {
-            console.error('[Driving] startLevel sync error:', e);
-            this._onActualStartFailed(e);
-          }
-        }, 1200);
+        // Immediately lock audio & simulation before async loading starts
+        this._readyToPlay = false;
+        if (window.TrafficAudio && typeof window.TrafficAudio.setLoadingLocked === 'function') {
+          window.TrafficAudio.setLoadingLocked(true);
+        }
+        try {
+          Promise.resolve(this._actualStart(ui.cur)).catch(err => this._onActualStartFailed(err));
+        } catch (e) {
+          console.error('[Driving] startLevel sync error:', e);
+          this._onActualStartFailed(e);
+        }
       }
       // _actualStart() is async and was previously called without being awaited or caught —
       // any error thrown inside it (bad map config, a failed asset load, etc.) became a
@@ -4044,7 +4078,12 @@ class Game {
         if (ui.cq) {ui.cq = [];}
         ui.cbusy = false;
         this.setGear('D');
-        this._updateLoading(20, 'Loading vehicle models...');
+        this._readyToPlay = false;
+        this._activeCollisions.clear();
+        if (window.TrafficAudio && typeof window.TrafficAudio.setLoadingLocked === 'function') {
+          window.TrafficAudio.setLoadingLocked(true);
+        }
+        this._updateLoading(14, 'Loading 3D models & shared facade atlas...', 1);
         // Lazy-load level-specific models before building scene
         if (typeof window.loadLevelAssets === 'function') {
           const _needed = Array.isArray(lv.assets) ? [...lv.assets] : [];
@@ -4052,7 +4091,11 @@ class Game {
           if (_veh && !_needed.includes(_veh)) { _needed.push(_veh); }
           await new Promise(resolve => window.loadLevelAssets(_needed, resolve));
         }
-        this._updateLoading(50, 'Building city environment...');
+        // Pre-bake shared architectural texture atlas once in AssetPoolRegistry
+        if (this.assetRegistry && typeof THREE !== 'undefined') {
+          try { this.assetRegistry.getSharedFacadeAtlas(THREE); } catch (e) {}
+        }
+        this._updateLoading(42, 'Generating roads, signals & initial world chunks...', 2);
         await new Promise(r => requestAnimationFrame(r));
         // ── Pass 1 (only when a STAGE exists) ──────────────────────────────
         // Skip building the full playable city if a stage cutscene is going to
@@ -4066,13 +4109,42 @@ class Game {
         if (!_willRunStageCutscene) {
           this._buildScene(lv.mode);
         }
-        this._updateLoading(80, 'Spawning traffic & pedestrians...');
+        if (window.Optimization && typeof window.Optimization.buildObstacleGrid === 'function') {
+          window.Optimization.buildObstacleGrid(this.obstacles);
+        }
+        this._updateLoading(72, 'Spawning corridor traffic & compiling GPU shaders...', 3);
         await new Promise(r => requestAnimationFrame(r));
-        this._updateLoading(100, 'Ready!');
-        await new Promise(r => setTimeout(r, 300)); // brief pause so player sees 100%
-        this._hideLoading();
+        // Pre-compile WebGL2 shader programs so first frame never stutters
+        if (this.renderCore && this.renderCore.renderer && this.scene && this.camera) {
+          try {
+            this.renderCore.renderer.compile(this.scene, this.camera);
+            this.renderCore.tickShadows(true);
+          } catch (eComp) {}
+        }
+        if (window.SampleBank && typeof window.SampleBank.preload === 'function') {
+          await new Promise(r => {
+            let settled = false;
+            const done = () => { if (!settled) { settled = true; r(); } };
+            window.SampleBank.preload(done);
+            setTimeout(done, 450);
+          });
+        }
+        this._updateLoading(96, 'Settling initial frame...', 4);
+        if (this.renderCore && this.scene && this.camera) {
+          try { this.renderCore.render(this.scene, this.camera); } catch (eR) {}
+        }
+        await new Promise(r => requestAnimationFrame(r));
+        this._updateLoading(100, 'Ready — Launching Simulator', 4);
+        await this._hideLoading();
+
         const po = document.getElementById('play-overlay'); if (po) {po.remove();}
+        this._readyToPlay = true;
         this.playing = true; this.pause = false; ui.show(null);
+        this.last = performance.now();
+        if (this.clock) { try { this.clock.getDelta(); } catch (e) {} }
+        if (window.TrafficAudio && typeof window.TrafficAudio.setLoadingLocked === 'function') {
+          window.TrafficAudio.setLoadingLocked(false);
+        }
         // Offer resume if a fresh autosave exists for this level (same spot + mission)
         try {
           const rs = (typeof this._loadRun === 'function') ? this._loadRun() : null;
@@ -4178,7 +4250,7 @@ class Game {
           });}
           if (!this._fsMapBound) {this._fsMapBound = true;}
           if (this.dom['sig-ind']) {SZ.register('signal', this.dom['sig-ind'], 'TC', { order: 0, priority: 'high' });}
-          if (this.dom['dn-clock']) {SZ.register('clock', this.dom['dn-clock'], 'TC', { order: 1, priority: 'medium' });}
+          // Leave #dn-clock anchored directly to viewport in top-right (beside pause) so it never overlaps #sig-ind in TC
           if (document.getElementById('spgauge')) {SZ.register('speedometer', document.getElementById('spgauge'), 'BR', { order: 0, priority: 'high' });}
           if (this.dom.boostgauge) {SZ.register('boost', this.dom.boostgauge, 'BR', { order: 1, priority: 'high' });}
           if (this.dom.ow) {SZ.register('violations', this.dom.ow, 'TC', { order: 2, priority: 'high' });}
@@ -4269,10 +4341,14 @@ class Game {
           this.worldStreamer = null;
         }
 
-        // Clean up mission manager
+        // Clean up mission manager & pause/collision gates
         if (this.missionManager) {
           this.missionManager.clear();
         }
+        this._readyToPlay = false;
+        this._physicsAccum = 0;
+        if (this._activeCollisions) {this._activeCollisions.clear();}
+        if (this.pauseController) {this.pauseController.setPaused(false, 'stopPlay');}
       }
       toggleSeatbelt(btn) {
           this.seatbeltOn = !this.seatbeltOn;
@@ -4313,6 +4389,22 @@ class Game {
       }
       // ── Loading Screen Helpers ──
       _showLoading(levelName) {
+        if (window.LoadingScreen && typeof window.LoadingScreen.show === 'function') {
+          const alreadyBooting = !!(
+            typeof window.LoadingScreen.isVisible === 'function' &&
+            window.LoadingScreen.isVisible() &&
+            !(typeof window.LoadingScreen.isComplete === 'function' && window.LoadingScreen.isComplete()) &&
+            (typeof window.LoadingScreen.getProgress === 'function' ? window.LoadingScreen.getProgress() : 0) > 0
+          );
+          window.LoadingScreen.show({
+            title: levelName || 'Mumbai Traffic Hero',
+            badge: this.isPedestrian ? 'Pedestrian Level' : '3D Simulator',
+            preserveProgress: alreadyBooting
+          });
+          if (!alreadyBooting) {
+            window.LoadingScreen.setStage(0, 5, 'Initializing engine, workers & memory pool...');
+          }
+        }
         const ls = document.getElementById('loading-screen');
         if (!ls) {return;}
         const nameEl = document.getElementById('loading-level-name');
@@ -4325,7 +4417,6 @@ class Game {
         if (status) {status.textContent = 'Initializing assets...';}
         // Level badge
         const badge = document.getElementById('loading-level-badge');
-        const lvId = this.lvId || 1;
         const isPed = this.isPedestrian;
         if (badge) {
           badge.textContent = isPed ? 'Pedestrian Level' : 'Driving Level';
@@ -4349,12 +4440,13 @@ class Game {
         const dots = ls.querySelectorAll('.ls-dot');
         dots.forEach((d, i) => d.classList.toggle('active', i === 0));
         ls.classList.remove('fade-out');
-        ls.style.display = 'flex';
-        // Force reflow for entry animation
-        ls.offsetHeight;
-        ls.style.opacity = '1';
+        ls.style.display = 'none';
       }
-      _updateLoading(pctVal, statusText) {
+      _updateLoading(pctVal, statusText, stageIdx) {
+        if (window.LoadingScreen && typeof window.LoadingScreen.setStage === 'function') {
+          const st = typeof stageIdx === 'number' ? stageIdx : Math.min(4, Math.floor((pctVal || 0) / 22));
+          window.LoadingScreen.setStage(st, pctVal, statusText);
+        }
         const bar = document.getElementById('loading-bar');
         if (bar) {bar.style.width = pctVal + '%';}
         const pctEl = document.getElementById('loading-pct');
@@ -4371,10 +4463,17 @@ class Game {
       }
       _hideLoading() {
         const ls = document.getElementById('loading-screen');
-        if (!ls) {return;}
-        if (this._hideLoadingTimer) {clearTimeout(this._hideLoadingTimer);}
-        ls.classList.add('fade-out');
-        this._hideLoadingTimer = setTimeout(() => { ls.style.display = 'none'; ls.classList.remove('fade-out'); ls.style.opacity = ''; this._hideLoadingTimer = null; }, 800);
+        if (ls) {
+          if (this._hideLoadingTimer) {clearTimeout(this._hideLoadingTimer);}
+          ls.style.display = 'none';
+          ls.classList.remove('fade-out');
+          ls.style.opacity = '';
+          this._hideLoadingTimer = null;
+        }
+        if (window.LoadingScreen && typeof window.LoadingScreen.complete === 'function') {
+          return window.LoadingScreen.complete();
+        }
+        return Promise.resolve();
       }
 
       // ── Level Preview Modal ──
@@ -4429,9 +4528,14 @@ class Game {
           if (backBtn) {backBtn.onclick = () => { cleanup(); resolve(false); };}
         });
       }
-      togglePause() {
+      togglePause(forceState) {
           if (!this.playing) {return;}
-          this.pause = !this.pause;
+          const nextPause = (typeof forceState === 'boolean') ? forceState : !this.pause;
+          if (nextPause === this.pause) {return;}
+          this.pause = nextPause;
+          if (this.pauseController) {
+            this.pauseController.setPaused(this.pause, typeof forceState === 'boolean' ? 'system' : 'toggle');
+          }
           const overlay = document.getElementById('pause-overlay');
           if (overlay) {
             overlay.classList.toggle('on', this.pause);
@@ -4713,7 +4817,8 @@ class Game {
         }
         
         popup.dataset.cause = cause;
-        const _idm = document.getElementById('irl-death-msg'); if (_idm) {_idm.innerHTML = `You were struck by a ${cause}.<br><br><span style="color:#e8e3d8;">In the real world, being hit by a vehicle causes catastrophic physical trauma, permanent disability, or instant death.</span><br><br>Always look both ways, use designated crossings, and never play in traffic.`;}
+        const escDeath = String(cause == null ? 'vehicle' : cause).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const _idm = document.getElementById('irl-death-msg'); if (_idm) {_idm.innerHTML = `You were struck by a ${escDeath}.<br><br><span style="color:#e8e3d8;">In the real world, being hit by a vehicle causes catastrophic physical trauma, permanent disability, or instant death.</span><br><br>Always look both ways, use designated crossings, and never play in traffic.`;}
         popup.style.display = 'flex';
       }
 
@@ -4747,7 +4852,8 @@ class Game {
 
         const esc = (s) => String(s == null ? '' : s)
           .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
 
         const total = this.tasks.length;
         const done = this.tasks.filter(t => t.done).length;
@@ -6938,7 +7044,7 @@ class Game {
             if (q.kind === 'potholes' && !this.isPedestrian && Math.abs(this.speed || 0) > 2) {
               hit = true;
               if (window.TrafficAudio && !this._potholeSfxCd) {
-                window.TrafficAudio.playCrash(0.25);
+                window.TrafficAudio ? this._emitImpactAudio('pothole_' + Math.round(q.x) + '_' + Math.round(q.z), 'pothole', 0.25) : null;
                 this._potholeSfxCd = true;
                 setTimeout(() => { this._potholeSfxCd = false; }, 900);
               }
@@ -6984,103 +7090,35 @@ class Game {
           const w = p.w || 12, d = p.d || 10;
           const wallCol = (p.color !== undefined) ? p.color : 0xf5e6d3;
           const wallMat = new THREE.MeshLambertMaterial({ color: wallCol });
-          if (p.kind === 'house') {
-            const hasCinematicsSet = !!(p.houseSet && window.Cinematics && typeof window.Cinematics.build === 'function');
-            if (!hasCinematicsSet) {
+          if (p.kind === 'house' && !(p.houseSet && window.Cinematics && typeof window.Cinematics.build === 'function')) {
+            if (typeof window.VariationKit !== 'undefined') {
+              const bldg = window.VariationKit.buildDetailedBuilding(THREE, { ...p, kind: 'house', color: wallCol }, this.assetRegistry, !!(cfg && cfg.isNight));
+              g.add(bldg);
+            } else {
               const h = p.h || 4.5;
               const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
               body.position.y = h / 2;
               g.add(body);
-              const roof = new THREE.Mesh(
-                new THREE.ConeGeometry(Math.hypot(w, d) / 2 * 0.72, 2.6, 4),
-                new THREE.MeshLambertMaterial({ color: 0x8B4513 })
-              );
-              roof.position.y = h + 1.3;
-              roof.rotation.y = Math.PI / 4;
-              g.add(roof);
-              const door = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.6, 0.2), doorMat);
-              door.position.set(0, 1.3, d / 2 + 0.05);
-              g.add(door);
-              [-w / 4, w / 4].forEach(wx => {
-                const win = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), (wx > 0 ? glassLit : glassMat));
-                win.position.set(wx, h * 0.6, d / 2 + 0.05);
-                g.add(win);
-              });
             }
           } else if (p.kind === 'shop') {
-            const h = p.h || 5;
-            const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
-            body.position.y = h / 2;
-            body.castShadow = true;
-            body.receiveShadow = true;
-            g.add(body);
-
-            // Front ground display glass
-            const glass = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.7, 2.2), glassMat);
-            glass.position.set(0, 1.6, d / 2 + 0.05);
-            g.add(glass);
-
-            // Awning
-            const awn = new THREE.Mesh(new THREE.BoxGeometry(w * 0.9, 0.25, 2.4), new THREE.MeshLambertMaterial({ color: p.awning || 0x166534 }));
-            awn.position.set(0, 3.4, d / 2 + 1.1);
-            awn.rotation.x = 0.25;
-            g.add(awn);
-
-            // Signboard
-            if (p.text) {
-              const board = new THREE.Mesh(
-                new THREE.BoxGeometry(Math.min(w * 0.85, 9), 1.8, 0.25),
-                new THREE.MeshLambertMaterial({ map: signTex(p.text, p.sub) })
-              );
-              board.position.set(0, h + 0.4, d / 2 + 0.2);
-              g.add(board);
-            }
-
-            // ── 360° Architectural Relief Windows & Side Detailing ──
-            // Eliminates plain featureless slabs on side and rear walls
-            const floors = Math.max(1, Math.floor(h / 3.2));
-            const sideCols = Math.max(1, Math.floor(d / 3.4));
-            const frontCols = Math.max(1, Math.floor(w / 3.4));
-            
-            // Side Windows (Left & Right)
-            for (let f = (h > 4 ? 1 : 0); f < floors; f++) {
-              const wy = 2.4 + f * 3.0;
-              [-w / 2 - 0.05, w / 2 + 0.05].forEach((sideX, sIdx) => {
-                for (let sc = 0; sc < sideCols; sc++) {
-                  const sz = -d / 2 + 1.8 + sc * 3.2;
-                  const sWin = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.4), (f + sc) % 2 === 0 ? glassLit : glassMat);
-                  sWin.position.set(sideX, wy, sz);
-                  sWin.rotation.y = sIdx === 0 ? -Math.PI / 2 : Math.PI / 2;
-                  g.add(sWin);
-                }
-              });
-            }
-
-            // Rear Windows & Service Door
-            const rearDoor = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.2, 0.2), doorMat);
-            rearDoor.position.set(0, 1.1, -d / 2 - 0.05);
-            g.add(rearDoor);
-            for (let f = 1; f < floors; f++) {
-              const wy = 2.4 + f * 3.0;
-              for (let fc = 0; fc < frontCols; fc++) {
-                const fx = -w / 2 + 1.8 + fc * 3.2;
-                const rWin = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.4), (f + fc) % 2 === 0 ? glassLit : glassMat);
-                rWin.position.set(fx, wy, -d / 2 - 0.05);
-                rWin.rotation.y = Math.PI;
-                g.add(rWin);
+            if (typeof window.VariationKit !== 'undefined') {
+              const bldg = window.VariationKit.buildDetailedBuilding(THREE, { ...p, kind: 'shop', color: wallCol }, this.assetRegistry, !!(cfg && cfg.isNight));
+              g.add(bldg);
+              if (p.text) {
+                const h = p.h || 5.4;
+                const board = new THREE.Mesh(
+                  new THREE.BoxGeometry(Math.min(w * 0.85, 9), 1.6, 0.25),
+                  new THREE.MeshLambertMaterial({ map: signTex(p.text, p.sub) })
+                );
+                board.position.set(0, h + 0.7, d / 2 + 0.24);
+                g.add(board);
               }
+            } else {
+              const h = p.h || 5;
+              const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
+              body.position.y = h / 2;
+              g.add(body);
             }
-
-            // Roof Parapet Slab & Rooftop Water Tank
-            const roofSlab = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.35, d + 0.4), new THREE.MeshLambertMaterial({ color: 0x475569 }));
-            roofSlab.position.y = h + 0.18;
-            g.add(roofSlab);
-            const tk = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 1.1, 10), new THREE.MeshLambertMaterial({ color: 0x1f4f8a }));
-            tk.position.set(-w * 0.25, h + 0.8, -d * 0.2);
-            g.add(tk);
-            const acUnit = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.45, 0.35), new THREE.MeshLambertMaterial({ color: 0x94a3b8 }));
-            acUnit.position.set(w / 2 + 0.2, 2.8, -d * 0.15);
-            g.add(acUnit);
           } else if (p.kind === 'chai_tapri') {
             const tableMat = new THREE.MeshLambertMaterial({ color: 0x78350f });
             const benchMat = new THREE.MeshLambertMaterial({ color: 0x92400e });
@@ -7224,59 +7262,16 @@ class Game {
           } else if (p.kind === 'tree') {
             const tree = this._createHighDetailStreetTree(p);
             g.add(tree);
-          } else if (p.kind === 'apartment') {            const h = p.h || 18;
-            const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
-            body.position.y = h / 2;
-            g.add(body);
-            // Window grids on all four faces (blank slabs look dead from any angle)
-            const floors = Math.max(2, Math.floor(h / 3.4));
-            const cols = Math.max(2, Math.floor(w / 3));
-            const rows = [
-              { n: cols, alongX: true, fixed: d / 2 + 0.05, rotY: 0 },
-              { n: cols, alongX: true, fixed: -d / 2 - 0.05, rotY: Math.PI },
-              { n: Math.max(2, Math.floor(d / 3)), alongX: false, fixed: w / 2 + 0.05, rotY: Math.PI / 2 },
-              { n: Math.max(2, Math.floor(d / 3)), alongX: false, fixed: -w / 2 - 0.05, rotY: -Math.PI / 2 }
-            ];
-            rows.forEach(row => {
-              for (let f = 0; f < floors; f++) {
-                for (let k = 0; k < row.n; k++) {
-                  const span = row.alongX ? w : d;
-                  const win = new THREE.Mesh(
-                    new THREE.PlaneGeometry(1.2, 1.4),
-                    ((f + k) % 3 === 0 ? glassLit : glassMat)
-                  );
-                  const off = -span / 2 + 1.8 + k * 3;
-                  if (row.alongX) {win.position.set(off, 2.6 + f * 3.2, row.fixed);}
-                  else {win.position.set(row.fixed, 2.6 + f * 3.2, off);}
-                  win.rotation.y = row.rotY;
-                  g.add(win);
-
-                  // Cantilevered balcony & AC unit on odd floors for street-facing units
-                  if (f > 0 && (f % 2 === 1) && row.alongX && (k % 2 === 0)) {
-                    const bSlab = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.14, 0.75), new THREE.MeshLambertMaterial({ color: 0x475569 }));
-                    bSlab.position.set(off, 2.6 + f * 3.2 - 0.7, row.fixed + (row.rotY === 0 ? 0.38 : -0.38));
-                    g.add(bSlab);
-                    const bRail = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.65, 0.04), new THREE.MeshLambertMaterial({ color: 0x1e293b }));
-                    bRail.position.set(off, 2.6 + f * 3.2 - 0.35, row.fixed + (row.rotY === 0 ? 0.74 : -0.74));
-                    g.add(bRail);
-                    const acUnit = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.42, 0.32), new THREE.MeshLambertMaterial({ color: 0x94a3b8 }));
-                    acUnit.position.set(off + 0.65, 2.6 + f * 3.2 - 0.42, row.fixed + (row.rotY === 0 ? 0.35 : -0.35));
-                    g.add(acUnit);
-                  }
-                }
-              }
-            });
-            const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.6, 0.5, d + 0.6), new THREE.MeshLambertMaterial({ color: 0x475569 }));
-            roof.position.y = h + 0.25;
-            g.add(roof);
-
-            // Rooftop water tank & stairwell penthouse
-            const tk = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 1.3, 12), new THREE.MeshLambertMaterial({ color: 0x1f4f8a }));
-            tk.position.set(-w * 0.25, h + 0.9, d * 0.2);
-            g.add(tk);
-            const ph = new THREE.Mesh(new THREE.BoxGeometry(Math.min(w * 0.35, 4), 2.0, Math.min(d * 0.35, 4)), wallMat);
-            ph.position.set(w * 0.2, h + 1.25, -d * 0.2);
-            g.add(ph);
+          } else if (p.kind === 'apartment') {
+            if (typeof window.VariationKit !== 'undefined') {
+              const bldg = window.VariationKit.buildDetailedBuilding(THREE, { ...p, kind: 'apartment', color: wallCol }, this.assetRegistry, !!(cfg && cfg.isNight));
+              g.add(bldg);
+            } else {
+              const h = p.h || 18;
+              const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
+              body.position.y = h / 2;
+              g.add(body);
+            }
           } else if (p.kind === 'garage') {
             // Open-front home garage (front = +x local): floor, 3 walls, roof,
             // rolled shutter drum, tool board, tire stack, hanging bulb.
@@ -8263,24 +8258,37 @@ class Game {
         ground.userData = { noLod: true, isGround: true };
         this.scene.add(ground);
 
-        // Load low-poly city models for free_roam level
-        if (cfg.useLowPolyCity) {
-          if (!window.PRELOADED_MODELS || Object.keys(window.PRELOADED_MODELS).length === 0) {
-            console.warn('[FreeRoam] PRELOADED_MODELS is empty — streamer will have no assets');
+        // Unified Predictive WorldStreamer: multi-core worker instancing + LRU RAM cap across all maps
+        if (typeof window.WorldStreamer === 'function' && !this._stageBuild) {
+          const roadList = (cfg && Array.isArray(cfg.roads)) ? cfg.roads : [];
+          const flatRoads = new Float32Array(roadList.length * 7);
+          for (let i = 0; i < roadList.length; i++) {
+            const r = roadList[i];
+            const isH = r.type === 'h';
+            const off = i * 7;
+            flatRoads[off] = isH ? 1 : 0;
+            flatRoads[off + 1] = isH ? (r.z || 0) : (r.x || 0);
+            flatRoads[off + 2] = isH ? Math.min(r.x1 || 0, r.x2 || 0) : Math.min(r.z1 || 0, r.z2 || 0);
+            flatRoads[off + 3] = isH ? Math.max(r.x1 || 0, r.x2 || 0) : Math.max(r.z1 || 0, r.z2 || 0);
+            flatRoads[off + 4] = ((r.width || RW || 14) * 0.5) + 3.5;
+            flatRoads[off + 5] = r.isTunnel ? 1 : 0;
+            flatRoads[off + 6] = 0;
           }
           this.worldStreamer = new WorldStreamer(this, {
-            chunkSize: 40,
-            renderDistance: 8,
-            bufferDistance: 12
+            chunkSize: cfg.useLowPolyCity ? 40 : 48,
+            renderDistance: 4,
+            bufferDistance: 6,
+            flatRoads,
+            mapSeed: (cfg && cfg.id ? cfg.id * 919 : 1337),
+            density: cfg.useLowPolyCity ? 1.15 : 0.85,
+            useVariationKit: !cfg.useLowPolyCity
           });
-          // Initial load around spawn — defer to next frame when player exists
           if (this.player && this.player.position) {
             this.worldStreamer.update(this.player.position, 1.0);
             this._needsInitialStream = false;
           } else {
             this._needsInitialStream = true;
           }
-          console.log(`[FreeRoam] WorldStreamer created, waiting for player. PRELOADED_MODELS keys: ${Object.keys(window.PRELOADED_MODELS || {}).length}`);
         }
 
         // Initialize missions and collectibles for this level (never on film stage maps)
@@ -8732,7 +8740,8 @@ class Game {
               });
             }
 
-            // ── Dense Urban Building Frontage along all roads ──
+            // ── Dense Urban Building Frontage (skipped when WorldStreamer handles chunked streaming) ──
+            if (!this.worldStreamer) {
             (cfg.roads || []).forEach(r => {
               const isV = r.type === 'v';
               const rWidth = r.width || RW || 20;
@@ -8766,6 +8775,7 @@ class Game {
                 });
               }
             });
+            }
 
             if (cfg.bldg && cfg.bldg.length) {
               cfg.bldg.forEach(b => {
@@ -12456,41 +12466,54 @@ class Game {
           // refused to clear, blocking the box for the next green.
           const jw = rw || roadWidth;
 
-          // 4-Way Traffic Signal Junction System (All 4 approaches synchronized)
+          // 4-Way Coordinated Traffic + Pedestrian Signal Junction System
+          // Shared 18.0s cycle: 6.0s Green -> 1.5s Yellow -> 1.5s ALL-RED Clearance (opposite axis shifts +9.0s)
+          const cycleSec = 18.0;
+          const holdJunction = this.mapCfg && this.mapCfg.signalHold && this.mapCfg.signalHold.junction;
+          const isHoldJunc = holdJunction && Math.hypot(
+            (Array.isArray(holdJunction) ? holdJunction[0] : holdJunction.x || 0) - ix,
+            (Array.isArray(holdJunction) ? holdJunction[1] : holdJunction.z || 0) - iz
+          ) < 8;
+          const greenWave = (!isHoldJunc && window.PredictionSystem && typeof window.PredictionSystem.greenWavePhaseOffset === 'function')
+            ? window.PredictionSystem.greenWavePhaseOffset(ix, iz, cycleSec, 11.1)
+            : 0;
+          const baseTiming = { rd: 10.5, gd: 6.0, yd: 1.5, cycle: cycleSec, junctionX: ix, junctionZ: iz, roadWidth: jw };
+
           // Signal 1: NE corner - Mast arm over vertical southbound lane (Phase 0: North-South)
           const sig1 = this._sig(ix + rwHalf + 1.2, iz + rwHalf + 1.2);
           sig1.rotation.y = -Math.PI / 2;
-          sig1.userData = { axis: 'v', phaseOffset: 0, st: 'green', t: 0, rd: 7.5, gd: 6.0, yd: 1.5, junctionX: ix, junctionZ: iz, roadWidth: jw };
+          sig1.userData = { ...baseTiming, axis: 'v', phaseOffset: greenWave, st: 'green', pedState: 'DONT_WALK', t: 0 };
           sig1.state = 'green';
+          sig1.pedState = 'DONT_WALK';
 
           // Signal 2: SW corner - Mast arm over vertical northbound lane (Phase 0: North-South)
           const sig2 = this._sig(ix - rwHalf - 1.2, iz - rwHalf - 1.2);
           sig2.rotation.y = Math.PI / 2;
-          sig2.userData = { axis: 'v', phaseOffset: 0, st: 'green', t: 0, rd: 7.5, gd: 6.0, yd: 1.5, junctionX: ix, junctionZ: iz, roadWidth: jw };
+          sig2.userData = { ...baseTiming, axis: 'v', phaseOffset: greenWave, st: 'green', pedState: 'DONT_WALK', t: 0 };
           sig2.state = 'green';
+          sig2.pedState = 'DONT_WALK';
 
-          // Signal 3: NW corner - Mast arm over horizontal eastbound lane (Phase 1: East-West, shifted 7.5s)
+          // Signal 3: NW corner - Mast arm over horizontal eastbound lane (Phase 1: East-West, shifted 9.0s = +1.5s all-red buffer)
           const sig3 = this._sig(ix - rwHalf - 1.2, iz + rwHalf + 1.2);
           sig3.rotation.y = 0;
-          sig3.userData = { axis: 'h', phaseOffset: 7.5, st: 'red', t: 0, rd: 7.5, gd: 6.0, yd: 1.5, junctionX: ix, junctionZ: iz, roadWidth: jw };
+          sig3.userData = { ...baseTiming, axis: 'h', phaseOffset: (greenWave + 9.0) % cycleSec, st: 'red', pedState: 'WALK', t: 0 };
           sig3.state = 'red';
+          sig3.pedState = 'WALK';
 
-          // Signal 4: SE corner - Mast arm over horizontal westbound lane (Phase 1: East-West, shifted 7.5s)
+          // Signal 4: SE corner - Mast arm over horizontal westbound lane (Phase 1: East-West, shifted 9.0s)
           const sig4 = this._sig(ix + rwHalf + 1.2, iz - rwHalf - 1.2);
           sig4.rotation.y = Math.PI;
-          sig4.userData = { axis: 'h', phaseOffset: 7.5, st: 'red', t: 0, rd: 7.5, gd: 6.0, yd: 1.5, junctionX: ix, junctionZ: iz, roadWidth: jw };
+          sig4.userData = { ...baseTiming, axis: 'h', phaseOffset: (greenWave + 9.0) % cycleSec, st: 'red', pedState: 'WALK', t: 0 };
           sig4.state = 'red';
+          sig4.pedState = 'WALK';
         };
 
-        // Lessons about ONE junction (L1: the Linking Road signal) set
-        // `signalizedJunctions: [[x, z]]` so minor colony crossings stay
-        // unsignalized instead of each spawning two heads. Nine junctions x 2
-        // heads on a 200m grid meant a NPC hit a red every ~60m and the whole
-        // map sat in WAIT_SIGNAL permanently.
-        const onlySig = (cfg && Array.isArray(cfg.signalizedJunctions)) ? cfg.signalizedJunctions : null;
+        // Signalize all multi-way intersections by default (with green-wave coordination and box-blocking guard).
+        // `noSignalJunctions` opts out explicit alley crossings; `signalizedJunctions` acts as guaranteed-on override.
+        const noSig = (cfg && Array.isArray(cfg.noSignalJunctions)) ? cfg.noSignalJunctions : null;
         const sigAllowed = (ix, iz) => {
-          if (!onlySig) { return true; }
-          return onlySig.some(p => {
+          if (!noSig || !noSig.length) { return true; }
+          return !noSig.some(p => {
             const px = Array.isArray(p) ? p[0] : p.x;
             const pz = Array.isArray(p) ? p[1] : p.z;
             return Math.hypot(px - ix, pz - iz) < 8;
@@ -12559,98 +12582,100 @@ class Game {
       }
 
       _sig(x, z) {
+        const reg = this.assetRegistry;
         const g = new THREE.Group();
-        // Base plate
-        const basePlate = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.40, 0.25, 12), new THREE.MeshLambertMaterial({ color: 0x33373d }));
+        const acGeo = (k, fn) => reg ? reg.acquirePersistent(k, 'geometry', fn, 1024) : fn();
+        const acMat = (k, fn) => reg ? reg.acquirePersistent(k, 'material', fn, 256) : fn();
+
+        const mDarkPole = acMat('sig_pole_mat', () => new THREE.MeshLambertMaterial({ color: 0x3b424c }));
+        const mHousing  = acMat('sig_house_mat', () => new THREE.MeshLambertMaterial({ color: 0x11151b }));
+        const mHood     = acMat('sig_hood_mat', () => new THREE.MeshLambertMaterial({ color: 0x11151b, side: THREE.DoubleSide }));
+        const mPushBtn  = acMat('sig_push_mat', () => new THREE.MeshLambertMaterial({ color: 0xfacc15 }));
+        const mChrome   = acMat('sig_chrome_mat', () => new THREE.MeshLambertMaterial({ color: 0xe2e8f0 }));
+
+        // Base plate + vertical gantry pole + mast arm + strut (shared pooled geometries)
+        const basePlate = new THREE.Mesh(acGeo('sig_base_geo', () => new THREE.CylinderGeometry(0.35, 0.42, 0.25, 10)), mDarkPole);
         basePlate.position.y = 0.125;
         g.add(basePlate);
 
-        // Main vertical pole - tall Indian gantry style (6.2m)
-        const p = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.16, 6.2, 12), new THREE.MeshLambertMaterial({ color: 0x50565e }));
+        const p = new THREE.Mesh(acGeo('sig_pole_geo', () => new THREE.CylinderGeometry(0.11, 0.15, 6.2, 10)), mDarkPole);
         p.position.y = 3.1;
         g.add(p);
 
-        // Cantilevered overhead mast arm extending over roadway
-        const mastArm = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3.8, 8), new THREE.MeshLambertMaterial({ color: 0x50565e }));
+        const mastArm = new THREE.Mesh(acGeo('sig_arm_geo', () => new THREE.CylinderGeometry(0.08, 0.08, 3.8, 8)), mDarkPole);
         mastArm.rotation.z = Math.PI / 2;
         mastArm.position.set(1.9, 5.8, 0);
         g.add(mastArm);
 
-        // Mast arm support strut
-        const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.2, 8), new THREE.MeshLambertMaterial({ color: 0x50565e }));
+        const strut = new THREE.Mesh(acGeo('sig_strut_geo', () => new THREE.CylinderGeometry(0.04, 0.04, 2.2, 6)), mDarkPole);
         strut.rotation.z = Math.PI / 4;
         strut.position.set(0.8, 5.0, 0);
         g.add(strut);
 
-        // Primary Overhead Signal Housing (Large 3-aspect head)
-        const bx = new THREE.Mesh(new THREE.BoxGeometry(0.85, 2.3, 0.5), new THREE.MeshLambertMaterial({ color: 0x141619 }));
+        // Overhead 3-aspect housing + shared lens geometries
+        const bx = new THREE.Mesh(acGeo('sig_ovr_box', () => new THREE.BoxGeometry(0.85, 2.3, 0.5)), mHousing);
         bx.position.set(2.8, 5.4, 0.1);
         g.add(bx);
 
-        // Visor hoods
+        const hoodGeo = acGeo('sig_hood_geo', () => new THREE.CylinderGeometry(0.28, 0.34, 0.24, 10, 1, true));
+        const lensGeo = acGeo('sig_lens_geo', () => new THREE.SphereGeometry(0.23, 12, 10));
         const mkHood = (xOff, yOff, zOff) => {
-          const hood = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.36, 0.25, 12, 1, true), new THREE.MeshLambertMaterial({ color: 0x141619, side: THREE.DoubleSide }));
+          const hood = new THREE.Mesh(hoodGeo, mHood);
           hood.position.set(xOff, yOff, zOff);
           hood.rotation.x = Math.PI / 2;
           return hood;
         };
-
-        // Large Lenses with emissive glow
         const mk = (xOff, yOff, zOff, n) => {
-          const s = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), new THREE.MeshLambertMaterial({ color: 0x111111, emissive: 0x000000 }));
+          const s = new THREE.Mesh(lensGeo, new THREE.MeshLambertMaterial({ color: 0x111111, emissive: 0x000000 }));
           s.position.set(xOff, yOff, zOff);
           s.name = n;
           return s;
         };
 
         g.add(
-          mkHood(2.8, 6.15, 0.35),
-          mkHood(2.8, 5.40, 0.35),
-          mkHood(2.8, 4.65, 0.35),
-          mk(2.8, 6.15, 0.30, 'red'),
-          mk(2.8, 5.40, 0.30, 'yellow'),
-          mk(2.8, 4.65, 0.30, 'green')
+          mkHood(2.8, 6.15, 0.35), mkHood(2.8, 5.40, 0.35), mkHood(2.8, 4.65, 0.35),
+          mk(2.8, 6.15, 0.30, 'red'), mk(2.8, 5.40, 0.30, 'yellow'), mk(2.8, 4.65, 0.30, 'green')
         );
 
-        // Secondary eye-level 3-light head mounted on pole (visible directly at driver eye level)
-        const secBox = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.45, 0.35), new THREE.MeshLambertMaterial({ color: 0x141619 }));
+        // Eye-level secondary 3-aspect head on pole
+        const secBox = new THREE.Mesh(acGeo('sig_sec_box', () => new THREE.BoxGeometry(0.55, 1.45, 0.35)), mHousing);
         secBox.position.set(0, 2.4, 0.1);
         g.add(secBox);
         g.add(
-          mkHood(0, 2.85, 0.32),
-          mkHood(0, 2.40, 0.32),
-          mkHood(0, 1.95, 0.32),
-          mk(0, 2.85, 0.28, 'sec_red'),
-          mk(0, 2.40, 0.28, 'sec_yellow'),
-          mk(0, 1.95, 0.28, 'sec_green')
+          mkHood(0, 2.85, 0.32), mkHood(0, 2.40, 0.32), mkHood(0, 1.95, 0.32),
+          mk(0, 2.85, 0.28, 'sec_red'), mk(0, 2.40, 0.28, 'sec_yellow'), mk(0, 1.95, 0.28, 'sec_green')
         );
 
-        // Pedestrian push button unit (yellow box with chrome button mounted on pole at y = 1.1)
-        const btnBox = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.28, 0.14), new THREE.MeshLambertMaterial({ color: 0xfacc15 }));
+        // Tactile pedestrian push button box
+        const btnBox = new THREE.Mesh(acGeo('sig_btn_box', () => new THREE.BoxGeometry(0.18, 0.28, 0.14)), mPushBtn);
         btnBox.position.set(-0.16, 1.1, 0);
-        const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.05, 8), new THREE.MeshLambertMaterial({ color: 0xe2e8f0 }));
+        const btn = new THREE.Mesh(acGeo('sig_btn_cap', () => new THREE.CylinderGeometry(0.04, 0.04, 0.05, 8)), mChrome);
         btn.rotation.z = Math.PI / 2;
         btn.position.set(-0.25, 1.1, 0);
         g.add(btnBox, btn);
 
-        // Pedestrian signal pole & box (mounted at eye-level on sidewalk side)
-        const ps_pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 8), new THREE.MeshLambertMaterial({ color: 0x50565e }));
-        ps_pole.position.set(-0.6, 1.1, 0);
-        const ps_box = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.85, 0.3), new THREE.MeshLambertMaterial({ color: 0x141619 }));
-        ps_box.position.set(-0.6, 2.1, 0);
+        // Coupled Pedestrian Signal Post & Visored Box (visible from crosswalk + vehicle streetview)
+        const ps_pole = new THREE.Mesh(acGeo('ped_pole_geo', () => new THREE.CylinderGeometry(0.05, 0.06, 2.5, 8)), mDarkPole);
+        ps_pole.position.set(-0.65, 1.25, 0);
+        const ps_box = new THREE.Mesh(acGeo('ped_box_geo', () => new THREE.BoxGeometry(0.50, 0.96, 0.34)), mHousing);
+        ps_box.position.set(-0.65, 2.28, 0);
+        const pedLensGeo = acGeo('ped_lens_geo', () => new THREE.SphereGeometry(0.16, 10, 10));
         const mks = (xOff, yOff, zOff, n) => {
-          const s = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), new THREE.MeshLambertMaterial({ color: 0x111111 }));
+          const s = new THREE.Mesh(pedLensGeo, new THREE.MeshLambertMaterial({ color: 0x1a0505, emissive: 0x000000 }));
           s.position.set(xOff, yOff, zOff);
           s.name = n;
           return s;
         };
-        g.add(ps_pole, ps_box, mks(-0.6, 2.3, 0.16, 'p_red'), mks(-0.6, 1.9, 0.16, 'p_green'));
+        g.add(ps_pole, ps_box, mks(-0.65, 2.50, 0.18, 'p_red'), mks(-0.65, 2.02, 0.18, 'p_green'));
+        // Back/crosswalk-facing pedestrian indicators so walkers see Walk/Stop from opposite curb too
+        g.add(mks(-0.65, 2.50, -0.18, 'p_red_back'), mks(-0.65, 2.02, -0.18, 'p_green_back'));
 
         g.position.set(x, 0, z);
         this.scene.add(g);
         this.sigs.push(g);
-        g.userData = { st: 'red', t: Math.random() * 6, rd: 4, gd: 4, yd: 1.5 };
-        g.state = g.userData.st; // NPCAI reads signal.state; kept in sync by _usigs
+        g.userData = { st: 'red', pedState: 'DONT_WALK', t: 0, rd: 10.5, gd: 6.0, yd: 1.5, cycle: 18.0 };
+        g.state = g.userData.st;
+        g.pedState = g.userData.pedState;
         return g;
       }
       
@@ -12749,31 +12774,81 @@ class Game {
         }
       }
 
+      _emitImpactAudio(colliderKey, surface, intensity, opts = {}) {
+        if (!this._readyToPlay || this.pause || !window.TrafficAudio) {return false;}
+        const nowMs = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+        const key = String(colliderKey || ('anon_' + surface));
+        if (!this._activeCollisions) {this._activeCollisions = new Map();}
+
+        // Clean up expired contact latches once separated > 220ms
+        for (const [k, rec] of this._activeCollisions.entries()) {
+          if (k !== key && nowMs - rec.lastSeenMs > 220) {
+            this._activeCollisions.delete(k);
+          }
+        }
+
+        const existing = this._activeCollisions.get(key);
+        const tangentSpeed = opts.tangentSpeed || 0;
+        const isContinuousTouch = existing && (nowMs - existing.lastSeenMs <= 220);
+
+        if (existing) {
+          existing.lastSeenMs = nowMs;
+        } else {
+          this._activeCollisions.set(key, { lastEmitMs: 0, lastSeenMs: nowMs });
+        }
+
+        const entry = this._activeCollisions.get(key);
+        const cooldownMs = isContinuousTouch ? 750 : 250;
+        if (isContinuousTouch && tangentSpeed <= 2.2) {
+          // Resting against object without sliding — do NOT loop crash audio
+          return false;
+        }
+        if (nowMs - entry.lastEmitMs < cooldownMs) {
+          return false;
+        }
+        entry.lastEmitMs = nowMs;
+        if (typeof window.TrafficAudio.playCollision === 'function') {
+          window.TrafficAudio.playCollision({
+            surface: surface || 'vehicle',
+            intensity: intensity || 0.7,
+            tangentSpeed,
+            scrape: isContinuousTouch && tangentSpeed > 2.2
+          });
+        } else if (typeof window.TrafficAudio.playCrash === 'function') {
+          window.TrafficAudio.playCrash(intensity || 0.7);
+        }
+        return true;
+      }
+
       _loop() {
         requestAnimationFrame(() => this._loop());
-        if (!this.playing || this.pause) {
-          // Story Mode intro cinematic owns the frame while it runs. It advances
-          // off this.clock (draining it, so gameplay does not get a dt spike on
-          // handoff) and returns true to keep the rest of the tick skipped —
-          // no physics, no input, no NPC AI during the film.
-          try {
-            if (window.Cutscene && typeof window.Cutscene.tick === 'function' && window.Cutscene.isActive && window.Cutscene.isActive()) {
-              window.Cutscene.tick(this);
-              if (window._trafficDebug && typeof this._updateDiagnosticsHUD === 'function') {
-                this._updateDiagnosticsHUD();
+        if (!this._readyToPlay || !this.playing || this.pause) {
+          if (this._readyToPlay && !this.pause) {
+            try {
+              if (window.Cutscene && typeof window.Cutscene.tick === 'function' && window.Cutscene.isActive && window.Cutscene.isActive()) {
+                window.Cutscene.tick(this);
+                if (window._trafficDebug && typeof this._updateDiagnosticsHUD === 'function') {
+                  this._updateDiagnosticsHUD();
+                }
+                if (this.renderCore && this.scene && this.camera) {this.renderCore.render(this.scene, this.camera);}
+                return;
               }
-              if (this.renderCore && this.scene && this.camera) {this.renderCore.render(this.scene, this.camera);}
-              return;
+            } catch (err) {
+              console.error('[Driving] Cutscene.tick() failed, restoring gameplay:', err);
+              try { if (window.Cutscene && window.Cutscene.skip) { window.Cutscene.skip(); } } catch (e2) {}
+              this.playing = true; this._camOverride = false;
             }
-          } catch (err) {
-            console.error('[Driving] Cutscene.tick() failed, restoring gameplay:', err);
-            try { if (window.Cutscene && window.Cutscene.skip) { window.Cutscene.skip(); } } catch (e2) {}
-            this.playing = true; this._camOverride = false;
+          } else if (this.clock && typeof this.clock.getDelta === 'function') {
+            // Drain clock while paused/loading so resuming sees zero dt spike
+            try { this.clock.getDelta(); } catch (e) {}
           }
           if (this.renderCore && this.scene && this.camera) {this.renderCore.render(this.scene, this.camera);}
           return;
         }
-        const rawDt = Math.max(0.001, Math.min(this.clock.getDelta(), .033));
+        const rawDt = Math.max(0.001, Math.min(this.clock.getDelta(), 0.05));
+        if (this.pauseController) {
+          this.pauseController.stepRegisteredIntervals(performance.now());
+        }
         // Victory beat: quarter-speed celebration window before the reward screen
         let dt = rawDt;
         if (this._victorySlow > 0) {
@@ -12848,17 +12923,42 @@ class Game {
         // Gamepad polling (Fix 5)
         this._frameTick = (this._frameTick || 0) + 1;
         const tick = this._frameTick;
-        this._pollGamepad(dt);
-        this._input(dt);
-        this._usigs(dt);
-        this._unpcs(dt);
-        this._upeds(dt);
-        this._ucps(dt);
-        this._checkBrakeZones(dt);
-        this._uobs(dt);
-        this._umode(dt);
+        // Fixed-timestep accumulator (1/60s, max 3 substeps) for frame-rate independent physics
+        this._physicsAccum = Math.min((this._physicsAccum || 0) + dt, this._fixedStep * 3);
+        let subSteps = 0;
+        const fdt = this._fixedStep || (1 / 60);
+        const speedScale = dt > 0 ? Math.min(1.5, Math.max(0.15, (this._victorySlow > 0 ? 0.25 : 1.0))) : 1.0;
+        if (this._physicsAccum >= fdt) {
+          while (this._physicsAccum >= fdt && subSteps < 3) {
+            const sdt = fdt * speedScale;
+            this._pollGamepad(sdt);
+            this._input(sdt);
+            this._usigs(sdt);
+            this._unpcs(sdt);
+            this._upeds(sdt);
+            this._ucps(sdt);
+            this._checkBrakeZones(sdt);
+            this._uobs(sdt);
+            this._umode(sdt);
+            this._physicsAccum -= fdt;
+            subSteps++;
+          }
+        } else if (subSteps === 0) {
+          // Very high refresh monitors (>60Hz): interpolate micro-step cleanly with raw dt if under fixed slice
+          this._pollGamepad(dt);
+          this._input(dt);
+          this._usigs(dt);
+          this._unpcs(dt);
+          this._upeds(dt);
+          this._ucps(dt);
+          this._checkBrakeZones(dt);
+          this._uobs(dt);
+          this._umode(dt);
+          this._physicsAccum = 0;
+        }
         this._decayCameraLook(dt);
         this._ucam(dt);
+        if (this.predictionSystem) { this.predictionSystem.update(dt); }
         this._uhud(dt);
         this._computeTaskFlags();
         this._checkTasks();
@@ -12894,7 +12994,7 @@ class Game {
           this._updateRainAudio(this.mode === 'rain' || this.mapCfg?.hasRain);
         }
 
-        // 4. Every 15th frame: Telemetry sync & RunDirector macro tick
+        // 4. Every 15th frame: Telemetry sync, RAM LRU check & Live Telemetry HUD
         if (tick % 15 === 0) {
           if (this.runDirector) { this.runDirector.update(dt * 15); }
           if (this._skyDome && this._skyDome.material && this._skyDome.material.uniforms) {
@@ -12903,7 +13003,18 @@ class Game {
               this._skyDome.material.uniforms.sunPosition.value.copy(this._sun.position);
             }
           }
+          if (this.assetRegistry && tick % 90 === 0) {
+            this.assetRegistry.pruneUnused(false);
+          }
           window.__TRAFFIC_TELEMETRY__ = this.getTelemetry();
+          const telPill = document.getElementById('engine-telemetry-pill');
+          if (telPill && telPill.classList.contains('is-on')) {
+            const rcT = this.renderCore && this.renderCore.getTelemetry ? this.renderCore.getTelemetry() : null;
+            const memT = this.assetRegistry ? this.assetRegistry.getStats() : null;
+            const wsT = this.worldStreamer ? this.worldStreamer.getStats() : null;
+            telPill.textContent = (rcT ? `${rcT.estFps} FPS (${rcT.avgFrameMs}ms) • ${rcT.drawCalls} calls` : '60 FPS') +
+              (memT ? ` • ${memT.heapMb}MB` : '') + (wsT ? ` • ${wsT.chunks} chunks` : '');
+          }
         }
         if (this._blobShadow && this.player && this.player.position) {
           this._blobShadow.position.x = this.player.position.x;
@@ -13030,7 +13141,7 @@ class Game {
         if (!this.isPedestrian) {
           this._updateSuspension(dt);
         }
-        if (window.TrafficAudio && this._collidedThisFrame) {window.TrafficAudio.playCrash(0.8);}
+        // Impact audio is emitted directly via _emitImpactAudio() at contact sites with edge latches
         this._updateCrashFX(dt);
         this._updateVFX(dt);
 
@@ -13899,59 +14010,63 @@ class Game {
         this.sigs.forEach(sg => {
           const d = sg.userData;
           d.t = (d.t || 0) + dt;
-          const cycle = 15.0; // 15s synchronized cycle: 6s Green, 1.5s Yellow, 7.5s Red
+          const cycle = d.cycle || 18.0; // 18s coordinated 4-phase: 6s Green, 1.5s Yellow, 10.5s Red (includes 1.5s ALL-RED clear)
           const localTime = (d.t + (d.phaseOffset || 0)) % cycle;
           const prev = d.st;
-          if (localTime < 6.0) {d.st = 'green';}
-          else if (localTime < 7.5) {d.st = 'yellow';}
-          else {d.st = 'red';}
-          sg.state = d.st; // mirrored for NPCAI._getSignalAhead
-          const r = sg.getObjectByName('red'), y = sg.getObjectByName('yellow'), g = sg.getObjectByName('green');
-          if (r) {
-            r.material.color.setHex(d.st === 'red' ? 0xff3b30 : 0x1a0505);
-            if (r.material.emissive) {r.material.emissive.setHex(d.st === 'red' ? 0xff2222 : 0x000000);}
+          if (localTime < 6.0) { d.st = 'green'; d.pedState = 'DONT_WALK'; }
+          else if (localTime < 7.5) { d.st = 'yellow'; d.pedState = 'DONT_WALK'; }
+          else {
+            d.st = 'red';
+            // Pedestrians get safe WALK window during parallel cross-traffic green (9.0s..14.0s) and flashing clearance (14.0s..16.5s)
+            if (localTime >= 9.0 && localTime < 14.0) { d.pedState = 'WALK'; }
+            else if (localTime >= 14.0 && localTime < 16.5) { d.pedState = 'FLASH_DONT_WALK'; }
+            else { d.pedState = 'DONT_WALK'; }
           }
-          if (y) {
-            y.material.color.setHex(d.st === 'yellow' ? 0xffd54a : 0x1a1605);
-            if (y.material.emissive) {y.material.emissive.setHex(d.st === 'yellow' ? 0xffaa00 : 0x000000);}
-          }
-          if (g) {
-            g.material.color.setHex(d.st === 'green' ? 0x00e676 : 0x051a08);
-            if (g.material.emissive) {g.material.emissive.setHex(d.st === 'green' ? 0x00c851 : 0x000000);}
-          }
-          const r2 = sg.getObjectByName('sec_red'), y2 = sg.getObjectByName('sec_yellow'), g2 = sg.getObjectByName('sec_green');
-          if (r2) {
-            r2.material.color.setHex(d.st === 'red' ? 0xff3b30 : 0x1a0505);
-            if (r2.material.emissive) {r2.material.emissive.setHex(d.st === 'red' ? 0xff2222 : 0x000000);}
-          }
-          if (y2) {
-            y2.material.color.setHex(d.st === 'yellow' ? 0xffd54a : 0x1a1605);
-            if (y2.material.emissive) {y2.material.emissive.setHex(d.st === 'yellow' ? 0xffaa00 : 0x000000);}
-          }
-          if (g2) {
-            g2.material.color.setHex(d.st === 'green' ? 0x00e676 : 0x051a08);
-            if (g2.material.emissive) {g2.material.emissive.setHex(d.st === 'green' ? 0x00c851 : 0x000000);}
-          }
-          const pr = sg.getObjectByName('p_red'), pg = sg.getObjectByName('p_green');
-          if (pr) {pr.material.color.setHex(d.st === 'red' ? 0x1a0505 : 0xff3b30);}
-          if (pg) {pg.material.color.setHex(d.st === 'red' ? 0x00e676 : 0x051a08);}
+          sg.state = d.st;
+          sg.pedState = d.pedState;
 
-          // Held red for the player's approach (see the hold block above).
-          // Applied after the normal phase so it wins for this frame.
+          const setLamp = (mesh, on, colorHex, emissiveHex, offHex) => {
+            if (!mesh || !mesh.material) return;
+            mesh.material.color.setHex(on ? colorHex : offHex);
+            if (mesh.material.emissive) mesh.material.emissive.setHex(on ? emissiveHex : 0x000000);
+          };
+
+          const r = sg.getObjectByName('red'), y = sg.getObjectByName('yellow'), g = sg.getObjectByName('green');
+          const r2 = sg.getObjectByName('sec_red'), y2 = sg.getObjectByName('sec_yellow'), g2 = sg.getObjectByName('sec_green');
+          setLamp(r, d.st === 'red', 0xff3b30, 0xff2222, 0x1a0505);
+          setLamp(y, d.st === 'yellow', 0xffd54a, 0xffaa00, 0x1a1605);
+          setLamp(g, d.st === 'green', 0x00e676, 0x00c851, 0x051a08);
+          setLamp(r2, d.st === 'red', 0xff3b30, 0xff2222, 0x1a0505);
+          setLamp(y2, d.st === 'yellow', 0xffd54a, 0xffaa00, 0x1a1605);
+          setLamp(g2, d.st === 'green', 0x00e676, 0x00c851, 0x051a08);
+
+          const blinkOn = (Math.floor((d.t || 0) * 4) % 2) === 0;
+          const pedWalk = d.pedState === 'WALK';
+          const pedRedOn = d.pedState === 'DONT_WALK' || (d.pedState === 'FLASH_DONT_WALK' && blinkOn);
+          setLamp(sg.getObjectByName('p_red'), pedRedOn, 0xff3b30, 0xff2222, 0x1a0505);
+          setLamp(sg.getObjectByName('p_green'), pedWalk, 0x00e676, 0x00c851, 0x051a08);
+          setLamp(sg.getObjectByName('p_red_back'), pedRedOn, 0xff3b30, 0xff2222, 0x1a0505);
+          setLamp(sg.getObjectByName('p_green_back'), pedWalk, 0x00e676, 0x00c851, 0x051a08);
+
+          // Held red for Lesson 1 approach (override normal phase while active)
           if (_holdActive && sg.userData && sg.userData.axis === _hold.axis) {
             const hjx = sg.userData.junctionX !== undefined ? sg.userData.junctionX : sg.position.x;
             const hjz = sg.userData.junctionZ !== undefined ? sg.userData.junctionZ : sg.position.z;
             if (Math.hypot(hjx - _hx, hjz - _hz) < 8) {
               d.st = 'red';
+              d.pedState = 'WALK';
               sg.state = 'red';
-              if (r) {r.material.color.setHex(0xff3b30); if (r.material.emissive) {r.material.emissive.setHex(0xff2222);}}
-              if (y) {y.material.color.setHex(0x1a1605); if (y.material.emissive) {y.material.emissive.setHex(0x000000);}}
-              if (g) {g.material.color.setHex(0x051a08); if (g.material.emissive) {g.material.emissive.setHex(0x000000);}}
-              if (r2) {r2.material.color.setHex(0xff3b30); if (r2.material.emissive) {r2.material.emissive.setHex(0xff2222);}}
-              if (y2) {y2.material.color.setHex(0x1a1605); if (y2.material.emissive) {y2.material.emissive.setHex(0x000000);}}
-              if (g2) {g2.material.color.setHex(0x051a08); if (g2.material.emissive) {g2.material.emissive.setHex(0x000000);}}
-              if (pr) {pr.material.color.setHex(0x1a0505);}
-              if (pg) {pg.material.color.setHex(0x00e676);}
+              sg.pedState = 'WALK';
+              setLamp(r, true, 0xff3b30, 0xff2222, 0x1a0505);
+              setLamp(y, false, 0xffd54a, 0xffaa00, 0x1a1605);
+              setLamp(g, false, 0x00e676, 0x00c851, 0x051a08);
+              setLamp(r2, true, 0xff3b30, 0xff2222, 0x1a0505);
+              setLamp(y2, false, 0xffd54a, 0xffaa00, 0x1a1605);
+              setLamp(g2, false, 0x00e676, 0x00c851, 0x051a08);
+              setLamp(sg.getObjectByName('p_red'), false, 0xff3b30, 0xff2222, 0x1a0505);
+              setLamp(sg.getObjectByName('p_green'), true, 0x00e676, 0x00c851, 0x051a08);
+              setLamp(sg.getObjectByName('p_red_back'), false, 0xff3b30, 0xff2222, 0x1a0505);
+              setLamp(sg.getObjectByName('p_green_back'), true, 0x00e676, 0x00c851, 0x051a08);
             }
           }
           // Reset challan flag when signal turns green
@@ -14035,17 +14150,20 @@ class Game {
             const timerEl = this.dom['sind-timer'];
             if (timerEl && nearestSig) {
               const nd = nearestSig.userData;
-              // The HUD countdown has to use the SAME clock as the signal
-              // itself: a 15s cycle of 6s green / 1.5s yellow / 7.5s red,
-              // offset by the signal's phase. It used to run off a 9.5s
-              // counter that ignored the phase offset, so the number on
-              // screen had nothing to do with the light.
-              const localTime = ((nd.t || 0) + (nd.phaseOffset || 0)) % 15.0;
+              const cycle = nd.cycle || 18.0;
+              const localTime = ((nd.t || 0) + (nd.phaseOffset || 0)) % cycle;
               let remaining = 0;
               if (nd.st === 'green') {remaining = Math.max(0, 6.0 - localTime);}
               else if (nd.st === 'yellow') {remaining = Math.max(0, 7.5 - localTime);}
-              else {remaining = Math.max(0, 15.0 - localTime);}
+              else {remaining = Math.max(0, cycle - localTime);}
               timerEl.textContent = Math.ceil(remaining) + 's';
+            }
+            const pedBadge = document.getElementById('sind-ped-badge');
+            if (pedBadge && nearestSig) {
+              const pst = nearestSig.userData.pedState || 'DONT_WALK';
+              pedBadge.classList.toggle('is-walk', pst === 'WALK');
+              pedBadge.classList.toggle('is-stop', pst !== 'WALK');
+              pedBadge.textContent = pst === 'WALK' ? 'PED WALK' : (pst === 'FLASH_DONT_WALK' ? 'PED CLEAR' : 'PED WAIT');
             }
           } else {si.style.display = 'none';}
         }
@@ -14408,6 +14526,9 @@ class Game {
                   if (isGentleTouch) {
                     if (window.TrafficAudio && Math.random() < 0.3) {window.TrafficAudio.playHonk(1.0);}
                   } else {
+                    const tangentSpd = Math.hypot(this.vx || 0, this.vz || 0);
+                    const npcKey = 'npc_' + (v.uuid || v.id || i || 'veh');
+                    const fired = this._emitImpactAudio(npcKey, 'vehicle', Math.min(1.4, 0.45 + Math.abs(this.speed || 0) * 0.9), { tangentSpeed: tangentSpd });
                     this.speed = 0;
                     this.vx = 0;
                     this.vz = 0;
@@ -14416,12 +14537,12 @@ class Game {
                     this._crashPushT = 0;
                     this._crashPushX = 0;
                     this._crashPushZ = 0;
-                    this._camShakeAmt = Math.max(this._camShakeAmt, 0.3);
-
-                    if (window.TrafficAudio) {window.TrafficAudio.playCrash(1.2);}
-                    toast(' Contact with traffic!', '#ef4444', 2000);
-                    this.violationsLog.push('TRAFFIC_COLLISION');
-                    if (window.GameplayRecorder) {GameplayRecorder.record('TRAFFIC_HIT', { score: this.score });}
+                    if (fired) {
+                      this._camShakeAmt = Math.max(this._camShakeAmt, 0.3);
+                      toast(' Contact with traffic!', '#ef4444', 2000);
+                      this.violationsLog.push('TRAFFIC_COLLISION');
+                      if (window.GameplayRecorder) {GameplayRecorder.record('TRAFFIC_HIT', { score: this.score });}
+                    }
                   }
                 }
               }
@@ -15504,7 +15625,10 @@ class Game {
           }
         }
 
-        this.obstacles.forEach(o => {
+        const nearbyObs = (window.Optimization && window.Optimization.obstacleGrid && window.Optimization.obstacleGrid.size > 0)
+          ? window.Optimization.queryNearbyObstacles(px, pz, 32)
+          : this.obstacles;
+        nearbyObs.forEach(o => {
           if (!o) {return;}
           const obj = o.mesh || o;
           if (!obj || !obj.position) {return;}
@@ -15645,10 +15769,14 @@ class Game {
                 }
               }
 
+              const obSurface = ud.surface || (ud.isVehicle ? 'vehicle' : (ud.isMetal ? 'metal' : 'wall'));
+              const obKey = 'obs_' + (ob.uuid || Math.round(ob.position.x) + '_' + Math.round(ob.position.z));
+              const tangentSpd = Math.hypot(this.vx || 0, this.vz || 0);
+              const impactInt = Math.max(0.25, Math.min(1.4, Math.abs(this.speed || 0) * 1.1));
+              this._emitImpactAudio(obKey, obSurface, impactInt, { tangentSpeed: tangentSpd });
               if (!isCooldown) {
                 ud._lastHitUntil = this.timer + 0.8;
                 this._camShakeAmt = Math.max(this._camShakeAmt, 0.35);
-                if (window.TrafficAudio) {window.TrafficAudio.playCrash(1.2);}
                 if (ud.isVehicle) {
                   toast(' Vehicle Collision!', '#ef4444', 2500);
                 } else {
@@ -15721,7 +15849,10 @@ class Game {
           }
         };
 
-        this.obstacles.forEach(checkObj);
+        const _brObs = (window.Optimization && window.Optimization.obstacleGrid && window.Optimization.obstacleGrid.size > 0)
+          ? window.Optimization.queryNearbyObstacles(px, pz, 24)
+          : this.obstacles;
+        _brObs.forEach(checkObj);
         this.npcs.forEach(checkObj);
 
         if (minDist < 10) {
@@ -16406,10 +16537,15 @@ class Game {
           const isReverse = !this.isPedestrian && (this.gear === 'R' || this.speed < -1.0);
           const revCamFactor = isReverse ? -1 : 1;
 
-          // Dynamic speed pullback (widen distance as speed builds)
+          // Smooth wheel zoom scaling & velocity-vector spring lead
+          this._camZoom = (this._camZoom || 1.0) + ((this._targetCamZoom || 1.0) - (this._camZoom || 1.0)) * Math.min(1, dt * 8);
+
+          // Dynamic speed pullback (widen distance as speed builds) + user zoom
           const speedPullback = this.isPedestrian ? 0 : Math.min(Math.abs(this.speed) / (this.maxSpd || 80), 1) * 2.2;
-          let camDist = (this.isPedestrian ? 3.8 : _vcam.dist) + speedPullback;
-          let camHeight = (this.isPedestrian ? 2.0 : _vcam.height) + (isReverse ? 1.2 : 0);
+          let camDist = ((this.isPedestrian ? 3.8 : _vcam.dist) + speedPullback) * (this._camZoom || 1.0);
+          const suspHeave = this.isPedestrian ? 0 : (this._suspensionY || 0) * 0.45;
+          const brakeDive = this.isPedestrian ? 0 : (this._bodyPitch || 0) * 1.4;
+          let camHeight = (this.isPedestrian ? 2.0 : _vcam.height) + (isReverse ? 1.2 : 0) + suspHeave;
           if (!this.isPedestrian && this._garageX !== undefined && this._garageZ !== undefined) {
             const dGarage = Math.hypot(this.player.position.x - this._garageX, this.player.position.z - this._garageZ);
             if (dGarage < 22) {
@@ -16418,9 +16554,18 @@ class Game {
               camHeight = THREE.MathUtils.lerp(camHeight, 2.2, f);
             }
           }
-          
-          const rotY = this.isPedestrian ? (this.camYaw || 0) : this.player.rotation.y + (this.camYaw || 0);
-          const pitchOffset = (this.camPitch || 0) * 1.4;
+
+          // Blend heading subtly toward velocity vector in corners for cinematic arc
+          let followYaw = this.player.rotation.y;
+          if (!this.isPedestrian && Math.abs(this.speed || 0) > 0.25 && (this.vx || this.vz)) {
+            const velYaw = Math.atan2(this.vx || 0, this.vz || 0);
+            let dAng = velYaw - followYaw;
+            while (dAng > Math.PI) dAng -= Math.PI * 2;
+            while (dAng < -Math.PI) dAng += Math.PI * 2;
+            if (Math.abs(dAng) < 0.75) followYaw += dAng * 0.28;
+          }
+          const rotY = this.isPedestrian ? (this.camYaw || 0) : followYaw + (this.camYaw || 0);
+          const pitchOffset = (this.camPitch || 0) * 1.4 + brakeDive * 0.35;
 
           this._camTarget.set(
               this.player.position.x - Math.sin(rotY) * camDist * revCamFactor,

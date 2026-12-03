@@ -156,11 +156,32 @@ function createWindow() {
   mainWindow.on("resize", scheduleStateSave);
   mainWindow.on("move", scheduleStateSave);
   mainWindow.on("close", () => saveWindowState(mainWindow));
-  mainWindow.webContents.on("will-navigate", (e, url) => {
-    if (!url.startsWith("http://localhost:5173") && !url.startsWith("file://")) {
-      e.preventDefault();
-      import_electron.shell.openExternal(url);
+  function isAllowedExternalUrl(rawUrl) {
+    try {
+      const parsed = new URL(rawUrl);
+      return parsed.protocol === "https:";
+    } catch {
+      return false;
     }
+  }
+  function isAllowedInternalUrl(rawUrl) {
+    try {
+      const parsed = new URL(rawUrl);
+      if (isDev && parsed.origin === "http://localhost:5173") return true;
+      return parsed.protocol === "file:";
+    } catch {
+      return false;
+    }
+  }
+  mainWindow.webContents.on("will-navigate", (e, url) => {
+    if (!isAllowedInternalUrl(url)) {
+      e.preventDefault();
+      if (isAllowedExternalUrl(url)) import_electron.shell.openExternal(url);
+    }
+  });
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (isAllowedExternalUrl(url)) import_electron.shell.openExternal(url);
+    return { action: "deny" };
   });
   mainWindow.on("closed", () => {
     mainWindow = null;

@@ -84,7 +84,6 @@ const resetVehicle = (vehicle) => {
   vehicle.traverse(c => {
     if (c.isMesh) {
       c.visible = false;
-      c.material = null;
     }
   });
 };
@@ -146,10 +145,10 @@ class OptimizedThreePools {
     this.spotLight = new Pool(() => new THREE.SpotLight(0xffffee, 1, 100, Math.PI / 4), l => { l.visible = false; l.intensity = 0; }, 50);
 
     this.audioSource = new Pool(() => {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const src = ctx.createBufferSource();
-      return src;
-    }, src => { src.disconnect(); }, 50);
+      const AudioCtxClass = typeof window !== 'undefined' ? (window.AudioContext || window.webkitAudioContext) : null;
+      const ctx = (typeof window !== 'undefined' && (window.TrafficAudio?.ctx || window.Howler?.ctx)) || OptimizedThreePools._audioCtx || (AudioCtxClass ? (OptimizedThreePools._audioCtx = new AudioCtxClass()) : null);
+      return ctx ? ctx.createBufferSource() : null;
+    }, src => { if (src) { try { src.disconnect(); } catch (e) {} } }, 50);
 
     // Pre-warm with larger counts
     this.vec3.prewarm(500);

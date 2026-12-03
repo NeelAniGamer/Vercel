@@ -10,8 +10,38 @@ const corsHeaders = {
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: {
+      ...corsHeaders,
+      "Content-Type": "application/json",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "no-store",
+    },
   });
+}
+
+function isSafeDestination(raw: string): boolean {
+  const v = raw.trim();
+  if (!v || v.length > 4096) return false;
+  if (/^(javascript|vbscript|data):/i.test(v) && !/^data:image\/(png|jpe?g|webp|gif);/i.test(v)) {
+    return false;
+  }
+  return true;
+}
+
+function isValidShortCode(code: string): boolean {
+  return /^[A-Za-z0-9_-]{3,32}$/.test(code);
+}
+
+function isAllowedCnameTarget(raw: string): boolean {
+  const host = raw.trim().toLowerCase().replace(/\.+$/, "");
+  if (!host) return false;
+  return (
+    host === "cname.vercel-dns.com" ||
+    host.endsWith(".vercel-dns.com") ||
+    host.endsWith(".vercel.app") ||
+    host === "advancedlogiclabs.dpdns.org" ||
+    host.endsWith(".advancedlogiclabs.dpdns.org")
+  );
 }
 
 async function sha256Hex(input: string): Promise<string> {
@@ -23,9 +53,16 @@ async function sha256Hex(input: string): Promise<string> {
 
 function genShortCode(): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const bytes = crypto.getRandomValues(new Uint8Array(7));
+  const maxValid = Math.floor(256 / chars.length) * chars.length;
   let out = "";
-  for (let i = 0; i < 7; i++) out += chars[bytes[i] % chars.length];
+  while (out.length < 7) {
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    for (let i = 0; i < bytes.length && out.length < 7; i++) {
+      if (bytes[i] < maxValid) {
+        out += chars[bytes[i] % chars.length];
+      }
+    }
+  }
   return out;
 }
 
@@ -116,8 +153,7 @@ Deno.serve(async (req: Request) => {
         const dns = await cnameRes.json();
         const ans = Array.isArray(dns.Answer) ? dns.Answer : [];
         cnameOk = ans.some((a: { data?: string }) =>
-          String(a.data || "").toLowerCase().includes("vercel") ||
-          String(a.data || "").toLowerCase().includes("advancedlogiclabs.dpdns.org")
+          isAllowedCnameTarget(String(a.data || ""))
         );
       }
       const txtRes = await fetch(
@@ -173,8 +209,13 @@ Deno.serve(async (req: Request) => {
     if (route === "codes" && req.method === "POST") {
       const body = await req.json().catch(() => ({}));
       const destination = String(body.destination_url || body.url || "").trim();
-      if (!destination) return json({ error: "destination_url is required" }, 400);
+      if (!destination || !isSafeDestination(destination)) {
+        return json({ error: "Valid destination_url is required" }, 400);
+      }
       const shortCode = String(body.short_code || genShortCode()).trim();
+      if (!isValidShortCode(shortCode)) {
+        return json({ error: "Invalid short_code format" }, 400);
+      }
       const row = {
         user_id: auth.userId,
         short_code: shortCode,
@@ -200,7 +241,11 @@ Deno.serve(async (req: Request) => {
       if (!code) return json({ error: "short_code required in path" }, 400);
       const body = await req.json().catch(() => ({}));
       const patch: Record<string, unknown> = { updated_at: new Date().toISOString() };
-      if (body.destination_url !== undefined) patch.destination_url = String(body.destination_url);
+      if (body.destination_url !== undefined) {
+        const nextDest = String(body.destination_url).trim();
+        if (!isSafeDestination(nextDest)) return json({ error: "Invalid destination_url" }, 400);
+        patch.destination_url = nextDest;
+      }
       if (body.title !== undefined) patch.title = String(body.title).slice(0, 120);
       if (body.qr_type !== undefined) patch.qr_type = String(body.qr_type);
       if (body.is_paused !== undefined) patch.is_paused = Boolean(body.is_paused);
@@ -236,10 +281,12 @@ Deno.serve(async (req: Request) => {
       const rows = items
         .map((it: Record<string, unknown>, idx: number) => {
           const dest = String(it.destination_url || it.url || "").trim();
-          if (!dest) return null;
+          if (!dest || !isSafeDestination(dest)) return null;
+          const sc = String(it.short_code || genShortCode()).trim();
+          if (!isValidShortCode(sc)) return null;
           return {
             user_id: auth.userId,
-            short_code: String(it.short_code || genShortCode()).trim(),
+            short_code: sc,
             title: String(it.title || it.name || `Bulk QR ${idx + 1}`).slice(0, 120),
             qr_type: String(it.qr_type || body.qr_type || "url"),
             destination_url: dest,

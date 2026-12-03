@@ -302,7 +302,7 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" /></noscript>
     <!-- col-ui.css loaded FIRST so --void/--ink/--signal custom properties are defined before inline styles consume them -->
     <link rel="stylesheet" href="col-ui.css?v=20261109-orrery" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261125" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
       ;(function () {
@@ -9469,12 +9469,11 @@
             if (!liveLock) return;
             var b = liveLock.querySelector('b');
             if (!b) {
-              liveLock.innerHTML = '<b>' + (title || 'STANDBY') + '</b>';
-              b = liveLock.querySelector('b');
-            } else {
-              b.textContent = title || 'STANDBY';
+              b = document.createElement('b');
+              liveLock.replaceChildren(b);
             }
-            if (b) b.style.color = color || '';
+            b.textContent = title || 'STANDBY';
+            b.style.color = color || '';
           }
 
           nodeRegistry.forEach(function (item) {

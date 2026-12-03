@@ -45,6 +45,24 @@ function validate(careers) {
     if (!c.roadmap) warnings.push(`${where}: missing roadmap`);
     if (!c.skills) warnings.push(`${where}: missing skills`);
     if (!c.decisionFit) warnings.push(`${where}: missing decisionFit`);
+
+    // Structured schema checks
+    if (c.salary_min !== null && c.salary_min !== undefined && c.salary_max !== null && c.salary_max !== undefined) {
+      if (typeof c.salary_min !== 'number' || typeof c.salary_max !== 'number') {
+        errors.push(`${where}: salary_min/salary_max must be numbers or null`);
+      } else if (c.salary_min > c.salary_max) {
+        errors.push(`${where}: salary_min (${c.salary_min}) > salary_max (${c.salary_max})`);
+      }
+    }
+    if (typeof c.ai_score !== 'number' || c.ai_score < 0 || c.ai_score > 100) {
+      errors.push(`${where}: ai_score must be an integer 0-100`);
+    }
+    if (!isArr(c.regions) || c.regions.length === 0) {
+      errors.push(`${where}: regions must be a non-empty array`);
+    }
+    if (!['High', 'Moderate', 'Steady'].includes(c.demand_tier)) {
+      errors.push(`${where}: invalid demand_tier "${c.demand_tier}"`);
+    }
   });
 
   // Count consistency checks against Career.html static claims (best-effort)

@@ -56,10 +56,10 @@ const VEHICLE_CLASS_LANE_ACCESS = {
 const RULE_BREAKER_PROBABILITY = 0.20;
 const PLATOON_SIZE = 3;
 const PLATOON_GAP = 8;
-const BASE_NPC_COUNT = 75;
-const MAX_NPC_COUNT = 110;
-const MOBILE_NPC_COUNT = 40;
-const SPAWN_RADIUS = 260;
+const BASE_NPC_COUNT = 85;
+const MAX_NPC_COUNT = 125;
+const MOBILE_NPC_COUNT = 48;
+const SPAWN_RADIUS = 225;
 const SPAWN_MIN_GAP = 10;
 const SPAWN_MAX_GAP = 35;
 const DENSITY_INCREASE_PER_MIN = 0.08;
@@ -106,7 +106,7 @@ class TrafficManager {
   update(dt, playerVehicle, signals) {
     // Drain the staggered spawn queue first (keeps frame time flat at level start)
     if (this._spawnQueue > 0) {
-      const n = Math.min(this._spawnQueue, 4);
+      const n = Math.min(this._spawnQueue, 8);
       for (let i = 0; i < n; i++) {this._spawnSingleVehicle();}
       this._spawnQueue -= n;
     }
@@ -204,7 +204,7 @@ class TrafficManager {
           const rightward = (ai.laneChangeTargetLane > ai.currentLane) === sameWay;
           side = rightward ? 'R' : 'L';
         }
-        window.IndianVehicles.setIndicator(vehicle.mesh, side);
+        window.IndianVehicles.setIndicator(vehicle.mesh, side || (ai && ai._upcomingTurnSide) || null);
       }
       if (vehicle.mesh) {
         vehicle.mesh.position.copy(vehicle.position);
@@ -254,7 +254,7 @@ class TrafficManager {
   }
 
   _manageVehicleLifecycle(playerVehicle, dt = 0.016, signals = null) {
-    const despawnDist = 320;
+    const despawnDist = 235;
     const despawnDistSq = despawnDist * despawnDist;
     const px = playerVehicle?.position ? playerVehicle.position.x : 0;
     const pz = playerVehicle?.position ? playerVehicle.position.z : 0;
@@ -917,20 +917,55 @@ class TrafficManager {
 
     const candidates = this._spawnCandidateEdges();
     if (candidates.length > 0) {
-      // Select edges within 65m - 220m of the player so traffic is lively, but never popping into direct view
-      const nearPlayerEdges = player
-        ? candidates.filter(e => {
-            const d = this._distanceToEdge(e, player);
-            const gx = this.game ? this.game._garageX : undefined;
-            const gz = this.game ? this.game._garageZ : undefined;
-            const dGarage = (gx !== undefined && gz !== undefined)
-              ? Math.hypot(e.nodes[0].position.x - gx, e.nodes[0].position.z - gz)
-              : Infinity;
-            return d >= 65 && d <= (typeof SPAWN_RADIUS !== 'undefined' ? SPAWN_RADIUS : 220) && dGarage >= 40;
-          })
-        : candidates;
+      // Corridor-weighted spawn selection: prioritize roads ahead in player's visible cone (65%),
+      // perpendicular intersection approaches (25%), and nearby trailing traffic (10%).
+      const g = this.game;
+      const pYaw = (g && g.player && g.player.rotation) ? g.player.rotation.y : 0;
+      const fwdX = Math.sin(pYaw), fwdZ = Math.cos(pYaw);
+      const gx = g ? g._garageX : undefined;
+      const gz = g ? g._garageZ : undefined;
+      const maxRadius = typeof SPAWN_RADIUS !== 'undefined' ? SPAWN_RADIUS : 225;
 
-      const pool = nearPlayerEdges.length ? nearPlayerEdges : candidates;
+      const forwardPool = [];
+      const crossPool = [];
+      const rearPool = [];
+
+      if (player) {
+        for (let i = 0; i < candidates.length; i++) {
+          const e = candidates[i];
+          const d = this._distanceToEdge(e, player);
+          if (d < 42 || d > maxRadius) continue;
+          const dGarage = (gx !== undefined && gz !== undefined)
+            ? Math.hypot(e.nodes[0].position.x - gx, e.nodes[0].position.z - gz)
+            : Infinity;
+          if (dGarage < 36) continue;
+
+          const midX = (e.nodes[0].position.x + e.nodes[1].position.x) * 0.5;
+          const midZ = (e.nodes[0].position.z + e.nodes[1].position.z) * 0.5;
+          const vx = midX - player.x, vz = midZ - player.z;
+          const vLen = Math.hypot(vx, vz) || 1;
+          const dot = (vx * fwdX + vz * fwdZ) / vLen;
+
+          if (dot > 0.35 && d <= 205) {
+            forwardPool.push(e);
+          } else if (dot > -0.25 && d <= 160) {
+            crossPool.push(e);
+          } else if (d <= 85) {
+            rearPool.push(e);
+          } else {
+            crossPool.push(e);
+          }
+        }
+      }
+
+      const roll = Math.random();
+      let pool = candidates;
+      if (roll < 0.65 && forwardPool.length) pool = forwardPool;
+      else if (roll < 0.90 && crossPool.length) pool = crossPool;
+      else if (rearPool.length) pool = rearPool;
+      else if (forwardPool.length) pool = forwardPool;
+      else if (crossPool.length) pool = crossPool;
+
       edge = pool[Math.floor(Math.random() * pool.length)];
       startNode = Math.random() < 0.5 ? edge.startNode : edge.endNode;
     }

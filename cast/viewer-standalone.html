@@ -12,7 +12,7 @@
   No build step, no dependencies except a font. <img decoding="async"> polling needs
   no CORS headers, so the relay works as-is.
 -->
-<link rel="stylesheet" href="../col-skeleton.css" />
+<link rel="stylesheet" href="../col-skeleton.css?v=20261201" />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" /></noscript>
 <style>
   :root { --bg:#0F1118; --teal:#00BFA5; --dim:#9AA0A6; }
@@ -48,10 +48,10 @@
 </style>
 
     <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/cast/viewer-standalone" />
-    <meta name="description" content="Standalone CastFlow receiver — the viewer that runs on the receiving display." />
+    <meta name="description" content="Standalone CastFlow receiver â€” the viewer that runs on the receiving display." />
     <meta name="robots" content="noindex, nofollow" />
     <meta property="og:title" content="CastFlow Relay Viewer" />
-    <meta property="og:description" content="Standalone CastFlow receiver — the viewer that runs on the receiving display." />
+    <meta property="og:description" content="Standalone CastFlow receiver â€” the viewer that runs on the receiving display." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/cast/viewer-standalone" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/castflow.jpg" />
@@ -59,7 +59,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="CastFlow Relay Viewer" />
-    <meta name="twitter:description" content="Standalone CastFlow receiver — the viewer that runs on the receiving display." />
+    <meta name="twitter:description" content="Standalone CastFlow receiver â€” the viewer that runs on the receiving display." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/castflow.jpg" />
   </head>
 <body>
@@ -114,14 +114,23 @@
   const empty = document.getElementById('empty');
   const pill = document.getElementById('status');
   const roomLabel = document.getElementById('roomLabel');
-  let server = (q.get('server') || '').replace(/\/$/, '');
-  let room = q.get('room') || '';
+  function safeServerOrigin(raw) {
+    if (!raw) return '';
+    try {
+      const u = new URL(String(raw).trim());
+      if (u.protocol === 'http:' || u.protocol === 'https:') return u.origin;
+    } catch (_e) {}
+    return '';
+  }
+
+  let server = safeServerOrigin(q.get('server'));
+  let room = (q.get('room') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
   let frames = 0, misses = 0;
 
   document.getElementById('setup').addEventListener('submit', (e) => {
     e.preventDefault();
-    server = document.getElementById('server').value.trim().replace(/\/$/, '');
-    room = document.getElementById('room').value.trim();
+    server = safeServerOrigin(document.getElementById('server').value);
+    room = document.getElementById('room').value.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
     if (server && room) {
       history.replaceState(null, '', `?server=${encodeURIComponent(server)}&room=${encodeURIComponent(room)}`);
       tick();
@@ -139,13 +148,13 @@
   }
   img.onload = () => {
     frames++; misses = 0;
-    pill.textContent = `live · ${frames} frames`;
+    pill.textContent = `live Â· ${frames} frames`;
     pill.classList.add('live');
     setTimeout(tick, 100); // ~10fps viewer-side; phone pushes at its own relay fps
   };
   img.onerror = () => {
     misses++;
-    pill.textContent = 'waiting for phone…';
+    pill.textContent = 'waiting for phoneâ€¦';
     pill.classList.remove('live');
     setTimeout(tick, misses > 5 ? 2000 : 800);
   };
@@ -160,6 +169,8 @@
           const a = document.getElementById('filelink');
           a.textContent = `Download: ${i.file.name} (${Math.round(i.file.bytes / 1024)} KB)`;
           a.href = `${server}/api/rooms/${encodeURIComponent(room)}/file`;
+          a.rel = 'noopener noreferrer';
+          a.download = String(i.file.name || 'shared-file');
         } else {
           bar.style.display = 'none';
         }

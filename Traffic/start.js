@@ -828,14 +828,14 @@ preloadModels(() => {
             const _startCheck = Date.now()
             ;(function _watchCanvas() {
               const gc = document.getElementById('gc')
-              if (gc && gc.classList.contains('on')) {
+              if (gc && gc.classList.contains('on') && (!window.game || window.game._readyToPlay !== false)) {
                 clearTimeout(_drivingTimeout)
-                if (window.LoadingScreen) { window.LoadingScreen.complete() }
+                if (window.LoadingScreen && !window.LoadingScreen.isComplete?.()) { window.LoadingScreen.complete() }
                 return
               }
 
               if (Date.now() - _startCheck < 18000) {
-                setTimeout(_watchCanvas, 300)
+                setTimeout(_watchCanvas, 200)
               }
             })()
           } catch (err) {

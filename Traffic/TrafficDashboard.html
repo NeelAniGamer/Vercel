@@ -6,13 +6,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="description" content="View driver stats, violation telemetry, achievements, and leaderboard for Traffic Academy." />
-    <meta property="og:title" content="Traffic Academy — Driver Dashboard" />
+    <meta property="og:title" content="Traffic Academy â€” Driver Dashboard" />
     <meta property="og:description" content="Track driving stats, achievements, and leaderboard progress." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/Traffic/TrafficDashboard" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/Icon.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Traffic Academy — Driver Dashboard" />
+    <meta name="twitter:title" content="Traffic Academy â€” Driver Dashboard" />
     <meta name="twitter:description" content="Track driving stats, achievements, and leaderboard progress." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/traffic.jpg" />
     <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/Traffic/TrafficDashboard" />
@@ -43,7 +43,7 @@
 
         <script defer src="../col-router.js"></script>
     <link rel="stylesheet" href="../col-ui.css" />
-  <link rel="stylesheet" href="../col-skeleton.css" />
+  <link rel="stylesheet" href="../col-skeleton.css?v=20261201" />
   <link rel="stylesheet" href="traffic-mobile.css" />
     <script defer src="db-config.js"></script>
     <script defer src="icons.js"></script>
@@ -726,7 +726,7 @@
       .leaderboard-row.you { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.08); }
       body.lm .leaderboard-row.you { border-color: #f59e0b; background: #fffbeb; }
       .leaderboard-row.you::before { background: linear-gradient(180deg, var(--accent), var(--teal)); }
-      .leaderboard-row.you .name::after { content: ' · You'; color: var(--accent); font-size: 0.75rem; font-weight: 700; }
+      .leaderboard-row.you .name::after { content: ' Â· You'; color: var(--accent); font-size: 0.75rem; font-weight: 700; }
 
 
       .tier-badge {
@@ -1067,7 +1067,7 @@
       }
 
 
-      /* ── Podium motion: staggered rise-in per spot ── */
+      /* â”€â”€ Podium motion: staggered rise-in per spot â”€â”€ */
       /* `backwards` (not `forwards`) so the :hover lift keeps working after entry */
       .podium-spot {
         animation: podiumRiseIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
@@ -1076,7 +1076,7 @@
         from { opacity: 0; transform: translateY(18px) scale(0.92); }
         to   { opacity: 1; transform: translateY(0) scale(1); }
       }
-      /* ── First place: gentle victory float + breathing glow ── */
+      /* â”€â”€ First place: gentle victory float + breathing glow â”€â”€ */
       .podium-spot.first .podium-avatar {
         animation: champFloat 3.2s ease-in-out 0.6s infinite;
       }
@@ -1084,7 +1084,7 @@
         0%, 100% { transform: translateY(0); box-shadow: 0 0 20px rgba(245,158,11,0.3); }
         50%      { transform: translateY(-5px); box-shadow: 0 0 32px rgba(245,158,11,0.55); }
       }
-      /* ── Rank-1 row spotlight (only the leader gets the moving sheen) ── */
+      /* â”€â”€ Rank-1 row spotlight (only the leader gets the moving sheen) â”€â”€ */
       .leaderboard-row[data-rank="1"] {
         position: relative;
         overflow: hidden;
@@ -1100,7 +1100,7 @@
         0%   { left: -45%; }
         55%, 100% { left: 100%; }
       }
-      /* ── Gold tier badge shimmer ── */
+      /* â”€â”€ Gold tier badge shimmer â”€â”€ */
       .tier-badge.gold {
         position: relative;
         overflow: hidden;
@@ -1743,7 +1743,7 @@
              </div>
              <div style="flex:1">
                <div style="font-size:0.65rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px;">Career Wallet</div>
-               <div class="trend-val civic-val" id="ui-civic-val">₹50,000</div>
+               <div class="trend-val civic-val" id="ui-civic-val">â‚¹50,000</div>
                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; font-size:0.75rem; color:var(--muted);">
                  <span>Tokens: <strong id="ui-tokens-val" style="color:var(--plasma);">0</strong></span>
                  <span>Civic: <strong id="ui-civic-pts" style="color:var(--green);">0 pts</strong></span>
@@ -2258,7 +2258,7 @@
         const walletBal = Number.isFinite(S.wallet) ? Number(S.wallet) : 50000
         const tokensBal = Number.isFinite(S.missionTokens) ? Number(S.missionTokens) : 0
         if (uiScoreVal) uiScoreVal.textContent = totalXP.toLocaleString()
-        if (uiCivicVal) uiCivicVal.textContent = '₹' + walletBal.toLocaleString('en-IN')
+        if (uiCivicVal) uiCivicVal.textContent = 'â‚¹' + walletBal.toLocaleString('en-IN')
         if (uiTokensVal) uiTokensVal.textContent = tokensBal.toLocaleString('en-IN')
         if (uiCivicPts) uiCivicPts.textContent = civicScore.toLocaleString('en-IN') + ' pts'
 
@@ -2286,11 +2286,11 @@
             walletSummaryEl.innerHTML = `
               <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel);">
                 <div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;font-weight:700;">Rewards Earned</div>
-                <div style="font-size:1rem;font-weight:800;color:var(--green);margin-top:2px;">+₹${sum.totalEarned.toLocaleString('en-IN')}</div>
+                <div style="font-size:1rem;font-weight:800;color:var(--green);margin-top:2px;">+â‚¹${sum.totalEarned.toLocaleString('en-IN')}</div>
               </div>
               <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel);">
                 <div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;font-weight:700;">Fines Deducted</div>
-                <div style="font-size:1rem;font-weight:800;color:var(--red);margin-top:2px;">-₹${sum.totalDeducted.toLocaleString('en-IN')}</div>
+                <div style="font-size:1rem;font-weight:800;color:var(--red);margin-top:2px;">-â‚¹${sum.totalDeducted.toLocaleString('en-IN')}</div>
               </div>
               <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel);">
                 <div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;font-weight:700;">Owned Cosmetics</div>
@@ -2658,7 +2658,7 @@
         const n = tUser.name || S.name || 'Driver'
         let c = 0
         if (S.comp) c = Object.keys(S.comp).filter(k => S.comp[k] && S.comp[k].score > 0).length
-        return `I completed my Traffic Hero Certification! ${n} — ${c}/${LEVEL_TOTAL} lessons done.`
+        return `I completed my Traffic Hero Certification! ${n} â€” ${c}/${LEVEL_TOTAL} lessons done.`
       }
 
       async function _certImageFile() {
@@ -2800,7 +2800,7 @@
               <div class="conflict-save-card cloud">
                 <div class="title">${cloudIco} Cloud Save</div>
                 <div class="stat">Levels Completed: <b>${cSt.lvls}</b></div>
-                <div class="stat">Wallet: <b>₹${cSt.wlt.toLocaleString()}</b></div>
+                <div class="stat">Wallet: <b>â‚¹${cSt.wlt.toLocaleString()}</b></div>
                 <div class="stat">Badges: <b>${cSt.bdg}</b></div>
                 <div class="last-played">Last Played:<br/>${cSt.dateStr}</div>
                 <button type="button" class="btn-choose" data-dash-action="resolve-conflict" data-choice="cloud">Download This</button>
@@ -2808,7 +2808,7 @@
               <div class="conflict-save-card local">
                 <div class="title">${localIco} Local Save</div>
                 <div class="stat">Levels Completed: <b>${lSt.lvls}</b></div>
-                <div class="stat">Wallet: <b>₹${lSt.wlt.toLocaleString()}</b></div>
+                <div class="stat">Wallet: <b>â‚¹${lSt.wlt.toLocaleString()}</b></div>
                 <div class="stat">Badges: <b>${lSt.bdg}</b></div>
                 <div class="last-played">Last Played:<br/>${lSt.dateStr}</div>
                 <button type="button" class="btn-choose" data-dash-action="resolve-conflict" data-choice="local">Keep This (Overwrite Cloud)</button>
@@ -3203,7 +3203,7 @@
 
           renderBoard('leaderboard-xp', 'xp', byXp, u => `${(Number(u.total_score) || 0).toLocaleString()} XP`, u => Number(u.total_score) || 0)
           renderBoard('leaderboard-modules', 'modules', byModules, u => `${Number(u.modules_completed) || 0} / ${LEVEL_TOTAL} Lessons`, u => Number(u.modules_completed) || 0)
-          renderBoard('leaderboard-civic', 'civic', byCivic, u => `₹${(Number(u.wallet_balance) || 0).toLocaleString()}`, u => Number(u.wallet_balance) || 0)
+          renderBoard('leaderboard-civic', 'civic', byCivic, u => `â‚¹${(Number(u.wallet_balance) || 0).toLocaleString()}`, u => Number(u.wallet_balance) || 0)
           renderBoard('leaderboard-badges', 'badges', byBadges, u => `${Number(u.badges_count) || 0} ${Number(u.badges_count) === 1 ? 'Badge' : 'Badges'}`, u => Number(u.badges_count) || 0)
         } else {
           // Fallback: always merge certificates + directory + wallets + badges by user_id
@@ -3281,7 +3281,7 @@
           const allList = Array.from(mergedByUid.values())
           renderBoard('leaderboard-xp', 'xp', [...allList].sort((a, b) => b.total_score - a.total_score), u => `${u.total_score.toLocaleString()} XP`, u => u.total_score)
           renderBoard('leaderboard-modules', 'modules', [...allList].sort((a, b) => b.modules_completed - a.modules_completed || b.total_score - a.total_score), u => `${u.modules_completed} / ${LEVEL_TOTAL} Lessons`, u => u.modules_completed)
-          renderBoard('leaderboard-civic', 'civic', [...allList].sort((a, b) => b.wallet_balance - a.wallet_balance || b.total_score - a.total_score), u => `₹${u.wallet_balance.toLocaleString()}`, u => u.wallet_balance)
+          renderBoard('leaderboard-civic', 'civic', [...allList].sort((a, b) => b.wallet_balance - a.wallet_balance || b.total_score - a.total_score), u => `â‚¹${u.wallet_balance.toLocaleString()}`, u => u.wallet_balance)
           renderBoard('leaderboard-badges', 'badges', [...allList].sort((a, b) => b.badges_count - a.badges_count || b.total_score - a.total_score), u => `${u.badges_count} ${u.badges_count === 1 ? 'Badge' : 'Badges'}`, u => u.badges_count)
         }
 

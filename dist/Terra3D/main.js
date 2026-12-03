@@ -934,7 +934,13 @@ function setupUI() {
                     const cd = countryData[normName] || countryData[name];
                     const div = document.createElement('div');
                     div.className = 'search-result-item';
-                    div.innerHTML = `<span class="result-name">${name}</span> <span class="result-region">${cd ? cd.region : ''}</span>`;
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'result-name';
+                    nameSpan.textContent = name;
+                    const regSpan = document.createElement('span');
+                    regSpan.className = 'result-region';
+                    regSpan.textContent = cd ? cd.region : '';
+                    div.append(nameSpan, ' ', regSpan);
                     div.addEventListener('click', () => {
                         searchInput.value = '';
                         searchResults.classList.remove('active');
@@ -1321,11 +1327,13 @@ function populateDrawer(countryName) {
     
     if (data) {
         // Find flag ISO based on either the display name or normalized name
+        const escT = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const iso = countryIsoMap[normName] || countryIsoMap[countryName];
-        if (iso) {
-            document.getElementById('drawer-country-flag').innerHTML = `<img src="https://flagcdn.com/w80/${iso}.png" alt="${countryName} Flag" class="country-flag-img">`;
+        const safeIso = iso && /^[a-z]{2,3}$/i.test(String(iso)) ? String(iso).toLowerCase() : '';
+        if (safeIso) {
+            document.getElementById('drawer-country-flag').innerHTML = `<img src="https://flagcdn.com/w80/${safeIso}.png" alt="${escT(countryName)} Flag" class="country-flag-img">`;
         } else {
-            document.getElementById('drawer-country-flag').innerHTML = `<span class="country-code-pill" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:30px;border-radius:6px;background:rgba(94,212,245,0.12);border:1px solid rgba(94,212,245,0.3);font-family:monospace;font-weight:700;font-size:13px;color:#5ed4f5;">${(countryName || 'GL').slice(0,2).toUpperCase()}</span>`;
+            document.getElementById('drawer-country-flag').innerHTML = `<span class="country-code-pill" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:30px;border-radius:6px;background:rgba(94,212,245,0.12);border:1px solid rgba(94,212,245,0.3);font-family:monospace;font-weight:700;font-size:13px;color:#5ed4f5;">${escT((countryName || 'GL').slice(0,2).toUpperCase())}</span>`;
         }
         document.getElementById('drawer-country-name').textContent = countryName;
         document.getElementById('drawer-country-subtitle').textContent = data.region || 'Unknown Region';
@@ -1384,11 +1392,12 @@ function populateDrawer(countryName) {
         `;
         
     } else {
-        document.getElementById('drawer-country-flag').innerHTML = '<span class="country-code-pill">' + (data.iso ? data.iso.toUpperCase() : '--') + '</span>';
+        const escT = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        document.getElementById('drawer-country-flag').innerHTML = '<span class="country-code-pill">--</span>';
         document.getElementById('drawer-country-name').textContent = countryName;
         document.getElementById('drawer-country-subtitle').textContent = 'Unknown Region';
         
-        const noDataHTML = `<p style="font-style: italic; opacity: 0.75;">Detailed information coming soon for ${countryName}.</p>`;
+        const noDataHTML = `<p style="font-style: italic; opacity: 0.75;">Detailed information coming soon for ${escT(countryName)}.</p>`;
         document.getElementById('tab-history').innerHTML = noDataHTML;
         document.getElementById('tab-demographics').innerHTML = noDataHTML;
         document.getElementById('tab-geography').innerHTML = noDataHTML;

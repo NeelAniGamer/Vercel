@@ -45,7 +45,15 @@ for (const file of electronFiles) {
   requireMatch(file, /contextIsolation\s*:\s*true/i, 'Electron context isolation must remain enabled');
   requireMatch(file, /nodeIntegration\s*:\s*false/i, 'Electron Node integration must remain disabled');
   requireMatch(file, /sandbox\s*:\s*true/i, 'Electron renderer sandbox must remain enabled');
+  requireMatch(file, /setWindowOpenHandler/, 'Electron must enforce setWindowOpenHandler to deny unexpected popups');
+  requireMatch(file, /isAllowedExternalUrl/, 'Electron must validate external URL protocol before shell.openExternal');
 }
+
+rejectMatch('admin.html', /col-admin-2026|coladmin2026|CoL@Admin2026|admin123/, 'admin.html must not contain hardcoded passkeys');
+rejectMatch('col-nav.js', /av\.innerHTML\s*=\s*'<img/, 'col-nav.js must not inject avatar URLs via innerHTML');
+rejectMatch('Traffic/Driving.html', /Mode:\s*\$\{mode/, 'Driving.html must not inject raw URL mode parameter into innerHTML');
+requireMatch('supabase/functions/qr-api/index.ts', /isAllowedCnameTarget/, 'qr-api must use strict DNS CNAME target matching');
+requireMatch('supabase/functions/qr-api/index.ts', /isSafeDestination/, 'qr-api must validate destination_url schemes');
 
 const auth = read('col-auth.js');
 if (/localStorage\.setItem\(\s*['"]col_user['"]/.test(auth)) {

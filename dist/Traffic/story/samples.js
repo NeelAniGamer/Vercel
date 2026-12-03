@@ -42,6 +42,9 @@
   var els = {};
   /** key -> { el, playing } for loops the caller asked to keep running. */
   var loops = {};
+  /** Whether playback is globally paused by PauseController. */
+  var _paused = false;
+  var _pausedKeys = [];
 
   function load(cb) {
     if (manifest) { cb(manifest); return; }
@@ -140,6 +143,7 @@
    * @returns HTMLAudioElement | null
    */
   function play(key, opts) {
+    if (_paused) { return null; }
     opts = opts || {};
     var entry = urlFor(key, opts.bucket || 'sfx');
     if (!entry) { return null; }
@@ -243,6 +247,37 @@
 
   function stopAll() {
     Object.keys(loops).forEach(function (k) { stop(k, 0); });
+    _pausedKeys = [];
+  }
+
+  /** Pause all active loops and playing one-shots (on game pause). */
+  function pauseAll() {
+    _paused = true;
+    _pausedKeys = [];
+    Object.keys(els).forEach(function (k) {
+      try {
+        var a = els[k];
+        if (a && !a.paused && !a.ended) {
+          a.pause();
+          _pausedKeys.push(a);
+        }
+      } catch (e) {}
+    });
+  }
+
+  /** Resume elements that were actively playing before pauseAll(). */
+  function resumeAll() {
+    _paused = false;
+    var toResume = _pausedKeys.slice();
+    _pausedKeys = [];
+    toResume.forEach(function (a) {
+      try {
+        if (a && !a.ended && a.paused) {
+          var p = a.play();
+          if (p && typeof p.then === 'function') { p.then(null, function () {}); }
+        }
+      } catch (e) {}
+    });
   }
 
   /** Duck every running sample — used when dialogue starts, like the synth buses. */
@@ -273,6 +308,8 @@
     loop: loop,
     stop: stop,
     stopAll: stopAll,
+    pauseAll: pauseAll,
+    resumeAll: resumeAll,
     duckAll: duckAll,
     /** True when the key is known-usable. For tests and diagnostics. */
     has: function (key, bucket) { return !!urlFor(key, bucket || 'sfx'); },

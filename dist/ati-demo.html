@@ -7,18 +7,18 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#070a14" id="themeMeta" />
-    <meta name="description" content="ATI 1.4 Velocity Studio — practice touch typing, Python and JavaScript code, free-type sandbox tests, and timed runs. Live speed scores, key heatmap, switch sounds, switch sounds, and a ghost to race." />
+    <meta name="description" content="ATI 1.4 Velocity Studio â€” practice touch typing, Python and JavaScript code, free-type sandbox tests, and timed runs. Live speed scores, key heatmap, switch sounds, switch sounds, and a ghost to race." />
     <meta name="robots" content="noindex, nofollow, noarchive" />
-    <title>ATI Velocity Studio · Advanced Typing Instructor 1.4 · Class Of Learners</title>
+    <title>ATI Velocity Studio Â· Advanced Typing Instructor 1.4 Â· Class Of Learners</title>
     <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/ati-demo" />
     <meta property="og:site_name" content="Class Of Learners" />
-    <meta property="og:title" content="ATI Velocity Studio · Advanced Typing Instructor 1.4" />
+    <meta property="og:title" content="ATI Velocity Studio Â· Advanced Typing Instructor 1.4" />
     <meta property="og:description" content="Practice touch typing and code syntax with live speed scores, keyboard hints, switch sounds, and a ghost to race." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/ati-demo" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/ati.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ATI Velocity Studio · Advanced Typing Instructor 1.4" />
+    <meta name="twitter:title" content="ATI Velocity Studio Â· Advanced Typing Instructor 1.4" />
     <meta name="twitter:description" content="Practice touch typing and code syntax with live speed scores, keyboard hints, switch sounds, and a ghost to race." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/ati.jpg" />
     <link rel="icon" type="image/png" href="Icon.png" />
@@ -54,7 +54,7 @@
     </script>
     <script defer src="col-router.js"></script>
     <link rel="stylesheet" href="col-ui.css?v=20260923-nav3" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261125" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -156,7 +156,7 @@
       .page-wrap {
         max-width: 1200px;
         margin: 0 auto;
-        /* Clear the fixed pill nav (66px + breathing room). Was 40px —
+        /* Clear the fixed pill nav (66px + breathing room). Was 40px â€”
            breadcrumbs clipped under the nav on load. */
         padding: 96px 20px 90px;
         min-height: 100vh;
@@ -1285,12 +1285,12 @@
         html { scroll-behavior: auto; }
       }
 
-      /* ══════════════════════════════════════════════════════════════
-         UI REFINE — Operate mode. Preserves the dark-workshop world
+      /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+         UI REFINE â€” Operate mode. Preserves the dark-workshop world
          (void / amber / serif + mono). No new palette, no redesign.
          Fixes: Title-Case war, dead skip link, <44px targets,
          aria-live spam, canvas sizing, Nitro leftovers, [hidden].
-         ══════════════════════════════════════════════════════════════ */
+         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
       :root {
         --ati-touch: 44px;
         --ati-card-b: 1px solid var(--line);
@@ -1337,7 +1337,7 @@
       .page-wrap { gap: 0; }
       .page-wrap > * + * { margin-top: 0; }
 
-      /* Breadcrumbs — compact, full-width on mobile */
+      /* Breadcrumbs â€” compact, full-width on mobile */
       .ati-nav-breadcrumb { margin-bottom: 18px; }
       .ati-back-link, .ati-desktop-link {
         min-height: 40px; justify-content: center; text-align: center;
@@ -1351,7 +1351,7 @@
         .ati-desktop-link { width: 100%; }
       }
 
-      /* Hero — tighter rhythm, one anchor CTA, status meta */
+      /* Hero â€” tighter rhythm, one anchor CTA, status meta */
       .ati-hero { margin-bottom: 22px; }
       .ati-hero h1 { letter-spacing: -0.01em; text-wrap: balance; }
       .ati-hero p { text-wrap: pretty; }
@@ -1364,7 +1364,7 @@
       .ati-hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
       .ati-hero-meta i { width: 6px; height: 6px; border-radius: 50%; background: var(--em); display: inline-block; }
 
-      /* Control deck — touch targets, specific transitions, scrollable pills */
+      /* Control deck â€” touch targets, specific transitions, scrollable pills */
       .control-deck {
         box-shadow: var(--ati-shadow);
         background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 96%, transparent), var(--panel));
@@ -1410,7 +1410,7 @@
         .btn-auto-sim { flex: 1 1 auto; justify-content: center; }
       }
 
-      /* Telemetry — tabular numbers, WPM hierarchy, no live spam */
+      /* Telemetry â€” tabular numbers, WPM hierarchy, no live spam */
       .telemetry-grid { margin-bottom: 16px; }
       .tel-card {
         box-shadow: var(--ati-shadow-sm);
@@ -1437,11 +1437,11 @@
         .tip-card:hover { transform: translateY(-2px); }
       }
 
-      /* Ghost — progress fill + consistent copy */
+      /* Ghost â€” progress fill + consistent copy */
       .ghost-track-bar { background: linear-gradient(90deg, var(--ion) 0 var(--p, 0%), transparent var(--p, 0%)), var(--void); }
       .ghost-delta-badge { font-variant-numeric: tabular-nums; }
 
-      /* Terminal — breathing room, focus ring, canvas parity */
+      /* Terminal â€” breathing room, focus ring, canvas parity */
       .terminal { box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45); }
       .typing-stage { min-height: 210px; overscroll-behavior: contain; }
       .typing-stage:focus-visible { outline: 2px solid var(--ion); outline-offset: -2px; }
@@ -1455,7 +1455,7 @@
         .typing-stage { padding: 22px 18px; min-height: 190px; }
       }
 
-      /* Keyboard — 44px targets on touch, tabular mono */
+      /* Keyboard â€” 44px targets on touch, tabular mono */
       .key {
         font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent;
         transition: transform .08s var(--ease), background-color .12s var(--ease), box-shadow .12s var(--ease), border-color .12s var(--ease), color .12s var(--ease);
@@ -1466,7 +1466,7 @@
         .kb-row { gap: 5px; }
       }
 
-      /* Tips + doubt — real numbers, lifts, touch targets */
+      /* Tips + doubt â€” real numbers, lifts, touch targets */
       .tip-card { transition: transform .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease); }
       .tip-card h3 span {
         display: inline-flex; align-items: center; justify-content: center;
@@ -1480,7 +1480,7 @@
       .doubt-answer strong { color: var(--teal); }
       body.lm .doubt-answer strong { color: #15803d; }
 
-      /* Dialogs — close affordance, backdrop, hidden rule */
+      /* Dialogs â€” close affordance, backdrop, hidden rule */
       .results-overlay, .modal-backdrop { overscroll-behavior: contain; }
       .res-modal-card, .modal-card { position: relative; }
       .dialog-close {
@@ -1511,9 +1511,9 @@
       .sf .fl a:hover, .sf .fl a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
       .sf .fc { color: var(--dim); font-size: .8rem; }
 
-      /* Hero meta separators — readable, consistent */
+      /* Hero meta separators â€” readable, consistent */
       .ati-hero-meta { color: var(--dim); }
-      .ati-hero-meta span + span::before { content: "·"; margin-right: 14px; opacity: .5; }
+      .ati-hero-meta span + span::before { content: "Â·"; margin-right: 14px; opacity: .5; }
 
       /* Touch: no hover lifts to fight scroll */
       @media (hover: none) {
@@ -1699,7 +1699,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
         </div>
         <div class="ati-hero-meta" aria-hidden="true">
           <span><i></i>Time &amp; words</span>
-          <span>JS · Python · Rust</span>
+          <span>JS Â· Python Â· Rust</span>
           <span>Ghost race</span>
           <span>Switch sounds</span>
         </div>
@@ -2044,7 +2044,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
         <div class="replay-box" id="replayBox">
           <div class="replay-header">
             <span>Keystroke Replay</span>
-            <span id="replayStatus">Paused · 0.0s</span>
+            <span id="replayStatus">Paused Â· 0.0s</span>
           </div>
           <div class="replay-screen" id="replayScreen"></div>
           <div class="replay-controls">
@@ -2085,7 +2085,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
       <div class="modal-card">
         <button class="dialog-close" type="button" onclick="closeCustomTextModal()" aria-label="Close">&times;</button>
         <h3 class="modal-title" id="customTextTitle">Practice your own text</h3>
-        <textarea class="modal-textarea" id="customTextInput" placeholder="Paste a few lines of text or code…" aria-label="Your practice text"></textarea>
+        <textarea class="modal-textarea" id="customTextInput" placeholder="Paste a few lines of text or codeâ€¦" aria-label="Your practice text"></textarea>
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
           <div style="display: flex; gap: 6px;">
             <button class="sub-opt-btn" onclick="insertCustomPreset('code')">Sample code</button>
@@ -2102,7 +2102,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
     <!-- Script Engine -->
     <script>
       'use strict';
-      /* ATI Velocity Studio — single-file engine, fixed & hardened.
+      /* ATI Velocity Studio â€” single-file engine, fixed & hardened.
          - Caret uses getBoundingClientRect so it stays aligned after wrap/scroll.
          - WPM counts correct chars only; space is not double-counted.
          - Storage/clipboard/audio are guarded; sim cannot leak timers.
@@ -2241,7 +2241,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
       function updateRankBadge() {
         const info = getRankInfo(getLocalXP());
         const el = document.getElementById('studioRankText');
-        if (el) el.textContent = `${info.title} · Lvl ${info.level}`;
+        if (el) el.textContent = `${info.title} Â· Lvl ${info.level}`;
       }
 
       function toggleSuddenDeath() {
@@ -2475,7 +2475,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
           }
           const status = document.getElementById('replayStatus');
           if (status) {
-            status.textContent = `Playing · ${(item.time / 1000).toFixed(1)}s`;
+            status.textContent = `Playing Â· ${(item.time / 1000).toFixed(1)}s`;
           }
           replayIndex++;
         }, interval);
@@ -2550,7 +2550,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
         if (audioProfileIndex === 6) return; // Muted
         initAudioContext();
         if (!audioCtx) return;
-        // If still suspended (e.g. sim from a timer), skip — it will be audible on the next user-gesture key.
+        // If still suspended (e.g. sim from a timer), skip â€” it will be audible on the next user-gesture key.
         if (audioCtx.state === 'suspended') return;
 
         const now = audioCtx.currentTime;
@@ -2892,7 +2892,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
         } else if (currentMode === 'custom') {
           text = rawText || 'Technology is best when it brings people together.';
         } else if (currentMode === 'weak') {
-          // Weak keys drill generator — keys are lower-cased letters only.
+          // Weak keys drill generator â€” keys are lower-cased letters only.
           const weakKeys = Object.keys(missedKeyFreq || {}).map(k => String(k).toLowerCase()).filter(k => /^[a-z]$/.test(k));
           if (weakKeys.length === 0) {
             text = 'great speed practice touch typing precision rhythm consistency';
@@ -2993,7 +2993,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
           if (wObj.hasNewlineAfter) {
             const nlSpan = document.createElement('span');
             nlSpan.className = 'char newline-char';
-            nlSpan.textContent = ' ↵';
+            nlSpan.textContent = ' â†µ';
             wordEl.appendChild(nlSpan);
           }
 
@@ -3216,7 +3216,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
 
         totalKeystrokes++;
         // Space is a separator, not a correct char. Count it only toward total
-        // and judge the finished word — no double-count of the last letter.
+        // and judge the finished word â€” no double-count of the last letter.
         const wordCorrect = typed === wObj.word;
         if (!wordCorrect) {
           mistakeKeystrokes++;
@@ -3239,7 +3239,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
       }
 
       function handleBackspace(ctrlKey = false) {
-        // Hard bounds check — never dereference past the last word.
+        // Hard bounds check â€” never dereference past the last word.
         if (!wordsData.length || currentWordIndex >= wordsData.length) {
           if (currentWordIndex > 0 && wordsData.length) { /* allow stepping back from end */ }
           else return;
@@ -3329,7 +3329,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
         wpmHistory = [];
         lastSparklineSec = 0;
 
-        const meta = $('termMetaTitle'); if (meta) meta.textContent = 'ati_velocity_core.exe • Active';
+        const meta = $('termMetaTitle'); if (meta) meta.textContent = 'ati_velocity_core.exe â€¢ Active';
 
         // Start 60 FPS animation loop
         runTimerLoop();
@@ -3535,7 +3535,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
         const bigramTags = document.getElementById('bigramTags');
         if (bigramsBox && bigramTags) {
           if (bigramEntries.length > 0) {
-            bigramTags.innerHTML = bigramEntries.map(e => `<span class="bigram-pill">${e.bg.toUpperCase()} · ${e.avg}ms</span>`).join('');
+            bigramTags.innerHTML = bigramEntries.map(e => `<span class="bigram-pill">${e.bg.toUpperCase()} Â· ${e.avg}ms</span>`).join('');
             bigramsBox.style.display = 'flex';
           } else {
             bigramsBox.style.display = 'none';
@@ -3548,7 +3548,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
         const replayScrub = document.getElementById('replayScrubber');
         if (replayScrub) replayScrub.value = 0;
         const replayStat = document.getElementById('replayStatus');
-        if (replayStat) replayStat.textContent = `Ready · ${replayLog.length} events`;
+        if (replayStat) replayStat.textContent = `Ready Â· ${replayLog.length} events`;
 
         // Weak keys callout (letters only)
         const weakEntries = Object.entries(missedKeyFreq || {}).filter(e => /^[a-z]$/.test(e[0])).sort((a, b) => b[1] - a[1]);
@@ -3556,7 +3556,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
         if (weakBox) {
           if (weakEntries.length > 0) {
             const topMissed = weakEntries.slice(0, 3).map(e => e[0].toUpperCase() + ' (' + e[1] + ')').join(', ');
-            const wt = $('weakKeysText'); if (wt) wt.textContent = 'Weak keys: ' + topMissed + (isNewPB ? ' · New best!' : '');
+            const wt = $('weakKeysText'); if (wt) wt.textContent = 'Weak keys: ' + topMissed + (isNewPB ? ' Â· New best!' : '');
             weakBox.style.display = 'flex';
           } else {
             weakBox.style.display = 'none';
@@ -3573,13 +3573,13 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
         }
         const live = $('ariaLive');
         if (live) live.textContent = `Done. ${finalNetWPM} words per minute, ${finalAcc} percent accuracy, grade ${grade}.`;
-        const termMeta = $('termMetaTitle'); if (termMeta) termMeta.textContent = 'ati_velocity_core.exe • Done';
+        const termMeta = $('termMetaTitle'); if (termMeta) termMeta.textContent = 'ati_velocity_core.exe â€¢ Done';
       }
 
       function drillWeakKeys() {
         const overlay = $('resultsOverlay');
         if (overlay) overlay.classList.remove('show');
-        // Do NOT clear missedKeyFreq — resetGame(true) preserves it for the drill.
+        // Do NOT clear missedKeyFreq â€” resetGame(true) preserves it for the drill.
         setStudioMode('weak', true);
       }
 
@@ -3587,7 +3587,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
         const wpm = ($('resWPM') || {}).textContent || '0';
         const acc = ($('resAcc') || {}).textContent || '0%';
         const grade = ($('resGrade') || {}).textContent || 'F';
-        const text = `ATI Velocity Studio: ${wpm} WPM · ${acc} Accuracy · Grade ${grade} · https://advancedlogiclabs.dpdns.org/ati-demo`;
+        const text = `ATI Velocity Studio: ${wpm} WPM Â· ${acc} Accuracy Â· Grade ${grade} Â· https://advancedlogiclabs.dpdns.org/ati-demo`;
         const btn = $('copyBtnText');
         const done = () => { if (btn) { btn.textContent = 'Copied!'; setTimeout(() => { if (btn) btn.textContent = 'Copy result'; }, 2000); } };
         const fallback = () => {
@@ -3597,7 +3597,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
             document.body.appendChild(ta); ta.select();
             const ok = document.execCommand && document.execCommand('copy');
             ta.remove();
-            if (ok) done(); else if (btn) btn.textContent = 'Copy failed — select manually';
+            if (ok) done(); else if (btn) btn.textContent = 'Copy failed â€” select manually';
           } catch (e) { if (btn) btn.textContent = 'Copy failed'; }
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3660,7 +3660,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
           const lbl = $('ghostLabelText'); if (lbl) lbl.textContent = 'Ghost (best: ' + ghostWpm + ' WPM)';
         }
 
-        const meta = $('termMetaTitle'); if (meta) meta.textContent = 'ati_velocity_core.exe • Ready';
+        const meta = $('termMetaTitle'); if (meta) meta.textContent = 'ati_velocity_core.exe â€¢ Ready';
 
         // Reset ghost pins so they don't freeze mid-track.
         const pPin = $('ghostPlayerPin'), gPin = $('ghostAiPin'), badge = $('ghostDeltaBadge');
@@ -3688,7 +3688,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
           btn.setAttribute('aria-selected', active ? 'true' : 'false');
         });
 
-        // Weak drill has no pill of its own — keep the previous pill lit so context is not lost.
+        // Weak drill has no pill of its own â€” keep the previous pill lit so context is not lost.
         if (mode === 'weak') {
           const prev = document.querySelector('.mode-pill.active');
           if (!prev) {
@@ -3898,7 +3898,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
         if (badge) { badge.textContent = 'Tap to Focus'; badge.classList.add('unfocused'); }
       }
 
-      // Keyboard Listeners — dialogs get first pick of Esc; Tab stays native.
+      // Keyboard Listeners â€” dialogs get first pick of Esc; Tab stays native.
       window.addEventListener('keydown', (e) => {
         if (e.defaultPrevented) return;
         const t = e.target;
@@ -4083,12 +4083,12 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
       // Doubt solver (built-in answers, no network)
       ;(function () {
         var TYPING_KB = [
-          { keys: ['wpm', 'speed', 'fast', 'words per minute', 'net', 'score'], title: 'WPM', answer: '<strong>WPM:</strong> Net WPM = (correct characters / 5) / minutes. Mistakes lower it. Raw CPM counts every key you press. Beginners often land at 30–40 WPM; 75 WPM and up is strong; 100 WPM is rare.' },
-          { keys: ['accuracy', 'accurate', 'mistake', 'error', 'penalty', 'wrong'], title: 'Accuracy', answer: '<strong>Accuracy:</strong> correct keys / total keys, times 100. Get to about 95–96% before you chase speed. A mistake resets your streak, so accuracy matters more than raw taps.' },
+          { keys: ['wpm', 'speed', 'fast', 'words per minute', 'net', 'score'], title: 'WPM', answer: '<strong>WPM:</strong> Net WPM = (correct characters / 5) / minutes. Mistakes lower it. Raw CPM counts every key you press. Beginners often land at 30â€“40 WPM; 75 WPM and up is strong; 100 WPM is rare.' },
+          { keys: ['accuracy', 'accurate', 'mistake', 'error', 'penalty', 'wrong'], title: 'Accuracy', answer: '<strong>Accuracy:</strong> correct keys / total keys, times 100. Get to about 95â€“96% before you chase speed. A mistake resets your streak, so accuracy matters more than raw taps.' },
           { keys: ['home row', 'homerow', 'finger', 'asdf', 'jkl', 'bump'], title: 'Home row', answer: '<strong>Home row:</strong> left fingers on A S D F, right fingers on J K L ;. The bumps on F and J let you feel your place without looking down. Thumbs handle Space.' },
           { keys: ['improve', 'better', 'practice', 'tips', 'learn', 'beginner', 'faster', 'break', 'past'], title: 'Improving', answer: '<strong>Getting faster:</strong> 1) Practice 15 minutes a day. 2) Keep your eyes on the screen, not the keys. 3) Use opposite-hand Shift. 4) Run the weak-keys drill after a run to fix your worst letters.' },
           { keys: ['switch', 'mechanical', 'sound', 'blue', 'brown', 'red', 'panda', 'audio'], title: 'Switch sounds', answer: '<strong>Switch sounds:</strong> Blue is clicky, Brown is a softer bump, Red is light and smooth, Holy Panda has a heavy pop. Pick the one that helps you keep time; Muted is silent.' },
-          { keys: ['code', 'javascript', 'python', 'rust', 'syntax', 'programming'], title: 'Code practice', answer: '<strong>Code practice:</strong> Code has lots of symbols — braces {}, brackets [], and arrows ->. The code modes give you short snippets so the symbol combos become automatic.' },
+          { keys: ['code', 'javascript', 'python', 'rust', 'syntax', 'programming'], title: 'Code practice', answer: '<strong>Code practice:</strong> Code has lots of symbols â€” braces {}, brackets [], and arrows ->. The code modes give you short snippets so the symbol combos become automatic.' },
           { keys: ['ghost', 'pacer', 'race', 'ai', 'target', 'chase'], title: 'Ghost', answer: '<strong>Ghost:</strong> a marker that moves at a fixed speed (for example 60 WPM). The gap badge tells you if you are ahead or behind. It helps you keep a steady pace instead of bursts.' },
           { keys: ['grade', 'rank', 'score', 'rubric'], title: 'Grades', answer: '<strong>Grades:</strong> S+ needs 120+ WPM at 97%+, S needs 100+ at 95%+, A needs 75+ at 92%+, B needs 50+ at 86%+, C needs 30+ at 78%. Everything else is F.' },
           { keys: ['streak', 'nitro', 'combo', 'multiplier'], title: 'Streaks', answer: '<strong>Streaks:</strong> a run of correct keys without a mistake. 10+ gives a x1.5 badge, 25+ gives x2.0, and 50+ gives x3.0. One mistake clears it.' },
@@ -4108,7 +4108,7 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
           var scored = TYPING_KB.map(entry => {
             var score = 0;
             entry.keys.forEach(k => {
-              // Exact word match only — substring matching caused false positives.
+              // Exact word match only â€” substring matching caused false positives.
               if (words.includes(k)) score += 3;
               else if (k.split(' ').some(part => part.length > 3 && words.includes(part))) score += 1;
             });
@@ -4231,10 +4231,10 @@ body.lm .ati-hero-cta a:first-child, body.lm .ati-hero-cta a:first-child span { 
           }
         });
         // NOTE: .top-nav pill state is owned by col-ui.js (hysteresis 60/25).
-        // Do not add a second scroll listener here — it raced the canonical one.
+        // Do not add a second scroll listener here â€” it raced the canonical one.
       })();
       // NOTE: Theme toggle (hzToggle / toggleTheme / hzSync) is owned by shared
-      // col-ui.js. Do NOT redefine it here — the old inline copy inverted the
+      // col-ui.js. Do NOT redefine it here â€” the old inline copy inverted the
       // checkbox state (!isLight) and was dead code once col-ui.js loaded.
       // The nav button calls window.hzToggle if present, else falls back inline.
     </script>

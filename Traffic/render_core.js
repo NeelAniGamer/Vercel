@@ -3,10 +3,13 @@
 const QUALITY_PRESETS = {
     LOW: {
         resScale: 0.85,
+        dprCap: 1.0,
         shadowRes: 0,
         shadowCascades: 0,
         shadowBias: 0,
         shadowNormalBias: 0,
+        csmEnabled: false,
+        csmFar: 100,
         bloom: false,
         bloomThreshold: 1.0,
         bloomStrength: 0,
@@ -20,54 +23,63 @@ const QUALITY_PRESETS = {
     },
     MED: {
         resScale: 1.0,
-        shadowRes: 512,
-        shadowCascades: 1,
+        dprCap: 1.5,
+        shadowRes: 1024,
+        shadowCascades: 2,
         shadowBias: -0.0003,
         shadowNormalBias: 0.015,
+        csmEnabled: true,
+        csmFar: 200,
         bloom: false,
         bloomThreshold: 0.9,
         bloomStrength: 0.2,
         bloomRadius: 0.4,
         fps: 60,
         textureFilter: THREE.LinearMipmapLinearFilter,
-        maxAnisotropy: 2,
-        lodMultiplier: 0.75,
+        maxAnisotropy: 4,
+        lodMultiplier: 0.85,
         maxParticles: 1500,
-        description: 'Balanced'
+        description: 'Balanced (Cascaded Shadows)'
     },
     HIGH: {
         resScale: 1.0,
-        shadowRes: 1024,
-        shadowCascades: 2,
+        dprCap: 1.75,
+        shadowRes: 2048,
+        shadowCascades: 3,
         shadowBias: -0.0001,
         shadowNormalBias: 0.01,
-        bloom: false,
+        csmEnabled: true,
+        csmFar: 300,
+        bloom: true,
         bloomThreshold: 0.88,
-        bloomStrength: 0.25,
-        bloomRadius: 0.45,
+        bloomStrength: 0.22,
+        bloomRadius: 0.42,
         fps: 120,
         textureFilter: THREE.LinearMipmapLinearFilter,
         maxAnisotropy: 8,
         lodMultiplier: 1.25,
         maxParticles: 5000,
-        description: 'High Quality (High Refresh)'
+        description: 'High Quality (High Refresh + Glow)'
     },
     ULTRA: {
         resScale: 1.0,
+        dprCap: 2.0,
         shadowRes: 2048,
-        shadowCascades: 2,
+        shadowCascades: 3,
         shadowBias: -0.00005,
         shadowNormalBias: 0.005,
+        csmEnabled: true,
+        csmFar: 420,
         bloom: true,
-        bloomThreshold: 0.86,
-        bloomStrength: 0.25,
+        bloomThreshold: 0.85,
+        bloomStrength: 0.28,
         bloomRadius: 0.5,
         fps: 144,
         textureFilter: THREE.LinearMipmapLinearFilter,
         maxAnisotropy: 16,
         lodMultiplier: 1.5,
         maxParticles: 8000,
-        description: 'Ultra Quality (Uncapped Hardware)'
+        description: 'Ultra Quality (Maximum GPU Pipeline)'
     }
 };
 
@@ -86,6 +98,10 @@ class RenderCore {
         this._frameBudgetFrames = 0;
         this._autoQualityEnabled = true;
         this._lastQualityCheck = 0;
+        this._avgFrameMs = 16.6;
+        this._dynamicResScale = 1.0;
+        this._lastShadowUpdateMs = 0;
+        this._shadowCadenceMs = 33.3; // 30Hz shadow updates eliminate stale frozen shadows at half GPU cost
     }
 
     
@@ -352,15 +368,26 @@ class RenderCore {
     }
 
     
+    tickShadows(force = false) {
+        if (!this.renderer || !this.renderer.shadowMap || !this.renderer.shadowMap.enabled) {return;}
+        const now = performance.now();
+        if (force || now - this._lastShadowUpdateMs >= this._shadowCadenceMs) {
+            this.renderer.shadowMap.needsUpdate = true;
+            this._lastShadowUpdateMs = now;
+        }
+    }
+
     render(scene, camera) {
         if (!this.renderer) {return;}
 
+        this.tickShadows(false);
         const preset = this.getPreset();
-        const scale = this._dprResScale != null ? this._dprResScale : preset.resScale;
+        const baseScale = this._dprResScale != null ? this._dprResScale : preset.resScale;
+        const scale = Math.max(0.65, Math.min(1.0, baseScale * (this._dynamicResScale || 1.0)));
 
         if (this.composer && this.bloomPass && this.bloomPass.enabled) {
             this.composer.render();
-        } else if (scale === 1.0 && this._dprResScale == null) {
+        } else if (scale >= 0.99 && this._dprResScale == null) {
             this.renderer.render(scene, camera);
         } else {
             if (!this.renderTarget) {this._setupRenderBypass();}
@@ -384,15 +411,32 @@ class RenderCore {
         const now = performance.now();
         if (!this._lastFrameTime) {this._lastFrameTime = now;}
         
-        const dt = now - this._lastFrameTime;
+        const dt = Math.min(100, Math.max(0.5, now - this._lastFrameTime));
         this._lastFrameTime = now;
+        this._avgFrameMs = this._avgFrameMs * 0.92 + dt * 0.08;
         
         this._frameTimeHistory.push(dt);
         if (this._frameTimeHistory.length > 120) {this._frameTimeHistory.shift();}
 
         this._frameBudgetFrames++;
 
-        if (this._frameBudgetFrames >= 120) { // Check every 2s
+        // Smooth PID-like dynamic GPU resolution adjustment every ~1s before discrete preset swaps
+        if (this._frameBudgetFrames % 60 === 0) {
+            const preset = this.getPreset();
+            const targetMs = 1000 / Math.max(30, Math.min(90, preset.fps));
+            if (this._avgFrameMs > targetMs * 1.18 && this._dynamicResScale > 0.75) {
+                this._dynamicResScale = Math.max(0.75, +(this._dynamicResScale - 0.05).toFixed(2));
+                if (this.renderTarget) { this._setupRenderBypass(); }
+            } else if (this._avgFrameMs < targetMs * 0.72 && this._dynamicResScale < 1.0) {
+                this._dynamicResScale = Math.min(1.0, +(this._dynamicResScale + 0.05).toFixed(2));
+                if (this._dynamicResScale >= 0.99 && preset.resScale === 1.0 && this.renderTarget) {
+                    this.renderTarget.dispose();
+                    this.renderTarget = null;
+                }
+            }
+        }
+
+        if (this._frameBudgetFrames >= 120) { // Check every ~2s
             this._frameBudgetFrames = 0;
             // Cooldown of 6s before allowing another auto adjustment
             if (this._lastQualityShift && now - this._lastQualityShift < 6000) {return;}
@@ -401,10 +445,10 @@ class RenderCore {
             const preset = this.getPreset();
             const budget = 1000 / preset.fps;
             
-            if (avg > budget * 1.35 && this.currentPreset !== 'LOW') {
+            if (avg > budget * 1.38 && this._dynamicResScale <= 0.78 && this.currentPreset !== 'LOW') {
                 this._lastQualityShift = now;
                 this._downgradePreset();
-            } else if (avg < budget * 0.55 && this.currentPreset !== 'ULTRA') {
+            } else if (avg < budget * 0.55 && this._dynamicResScale >= 0.99 && this.currentPreset !== 'ULTRA') {
                 this._lastQualityShift = now;
                 this._upgradePreset();
             }
@@ -497,6 +541,20 @@ class RenderCore {
 
     getDefaultAnisotropy() {
         return this._defaultAnisotropy || 4;
+    }
+
+    getTelemetry() {
+        const info = this.renderer && this.renderer.info ? this.renderer.info : null;
+        return {
+            preset: this.currentPreset || 'MED',
+            avgFrameMs: +(this._avgFrameMs || 16.6).toFixed(1),
+            estFps: Math.round(1000 / Math.max(4, this._avgFrameMs || 16.6)),
+            resScale: +(this._dynamicResScale || 1.0).toFixed(2),
+            drawCalls: info ? info.render.calls : 0,
+            triangles: info ? info.render.triangles : 0,
+            geometries: info ? info.memory.geometries : 0,
+            textures: info ? info.memory.textures : 0
+        };
     }
 }
 

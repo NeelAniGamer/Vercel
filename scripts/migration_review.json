@@ -1,0 +1,261 @@
+{
+  "total": 515,
+  "generatedAt": "2026-12-01T08:13:18.297Z",
+  "unpublishedOrUnparsedSalary": [
+    {
+      "id": "x-tailoring-textiles",
+      "title": "Tailoring, Embroidery & Handloom Weaving",
+      "salary": "Not published",
+      "reason": "unpublished"
+    },
+    {
+      "id": "x-traditional-medicine",
+      "title": "Ayurvedic, Unani & Homeopathic Practice",
+      "salary": "Not published",
+      "reason": "unpublished"
+    },
+    {
+      "id": "x-gig-delivery-rider",
+      "title": "Food Delivery & Gig Platform Rider",
+      "salary": "Not published",
+      "reason": "unpublished"
+    },
+    {
+      "id": "x-freelance-independent",
+      "title": "Freelance & Independent Professional",
+      "salary": "Not published",
+      "reason": "unpublished"
+    },
+    {
+      "id": "x-homestay-host",
+      "title": "Homestay & Short-Let Host",
+      "salary": "Not published",
+      "reason": "unpublished"
+    }
+  ],
+  "missingGrowthPct": [
+    {
+      "id": "civil-services-diplomacy",
+      "title": "Civil Services, Diplomacy & Public Policy",
+      "growth": "Evergreen Governance Leadership"
+    },
+    {
+      "id": "x-tailoring-textiles",
+      "title": "Tailoring, Embroidery & Handloom Weaving",
+      "growth": "No published outlook"
+    },
+    {
+      "id": "x-traditional-medicine",
+      "title": "Ayurvedic, Unani & Homeopathic Practice",
+      "growth": "No published outlook"
+    },
+    {
+      "id": "x-gig-delivery-rider",
+      "title": "Food Delivery & Gig Platform Rider",
+      "growth": "No published outlook"
+    },
+    {
+      "id": "x-freelance-independent",
+      "title": "Freelance & Independent Professional",
+      "growth": "No published outlook"
+    },
+    {
+      "id": "x-homestay-host",
+      "title": "Homestay & Short-Let Host",
+      "growth": "No published outlook"
+    },
+    {
+      "id": "legislator-public-representative",
+      "title": "Legislator, Politician & Public Representative",
+      "growth": "Electoral Mandate (High impact)"
+    },
+    {
+      "id": "army-officer-defense-commander",
+      "title": "Army Officer & Defense Commander (Land Forces)",
+      "growth": "Rank & Merit Based"
+    },
+    {
+      "id": "bomb-disposal-eod-technician",
+      "title": "Bomb Disposal (EOD) & Explosive Ordnance Specialist",
+      "growth": "High Specialized Need"
+    }
+  ],
+  "missingRoadmapPhases": [],
+  "longTaglines": [
+    {
+      "id": "ooh-4-adult-basic-and-secondary-education-and-esl-teachers",
+      "len": 154,
+      "tagline": "Basic and secondary education and ESL (English as a Second Language) teachers instruct adults in fundamental skills, such as reading and speaking English."
+    },
+    {
+      "id": "ooh-11-agricultural-engineers",
+      "len": 192,
+      "tagline": "Solve problems concerning power supplies, machine efficiency, the use of structures and facilities, pollution and environmental issues, and the storage and processing of agricultural products."
+    },
+    {
+      "id": "ooh-23-art-directors",
+      "len": 130,
+      "tagline": "Are responsible for the visual style and images in magazines, newspapers, product packaging, and movie and television productions."
+    },
+    {
+      "id": "ooh-38-boilermakers",
+      "len": 128,
+      "tagline": "Assemble, install, maintain, and repair boilers, closed vats, and other large vessels or containers that hold liquids and gases."
+    },
+    {
+      "id": "ooh-43-calibration-technologists-and-technicians",
+      "len": 135,
+      "tagline": "Inspect, adjust, and test measurement devices against standards, such as those used in manufacturing, healthcare, and other industries."
+    },
+    {
+      "id": "ooh-50-chemical-engineers",
+      "len": 161,
+      "tagline": "Apply the principles of chemistry, physics, and engineering to design equipment and processes for manufacturing products such as gasoline, detergents, and paper."
+    },
+    {
+      "id": "ooh-67-computer-network-architects",
+      "len": 129,
+      "tagline": "Design and implement data communication networks, including local area networks (LANs), wide area networks (WANs), and intranets."
+    },
+    {
+      "id": "ooh-75-construction-laborers-and-helpers",
+      "len": 132,
+      "tagline": "Perform tasks, such as using, supplying, or holding materials or tools and cleaning work areas and equipment, on construction sites."
+    },
+    {
+      "id": "ooh-79-cost-estimators",
+      "len": 130,
+      "tagline": "Collect and analyze data in order to assess the time, money, materials, and labor required to make a product or provide a service."
+    },
+    {
+      "id": "ooh-109-emts-and-paramedics",
+      "len": 164,
+      "tagline": "Emergency medical technicians (EMTs) and paramedics assess injuries and illnesses, provide emergency medical care, and may transport patients to medical facilities."
+    },
+    {
+      "id": "ooh-120-financial-analysts",
+      "len": 138,
+      "tagline": "Research and evaluate financial data, forecast future trends, and prepare reports containing recommendations for businesses and investors."
+    },
+    {
+      "id": "ooh-123-financial-managers",
+      "len": 130,
+      "tagline": "Create financial reports, direct investment activities, and develop plans for the long-term financial goals of their organization."
+    },
+    {
+      "id": "ooh-125-fire-inspectors",
+      "len": 141,
+      "tagline": "Detect fire hazards, recommend prevention measures, ensure compliance with state and local fire regulations, and investigate causes of fires."
+    },
+    {
+      "id": "ooh-134-food-service-managers",
+      "len": 121,
+      "tagline": "Are responsible for the daily operation of restaurants or other establishments that prepare and serve food and beverages."
+    },
+    {
+      "id": "ooh-147-graphic-designers",
+      "len": 127,
+      "tagline": "Create visual concepts, using computer software or by hand, to communicate ideas that inspire, inform, and captivate consumers."
+    },
+    {
+      "id": "ooh-148-grounds-maintenance-workers",
+      "len": 134,
+      "tagline": "Install and maintain landscapes, prune trees or shrubs, and do other tasks to ensure that vegetation is attractive, orderly, and safe."
+    },
+    {
+      "id": "ooh-151-health-and-safety-engineers",
+      "len": 130,
+      "tagline": "Apply their knowledge of industrial processes, mechanics, psychology, and other disciplines to promote worksite or product safety."
+    },
+    {
+      "id": "ooh-174-interior-designers",
+      "len": 130,
+      "tagline": "Make indoor spaces functional, safe, and beautiful by determining space requirements and selecting essential and decorative items."
+    },
+    {
+      "id": "ooh-222-natural-sciences-managers",
+      "len": 141,
+      "tagline": "Plan, supervise, or coordinate research and other activities in fields such as life sciences, physical sciences, mathematics, and statistics."
+    },
+    {
+      "id": "ooh-225-nuclear-engineers",
+      "len": 136,
+      "tagline": "Research and develop projects or address problems concerning the release, control, and use of nuclear energy and nuclear waste disposal."
+    },
+    {
+      "id": "ooh-227-nuclear-technicians",
+      "len": 165,
+      "tagline": "Assist physicists, engineers, and other scientists in nuclear power generation and production activities, such as operating or maintaining nuclear testing equipment."
+    },
+    {
+      "id": "ooh-231-occupational-therapists",
+      "len": 159,
+      "tagline": "Evaluate and treat people who have injuries, illnesses, or disabilities to help them with vocational, daily living, and other skills that promote independence."
+    },
+    {
+      "id": "ooh-232-occupational-therapy-assistants-and-aides",
+      "len": 134,
+      "tagline": "Help occupational therapists provide treatments and procedures to clients, or they do routine tasks such as preparing treatment rooms."
+    },
+    {
+      "id": "ooh-236-optometrists",
+      "len": 147,
+      "tagline": "Diagnose, manage, and treat conditions and diseases of the human eye and visual system, including examining eyes and prescribing corrective lenses."
+    },
+    {
+      "id": "ooh-237-orthotists-and-prosthetists",
+      "len": 140,
+      "tagline": "Measure, design, fit, and adapt medical devices, such as supportive braces and artificial limbs, for patients who have disabling conditions."
+    },
+    {
+      "id": "ooh-238-painters-construction-and-maintenance",
+      "len": 140,
+      "tagline": "Painters apply paint, stain, and coatings to walls and ceilings, buildings, large machinery and equipment, and bridges and other structures."
+    },
+    {
+      "id": "ooh-247-photographers",
+      "len": 130,
+      "tagline": "Use their technical expertise and creativity to produce and preserve images of people, landscapes, merchandise, or other subjects."
+    },
+    {
+      "id": "ooh-273-public-safety-telecommunicators",
+      "len": 132,
+      "tagline": "Including 911 operators and fire dispatchers, answer emergency and nonemergency calls and provide resources to assist those in need."
+    },
+    {
+      "id": "ooh-282-recreational-therapists",
+      "len": 126,
+      "tagline": "Plan, direct, and coordinate recreation-based medical treatment programs for people with disabilities, injuries, or illnesses."
+    },
+    {
+      "id": "ooh-285-rehabilitation-counselors",
+      "len": 139,
+      "tagline": "Work with clients to overcome or manage the personal, social, or psychological effects of disabilities on employment or independent living."
+    },
+    {
+      "id": "ooh-295-semiconductor-processing-technicians",
+      "len": 179,
+      "tagline": "Perform tasks in the manufacture of electronic semiconductors, commonly known as integrated circuits or microchips, that are used in cars, smartphones, and other everyday devices."
+    },
+    {
+      "id": "ooh-316-taxi-drivers-shuttle-drivers-and-chauffeurs",
+      "len": 130,
+      "tagline": "Drivers (including ride-hailing drivers), shuttle drivers, and chauffeurs transport people to and from the places they need to go."
+    },
+    {
+      "id": "ooh-318-technical-writers",
+      "len": 154,
+      "tagline": "Prepare instruction manuals, how-to guides, journal articles, and other supporting documents to communicate complex and technical information more easily."
+    },
+    {
+      "id": "ooh-322-tour-and-travel-guides",
+      "len": 127,
+      "tagline": "Lead individuals or groups on excursions to various points of interest, including historical locations, museums, and monuments."
+    },
+    {
+      "id": "ooh-329-urban-and-regional-planners",
+      "len": 137,
+      "tagline": "Develop full plans and programs for use of land and physical facilities in cities, counties, metropolitan areas, and other jurisdictions."
+    }
+  ]
+}

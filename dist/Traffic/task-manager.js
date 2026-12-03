@@ -545,7 +545,7 @@
 
       const curTask = this.tasks.find((t) => !t.completed)
       const curLabel = curTask
-        ? String(curTask.title || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        ? String(curTask.title || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
         : 'All Objectives Complete'
 
       this.containerEl.innerHTML = `

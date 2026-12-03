@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995" crossorigin="anonymous"></script>
-    <meta name="description" content="KoraQR Library &amp; Analytics — Manage dynamic QR codes, edit destinations live, inspect scan analytics, and export print-ready SVGs and PDFs." />
+    <meta name="description" content="KoraQR Library &amp; Analytics â€” Manage dynamic QR codes, edit destinations live, inspect scan analytics, and export print-ready SVGs and PDFs." />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content="#F4F1EA" id="themeMeta" />
@@ -29,7 +29,7 @@
     <script defer src="qr-dynamic.js"></script>
     <script defer src="col-auth.js"></script>
     <link rel="stylesheet" href="col-ui.css?v=20260923-nav3" />
-    <link rel="stylesheet" href="col-skeleton.css?v=20261125" />
+    <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <script>
       ;(function () {
@@ -533,7 +533,7 @@
     <link rel="icon" type="image/png" href="Icon.png" />
     <meta name="robots" content="noindex, nofollow" />
     <meta property="og:title" content="KoraQR Library &amp; Analytics | Class Of Learners" />
-    <meta property="og:description" content="KoraQR Library — manage dynamic QR codes, edit live links, and view scan analytics." />
+    <meta property="og:description" content="KoraQR Library â€” manage dynamic QR codes, edit live links, and view scan analytics." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/qr" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/qr.jpg" />
@@ -541,7 +541,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="KoraQR Library &amp; Analytics | Class Of Learners" />
-    <meta name="twitter:description" content="KoraQR Library — manage dynamic QR codes, edit live links, and view scan analytics." />
+    <meta name="twitter:description" content="KoraQR Library â€” manage dynamic QR codes, edit live links, and view scan analytics." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/qr.jpg" />
     <link rel="stylesheet" href="qr-skin.css" />
     <style id="kqr-redesign">
@@ -2069,16 +2069,31 @@
       }
 
       var _libCache = {};
-      function loadLib(name, url) {
+      function loadLib(name, url, integrity) {
         if (_libCache[name]) return _libCache[name];
         _libCache[name] = new Promise(function (resolve, reject) {
           var s = document.createElement('script');
           s.src = url;
+          if (integrity) {
+            s.integrity = integrity;
+            s.crossOrigin = 'anonymous';
+          }
           s.onload = resolve;
           s.onerror = reject;
           document.head.appendChild(s);
         });
         return _libCache[name];
+      }
+
+      function safeImgUrl(u) {
+        if (!u) return '';
+        var raw = String(u).trim();
+        if (/^data:image\/(?:png|jpe?g|webp|gif);/i.test(raw)) return raw;
+        try {
+          var p = new URL(raw, window.location.origin);
+          if (p.protocol === 'https:' || p.protocol === 'http:') return p.href;
+        } catch (_e) {}
+        return '';
       }
 
       function escHtml(s) {
@@ -2269,7 +2284,7 @@
               <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
             </div>
             <h2 style="font-family:var(--font-display); font-size:1.5rem; margin:0 0 8px;">${saved.length ? 'No matching codes' : 'Your KoraQR library is ready'}</h2>
-            <p style="font-size:0.93rem; color:var(--ink-muted); max-width:440px; margin:0 auto 20px; line-height:1.5;">${saved.length ? 'Clear or adjust your search query and category filter.' : 'Design custom framed QR codes above with Quick-Forge or launch the 32-format Studio — all free with zero paywalls.'}</p>
+            <p style="font-size:0.93rem; color:var(--ink-muted); max-width:440px; margin:0 auto 20px; line-height:1.5;">${saved.length ? 'Clear or adjust your search query and category filter.' : 'Design custom framed QR codes above with Quick-Forge or launch the 32-format Studio â€” all free with zero paywalls.'}</p>
             <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
               <a href="qr-editor" class="btn-nx">Create Custom QR</a>
               <a href="qr-editor.html?action=bulk" class="btn-spruce">Bulk Generator</a>
@@ -2310,7 +2325,7 @@
               </div>
               <div class="kqr-thumb-well">
                 <div class="kqr-card-beam" aria-hidden="true"></div>
-                ${q.thumb ? `<img src="${q.thumb}" alt="${shortC}" loading="lazy" decoding="async">` : '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#181512" stroke-width="1.5" style="opacity:0.45;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>'}
+                ${safeImgUrl(q.thumb) ? `<img src="${escHtml(safeImgUrl(q.thumb))}" alt="${shortC}" loading="lazy" decoding="async">` : '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#181512" stroke-width="1.5" style="opacity:0.45;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>'}
               </div>
               <span class="kqr-inspect-hint">Inspect &rarr;</span>
             </div>
@@ -2324,8 +2339,8 @@
               <button class="dba-btn" onclick="editQR(${q.id})" type="button">Edit</button>
               <button class="dba-btn more" onclick="toggleCardMenu(${q.id}, this, event)" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false">&#8943;</button>
               <div class="kqr-card-menu" id="kqrCardMenu_${q.id}" role="menu" aria-label="QR actions">
-                ${isDyn ? `<button class="kqr-card-menu-item" role="menuitem" onclick="closeAllCardMenus(); openQuickEdit(${q.id});" type="button">Quick Edit URL</button>` : ''}
-                ${isDyn ? `<button class="kqr-card-menu-item" role="menuitem" onclick="closeAllCardMenus(); copyShortUrl('${escHtml(q.shortUrl || q.shortCode)}');" type="button">Copy Short Link</button>` : ''}
+                ${isDyn ? `<button class="kqr-card-menu-item" role="menuitem" onclick="closeAllCardMenus(); openQuickEdit(${Number(q.id) || 0});" type="button">Quick Edit URL</button>` : ''}
+                ${isDyn ? `<button class="kqr-card-menu-item" role="menuitem" data-copy-short="${escHtml(q.shortUrl || q.shortCode)}" type="button">Copy Short Link</button>` : ''}
                 ${isDyn ? '<div class="kqr-menu-sep" role="separator"></div>' : ''}
                 <button class="kqr-card-menu-item" role="menuitem" onclick="closeAllCardMenus(); duplicateQR(${q.id});" type="button">Clone Code</button>
                 <button class="kqr-card-menu-item" role="menuitem" onclick="closeAllCardMenus(); reDL(${q.id});" type="button">Export Formats</button>
@@ -2337,6 +2352,16 @@
           frag.appendChild(c);
         });
         g.appendChild(frag);
+        if (!g.dataset.copyBound) {
+          g.dataset.copyBound = '1';
+          g.addEventListener('click', function (ev) {
+            const btn = ev.target.closest('[data-copy-short]');
+            if (btn) {
+              closeAllCardMenus();
+              copyShortUrl(btn.getAttribute('data-copy-short') || '');
+            }
+          });
+        }
       }
 
       function closeAllCardMenus() {
@@ -2520,7 +2545,7 @@
           <div class="db-hd">
             <div class="db-hd-info">
               <h2>Scan Analytics</h2>
-              <p>Unified cloud + local telemetry for all your dynamic QR campaigns — 100% free.</p>
+              <p>Unified cloud + local telemetry for all your dynamic QR campaigns â€” 100% free.</p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="dbf-btn" onclick="downloadAnalyticsXLS()" type="button">Export XLS</button>
@@ -2656,7 +2681,7 @@
         }
         const cTheme = getChartTheme();
         const ctx = document.getElementById('statsChart').getContext('2d');
-        loadLib('chart', 'https://cdn.jsdelivr.net/npm/chart.js').then(function () {
+        loadLib('chart', 'https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js', 'sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC').then(function () {
           window.myStatsChart = new Chart(ctx, {
             type: 'line',
             data: {
@@ -2723,18 +2748,33 @@
                   <div style="background:var(--surface-subtle); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:12px;"><div class="ml">Interaction Events</div>${renderKV(byEvents)}</div>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
-                  <button class="dbf-btn" onclick="downloadAnalyticsCSV('${escHtml(qr.shortCode)}')" type="button">Download CSV</button>
-                  <button class="dbf-btn" onclick="downloadAnalyticsXLS('${escHtml(qr.shortCode)}')" type="button">Download XLS</button>
-                  <button class="dbf-btn" onclick="copyShortUrl('${escHtml(qr.shortUrl || qr.shortCode)}')" type="button">Copy Short URL</button>
-                  <button class="dbf-btn" onclick="resetCodeScans('${escHtml(qr.shortCode)}')" type="button">Reset Counter</button>
-                  <button class="dbf-btn" style="color:var(--danger); border-color:var(--danger);" onclick="delQRByCode('${escHtml(qr.shortCode)}')" type="button">Delete</button>
+                  <button class="dbf-btn" data-acc-act="csv" data-code="${escHtml(qr.shortCode)}" type="button">Download CSV</button>
+                  <button class="dbf-btn" data-acc-act="xls" data-code="${escHtml(qr.shortCode)}" type="button">Download XLS</button>
+                  <button class="dbf-btn" data-acc-act="copy" data-url="${escHtml(qr.shortUrl || qr.shortCode)}" type="button">Copy Short URL</button>
+                  <button class="dbf-btn" data-acc-act="reset" data-code="${escHtml(qr.shortCode)}" type="button">Reset Counter</button>
+                  <button class="dbf-btn" style="color:var(--danger); border-color:var(--danger);" data-acc-act="del" data-code="${escHtml(qr.shortCode)}" type="button">Delete</button>
                 </div>
               </div>
             </div>
           `;
         });
-        document.getElementById('accordions-container').innerHTML = accHtml ||
+        const accBox = document.getElementById('accordions-container');
+        accBox.innerHTML = accHtml ||
           '<div class="db-emp"><p style="color:var(--ink-muted); margin:0;">No dynamic QR codes yet. Create a Dynamic code in the Studio to inspect scan breakdowns.</p></div>';
+        if (!accBox.dataset.accBound) {
+          accBox.dataset.accBound = '1';
+          accBox.addEventListener('click', function (ev) {
+            const btn = ev.target.closest('[data-acc-act]');
+            if (!btn) return;
+            const act = btn.getAttribute('data-acc-act');
+            const c = btn.getAttribute('data-code') || '';
+            if (act === 'csv') downloadAnalyticsCSV(c);
+            else if (act === 'xls') downloadAnalyticsXLS(c);
+            else if (act === 'copy') copyShortUrl(btn.getAttribute('data-url') || '');
+            else if (act === 'reset') resetCodeScans(c);
+            else if (act === 'del') delQRByCode(c);
+          });
+        }
       }
 
       function downloadAnalyticsXLS(shortCode) {
@@ -2790,7 +2830,7 @@
           <div class="db-hd">
             <div class="db-hd-info">
               <h2>Templates &amp; Saved Styles</h2>
-              <p>Reuse starter presets or your saved custom brand designs across single and bulk QR creation — 100% free.</p>
+              <p>Reuse starter presets or your saved custom brand designs across single and bulk QR creation â€” 100% free.</p>
             </div>
             <a href="qr-editor" class="btn-nx">Design New Template</a>
           </div>
@@ -2823,7 +2863,7 @@
             `).join('')}
           </div>
         `;
-        loadLib('qr', 'https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js').then(function () {
+        loadLib('qr', 'https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js', 'sha384-50pczvCB0no/P1Foou0eD0Bul/9JKfIgx04I0bMpay6npYYwWTUgQxlGS5T7yKmn').then(function () {
           if (!window.QRCodeStyling) return;
           CRAFT_TEMPLATES.forEach((t) => {
             const box = document.getElementById('tpl_' + t.id);
@@ -2850,7 +2890,7 @@
           <div class="db-hd">
             <div class="db-hd-info">
               <h2>Team &amp; Contributing Users</h2>
-              <p>Invite unlimited collaborators with role-based permissions (Admin, Editor, Viewer) — completely free.</p>
+              <p>Invite unlimited collaborators with role-based permissions (Admin, Editor, Viewer) â€” completely free.</p>
             </div>
           </div>
           <div id="teamBody" class="settings-card"><p style="color:var(--ink-muted);">Loading workspaces&hellip;</p></div>
@@ -2881,14 +2921,23 @@
                 <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--secondary);">${list.length + 1} member(s)</span>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-                <input class="mi" id="invEmail_${w.id}" type="email" placeholder="collaborator@example.com" style="margin:0;flex:2;min-width:180px;" />
-                <select class="db-select" id="invRole_${w.id}"><option value="editor">Editor</option><option value="admin">Admin</option><option value="viewer">Viewer</option></select>
-                <button class="btn-spruce" type="button" onclick="inviteWorkspaceMember('${w.id}')">Invite</button>
+                <input class="mi" id="invEmail_${escHtml(w.id)}" type="email" placeholder="collaborator@example.com" style="margin:0;flex:2;min-width:180px;" />
+                <select class="db-select" id="invRole_${escHtml(w.id)}"><option value="editor">Editor</option><option value="admin">Admin</option><option value="viewer">Viewer</option></select>
+                <button class="btn-spruce" type="button" data-team-invite="${escHtml(w.id)}">Invite</button>
               </div>
-              ${list.map(m => `<div class="setting-row"><div><strong>${escHtml(m.email)}</strong> <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);">(${escHtml(m.role)} &middot; ${escHtml(m.status)})</span></div><button class="dbf-btn" style="color:var(--danger);border-color:var(--danger);" type="button" onclick="removeWorkspaceMember('${m.id}')">Remove</button></div>`).join('') || '<p style="font-size:0.84rem;color:var(--ink-muted);">No invited collaborators yet.</p>'}
+              ${list.map(m => `<div class="setting-row"><div><strong>${escHtml(m.email)}</strong> <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);">(${escHtml(m.role)} &middot; ${escHtml(m.status)})</span></div><button class="dbf-btn" style="color:var(--danger);border-color:var(--danger);" type="button" data-team-remove="${escHtml(m.id)}">Remove</button></div>`).join('') || '<p style="font-size:0.84rem;color:var(--ink-muted);">No invited collaborators yet.</p>'}
             </div>`;
           }).join('') : '<p style="font-size:0.88rem;color:var(--ink-muted);">No team workspaces created yet.</p>'}
         `;
+        if (!body.dataset.teamBound) {
+          body.dataset.teamBound = '1';
+          body.addEventListener('click', function (ev) {
+            const inv = ev.target.closest('[data-team-invite]');
+            if (inv) { inviteWorkspaceMember(inv.getAttribute('data-team-invite')); return; }
+            const rm = ev.target.closest('[data-team-remove]');
+            if (rm) { removeWorkspaceMember(rm.getAttribute('data-team-remove')); }
+          });
+        }
       }
 
       async function createQrWorkspace() {
@@ -2931,7 +2980,7 @@
           <div class="db-hd">
             <div class="db-hd-info">
               <h2>Custom Domains &amp; REST API</h2>
-              <p>Connect branded CNAME short domains with SSL verification and manage REST API keys for bulk automation — free.</p>
+              <p>Connect branded CNAME short domains with SSL verification and manage REST API keys for bulk automation â€” free.</p>
             </div>
           </div>
           <div id="domainsBody" class="settings-card"><p style="color:var(--ink-muted);">Loading domains &amp; keys&hellip;</p></div>
@@ -2965,8 +3014,8 @@
                 <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);">CNAME &rarr; ${escHtml(d.cname_target)} &nbsp;|&nbsp; TXT _koraqr.${escHtml(d.domain)} &rarr; ${escHtml(d.verification_token)}</div>
               </div>
               <div style="display:flex;gap:8px;">
-                <button class="dbf-btn" type="button" onclick="verifyCustomDomain('${d.id}')">Verify DNS</button>
-                <button class="dbf-btn" style="color:var(--danger);border-color:var(--danger);" type="button" onclick="deleteCustomDomain('${d.id}')">Remove</button>
+                <button class="dbf-btn" type="button" data-dom-verify="${escHtml(d.id)}">Verify DNS</button>
+                <button class="dbf-btn" style="color:var(--danger);border-color:var(--danger);" type="button" data-dom-del="${escHtml(d.id)}">Remove</button>
               </div>
             </div>`).join('') : '<p style="font-size:0.86rem;color:var(--ink-muted);">No custom domains added yet.</p>'}
 
@@ -2981,9 +3030,20 @@
           ${(keys && keys.length) ? keys.map(k => `
             <div class="setting-row">
               <div><strong>${escHtml(k.name)}</strong> <code style="margin-left:8px;">${escHtml(k.key_prefix)}...</code></div>
-              <button class="dbf-btn" style="color:var(--danger);border-color:var(--danger);" type="button" onclick="revokeApiKey('${k.id}')">Revoke</button>
+              <button class="dbf-btn" style="color:var(--danger);border-color:var(--danger);" type="button" data-key-revoke="${escHtml(k.id)}">Revoke</button>
             </div>`).join('') : '<p style="font-size:0.86rem;color:var(--ink-muted);">No active API keys.</p>'}
         `;
+        if (!body.dataset.domBound) {
+          body.dataset.domBound = '1';
+          body.addEventListener('click', function (ev) {
+            const vBtn = ev.target.closest('[data-dom-verify]');
+            if (vBtn) { verifyCustomDomain(vBtn.getAttribute('data-dom-verify')); return; }
+            const dBtn = ev.target.closest('[data-dom-del]');
+            if (dBtn) { deleteCustomDomain(dBtn.getAttribute('data-dom-del')); return; }
+            const rBtn = ev.target.closest('[data-key-revoke]');
+            if (rBtn) { revokeApiKey(rBtn.getAttribute('data-key-revoke')); }
+          });
+        }
       }
 
       async function addCustomDomain() {
@@ -3133,6 +3193,7 @@
         var pic = (u && u.picture) ? u.picture : '';
         var initial = name.charAt(0).toUpperCase();
 
+        const safePic = safeImgUrl(pic);
         v.innerHTML = `
           <div class="db-hd">
             <div class="db-hd-info">
@@ -3142,7 +3203,7 @@
           </div>
 
           <div class="account-header">
-            <div class="account-avatar">${pic ? `<img src="${escHtml(pic)}" alt="${escHtml(name)}" loading="lazy" decoding="async">` : escHtml(initial)}</div>
+            <div class="account-avatar">${safePic ? `<img src="${escHtml(safePic)}" alt="${escHtml(name)}" loading="lazy" decoding="async">` : escHtml(initial)}</div>
             <div class="account-details">
               <h2>${escHtml(name)}</h2>
               <div style="color:var(--ink-muted); font-size:0.9rem; margin-bottom:8px;">${escHtml(email)}</div>
@@ -3172,7 +3233,7 @@
       function reDL(id) {
         const q = saved.find((x) => x.id === id);
         if (!q) return;
-        loadLib('qr', 'https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js').then(function () {
+        loadLib('qr', 'https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js', 'sha384-50pczvCB0no/P1Foou0eD0Bul/9JKfIgx04I0bMpay6npYYwWTUgQxlGS5T7yKmn').then(function () {
           if (window.QRC) QRC.openExport(q);
           else toast('Export tools are still loading, try again.', 'err');
         }).catch(function () { toast('Failed to load QR library', 'err'); });
@@ -3247,14 +3308,15 @@
         const nun = document.getElementById('navUserName');
         if (nun) nun.textContent = curUser.name.split(' ')[0];
         const navAv = document.getElementById('navUserAv');
+        const safeUserPic = safeImgUrl(curUser.picture);
         if (navAv) {
-          navAv.innerHTML = curUser.picture ? `<img src="${escHtml(curUser.picture)}" alt="${escHtml(curUser.name)}" referrerpolicy="no-referrer" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" loading="lazy" decoding="async">` : escHtml(curUser.name.charAt(0).toUpperCase());
+          navAv.innerHTML = safeUserPic ? `<img src="${escHtml(safeUserPic)}" alt="${escHtml(curUser.name)}" referrerpolicy="no-referrer" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" loading="lazy" decoding="async">` : escHtml(curUser.name.charAt(0).toUpperCase());
         }
         const pName = document.getElementById('pName'), pEmail = document.getElementById('pEmail'), pAv = document.getElementById('pAv');
         if (pName) pName.textContent = curUser.name;
         if (pEmail) pEmail.textContent = curUser.email ? curUser.email.toLowerCase() : 'local session';
         if (pAv) {
-          pAv.innerHTML = curUser.picture ? `<img src="${escHtml(curUser.picture)}" alt="${escHtml(curUser.name)}" referrerpolicy="no-referrer" style="width:100%;height:100%;border-radius:8px;object-fit:cover;" loading="lazy" decoding="async">` : escHtml(curUser.name.charAt(0).toUpperCase());
+          pAv.innerHTML = safeUserPic ? `<img src="${escHtml(safeUserPic)}" alt="${escHtml(curUser.name)}" referrerpolicy="no-referrer" style="width:100%;height:100%;border-radius:8px;object-fit:cover;" loading="lazy" decoding="async">` : escHtml(curUser.name.charAt(0).toUpperCase());
         }
       }
 
@@ -3437,7 +3499,7 @@
         if (!window.DYNAMIC_QR) return;
         await DYNAMIC_QR.getSb();
         if (!window.supabaseClient) {
-          if (interactive) toast('Cloud client unavailable offline — use Backup JSON.', '');
+          if (interactive) toast('Cloud client unavailable offline â€” use Backup JSON.', '');
           return;
         }
         try {
@@ -3541,7 +3603,7 @@
           void ped.offsetWidth;
           ped.classList.add('pop');
         }
-        loadLib('qr', 'https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js').then(function () {
+        loadLib('qr', 'https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js', 'sha384-50pczvCB0no/P1Foou0eD0Bul/9JKfIgx04I0bMpay6npYYwWTUgQxlGS5T7yKmn').then(function () {
           if (typeof QRCodeStyling !== 'function') return;
           if (!_forgeInstance) {
             _forgeInstance = new QRCodeStyling({
@@ -3701,7 +3763,7 @@
 
         switchView('inspect');
 
-        loadLib('qr', 'https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js').then(function () {
+        loadLib('qr', 'https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js', 'sha384-50pczvCB0no/P1Foou0eD0Bul/9JKfIgx04I0bMpay6npYYwWTUgQxlGS5T7yKmn').then(function () {
           var well = document.getElementById('kqrInspPreview');
           if (!well || typeof QRCodeStyling !== 'function') return;
           if (window.QRC && typeof window.QRC.renderCanvas === 'function') {

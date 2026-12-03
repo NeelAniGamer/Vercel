@@ -1324,6 +1324,14 @@
   window.StoryAudio = {
     unlock: unlock,
     ready: ready,
+    pauseAll: function () {
+      try { if (ctx && ctx.state === 'running') { ctx.suspend(); } } catch (e) {}
+      try { if (window.speechSynthesis && window.speechSynthesis.speaking) { window.speechSynthesis.pause(); } } catch (e2) {}
+    },
+    resumeAll: function () {
+      try { if (ctx && ctx.state === 'suspended') { ctx.resume(); } } catch (e) {}
+      try { if (window.speechSynthesis && window.speechSynthesis.paused) { window.speechSynthesis.resume(); } } catch (e2) {}
+    },
     preloadVoices: function (cb) { loadRenderedManifest(cb || function () { }); },
     hasRenderedVoices: function () { return !!renderedManifest; },
     bed: bed,
