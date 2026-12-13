@@ -640,11 +640,11 @@
       ])
     }
     if (type === 'plus') {
-      var a = 1.22 * c, e = 1.56 * c
+      var pl = 1.22 * c, e = 1.56 * c
       return polyD([
-        [cx - a, cy - e], [cx + a, cy - e], [cx + a, cy - a], [cx + e, cy - a],
-        [cx + e, cy + a], [cx + a, cy + a], [cx + a, cy + e], [cx - a, cy + e],
-        [cx - a, cy + a], [cx - e, cy + a], [cx - e, cy - a], [cx - a, cy - a]
+        [cx - pl, cy - e], [cx + pl, cy - e], [cx + pl, cy - pl], [cx + e, cy - pl],
+        [cx + e, cy + pl], [cx + pl, cy + pl], [cx + pl, cy + e], [cx - pl, cy + e],
+        [cx - pl, cy + pl], [cx - e, cy + pl], [cx - e, cy - pl], [cx - pl, cy - pl]
       ])
     }
     if (type === 'hexagon') {

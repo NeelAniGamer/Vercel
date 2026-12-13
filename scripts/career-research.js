@@ -18,7 +18,7 @@ const facts = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'bls-facts.json
 
 const num = (v) => {
   if (v == null) return null
-  const n = Number(String(v).replace(/[^0-9.\-]/g, ''))
+  const n = Number(String(v).replace(/[^0-9.-]/g, ''))
   return Number.isFinite(n) ? n : null
 }
 

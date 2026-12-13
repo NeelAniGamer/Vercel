@@ -7,12 +7,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Class Of Learners" />
-    <meta name="theme-color" content="#070a14" id="themeMeta" />
-    <title>Cereal â€” AI Lecture &amp; Meeting Assistant | CoL</title>
+    <meta name="theme-color" content="#161310" id="themeMeta" />
+    <title>Cereal &mdash; AI Lecture &amp; Meeting Assistant | CoL</title>
     <meta name="description" content="Never miss a classroom lecture again. Cereal records audio in the background, extracts structured notes with Gemini 2.5 Flash, and syncs to Google Calendar." />
     <meta name="keywords" content="Cereal, AI note taker, lecture recorder, Gemini 2.5 Flash, Android AI assistant, student notes, automated minutes, Google Calendar sync, Class Of Learners" />
     <meta property="og:site_name" content="Class Of Learners" />
-    <meta property="og:title" content="Cereal â€” AI Lecture &amp; Meeting Assistant" />
+    <meta property="og:title" content="Cereal &mdash; AI Lecture &amp; Meeting Assistant" />
     <meta property="og:description" content="Background audio lecture recording, multimodal Gemini 2.5 Flash notes, and instant Google Calendar/Tasks sync. 100% Free &amp; Open Source." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/cereal" />
     <meta property="og:type" content="website" />
@@ -49,6 +49,10 @@
         try {
           if (localStorage.getItem('theme') === 'light') {
             document.documentElement.classList.add('lm')
+          }
+          var p = localStorage.getItem('col_theme_preset')
+          if (p && p !== 'cosmic') {
+            document.documentElement.setAttribute('data-col-theme', p)
           }
         } catch (e) {}
       })()
@@ -101,20 +105,21 @@
     <style>
       *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
       :root {
-        --void: #070a14;
-        --void-2: #0b0f1e;
-        --panel: rgba(255, 255, 255, 0.035);
-        --panel-solid: #0d1222;
-        --line: rgba(255, 255, 255, 0.09);
-        --line-hot: rgba(236, 72, 153, 0.45);
-        --ink: #e8e3d8;
-        --dim: #9aa3b8;
-        --signal: #f2b84b;
-        --plasma: #ec4899;
-        --plasma-glow: rgba(236, 72, 153, 0.35);
-        --ion: #00f0ff;
-        --teal: #00f0cc;
-        --em: #10b981;
+        /* Cereal Warm Editorial Dark (Graphite Studio + Espresso + Terracotta) */
+        --void: #161310;
+        --void-2: #211c18;
+        --panel: rgba(36, 31, 26, 0.72);
+        --panel-solid: #231e19;
+        --line: rgba(244, 241, 234, 0.1);
+        --line-hot: rgba(224, 133, 94, 0.48);
+        --ink: #f4f1ea;
+        --dim: #b5ada0;
+        --signal: #e5a14e;
+        --plasma: #e07a52;
+        --plasma-glow: rgba(224, 122, 82, 0.34);
+        --ion: #8cb4ce;
+        --teal: #8fb8ae;
+        --em: #7fb68d;
         --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         --serif: 'Instrument Serif', Georgia, serif;
         --mono: 'Space Mono', monospace;
@@ -128,22 +133,66 @@
         line-height: 1.6;
         min-height: 100vh;
         overflow-x: hidden;
+        transition: background 0.45s var(--ease), color 0.45s var(--ease);
       }
+      html.lm body,
       body.lm {
-        --void: #f5f4ed;
-        --void-2: #eae8dd;
-        --panel: #ffffff;
-        --panel-solid: #f8fafc;
-        --line: rgba(15, 23, 42, 0.12);
-        --line-hot: rgba(219, 39, 119, 0.45);
-        --ink: #0f172a;
-        --dim: #475569;
-        --signal: #d97706;
-        --plasma: #db2777;
-        --plasma-glow: rgba(219, 39, 119, 0.2);
-        --ion: #0284c7;
-        --teal: #0d9488;
-        --em: #059669;
+        /* Warm Editorial Light (Soft/Day + Calm/Kit Oat Parchment) */
+        --void: #fbf9f5 !important;
+        --void-2: #f1ece3 !important;
+        --panel: rgba(255, 253, 250, 0.88) !important;
+        --panel-solid: #ffffff !important;
+        --line: rgba(35, 33, 30, 0.1) !important;
+        --line-hot: rgba(180, 83, 42, 0.45) !important;
+        --ink: #23211e !important;
+        --dim: #5c574f !important;
+        --signal: #b8621b !important;
+        --plasma: #b4532a !important;
+        --plasma-glow: rgba(180, 83, 42, 0.22) !important;
+        --ion: #2e4f6b !important;
+        --teal: #4a5d4e !important;
+        --em: #3d6350 !important;
+      }
+      /* Curated Cereal Palette Presets */
+      html[data-col-theme='fern'] body {
+        --void: #0a1412; --void-2: #11221e; --panel: rgba(21, 43, 38, 0.78); --panel-solid: #152b26;
+        --line: rgba(220, 235, 230, 0.11); --line-hot: rgba(143, 184, 174, 0.48);
+        --ink: #dcebe6; --dim: #92b0a7; --plasma: #8fb8ae; --signal: #e7c78c; --teal: #4d7b73; --ion: #8fb8ae;
+      }
+      html.lm[data-col-theme='fern'] body {
+        --void: #fff6e4 !important; --void-2: #f4ebd6 !important; --panel: rgba(255, 253, 247, 0.9) !important; --panel-solid: #fffdf7 !important;
+        --line: rgba(0, 89, 78, 0.12) !important; --line-hot: rgba(0, 89, 78, 0.45) !important;
+        --ink: #0f2420 !important; --dim: #3d5c55 !important; --plasma: #00594e !important; --signal: #8e632e !important; --teal: #27524b !important; --ion: #27524b !important;
+      }
+      html[data-col-theme='grove'] body {
+        --void: #17130d; --void-2: #231e11; --panel: rgba(43, 35, 22, 0.78); --panel-solid: #2b2316;
+        --line: rgba(245, 239, 216, 0.11); --line-hot: rgba(224, 159, 90, 0.48);
+        --ink: #f5efd8; --dim: #bcae91; --plasma: #e09f5a; --signal: #dcc89a; --teal: #b69a67; --ion: #dcc89a;
+      }
+      html.lm[data-col-theme='grove'] body {
+        --void: #f5efd8 !important; --void-2: #ece2c3 !important; --panel: rgba(253, 250, 240, 0.9) !important; --panel-solid: #fdfaf0 !important;
+        --line: rgba(53, 35, 35, 0.12) !important; --line-hot: rgba(180, 98, 24, 0.45) !important;
+        --ink: #352323 !important; --dim: #5e4b3c !important; --plasma: #b46218 !important; --signal: #7a6640 !important; --teal: #4a3c23 !important; --ion: #5d5037 !important;
+      }
+      html[data-col-theme='harbor'] body {
+        --void: #08131f; --void-2: #0f2033; --panel: rgba(22, 49, 74, 0.76); --panel-solid: #16314a;
+        --line: rgba(232, 239, 243, 0.11); --line-hot: rgba(210, 180, 140, 0.48);
+        --ink: #e8eff3; --dim: #9ab2c4; --plasma: #d2b48c; --signal: #a9bdc9; --teal: #5f7f98; --ion: #a9bdc9;
+      }
+      html.lm[data-col-theme='harbor'] body {
+        --void: #e8eff3 !important; --void-2: #dce6ec !important; --panel: rgba(251, 253, 254, 0.92) !important; --panel-solid: #fbfdfe !important;
+        --line: rgba(0, 33, 71, 0.11) !important; --line-hot: rgba(0, 33, 71, 0.45) !important;
+        --ink: #002147 !important; --dim: #3e5973 !important; --plasma: #002147 !important; --signal: #8e6d43 !important; --teal: #2e4f6b !important; --ion: #2e4f6b !important;
+      }
+      html[data-col-theme='coral'] body {
+        --void: #1a1012; --void-2: #29191c; --panel: rgba(54, 32, 36, 0.78); --panel-solid: #362024;
+        --line: rgba(250, 236, 230, 0.11); --line-hot: rgba(228, 182, 177, 0.48);
+        --ink: #faece6; --dim: #c9a7a4; --plasma: #e4b6b1; --signal: #c67f82; --teal: #9eb5a6; --ion: #e4b6b1;
+      }
+      html.lm[data-col-theme='coral'] body {
+        --void: #f9f6ee !important; --void-2: #efe9df !important; --panel: rgba(255, 253, 249, 0.92) !important; --panel-solid: #fffdf9 !important;
+        --line: rgba(120, 28, 46, 0.11) !important; --line-hot: rgba(120, 28, 46, 0.45) !important;
+        --ink: #29191c !important; --dim: #684b50 !important; --plasma: #781c2e !important; --signal: #915056 !important; --teal: #4a5d4e !important; --ion: #915056 !important;
       }
       .wrap {
         width: var(--wrap);
@@ -154,15 +203,15 @@
       .cereal-hero {
         position: relative;
         padding: 130px 0 70px;
-        background: radial-gradient(circle at 65% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 60%),
-                    radial-gradient(circle at 20% 45%, rgba(0, 240, 255, 0.08) 0%, transparent 55%);
+        background: radial-gradient(circle at 65% 20%, color-mix(in srgb, var(--plasma) 18%, transparent) 0%, transparent 60%),
+                    radial-gradient(circle at 20% 45%, color-mix(in srgb, var(--teal) 12%, transparent) 0%, transparent 55%);
       }
       .badge-pill {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: rgba(236, 72, 153, 0.12);
-        border: 1px solid rgba(236, 72, 153, 0.38);
+        background: color-mix(in srgb, var(--plasma) 14%, transparent);
+        border: 1px solid color-mix(in srgb, var(--plasma) 40%, transparent);
         color: var(--plasma);
         border-radius: 999px;
         padding: 6px 14px;
@@ -172,7 +221,7 @@
         letter-spacing: 0.06em;
         text-transform: uppercase;
         margin-bottom: 22px;
-        box-shadow: 0 0 20px rgba(236, 72, 153, 0.2);
+        box-shadow: 0 4px 18px color-mix(in srgb, var(--plasma) 16%, transparent);
       }
       .badge-pill::before {
         content: '';
@@ -199,14 +248,70 @@
       .cereal-title em {
         font-style: italic;
         color: var(--plasma);
-        text-shadow: 0 0 24px rgba(236, 72, 153, 0.35);
+        text-shadow: 0 0 24px var(--plasma-glow);
       }
       .cereal-lede {
         font-size: clamp(1rem, 1.8vw, 1.22rem);
         color: var(--dim);
         max-width: 58ch;
         line-height: 1.65;
-        margin-bottom: 34px;
+        margin-bottom: 28px;
+      }
+      /* Interactive Cereal Palette Strip (Calm/Kit & Coral Horizon style) */
+      .cereal-palette-bar {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        margin-bottom: 26px;
+      }
+      .cereal-palette-lbl {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--dim);
+        margin-right: 4px;
+      }
+      .cereal-pal-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--dim);
+        font-family: var(--sans);
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s var(--ease);
+      }
+      .cereal-pal-chip:hover {
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      body.lm .cereal-pal-chip:hover {
+        background: rgba(35, 33, 30, 0.05);
+      }
+      .cereal-pal-chip.is-active {
+        color: var(--ink);
+        background: color-mix(in srgb, var(--plasma) 16%, transparent);
+        border-color: color-mix(in srgb, var(--plasma) 45%, transparent);
+      }
+      .cereal-pal-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.35);
       }
       .cta-row {
         display: flex;
@@ -221,28 +326,28 @@
         font-weight: 700;
         font-size: 0.96rem;
         padding: 14px 28px;
-        border-radius: 12px;
+        border-radius: 999px;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
         gap: 9px;
-        box-shadow: 0 0 25px rgba(236, 72, 153, 0.45);
+        box-shadow: 0 10px 28px -6px var(--plasma-glow), inset 0 1px 1px rgba(255, 255, 255, 0.35);
         transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
         cursor: pointer;
         border: none;
       }
       .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 0 35px rgba(236, 72, 153, 0.65);
+        box-shadow: 0 14px 34px -4px var(--plasma-glow);
       }
       .btn-ghost {
-        background: rgba(255, 255, 255, 0.05);
+        background: var(--panel);
         color: var(--ink);
         border: 1px solid var(--line);
         font-weight: 600;
         font-size: 0.96rem;
         padding: 14px 24px;
-        border-radius: 12px;
+        border-radius: 999px;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
@@ -293,17 +398,20 @@
 
       /* Interactive Live Simulator */
       .sim-card {
-        background: rgba(10, 14, 26, 0.92);
+        background: var(--panel);
         border: 1px solid var(--line);
-        border-radius: 20px;
+        border-top: 1.5px solid rgba(255, 255, 255, 0.22);
+        border-radius: 22px;
         padding: 30px;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(236, 72, 153, 0.12);
-        backdrop-filter: blur(16px);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 0 40px color-mix(in srgb, var(--plasma) 10%, transparent);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
         margin-bottom: 90px;
       }
       body.lm .sim-card {
-        background: #ffffff;
-        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08), 0 0 30px rgba(219, 39, 119, 0.08);
+        background: var(--panel);
+        border-top: 1.5px solid #ffffff;
+        box-shadow: 0 20px 45px rgba(35, 33, 30, 0.08), inset 0 1px 0 #ffffff;
       }
       .sim-header {
         display: flex;
@@ -866,13 +974,13 @@
 
       /* Direct APK Download Card */
       .apk-dl-banner {
-        background: linear-gradient(135deg, rgba(236, 72, 153, 0.16) 0%, rgba(11, 15, 30, 0.95) 70%);
-        border: 1.5px solid rgba(236, 72, 153, 0.4);
-        border-radius: 22px;
+        background: linear-gradient(135deg, color-mix(in srgb, var(--plasma) 16%, var(--void-2)) 0%, var(--panel-solid) 75%);
+        border: 1.5px solid color-mix(in srgb, var(--plasma) 40%, transparent);
+        border-radius: 24px;
         padding: 48px 40px;
         text-align: center;
         margin-bottom: 90px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(236, 72, 153, 0.15);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32), 0 0 40px color-mix(in srgb, var(--plasma) 12%, transparent);
       }
       .apk-dl-banner h2 {
         font-family: var(--serif);
@@ -922,15 +1030,16 @@
         padding: 26px 0 18px;
       }
       .phone {
-        width: 290px;
+        width: 296px;
         max-width: 100%;
-        background: #0a0e1c;
-        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: var(--void-2);
+        border: 1.5px solid var(--line);
         border-radius: 44px;
         padding: 10px;
-        box-shadow: 0 44px 90px rgba(0, 0, 0, 0.7), 0 0 70px rgba(236, 72, 153, 0.14), inset 0 0 0 2px rgba(255, 255, 255, 0.04);
+        box-shadow: 0 38px 80px rgba(0, 0, 0, 0.45), 0 0 60px color-mix(in srgb, var(--plasma) 14%, transparent), inset 0 1px 1px rgba(255, 255, 255, 0.14);
         position: relative;
         z-index: 1;
+        transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
       }
       .phone::before {
         content: '';
@@ -941,18 +1050,20 @@
         width: 84px;
         height: 23px;
         border-radius: 999px;
-        background: #05070f;
+        background: #0b0a09;
         z-index: 3;
       }
       .phone-screen {
-        background: linear-gradient(180deg, #10152b 0%, #0a0f20 55%, #090d1a 100%);
+        background: linear-gradient(180deg, var(--void) 0%, var(--void-2) 100%);
         border-radius: 35px;
         overflow: hidden;
-        padding: 54px 16px 14px;
+        padding: 52px 14px 12px;
         display: flex;
         flex-direction: column;
-        gap: 12px;
-        min-height: 558px;
+        gap: 10px;
+        min-height: 572px;
+        color: var(--ink);
+        transition: background 0.4s var(--ease), color 0.4s var(--ease);
       }
       .ph-status {
         display: flex;
@@ -960,22 +1071,22 @@
         align-items: center;
         font-family: var(--mono);
         font-size: 10px;
-        color: rgba(248, 250, 252, 0.8);
+        color: var(--dim);
         letter-spacing: 0.05em;
       }
-      .ph-status b { color: rgba(232, 227, 216, 0.8); }
+      .ph-status b { color: var(--ink); }
       .ph-appbar {
         display: flex;
         align-items: center;
-        gap: 10px;
-        margin-top: 4px;
+        gap: 9px;
+        margin-top: 2px;
       }
       .ph-logo-dot {
         width: 34px;
         height: 34px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
-        box-shadow: 0 0 18px rgba(236, 72, 153, 0.5);
+        border-radius: 11px;
+        background: linear-gradient(135deg, var(--plasma) 0%, var(--teal) 100%);
+        box-shadow: 0 4px 14px var(--plasma-glow);
         position: relative;
         flex-shrink: 0;
       }
@@ -987,68 +1098,96 @@
         width: 9px;
         height: 15px;
         border-radius: 4px;
-        background: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.94);
       }
       .ph-appname {
         font-weight: 700;
         font-size: 0.95rem;
-        line-height: 1.2;
+        line-height: 1.15;
+        color: var(--ink);
       }
       .ph-appsub {
-        font-size: 0.64rem;
-        color: #8b93ab;
+        font-size: 0.62rem;
+        color: var(--dim);
         font-family: var(--mono);
-        letter-spacing: 0.05em;
-        font-weight: 400;
+        letter-spacing: 0.04em;
+        font-weight: 500;
+      }
+      .ph-ring-wrap {
+        margin-left: auto;
+        width: 38px;
+        height: 38px;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ph-ring-wrap svg {
+        width: 38px;
+        height: 38px;
+        transform: rotate(-90deg);
+      }
+      .ph-ring-lbl {
+        position: absolute;
+        font-family: var(--mono);
+        font-size: 0.56rem;
+        font-weight: 700;
+        color: var(--ink);
       }
       .ph-rec-chip {
-        margin-left: auto;
         display: inline-flex;
         align-items: center;
         gap: 6px;
         font-family: var(--mono);
-        font-size: 0.6rem;
+        font-size: 0.58rem;
         font-weight: 700;
-        color: #ffd7e6;
-        background: rgba(236, 72, 153, 0.16);
-        border: 1px solid rgba(236, 72, 153, 0.5);
+        color: var(--plasma);
+        background: color-mix(in srgb, var(--plasma) 15%, transparent);
+        border: 1px solid color-mix(in srgb, var(--plasma) 42%, transparent);
         border-radius: 999px;
-        padding: 4px 10px;
-        letter-spacing: 0.1em;
+        padding: 3px 9px;
+        letter-spacing: 0.08em;
       }
       .ph-rec-dot {
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #ff2d6f;
-        box-shadow: 0 0 8px #ff2d6f;
+        background: var(--plasma);
+        box-shadow: 0 0 8px var(--plasma);
         animation: phRec 1.4s ease-in-out infinite;
       }
       @keyframes phRec {
         0%, 100% { opacity: 0.35; }
         50% { opacity: 1; }
       }
+      .ph-timer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 12px;
+        border-radius: 14px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+      }
       .ph-timer {
         font-family: var(--mono);
-        font-size: 1.75rem;
+        font-size: 1.3rem;
         font-weight: 700;
-        color: #ffffff;
-        text-align: center;
-        margin: 2px 0;
-        text-shadow: 0 0 22px rgba(236, 72, 153, 0.35);
+        color: var(--ink);
+        line-height: 1.1;
       }
       .ph-timer small {
         display: block;
-        font-size: 0.6rem;
-        color: #8b93ab;
-        font-weight: 400;
-        letter-spacing: 0.07em;
-        margin-top: 3px;
+        font-size: 0.56rem;
+        color: var(--dim);
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        margin-top: 2px;
       }
       .ph-wavebars {
-        height: 54px;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.07);
+        height: 46px;
+        background: var(--panel);
+        border: 1px solid var(--line);
         border-radius: 12px;
         display: flex;
         align-items: center;
@@ -1059,7 +1198,7 @@
       .ph-wavebars span {
         width: 4px;
         border-radius: 3px;
-        background: linear-gradient(180deg, #ec4899 0%, #00f0cc 100%);
+        background: linear-gradient(180deg, var(--plasma) 0%, var(--teal) 100%);
         transform-origin: center;
         animation: phBar 1.15s ease-in-out infinite;
       }
@@ -1080,40 +1219,41 @@
         50% { transform: scaleY(1); opacity: 1; }
       }
       .ph-note {
-        background: rgba(255, 255, 255, 0.045);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 14px;
-        padding: 12px 14px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 12px 13px;
       }
       .ph-note-head {
         display: flex;
         align-items: center;
         gap: 8px;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 700;
+        color: var(--ink);
       }
       .ph-note-head .n-ico {
         width: 20px;
         height: 20px;
         border-radius: 6px;
-        background: rgba(0, 240, 255, 0.14);
-        color: #00f0ff;
+        background: color-mix(in srgb, var(--teal) 16%, transparent);
+        color: var(--teal);
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
       }
       .ph-note-lines {
-        margin-top: 10px;
+        margin-top: 9px;
         display: flex;
         flex-direction: column;
-        gap: 7px;
+        gap: 6px;
       }
       .ph-note-lines i {
         display: block;
-        height: 8px;
+        height: 7px;
         border-radius: 4px;
-        background: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.26) 45%, rgba(255, 255, 255, 0.08) 100%);
+        background: linear-gradient(90deg, var(--line) 0%, color-mix(in srgb, var(--plasma) 26%, transparent) 45%, var(--line) 100%);
         background-size: 200% 100%;
         animation: phShimmer 2.4s linear infinite;
       }
@@ -1167,28 +1307,54 @@
         color: #5eeab0;
         border: 1px solid rgba(16, 185, 129, 0.4);
       }
-      .ph-gesture {
-        width: 78px;
-        height: 4px;
-        border-radius: 4px;
-        background: rgba(255, 255, 255, 0.22);
-        margin: 6px auto 2px;
+      /* Floating Detached Dock inside Phone Preview */
+      .ph-dock {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        padding: 6px;
+        border-radius: 22px;
+        background: var(--panel-solid);
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      }
+      .ph-dock-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 5px 2px;
+        border-radius: 16px;
+        font-size: 0.56rem;
+        font-weight: 600;
+        color: var(--dim);
+      }
+      .ph-dock-item.act {
+        background: color-mix(in srgb, var(--plasma) 16%, transparent);
+        color: var(--plasma);
+      }
+      .ph-dock-dot {
+        width: 10px;
+        height: 2px;
+        border-radius: 99px;
+        background: var(--plasma);
       }
       .float-badge {
         position: absolute;
         display: flex;
         align-items: center;
         gap: 10px;
-        background: rgba(10, 14, 26, 0.9);
-        border: 1px solid rgba(255, 255, 255, 0.13);
+        background: var(--panel-solid);
+        border: 1px solid var(--line);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        border-radius: 13px;
+        border-radius: 14px;
         padding: 10px 14px;
         font-size: 0.78rem;
         font-weight: 700;
-        color: #e8e3d8;
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+        color: var(--ink);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
         z-index: 4;
       }
       .float-ico {
@@ -1204,15 +1370,15 @@
         display: block;
         font-family: var(--mono);
         font-size: 0.58rem;
-        color: #9aa2b8;
+        color: var(--dim);
         font-weight: 400;
         letter-spacing: 0.06em;
         margin-top: 1px;
       }
       .float-a { top: 42px; left: calc(50% - 224px); animation: floatDrift 6.5s ease-in-out infinite; }
       .float-b { bottom: 54px; right: calc(50% - 228px); animation: floatDrift 7.5s ease-in-out infinite reverse; }
-      .float-a .float-ico { background: rgba(236, 72, 153, 0.2); color: #ec4899; }
-      .float-b .float-ico { background: rgba(16, 185, 129, 0.18); color: #10b981; }
+      .float-a .float-ico { background: color-mix(in srgb, var(--plasma) 18%, transparent); color: var(--plasma); }
+      .float-b .float-ico { background: color-mix(in srgb, var(--teal) 18%, transparent); color: var(--teal); }
       @keyframes floatDrift {
         0%, 100% { transform: translateY(0); }
         50% { transform: translateY(-9px); }
@@ -1330,11 +1496,7 @@
       }
     
 
-      .ph-appname, .ph-note-head { color: #f8fafc !important; }
-      .btn-primary { background: #be185d !important; color: #ffffff !important; }
-      .sim-badge { color: #f472b6; }
-      body.lm #micBtnText, body.lm .sim-badge[style*="0284c7"], body.lm .sim-badge { color: #0369a1 !important; }
-      body.lm .sim-badge[style*="b45309"], body.lm .sim-badge[style*="180, 83, 9"] { color: #92400e !important; }
+      .sim-badge { color: var(--plasma); background: color-mix(in srgb, var(--plasma) 14%, transparent); }
     </style>
 
     <meta name="robots" content="index, nofollow" />
@@ -1485,6 +1647,14 @@
           <p class="cereal-lede">
             Cereal runs silently in the background on your Android phone, captures multi-speaker classroom discussions (including Hinglish code-switching), extracts executive study briefs with Gemini 2.5 Flash, and automatically syncs exam dates and assignment tasks directly to your Google Calendar and Tasks.
           </p>
+              <div class="cereal-palette-bar" role="group" aria-label="Preview Cereal App Palette">
+                <span class="cereal-palette-lbl">Theme</span>
+                <button type="button" class="cereal-pal-chip is-active" data-col-swatch="cosmic"><span class="cereal-pal-dot" style="background:#b4532a"></span>Warm Editorial</button>
+                <button type="button" class="cereal-pal-chip" data-col-swatch="fern"><span class="cereal-pal-dot" style="background:#00594e"></span>Midnight Fern</button>
+                <button type="button" class="cereal-pal-chip" data-col-swatch="grove"><span class="cereal-pal-dot" style="background:#c47623"></span>Golden Grove</button>
+                <button type="button" class="cereal-pal-chip" data-col-swatch="harbor"><span class="cereal-pal-dot" style="background:#16314a"></span>Arctic Harbor</button>
+                <button type="button" class="cereal-pal-chip" data-col-swatch="coral"><span class="cereal-pal-dot" style="background:#781c2e"></span>Coral Horizon</button>
+              </div>
               <div class="cta-row">
                 <a href="download" class="btn-primary">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1504,10 +1674,19 @@
                     <div class="ph-status"><b>9:41</b><span>REC &bull; AAC-LC</span></div>
                     <div class="ph-appbar">
                       <span class="ph-logo-dot" aria-hidden="true"></span>
-                      <div class="ph-appname">Cereal<div class="ph-appsub">Lecture Assistant</div></div>
+                      <div class="ph-appname">Cereal<div class="ph-appsub">Synced &bull; Workspace</div></div>
+                      <div class="ph-ring-wrap" title="Daily Tasks Progress">
+                        <svg viewBox="0 0 36 36" aria-hidden="true">
+                          <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="3"></circle>
+                          <circle cx="18" cy="18" r="14" fill="none" stroke="var(--plasma)" stroke-width="3" stroke-linecap="round" stroke-dasharray="60 88"></circle>
+                        </svg>
+                        <span class="ph-ring-lbl">3/5</span>
+                      </div>
+                    </div>
+                    <div class="ph-timer-row">
+                      <div class="ph-timer">00:14:26<small>Foreground &bull; 44.1 kHz AAC</small></div>
                       <span class="ph-rec-chip"><span class="ph-rec-dot"></span>REC</span>
                     </div>
-                    <div class="ph-timer">00:14:26<small>Foreground Service &bull; 44.1 kHz Stereo</small></div>
                     <div class="ph-wavebars" aria-hidden="true">
                       <span></span>
                       <span></span>
@@ -1534,7 +1713,12 @@
                       <span class="ph-chip cal"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>Quiz 02 &rarr; Calendar</span>
                       <span class="ph-chip task"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Lab 04 &rarr; Tasks</span>
                     </div>
-                    <div class="ph-gesture" aria-hidden="true"></div>
+                    <div class="ph-dock" aria-hidden="true">
+                      <div class="ph-dock-item act"><span>Home</span><span class="ph-dock-dot"></span></div>
+                      <div class="ph-dock-item"><span>Record</span></div>
+                      <div class="ph-dock-item"><span>Tasks</span></div>
+                      <div class="ph-dock-item"><span>Notes</span></div>
+                    </div>
                   </div>
                 </div>
                 <div class="float-badge float-a">
@@ -2020,31 +2204,22 @@
 
     <!-- Studio Core Scripts -->
     <script>
-      // Shared theme + project-menu controller (same behaviour as the other pages)
-      function applyTheme(isLight) {
-        document.documentElement.classList.toggle('lm', isLight)
-        document.body.classList.toggle('lm', isLight)
-        document.querySelectorAll('.hz-toggle').forEach(function (el) {
-          el.classList.toggle('night', !isLight)
+      // Wire interactive Cereal palette chips to global col-ui.js preset system
+      document.querySelectorAll('.cereal-palette-bar [data-col-swatch]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-col-swatch')
+          if (typeof window.setColThemePreset === 'function') {
+            window.setColThemePreset(id)
+          } else {
+            if (id === 'cosmic') document.documentElement.removeAttribute('data-col-theme')
+            else document.documentElement.setAttribute('data-col-theme', id)
+            try { localStorage.setItem('col_theme_preset', id) } catch (e) {}
+            document.querySelectorAll('[data-col-swatch]').forEach(function (b) {
+              b.classList.toggle('is-active', b.getAttribute('data-col-swatch') === id)
+            })
+          }
         })
-        var desc = document.getElementById('cmdThemeDesc')
-        if (desc) desc.textContent = isLight ? 'Light Mica' : 'Dark VisionOS'
-        var tm = document.getElementById('themeMeta')
-        if (tm) tm.setAttribute('content', isLight ? '#f4f3ee' : '#070A14')
-      }
-      window.hzToggle = function () {
-        if (navigator.vibrate) {
-          try { navigator.vibrate(8) } catch (e) {}
-        }
-        var isLight = !document.body.classList.contains('lm')
-        try { localStorage.setItem('theme', isLight ? 'light' : 'dark') } catch (e) {}
-        applyTheme(isLight)
-      }
-      try {
-        applyTheme(localStorage.getItem('theme') === 'light')
-      } catch (e) {
-        applyTheme(false)
-      }
+      })
       var projDD = document.getElementById('projDD')
       if (projDD) {
         var projBtn = projDD.querySelector('.dropdown-btn')
@@ -2134,9 +2309,20 @@
           return Math.pow(Math.sin(Math.PI * t), 1.25)
         }
 
-        // Render Frame Loop (Continuous Moving Animation)
+        // Render Frame Loop (Continuous Moving Animation, theme-palette aware)
+        function readPaletteColors() {
+          var cs = getComputedStyle(document.body || document.documentElement)
+          return {
+            primary: cs.getPropertyValue('--plasma').trim() || '#e07a52',
+            secondary: cs.getPropertyValue('--teal').trim() || '#8fb8ae',
+            signal: cs.getPropertyValue('--signal').trim() || '#e5a14e',
+            ion: cs.getPropertyValue('--ion').trim() || '#8cb4ce'
+          }
+        }
+
         function renderAudioLines() {
           var isLm = document.documentElement.classList.contains('lm')
+          var pal = readPaletteColors()
 
           // Update continuous phase
           var speed = isPlaying ? 0.048 : 0.024
@@ -2177,9 +2363,9 @@
 
             hCtx.beginPath()
             hCtx.lineWidth = 1.8
-            hCtx.strokeStyle = isLm ? '#db2777' : '#ec4899'
+            hCtx.strokeStyle = pal.primary
             hCtx.shadowBlur = 8
-            hCtx.shadowColor = 'rgba(236, 72, 153, 0.6)'
+            hCtx.shadowColor = pal.primary
 
             var points = 60
             for (var pi = 0; pi <= points; pi++) {
@@ -2221,18 +2407,16 @@
                 ctx.fillRect(pinX, cy - pinHeight, pinWidth, pinHeight * 2)
 
                 // Illuminated Cap
-                ctx.fillStyle = (i % 3 === 0)
-                  ? (isLm ? '#db2777' : '#ec4899')
-                  : (isLm ? '#0284c7' : '#00f0ff')
+                ctx.fillStyle = (i % 3 === 0) ? pal.primary : pal.secondary
                 ctx.fillRect(pinX, cy - pinHeight - 1.5, pinWidth, 2)
               }
 
               // B. Multi-Layer Overlapping Continuous Sine Waves
               var waveConfigs = [
                 {
-                  color: isLm ? '#db2777' : '#ec4899',
-                  glow: 'rgba(236, 72, 153, 0.85)',
-                  fillGrad: isLm ? 'rgba(219, 39, 119, 0.12)' : 'rgba(236, 72, 153, 0.18)',
+                  color: pal.primary,
+                  glow: pal.primary,
+                  fillGrad: isLm ? 'rgba(180, 83, 42, 0.12)' : 'rgba(224, 122, 82, 0.16)',
                   amp: (h * 0.44) * vocalEnergy,
                   freq: 0.008,
                   speed: 1.0,
@@ -2240,9 +2424,9 @@
                   fill: true
                 },
                 {
-                  color: isLm ? '#0284c7' : '#00f0ff',
-                  glow: 'rgba(0, 240, 255, 0.75)',
-                  fillGrad: isLm ? 'rgba(2, 132, 199, 0.08)' : 'rgba(0, 240, 255, 0.12)',
+                  color: pal.secondary,
+                  glow: pal.secondary,
+                  fillGrad: isLm ? 'rgba(74, 93, 78, 0.08)' : 'rgba(143, 184, 174, 0.12)',
                   amp: (h * 0.36) * (vocalEnergy * 0.95),
                   freq: 0.012,
                   speed: -1.35,
@@ -2250,8 +2434,8 @@
                   fill: true
                 },
                 {
-                  color: isLm ? '#7c3aed' : '#a855f7',
-                  glow: 'rgba(168, 85, 247, 0.65)',
+                  color: pal.ion,
+                  glow: pal.ion,
                   amp: (h * 0.28) * (vocalEnergy * 0.8),
                   freq: 0.005,
                   speed: 0.7,
@@ -2259,8 +2443,8 @@
                   fill: false
                 },
                 {
-                  color: isLm ? '#d97706' : '#f59e0b',
-                  glow: 'rgba(245, 158, 11, 0.6)',
+                  color: pal.signal,
+                  glow: pal.signal,
                   amp: (h * 0.22) * (vocalEnergy * 1.1),
                   freq: 0.019,
                   speed: 2.1,
@@ -2383,14 +2567,14 @@
 
                 // Gradient bar
                 var barGrad = ctx.createLinearGradient(0, cy - bHeight, 0, cy + bHeight)
-                barGrad.addColorStop(0, isLm ? '#db2777' : '#ec4899')
-                barGrad.addColorStop(0.5, isLm ? '#0284c7' : '#00f0ff')
-                barGrad.addColorStop(1, isLm ? '#7c3aed' : '#a855f7')
+                barGrad.addColorStop(0, pal.primary)
+                barGrad.addColorStop(0.5, pal.secondary)
+                barGrad.addColorStop(1, pal.signal)
 
                 ctx.save()
                 ctx.fillStyle = barGrad
                 ctx.shadowBlur = 8
-                ctx.shadowColor = 'rgba(236, 72, 153, 0.4)'
+                ctx.shadowColor = pal.primary
                 ctx.beginPath()
                 if (ctx.roundRect) {
                   ctx.roundRect(bx, cy - bHeight, bWidth, bHeight * 2, 3)
@@ -2406,9 +2590,9 @@
                 ctx.save()
                 ctx.beginPath()
                 ctx.lineWidth = 2.2
-                ctx.strokeStyle = isLm ? '#db2777' : '#ec4899'
+                ctx.strokeStyle = pal.primary
                 ctx.shadowBlur = 14
-                ctx.shadowColor = isLm ? '#db2777' : '#ec4899'
+                ctx.shadowColor = pal.primary
                 ctx.moveTo(topCurvePoints[0].x, topCurvePoints[0].y)
                 for (var ci = 1; ci < topCurvePoints.length; ci++) {
                   ctx.lineTo(topCurvePoints[ci].x, topCurvePoints[ci].y)
@@ -2463,9 +2647,9 @@
             currentMode = pill.dataset.mode
             var statusEl = document.getElementById('audioEngineStatus')
             if (statusEl) {
-              if (currentMode === 'siri') statusEl.textContent = '60 FPS Continuous Siri Ribbons â€¢ 44.1 kHz DSP'
-              else if (currentMode === 'harmonics') statusEl.textContent = 'Multi-Beam Neural Sine Lines â€¢ Oscilloscope Active'
-              else statusEl.textContent = '72-Band Continuous Equalizer Spectrum â€¢ High Dynamic Range'
+              if (currentMode === 'siri') statusEl.textContent = '60 FPS Continuous Siri Ribbons • 44.1 kHz DSP'
+              else if (currentMode === 'harmonics') statusEl.textContent = 'Multi-Beam Neural Sine Lines • Oscilloscope Active'
+              else statusEl.textContent = '72-Band Continuous Equalizer Spectrum • High Dynamic Range'
             }
             if (reduceMotion) renderAudioLines()
           })
@@ -2495,7 +2679,7 @@
                 micBtn.style.background = 'rgba(0, 240, 255, 0.18)'
                 micBtn.style.borderColor = 'var(--ion)'
                 var statusEl = document.getElementById('audioEngineStatus')
-                if (statusEl) statusEl.textContent = 'LIVE MICROPHONE ACTIVE â€¢ Real-Time Voice Wave Reactive'
+                if (statusEl) statusEl.textContent = 'LIVE MICROPHONE ACTIVE • Real-Time Voice Wave Reactive'
               }).catch(function (err) {
                 console.warn('Microphone permission denied or unavailable:', err)
                 alert('Microphone permission was not granted. The simulator will continue with simulated vocal harmonics.')
@@ -2510,7 +2694,7 @@
               micBtn.style.background = 'transparent'
               micBtn.style.borderColor = 'rgba(0, 240, 255, 0.4)'
               var statusEl = document.getElementById('audioEngineStatus')
-              if (statusEl) statusEl.textContent = '60 FPS Continuous Motion â€¢ Active Harmonics'
+              if (statusEl) statusEl.textContent = '60 FPS Continuous Motion • Active Harmonics'
             }
           })
         }
@@ -2530,7 +2714,7 @@
 
             var statusEl = document.getElementById('audioEngineStatus')
             if (isPlaying) {
-              if (statusEl) statusEl.textContent = 'GEMINI 2.5 FLASH RECORDING â€¢ Real-Time Vocal Frequency Synthesis'
+              if (statusEl) statusEl.textContent = 'GEMINI 2.5 FLASH RECORDING • Real-Time Vocal Frequency Synthesis'
               demoText.innerHTML = '<b style="color: var(--plasma); font-family: var(--mono)">[Gemini 2.5 Flash Synthesizing...]</b><br/><br/>' +
                 '<b>1. Executive Summary:</b> Deep-dive discussion on Virtual Memory, Multilevel Page Tables, and TLB Thrashing in modern x86-64 microarchitectures.<br/><br/>' +
                 '<b>2. Critical Exam Formula:</b> Effective Access Time (EAT) = <code>Hit_Time + (Miss_Rate &times; Page_Fault_Penalty)</code>.<br/><br/>' +
@@ -2554,7 +2738,7 @@
               }, 1000)
             } else {
               clearInterval(timerInterval)
-              if (statusEl) statusEl.textContent = '60 FPS Continuous Motion â€¢ Standby Fluid Audio Stream'
+              if (statusEl) statusEl.textContent = '60 FPS Continuous Motion • Standby Fluid Audio Stream'
               demoText.innerHTML = '<p style="color: var(--dim)">Lecture synthesis completed and encrypted in local SQLite database.</p>'
               if (dbEl) dbEl.textContent = '-48 dBFS'
             }

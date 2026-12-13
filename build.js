@@ -14,7 +14,7 @@ const excludedDirectories = new Set([
   '.superpowers', '.vercel', 'android', '.gradle', 'react-src', 'tests',
   'build', 'dist', 'dist-electron', 'dist-web', 'docs', 'electron',
   'recordings', 'screenshots', 'scripts', 'scratch', 'supabase', 'Cyberpunk', 'output',
-  'tools', 'shots', 'research', 'FBX format', 'OBJ format', 'traffic-ts', 'skills',
+  'tools', 'shots', 'research', 'FBX format', 'OBJ format', 'traffic-ts', 'skills', 'web',
   '__pycache__', 'futurescape_series', 'shorts_career_indepth', 'real_footage'
 ]);
 
@@ -151,6 +151,7 @@ function shouldExclude(name, isDirectory, relativePath = '') {
     return excludedDirectories.has(name);
   }
   if (deadModelFiles.has(normalizedPath)) {return true;}
+  if (normalizedPath.startsWith('Ansh/') && /\.pdf$/i.test(name)) {return false;}
   return excludedFiles.has(name) || excludedFilePatterns.some((pattern) => pattern.test(name));
 }
 

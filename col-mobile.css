@@ -707,6 +707,7 @@ code {
   .col-bottom-bar a,
   .col-bottom-bar button,
   .col-bottom-bar .bbar-item {
+    position: relative;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -715,8 +716,8 @@ code {
     gap: 3px;
     min-height: 48px;
     min-width: 44px;
-    padding: 4px 2px;
-    border-radius: 20px;
+    padding: 5px 2px 7px;
+    border-radius: 22px;
     color: var(--dim, #8891aa);
     font-size: 0.62rem;
     font-weight: 700;
@@ -730,6 +731,17 @@ code {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .col-bottom-bar .bbar-item.act::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 2.5px;
+    border-radius: 999px;
+    background: var(--signal, #f2b84b);
   }
   .col-bottom-bar a svg,
   .col-bottom-bar button svg,

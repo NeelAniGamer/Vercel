@@ -44,6 +44,8 @@ AdvancedTypingInstructor.apk
 CoL_Ecosystem_Comprehensive_Apps_Report.pdf
 *.pdf
 **/*.pdf
+!Ansh/*.pdf
+!Ansh/**/*.pdf
 *.fbx
 **/*.fbx
 *.obj

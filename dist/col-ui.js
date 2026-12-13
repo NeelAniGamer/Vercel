@@ -1401,6 +1401,74 @@ window.safeThemeSet = function (val) {
   } catch (e) {}
 }
 
+window.COL_THEME_PRESETS = [
+  { id: 'cosmic', label: 'Studio', color: '#f2b84b' },
+  { id: 'fern', label: 'Midnight Fern', color: '#00594e' },
+  { id: 'grove', label: 'Golden Grove', color: '#c47623' },
+  { id: 'harbor', label: 'Arctic Harbor', color: '#2e4f6b' },
+  { id: 'coral', label: 'Coral Horizon', color: '#781c2e' }
+]
+
+window.getColThemePreset = function () {
+  try {
+    return localStorage.getItem('col_theme_preset') || 'cosmic'
+  } catch (_e) {
+    return 'cosmic'
+  }
+}
+
+window.syncColThemeSwatches = function () {
+  const active = window.getColThemePreset()
+  document.querySelectorAll('[data-col-swatch]').forEach(function (btn) {
+    const isAct = btn.getAttribute('data-col-swatch') === active
+    btn.classList.toggle('is-active', isAct)
+    btn.setAttribute('aria-pressed', isAct ? 'true' : 'false')
+  })
+}
+
+window.setColThemePreset = function (id) {
+  const valid = window.COL_THEME_PRESETS.some(function (p) { return p.id === id })
+  const next = valid ? id : 'cosmic'
+  if (next === 'cosmic') {
+    document.documentElement.removeAttribute('data-col-theme')
+  } else {
+    document.documentElement.setAttribute('data-col-theme', next)
+  }
+  try { localStorage.setItem('col_theme_preset', next) } catch (_e) {}
+  window.syncColThemeSwatches()
+  if (typeof window.hzSync === 'function') { window.hzSync() }
+  if (typeof window.dispatchEvent === 'function') {
+    try { window.dispatchEvent(new CustomEvent('col-theme-preset-change', { detail: { preset: next } })) } catch (_e) {}
+  }
+}
+
+window.injectColThemeSwatches = function () {
+  const targets = document.querySelectorAll('.sf-actions')
+  targets.forEach(function (container) {
+    if (container.querySelector('.col-theme-swatches')) return
+    const bar = document.createElement('div')
+    bar.className = 'col-theme-swatches'
+    bar.setAttribute('role', 'group')
+    bar.setAttribute('aria-label', 'Color Palette')
+    bar.innerHTML =
+      '<span class="col-theme-swatch-lbl">Palette</span>' +
+      window.COL_THEME_PRESETS.map(function (p) {
+        return (
+          '<button type="button" class="col-swatch-btn" data-col-swatch="' + p.id + '" ' +
+          'title="' + p.label + '" aria-label="Switch palette to ' + p.label + '" ' +
+          'style="background:' + p.color + ';"></button>'
+        )
+      }).join('')
+    bar.addEventListener('click', function (ev) {
+      const btn = ev.target && ev.target.closest ? ev.target.closest('[data-col-swatch]') : null
+      if (!btn) return
+      window.setColThemePreset(btn.getAttribute('data-col-swatch'))
+    })
+    container.prepend(bar)
+  })
+  window.syncColThemeSwatches()
+}
+
 window.hzSync = function () {
   const isLight = document.body ? document.body.classList.contains('lm') : document.documentElement.classList.contains('lm')
   const toggles = document.querySelectorAll('.hz-toggle')
@@ -1409,13 +1477,16 @@ window.hzSync = function () {
     else {el.classList.add('night')}
   })
   const desc = document.getElementById('cmdThemeDesc')
-  if (desc) {desc.textContent = isLight ? 'Light Mica' : 'Dark VisionOS'}
+  if (desc) {desc.textContent = isLight ? 'Light Editorial' : 'Dark Studio'}
   const tl = document.getElementById('tLabel')
   if (tl) {tl.textContent = isLight ? 'Light Mode' : 'Dark Mode'}
   const tsck = document.getElementById('tsck')
   if (tsck) {tsck.checked = isLight}
   const meta = document.getElementById('themeMeta') || document.querySelector('meta[name="theme-color"]')
-  if (meta) {meta.setAttribute('content', isLight ? '#F4F1EA' : '#121316')}
+  if (meta) {
+    const computedVoid = getComputedStyle(document.documentElement).getPropertyValue('--void').trim()
+    meta.setAttribute('content', computedVoid || (isLight ? '#f6f3ec' : '#070a14'))
+  }
 }
 
 window.hzToggle = function () {
@@ -1454,8 +1525,12 @@ window.toggleTheme = function (el) {
   }
 }
 
-// Immediately restore theme on script load
+// Immediately restore theme & preset on script load
 ;(function () {
+  const savedPreset = window.getColThemePreset()
+  if (savedPreset && savedPreset !== 'cosmic') {
+    document.documentElement.setAttribute('data-col-theme', savedPreset)
+  }
   const saved = window.safeThemeGet()
   if (saved === 'light') {
     document.documentElement.classList.add('lm')
@@ -1466,9 +1541,13 @@ window.toggleTheme = function (el) {
     if (document.body) {document.body.classList.remove('lm')}
   }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', window.hzSync)
+    document.addEventListener('DOMContentLoaded', function () {
+      window.hzSync()
+      window.injectColThemeSwatches()
+    })
   } else {
     window.hzSync()
+    window.injectColThemeSwatches()
   }
 })()
 

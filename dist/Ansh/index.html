@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Happy Birthday Ansh</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0910'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23ffbe3b'%3E%E2%99%A5%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #07050b;
+      --win-bg: #0d0a12;
+      --win-border: rgba(255, 198, 128, 0.20);
+      --cream: #f4ebe0;
+      --amber: #f5b461;
+      --rose: #ff5c7c;
+      --teal: #3cd2b5;
+      --muted: rgba(244, 235, 224, 0.56);
+      --pill-bg: rgba(18, 14, 26, 0.86);
+      --pill-border: rgba(255, 198, 128, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 44%, #1d1226 0%, #0b0812 52%, #050408 100%);
+      color: var(--cream);
+      font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+    }
+
+    .app {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      gap: 9px;
+    }
+
+    .terminal-win {
+      position: relative;
+      width: min(96vw, 980px);
+      height: min(76dvh, 690px);
+      flex: 1 1 auto;
+      min-height: 0;
+      background: var(--win-bg);
+      border: 1px solid var(--win-border);
+      border-radius: 14px;
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.78);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .titlebar {
+      height: 36px;
+      flex: 0 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(20, 16, 28, 0.9);
+    }
+
+    .tb-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .dot.r { background: #ff5f56; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #27c93f; }
+
+    .tb-path {
+      margin-left: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tb-title {
+      font-size: 12px;
+      color: var(--cream);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 44vw;
+    }
+
+    .tb-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-chip {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(60, 210, 181, 0.35);
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .help-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .stage {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    canvas#scene {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .hint-overlay {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 12, 24, 0.85);
+      border: 1px solid rgba(245, 180, 97, 0.28);
+      font-size: 11px;
+      color: var(--cream);
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .controls-bar {
+      width: min(96vw, 980px);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .controls-bar.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pill {
+      height: 31px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 11.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--amber);
+      background: rgba(245, 180, 97, 0.14);
+    }
+
+    .pill.active {
+      border-color: var(--rose);
+      background: rgba(255, 92, 124, 0.16);
+      color: #fff;
+    }
+
+    .thumbs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      gap: 5px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .thumbs::-webkit-scrollbar { display: none; }
+
+    .p-tab {
+      flex: 0 0 auto;
+      font-family: inherit;
+      font-size: 10.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .p-tab.active {
+      border-color: rgba(245, 180, 97, 0.65);
+      color: var(--cream);
+      background: rgba(245, 180, 97, 0.14);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 3, 8, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: min(94vw, 660px);
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: #120e1a;
+      border: 1px solid rgba(255, 198, 128, 0.25);
+      border-radius: 14px;
+      padding: 18px;
+      color: var(--cream);
+      font-size: 12px;
+      line-height: 1.55;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 14px;
+      color: var(--amber);
+    }
+
+    .postcard-img-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .postcard-img-wrap img {
+      max-width: 100%;
+      max-height: 54dvh;
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .tpl-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .tb-path, .status-chip { display: none; }
+      .tb-title { max-width: 62vw; font-size: 11px; }
+      .terminal-win { width: 98vw; }
+      .pill { height: 29px; padding: 0 9px; font-size: 10.5px; }
+    }
+
+    @media print {
+      html, body { background: #fff !important; height: auto !important; overflow: visible !important; }
+      .app { display: none !important; }
+      .modal-backdrop { position: static !important; display: block !important; background: transparent !important; padding: 0 !important; }
+      #helpModal { display: none !important; }
+      .modal-card { border: none !important; background: transparent !important; box-shadow: none !important; width: 100% !important; max-height: none !important; padding: 0 !important; }
+      .modal-head, .tpl-row, .print-actions, .print-note { display: none !important; }
+      .postcard-img-wrap { background: transparent !important; padding: 0 !important; }
+      .postcard-img-wrap img { max-height: 95vh !important; max-width: 96vw !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="terminal-win" aria-label="Happy Birthday Ansh Coded Portraits">
+      <header class="titlebar">
+        <div class="tb-left">
+          <span class="dot r"></span>
+          <span class="dot y"></span>
+          <span class="dot g"></span>
+          <span class="tb-path">~/birthday/ansh.js</span>
+        </div>
+        <div class="tb-title" id="titleText">Happy Birthday Ansh — Sealed</div>
+        <div class="tb-right">
+          <span class="status-chip" id="statusChip">Sealed</span>
+          <button class="help-btn" id="helpBtn" type="button" title="Controls">?</button>
+        </div>
+      </header>
+
+      <div class="stage" id="stage">
+        <canvas id="scene"></canvas>
+        <div class="hint-overlay" id="hintToast">hold ♥ seal · swipe up · or press Space</div>
+      </div>
+    </section>
+
+    <nav class="controls-bar" id="controlsBar" aria-label="Controls">
+      <div class="ctrl-row">
+        <button class="pill" id="prevBtn" type="button">◀</button>
+        <span class="pill" style="cursor:default; border-color:rgba(255,255,255,0.1);" id="counterLabel">1 / 12</span>
+        <button class="pill" id="nextBtn" type="button">▶</button>
+        <button class="pill active" id="morphBtn" type="button">Auto Morph</button>
+        <button class="pill" id="modeBtn" type="button">✦ Dots</button>
+        <label class="pill" for="photoUpload">+ Add Photo</label>
+        <input id="photoUpload" type="file" accept="image/*" multiple hidden />
+        <button class="pill" id="rotateBtn" type="button">↻ 90°</button>
+        <button class="pill" id="postcardBtn" type="button">🎴 Postcard</button>
+        <a class="pill" href="./Happy Birthday/Happy_Birthday_Ansh_Foldable_Postcard.pdf" download="Happy_Birthday_Ansh_Foldable_Postcard.pdf">📄 Foldable PDF</a>
+        <button class="pill" id="sealBtn" type="button">♥ Seal</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </nav>
+  </main>
+
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Happy Birthday Ansh</h3>
+        <button class="pill" id="closeHelpBtn" type="button">✕ Close</button>
+      </div>
+      <p style="margin:0 0 8px;">• Unlock by holding <strong>♥</strong>, swiping up, double-tapping, or pressing <strong>Space</strong>.</p>
+      <p style="margin:0 0 8px;">• Hover or drag across portraits to scatter individual colored code dots; tap to burst sparkles.</p>
+      <p style="margin:0 0 8px;">• Switch rendering between crisp <strong>Dots</strong>, <strong>Lines</strong>, and <strong>Code</strong>.</p>
+      <p style="margin:0;">• Open <strong>🎴 Postcard</strong> or download <strong>📄 Foldable PDF</strong> to print, fold in half, and write a message inside.</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="postcardModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Printable Postcard &amp; Foldable PDF</h3>
+        <button class="pill" id="closePostcardBtn" type="button">✕ Close</button>
+      </div>
+      <div class="tpl-row">
+        <button class="pill active" data-src="./Happy Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" type="button">1 · Gold Medal Card</button>
+        <button class="pill" data-src="./Happy Birthday/Postcards/Happy_Birthday_Postcard_2_Friends.png" type="button">2 · Friends Tiles</button>
+        <button class="pill" data-src="./Happy Birthday/Postcards/Happy_Birthday_Postcard_3_Scrapbook.png" type="button">3 · Digicam Scrapbook</button>
+        <button class="pill" data-src="./Happy Birthday/Postcards/Happy_Birthday_Postcard_4_Collage.png" type="button">4 · 12-Photo Collage</button>
+      </div>
+      <div class="postcard-img-wrap">
+        <img id="postcardImg" src="./Happy Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" alt="Printable Happy Birthday Postcard featuring Gold Medal photo" />
+      </div>
+      <div class="ctrl-row print-actions">
+        <button class="pill active" id="printCardBtn" type="button">🖨 Print Card</button>
+        <a class="pill" id="downloadCardImg" href="./Happy Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" download>⬇ Download PNG</a>
+        <a class="pill active" href="./Happy Birthday/Happy_Birthday_Ansh_Foldable_Postcard.pdf" download="Happy_Birthday_Ansh_Foldable_Postcard.pdf">📄 Download Foldable PDF (Print &amp; Fold Inside)</a>
+      </div>
+      <p class="print-note" style="margin:10px 0 0; color:var(--muted); text-align:center;">
+        Foldable PDF has two A4 landscape pages: Gold Medal cover + back on Page 1, and open lined writing space inside on Page 2.
+      </p>
+    </div>
+  </div>
+
+  <script src="./portraits_data.js"></script>
+  <script>
+    (() => {
+      const stage = document.getElementById("stage");
+      const canvas = document.getElementById("scene");
+      const ctx = canvas.getContext("2d");
+      const titleText = document.getElementById("titleText");
+      const statusChip = document.getElementById("statusChip");
+      const hintToast = document.getElementById("hintToast");
+      const controlsBar = document.getElementById("controlsBar");
+      const thumbsWrap = document.getElementById("thumbs");
+      const counterLabel = document.getElementById("counterLabel");
+
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const morphBtn = document.getElementById("morphBtn");
+      const modeBtn = document.getElementById("modeBtn");
+      const rotateBtn = document.getElementById("rotateBtn");
+      const postcardBtn = document.getElementById("postcardBtn");
+      const sealBtn = document.getElementById("sealBtn");
+      const photoUpload = document.getElementById("photoUpload");
+
+      const helpModal = document.getElementById("helpModal");
+      const postcardModal = document.getElementById("postcardModal");
+      const postcardImg = document.getElementById("postcardImg");
+      const downloadCardImg = document.getElementById("downloadCardImg");
+
+      const particleCanvas = document.createElement("canvas");
+      const pctx = particleCanvas.getContext("2d");
+
+      let width = 800;
+      let height = 560;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Crisp micro-dot sprite (tight core -> zero blurry Gaussian smear)
+      const dotSpriteCache = new Map();
+      function getDotSprite(r, g, b) {
+        const qr = (r >> 3) << 3;
+        const qg = (g >> 3) << 3;
+        const qb = (b >> 3) << 3;
+        const key = (qr << 16) | (qg << 8) | qb;
+        let sprite = dotSpriteCache.get(key);
+        if (!sprite) {
+          sprite = document.createElement("canvas");
+          sprite.width = 12;
+          sprite.height = 12;
+          const sctx = sprite.getContext("2d");
+          const grad = sctx.createRadialGradient(6, 6, 0.5, 6, 6, 5.8);
+          grad.addColorStop(0, `rgba(${qr}, ${qg}, ${qb}, 1)`);
+          grad.addColorStop(0.62, `rgba(${qr}, ${qg}, ${qb}, 0.92)`);
+          grad.addColorStop(0.90, `rgba(${qr}, ${qg}, ${qb}, 0.25)`);
+          grad.addColorStop(1, `rgba(${qr}, ${qg}, ${qb}, 0)`);
+          sctx.fillStyle = grad;
+          sctx.beginPath();
+          sctx.arc(6, 6, 5.8, 0, Math.PI * 2);
+          sctx.fill();
+          dotSpriteCache.set(key, sprite);
+        }
+        return sprite;
+      }
+
+      const MAX_PARTICLES = 40000;
+      const particles = Array.from({ length: MAX_PARTICLES }, (_, i) => ({
+        x: 0, y: 0,
+        vx: 0, vy: 0,
+        sx: 0, sy: 0,
+        tx: 0, ty: 0,
+        r: 255, g: 190, b: 120,
+        sr: 255, sg: 190, sb: 120,
+        tr: 255, tg: 190, tb: 120,
+        lum: 0.6,
+        edge: 0,
+        fade: 1,
+        char: "*",
+        active: false,
+        orbitR: 35 + Math.sqrt((i + 1) / MAX_PARTICLES) * 280,
+        angle: i * 2.399963,
+        speed: 1.5 + (i % 7) * 0.14,
+        delay: (i % 29) / 29 * 0.22,
+        waveDelay: 0,
+        flowAngle: 0,
+      }));
+
+      const ASCII_RAMP = " .:-=+*#%@";
+      const RENDER_MODES = ["Dots", "Lines", "Code"];
+      let renderModeIdx = 0;
+
+      const COLORS = [
+        [255, 94, 126],
+        [245, 180, 97],
+        [60, 210, 181],
+        [98, 158, 255],
+        [192, 132, 252],
+      ];
+
+      const ambientStars = Array.from({ length: 64 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        size: 10 + Math.random() * 8,
+        ch: i % 5 === 0 ? "♥" : i % 3 === 0 ? "*" : i % 2 === 0 ? "+" : "·",
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.5 + Math.random() * 0.9,
+        col: COLORS[i % COLORS.length],
+      }));
+
+      const ENVELOPE_ART = [
+        "     .-------------------------------------------.     ",
+        "     |\\                                         /|     ",
+        "     | \\                 .---.                 / |     ",
+        "     |  \\              .'  ♥  '.              /  |     ",
+        "     |   \\           .'         '.           /   |     ",
+        "     |    \\        .'  ANSH BDAY  '.        /    |     ",
+        "     |     \\     .'                 '.     /     |     ",
+        "     |      \\  .'   HAPPY BIRTHDAY    '.  /      |     ",
+        "     |       \\---------------------------/       |     ",
+        "     |      /                             \\      |     ",
+        "     |     /                               \\     |     ",
+        "     |    /                                 \\    |     ",
+        "     |   /                                   \\   |     ",
+        "     |  /                                     \\  |     ",
+        "     | /                                       \\ |     ",
+        "     |/                                         \\|     ",
+        "     '-------------------------------------------'     ",
+      ];
+
+      let envGlyphs = [];
+      let sealCenter = { x: 400, y: 260 };
+      function layoutEnvelope() {
+        const cols = ENVELOPE_ART[0].length;
+        const cw = Math.max(5.5, Math.min(11.0, (width * 0.68) / cols));
+        const ch = cw * 1.75;
+        const ox = (width - cols * cw) * 0.5;
+        const oy = (height - ENVELOPE_ART.length * ch) * 0.52;
+        envGlyphs = [];
+        sealCenter = { x: ox + 27 * cw, y: oy + 3.2 * ch };
+        for (let r = 0; r < ENVELOPE_ART.length; r++) {
+          for (let c = 0; c < ENVELOPE_ART[r].length; c++) {
+            const val = ENVELOPE_ART[r][c];
+            if (val === " ") continue;
+            const col = val === "♥" ? [255, 92, 124] : /[A-Z]/.test(val) ? [255, 226, 175] : COLORS[(r + c) % COLORS.length];
+            const dx = c - cols * 0.5;
+            const dy = r - ENVELOPE_ART.length * 0.5;
+            const d = Math.hypot(dx, dy) || 1;
+            envGlyphs.push({
+              val,
+              tx: ox + c * cw,
+              ty: oy + r * ch,
+              cw,
+              isFlap: r <= 8,
+              col,
+              vx: (dx / d) * (130 + Math.random() * 140),
+              vy: (dy / d) * (95 + Math.random() * 110) - (r <= 8 ? 105 : 0),
+            });
+          }
+        }
+      }
+
+      function samplePortraitToCells(img, rotationDeg = 0) {
+        const off = document.createElement("canvas");
+        const octx = off.getContext("2d", { willReadFrequently: true });
+        const rot = ((rotationDeg % 360) + 360) % 360;
+        const srcW = rot === 90 || rot === 270 ? img.height : img.width;
+        const srcH = rot === 90 || rot === 270 ? img.width : img.height;
+        const aspect = srcH / srcW;
+
+        const targetArea = 36500;
+        let cols = Math.round(Math.sqrt(targetArea / aspect));
+        cols = Math.max(150, Math.min(240, cols));
+        let rows = Math.max(100, Math.min(230, Math.round(cols * aspect)));
+
+        off.width = cols;
+        off.height = rows;
+        octx.imageSmoothingEnabled = true;
+        octx.imageSmoothingQuality = "high";
+        octx.save();
+        octx.translate(cols * 0.5, rows * 0.5);
+        octx.rotate((rot * Math.PI) / 180);
+        if (rot === 90 || rot === 270) octx.drawImage(img, -rows * 0.5, -cols * 0.5, rows, cols);
+        else octx.drawImage(img, -cols * 0.5, -rows * 0.5, cols, rows);
+        octx.restore();
+
+        const data = octx.getImageData(0, 0, cols, rows).data;
+        const cells = [];
+
+        for (let r = 0; r < rows; r++) {
+          const hexShift = r % 2 === 1 ? 0.5 / cols : 0;
+          for (let c = 0; c < cols; c++) {
+            const idx = (r * cols + c) * 4;
+            let cr = data[idx], cg = data[idx + 1], cb = data[idx + 2];
+
+            let edge = 0;
+            if (c > 0 && c + 1 < cols && r > 0 && r + 1 < rows) {
+              const lIdx = (r * cols + c - 1) * 4;
+              const rIdx = (r * cols + c + 1) * 4;
+              const uIdx = ((r - 1) * cols + c) * 4;
+              const dIdx = ((r + 1) * cols + c) * 4;
+              const avgR = (data[lIdx] + data[rIdx] + data[uIdx] + data[dIdx]) * 0.25;
+              const avgG = (data[lIdx + 1] + data[rIdx + 1] + data[uIdx + 1] + data[dIdx + 1]) * 0.25;
+              const avgB = (data[lIdx + 2] + data[rIdx + 2] + data[uIdx + 2] + data[dIdx + 2]) * 0.25;
+              cr = Math.max(0, Math.min(255, Math.round(cr + (cr - avgR) * 0.42)));
+              cg = Math.max(0, Math.min(255, Math.round(cg + (cg - avgG) * 0.42)));
+              cb = Math.max(0, Math.min(255, Math.round(cb + (cb - avgB) * 0.42)));
+
+              const lumC = (0.299 * cr + 0.587 * cg + 0.114 * cb) / 255;
+              const lumN = (0.299 * avgR + 0.587 * avgG + 0.114 * avgB) / 255;
+              edge = Math.min(1, Math.abs(lumC - lumN) * 6.0);
+            }
+
+            const lum = (0.299 * cr + 0.587 * cg + 0.114 * cb) / 255;
+            const u = c / (cols - 1);
+            const v = r / (rows - 1);
+            const mx = Math.min(u, 1 - u);
+            const my = Math.min(v, 1 - v);
+            const edgeFade = Math.min(1, Math.min(mx, my) / 0.045);
+            if (edgeFade < 0.08) continue;
+
+            const avg = (cr + cg + cb) / 3;
+            const sr = Math.min(255, Math.max(0, Math.round(avg + (cr - avg) * 1.08)));
+            const sg = Math.min(255, Math.max(0, Math.round(avg + (cg - avg) * 1.08)));
+            const sb = Math.min(255, Math.max(0, Math.round(avg + (cb - avg) * 1.08)));
+
+            const density = Math.max(0.14, Math.min(1, lum * 0.72 + edge * 0.45 + 0.12));
+            const charIdx = Math.min(ASCII_RAMP.length - 1, Math.max(1, Math.floor(density * (ASCII_RAMP.length - 1))));
+            const ch = lum > 0.84 && (r * 31 + c * 17) % 31 === 0 ? "♥" : ASCII_RAMP[charIdx];
+
+            const h1 = Math.abs(Math.sin(r * 12.9898 + c * 78.233) * 43758.5453) % 1;
+            const h2 = Math.abs(Math.sin(r * 39.346 + c * 11.135) * 24634.6345) % 1;
+            const jx = (h1 - 0.5) * (0.06 / cols);
+            const jy = (h2 - 0.5) * (0.06 / rows);
+
+            cells.push({
+              nx: u + hexShift + jx,
+              ny: v + jy,
+              aspect,
+              r: sr, g: sg, b: sb,
+              lum, edge, fade: edgeFade, char: ch,
+            });
+          }
+        }
+        return { cells, cols, aspect };
+      }
+
+      function computeCellPositions(sample) {
+        const maxW = Math.min(width * 0.88, 660);
+        const maxH = height * 0.84;
+        let drawW = maxW;
+        let drawH = drawW * sample.aspect;
+        if (drawH > maxH) {
+          drawH = maxH;
+          drawW = drawH / sample.aspect;
+        }
+        const ox = (width - drawW) * 0.5;
+        const oy = (height - drawH) * 0.5;
+        const step = drawW / sample.cols;
+        return {
+          ox, oy, drawW, drawH, step,
+          positions: sample.cells.map((cell) => ({
+            tx: ox + cell.nx * drawW,
+            ty: oy + cell.ny * drawH,
+            r: cell.r, g: cell.g, b: cell.b,
+            lum: cell.lum, edge: cell.edge, fade: cell.fade,
+            char: cell.char, nx: cell.nx, ny: cell.ny,
+          })),
+        };
+      }
+
+      const portraitEntries = [];
+      let portraitSets = [];
+      let state = "SEALED";
+      let stateTime = 0;
+      let globalTime = 0;
+      let currentIndex = 0;
+      let autoMorph = true;
+      let holdProgress = 0;
+      let isHoldingSeal = false;
+      const pointer = { x: 400, y: 300, active: false, hovering: false };
+      const bursts = [];
+
+      function spawnBurst(x, y, count = 14) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const spd = 48 + Math.random() * 140;
+          bursts.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 22,
+            life: 0,
+            maxLife: 0.72 + Math.random() * 0.42,
+            ch: i % 3 === 0 ? "♥" : i % 2 === 0 ? "*" : "·",
+            col: COLORS[i % COLORS.length],
+          });
+        }
+      }
+
+      function assignTargetPortrait(index, fromCurrent = false) {
+        if (!portraitSets.length) return;
+        currentIndex = ((index % portraitSets.length) + portraitSets.length) % portraitSets.length;
+        const set = portraitSets[currentIndex];
+        const targets = set.layout.positions;
+        const n = targets.length;
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+
+        for (let i = 0; i < MAX_PARTICLES; i++) {
+          const p = particles[i];
+          if (i < n) {
+            const t = targets[i];
+            if (fromCurrent && p.active) {
+              p.sx = p.x; p.sy = p.y;
+              p.sr = p.r; p.sg = p.g; p.sb = p.b;
+            } else {
+              p.sx = cx; p.sy = cy;
+              p.sr = 245; p.sg = 180; p.sb = 97;
+            }
+            p.tx = t.tx; p.ty = t.ty;
+            p.tr = t.r; p.tg = t.g; p.tb = t.b;
+            p.lum = t.lum; p.edge = t.edge; p.fade = t.fade; p.char = t.char;
+            p.waveDelay = Math.min(0.42, (t.nx * 0.62 + t.ny * 0.38) * 0.36);
+            p.flowAngle = t.nx * 2.6 + t.ny * 1.9;
+            p.active = true;
+          } else {
+            p.active = false;
+          }
+        }
+        updateUI();
+      }
+
+      function updateUI() {
+        const entry = portraitEntries[currentIndex];
+        if (state === "SEALED") {
+          titleText.textContent = "Happy Birthday Ansh — Sealed";
+          statusChip.textContent = "Sealed";
+        } else if (entry) {
+          titleText.textContent = `Ansh — ${entry.title}`;
+          statusChip.textContent = RENDER_MODES[renderModeIdx];
+        }
+        counterLabel.textContent = `${currentIndex + 1} / ${portraitEntries.length || 12}`;
+        document.querySelectorAll(".p-tab").forEach((el, i) => {
+          el.classList.toggle("active", i === currentIndex && state !== "SEALED");
+        });
+      }
+
+      function triggerUnlock() {
+        if (state !== "SEALED") return;
+        state = "OPENING";
+        stateTime = 0;
+        isHoldingSeal = false;
+        holdProgress = 0;
+        hintToast.style.opacity = "0";
+        controlsBar.classList.add("visible");
+        spawnBurst(sealCenter.x, sealCenter.y, 24);
+        assignTargetPortrait(0, false);
+      }
+
+      function switchToPhoto(idx) {
+        if (state === "SEALED") {
+          triggerUnlock();
+          return;
+        }
+        assignTargetPortrait(idx, true);
+        state = "MORPHING";
+        stateTime = 0;
+      }
+
+      function rebuildLayouts() {
+        const rect = stage.getBoundingClientRect();
+        width = Math.max(300, Math.floor(rect.width));
+        height = Math.max(300, Math.floor(rect.height));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        particleCanvas.width = Math.floor(width * dpr);
+        particleCanvas.height = Math.floor(height * dpr);
+        pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        layoutEnvelope();
+        portraitSets = portraitEntries.map((entry) => ({
+          entry,
+          layout: computeCellPositions(entry.sample),
+        }));
+        if (portraitSets.length && state !== "SEALED") {
+          assignTargetPortrait(currentIndex, false);
+          if (state === "SHOWING") {
+            for (let i = 0; i < MAX_PARTICLES; i++) {
+              const p = particles[i];
+              if (!p.active) continue;
+              p.x = p.tx; p.y = p.ty;
+              p.vx = 0; p.vy = 0;
+              p.r = p.tr; p.g = p.tg; p.b = p.tb;
+            }
+          }
+        }
+      }
+
+      function easeInOutCubic(t) {
+        t = Math.max(0, Math.min(1, t));
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      let touchStart = null;
+      let lastTap = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        pointer.x = px; pointer.y = py; pointer.active = true; pointer.hovering = true;
+        touchStart = { x: px, y: py };
+
+        if (state === "SEALED") {
+          if (Math.hypot(px - sealCenter.x, py - sealCenter.y) < 140) isHoldingSeal = true;
+          const now = performance.now();
+          if (now - lastTap < 330) triggerUnlock();
+          lastTap = now;
+        } else {
+          for (let i = 0; i < MAX_PARTICLES; i++) {
+            const p = particles[i];
+            if (!p.active) continue;
+            const dx = p.x - px, dy = p.y - py;
+            const d = Math.hypot(dx, dy);
+            if (d < 110 && d > 0.5) {
+              const f = (1 - d / 110) * 230;
+              p.vx += (dx / d) * f;
+              p.vy += (dy / d) * f;
+            }
+          }
+          spawnBurst(px, py, 16);
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+        pointer.hovering = true;
+        if (state !== "SEALED" && Math.random() < 0.18) spawnBurst(pointer.x, pointer.y, 1);
+      });
+
+      canvas.addEventListener("pointerleave", () => {
+        pointer.hovering = false;
+        pointer.active = false;
+      });
+
+      window.addEventListener("pointerup", (e) => {
+        isHoldingSeal = false;
+        pointer.active = false;
+        if (touchStart) {
+          const rect = canvas.getBoundingClientRect();
+          const dx = e.clientX - rect.left - touchStart.x;
+          const dy = e.clientY - rect.top - touchStart.y;
+          if (state === "SEALED" && dy < -55) triggerUnlock();
+          else if (state !== "SEALED" && Math.abs(dx) > 65) switchToPhoto(currentIndex + (dx < 0 ? 1 : -1));
+          touchStart = null;
+        }
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "Escape") {
+          helpModal.classList.remove("open");
+          postcardModal.classList.remove("open");
+          return;
+        }
+        if (e.code === "Space" || e.code === "Enter") {
+          e.preventDefault();
+          if (state === "SEALED") triggerUnlock();
+          else switchToPhoto(currentIndex + 1);
+        } else if (e.code === "ArrowRight") switchToPhoto(currentIndex + 1);
+        else if (e.code === "ArrowLeft") switchToPhoto(currentIndex - 1);
+      });
+
+      prevBtn.addEventListener("click", () => switchToPhoto(currentIndex - 1));
+      nextBtn.addEventListener("click", () => switchToPhoto(currentIndex + 1));
+      morphBtn.addEventListener("click", () => {
+        autoMorph = !autoMorph;
+        morphBtn.textContent = autoMorph ? "Auto Morph" : "Paused";
+        morphBtn.classList.toggle("active", autoMorph);
+      });
+      modeBtn.addEventListener("click", () => {
+        renderModeIdx = (renderModeIdx + 1) % RENDER_MODES.length;
+        modeBtn.textContent = `✦ ${RENDER_MODES[renderModeIdx]}`;
+        updateUI();
+      });
+      rotateBtn.addEventListener("click", () => {
+        if (!portraitEntries.length) return;
+        const entry = portraitEntries[currentIndex];
+        entry.rotation = ((entry.rotation || 0) + 90) % 360;
+        entry.sample = samplePortraitToCells(entry.img, entry.rotation);
+        portraitSets[currentIndex] = { entry, layout: computeCellPositions(entry.sample) };
+        assignTargetPortrait(currentIndex, true);
+        state = "MORPHING";
+        stateTime = 0;
+      });
+      sealBtn.addEventListener("click", () => {
+        state = "SEALED";
+        stateTime = 0;
+        controlsBar.classList.remove("visible");
+        hintToast.style.opacity = "1";
+        updateUI();
+      });
+
+      photoUpload.addEventListener("change", (e) => {
+        Array.from(e.target.files || []).forEach((file) => {
+          if (!file.type.startsWith("image/")) return;
+          const img = new Image();
+          img.onload = () => {
+            const entry = {
+              id: `custom_${Date.now()}`,
+              title: file.name.replace(/\.[^.]+$/, ""),
+              img, rotation: 0,
+              sample: samplePortraitToCells(img, 0),
+            };
+            portraitEntries.push(entry);
+            portraitSets.push({ entry, layout: computeCellPositions(entry.sample) });
+            addTab(entry, portraitEntries.length - 1);
+            switchToPhoto(portraitEntries.length - 1);
+          };
+          img.src = URL.createObjectURL(file);
+        });
+      });
+
+      document.getElementById("helpBtn").addEventListener("click", () => helpModal.classList.add("open"));
+      document.getElementById("closeHelpBtn").addEventListener("click", () => helpModal.classList.remove("open"));
+      postcardBtn.addEventListener("click", () => postcardModal.classList.add("open"));
+      document.getElementById("closePostcardBtn").addEventListener("click", () => postcardModal.classList.remove("open"));
+      document.getElementById("printCardBtn").addEventListener("click", () => window.print());
+
+      document.querySelectorAll("#postcardModal .tpl-row .pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#postcardModal .tpl-row .pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const src = btn.dataset.src;
+          postcardImg.src = src;
+          downloadCardImg.href = src;
+        });
+      });
+
+      function addTab(entry, idx) {
+        const b = document.createElement("button");
+        b.className = "p-tab";
+        b.type = "button";
+        b.textContent = entry.title;
+        b.addEventListener("click", () => switchToPhoto(idx));
+        thumbsWrap.appendChild(b);
+      }
+
+      let lastTs = performance.now();
+      function frame(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        globalTime += dt;
+        stateTime += dt;
+
+        if (state === "SEALED") {
+          if (isHoldingSeal) {
+            holdProgress = Math.min(1, holdProgress + dt * 1.4);
+            if (holdProgress >= 1) triggerUnlock();
+          } else {
+            holdProgress = Math.max(0, holdProgress - dt * 2.0);
+          }
+        } else if (state === "OPENING" && stateTime >= 1.2) {
+          state = "SWIRLING"; stateTime = 0;
+        } else if (state === "SWIRLING" && stateTime >= 2.1) {
+          state = "SHOWING"; stateTime = 0;
+        } else if (state === "MORPHING" && stateTime >= 1.8) {
+          state = "SHOWING"; stateTime = 0;
+        } else if (state === "SHOWING" && autoMorph && portraitSets.length > 1 && stateTime >= 5.2) {
+          switchToPhoto(currentIndex + 1);
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        const bg = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.72);
+        bg.addColorStop(0, "rgba(44, 24, 58, 0.36)");
+        bg.addColorStop(1, "rgba(8, 6, 12, 0.96)");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        for (const s of ambientStars) {
+          const tw = 0.25 + 0.60 * Math.abs(Math.sin(globalTime * s.speed + s.phase));
+          ctx.font = `${Math.round(s.size)}px 'Cascadia Mono', Consolas, monospace`;
+          ctx.fillStyle = `rgba(${s.col[0]}, ${s.col[1]}, ${s.col[2]}, ${tw.toFixed(2)})`;
+          ctx.fillText(s.ch, s.x * width, s.y * height);
+        }
+
+        if (state === "SEALED" || state === "OPENING") {
+          const openE = state === "OPENING" ? easeInOutCubic(stateTime / 1.2) : 0;
+          const fadeEnv = 1 - openE;
+          if (fadeEnv > 0.05) {
+            ctx.font = `${Math.max(12, Math.min(15, width * 0.022))}px 'Cascadia Mono', Consolas, monospace`;
+            ctx.fillStyle = `rgba(244, 224, 188, ${(0.9 * fadeEnv).toFixed(2)})`;
+            const msg = "Happy Birthday, Ansh ♥";
+            const shown = state === "SEALED" ? msg.slice(0, Math.min(msg.length, Math.floor(globalTime * 18))) : msg;
+            ctx.fillText(shown, width * 0.5, height * 0.16);
+          }
+          if (state === "SEALED" && holdProgress > 0.01) {
+            ctx.beginPath();
+            ctx.arc(sealCenter.x, sealCenter.y, 32, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * holdProgress);
+            ctx.strokeStyle = "#ff5c7c";
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+          }
+          const cw = envGlyphs.length ? envGlyphs[0].cw : 9;
+          ctx.font = `${Math.round(cw * 1.42)}px 'Cascadia Mono', Consolas, monospace`;
+          for (const g of envGlyphs) {
+            const x = g.tx + g.vx * openE;
+            const y = g.ty + g.vy * openE - (g.isFlap ? openE * 105 * Math.sin(openE * Math.PI * 0.6) : 0);
+            const pulse = g.val === "♥" ? 0.78 + 0.22 * Math.sin(globalTime * 4) : 1;
+            const a = fadeEnv * pulse;
+            if (a < 0.03) continue;
+            ctx.fillStyle = `rgba(${g.col[0]}, ${g.col[1]}, ${g.col[2]}, ${a.toFixed(2)})`;
+            ctx.fillText(g.val, x, y);
+          }
+        }
+
+        if (state !== "SEALED" && portraitSets.length) {
+          const layout = portraitSets[currentIndex].layout;
+          const step = layout.step;
+          const mode = RENDER_MODES[renderModeIdx];
+          const isInteracting = pointer.hovering || pointer.active;
+
+          pctx.clearRect(0, 0, width, height);
+          if (mode === "Code") {
+            pctx.font = `700 ${Math.max(5.5, step * 1.42).toFixed(1)}px 'Cascadia Mono', Consolas, monospace`;
+            pctx.textAlign = "center";
+            pctx.textBaseline = "middle";
+          }
+
+          for (let i = 0; i < MAX_PARTICLES; i++) {
+            const p = particles[i];
+            if (!p.active) continue;
+
+            let tx, ty, r, g, b, alpha = p.fade ?? 1;
+            if (state === "OPENING") {
+              const e = easeInOutCubic(Math.max(0, (stateTime - 0.3) / 0.9));
+              const th = p.angle + globalTime * p.speed * 0.75;
+              const rad = p.orbitR * (0.18 + 0.82 * e);
+              tx = width * 0.5 + Math.cos(th) * rad;
+              ty = height * 0.5 + Math.sin(th) * rad;
+              const col = COLORS[i % COLORS.length];
+              r = col[0]; g = col[1]; b = col[2];
+              alpha = e;
+            } else if (state === "SWIRLING") {
+              const localE = easeInOutCubic(Math.max(0, Math.min(1, (stateTime - p.delay * 1.3) / 1.6)));
+              const th = p.angle + globalTime * p.speed * (1 - localE * 0.78);
+              const rad = p.orbitR * (1 - localE);
+              const sx = width * 0.5 + Math.cos(th) * rad;
+              const sy = height * 0.5 + Math.sin(th) * rad;
+              tx = sx + (p.tx - sx) * localE;
+              ty = sy + (p.ty - sy) * localE;
+              const blend = Math.max(0, Math.min(1, (localE - 0.25) / 0.75));
+              const col = COLORS[i % COLORS.length];
+              r = Math.round(col[0] * (1 - blend) + p.tr * blend);
+              g = Math.round(col[1] * (1 - blend) + p.tg * blend);
+              b = Math.round(col[2] * (1 - blend) + p.tb * blend);
+            } else if (state === "MORPHING") {
+              const localE = easeInOutCubic(Math.max(0, Math.min(1, (stateTime - p.waveDelay) / 1.35)));
+              const ribbon = Math.sin(localE * Math.PI) * 44;
+              const ang = (p.flowAngle || 0) + localE * 1.6;
+              tx = p.sx + (p.tx - p.sx) * localE + ribbon * Math.cos(ang);
+              ty = p.sy + (p.ty - p.sy) * localE + ribbon * 0.5 * Math.sin(ang);
+              r = Math.round(p.sr + (p.tr - p.sr) * localE);
+              g = Math.round(p.sg + (p.tg - p.sg) * localE);
+              b = Math.round(p.sb + (p.tb - p.sb) * localE);
+            } else {
+              tx = p.tx; ty = p.ty;
+              r = p.tr; g = p.tg; b = p.tb;
+            }
+
+            if (state === "SHOWING") {
+              if (isInteracting) {
+                const dx = p.x - pointer.x, dy = p.y - pointer.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 85 && dist > 0.5) {
+                  const push = (1 - dist / 85) * 380 * dt;
+                  p.vx += (dx / dist) * push;
+                  p.vy += (dy / dist) * push;
+                }
+              }
+              p.vx += (tx - p.x) * 32 * dt;
+              p.vy += (ty - p.y) * 32 * dt;
+              p.vx *= 0.78; p.vy *= 0.78;
+              p.x += p.vx * dt * 6.5;
+              p.y += p.vy * dt * 6.5;
+            } else {
+              p.x = tx; p.y = ty;
+              p.vx = 0; p.vy = 0;
+            }
+            p.r = r; p.g = g; p.b = b;
+
+            if (mode === "Code") {
+              pctx.globalAlpha = alpha;
+              pctx.fillStyle = `rgb(${r},${g},${b})`;
+              pctx.fillText(p.char, p.x, p.y);
+            } else {
+              const distCursor = isInteracting && state === "SHOWING" ? Math.hypot(p.x - pointer.x, p.y - pointer.y) : 9999;
+              const scatterShrink = distCursor < 90 ? (1 - distCursor / 90) * 0.45 : 0;
+              const sizeFactor = state === "OPENING" || state === "SWIRLING"
+                ? 0.75 + 0.35 * p.lum
+                : (1.28 + 0.14 * p.lum) * (1 - scatterShrink);
+              const ds = Math.max(1.8, step * sizeFactor);
+              pctx.globalAlpha = alpha;
+              pctx.drawImage(getDotSprite(r, g, b), p.x - ds * 0.5, p.y - ds * 0.5, ds, ds);
+            }
+          }
+          pctx.globalAlpha = 1;
+
+          if (mode === "Lines" && (state === "SHOWING" || state === "MORPHING")) {
+            pctx.save();
+            pctx.lineWidth = 0.75;
+            for (let i = 1; i < MAX_PARTICLES; i++) {
+              const a = particles[i - 1], b = particles[i];
+              if (!a.active || !b.active || (a.edge < 0.22 && b.edge < 0.22)) continue;
+              if (Math.hypot(a.x - b.x, a.y - b.y) < step * 3.8) {
+                pctx.strokeStyle = `rgba(${a.r}, ${a.g}, ${a.b}, 0.35)`;
+                pctx.beginPath();
+                pctx.moveTo(a.x, a.y);
+                pctx.lineTo(b.x, b.y);
+                pctx.stroke();
+              }
+            }
+            pctx.restore();
+          }
+
+          ctx.drawImage(particleCanvas, 0, 0, width, height);
+        }
+
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.life += dt;
+          if (b.life >= b.maxLife) { bursts.splice(i, 1); continue; }
+          b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 45 * dt;
+          const a = 1 - b.life / b.maxLife;
+          ctx.font = "13px 'Cascadia Mono', Consolas, monospace";
+          ctx.fillStyle = `rgba(${b.col[0]}, ${b.col[1]}, ${b.col[2]}, ${a.toFixed(2)})`;
+          ctx.fillText(b.ch, b.x, b.y);
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      const rawList = window.ANSH_PORTRAITS || [];
+      let loaded = 0;
+      rawList.forEach((raw, idx) => {
+        const img = new Image();
+        img.onload = () => {
+          const entry = {
+            id: raw.id,
+            title: raw.title,
+            src: raw.src,
+            img, rotation: 0,
+            sample: samplePortraitToCells(img, 0),
+          };
+          portraitEntries[idx] = entry;
+          loaded++;
+          if (loaded === rawList.length) {
+            portraitEntries.forEach((ent, i) => addTab(ent, i));
+            rebuildLayouts();
+          }
+        };
+        img.src = raw.src;
+      });
+
+      rebuildLayouts();
+      window.addEventListener("resize", rebuildLayouts);
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

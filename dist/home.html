@@ -202,6 +202,10 @@
           if (localStorage.getItem('theme') === 'light') {
             document.documentElement.classList.add('lm')
           }
+          var p = localStorage.getItem('col_theme_preset')
+          if (p && p !== 'cosmic') {
+            document.documentElement.setAttribute('data-col-theme', p)
+          }
         } catch (e) {}
       })()
     </script>
