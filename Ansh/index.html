@@ -379,7 +379,7 @@
         <input id="photoUpload" type="file" accept="image/*" multiple hidden />
         <button class="pill" id="rotateBtn" type="button">↻ 90°</button>
         <button class="pill" id="postcardBtn" type="button">🎴 Postcard</button>
-        <a class="pill" href="./Happy%20Birthday/Happy_Birthday_Ansh_Foldable_Postcard.pdf" target="_blank" rel="noopener">📄 Foldable PDF</a>
+        <a class="pill" href="/Ansh/Happy%20Birthday/Happy_Birthday_Ansh_Foldable_Postcard.pdf" target="_blank" rel="noopener">📄 Foldable PDF</a>
         <button class="pill" id="sealBtn" type="button">♥ Seal</button>
       </div>
       <div class="thumbs" id="thumbs"></div>
@@ -406,18 +406,18 @@
         <button class="pill" id="closePostcardBtn" type="button">✕ Close</button>
       </div>
       <div class="tpl-row">
-        <button class="pill active" data-src="./Happy%20Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" type="button">1 · Gold Medal Card</button>
-        <button class="pill" data-src="./Happy%20Birthday/Postcards/Happy_Birthday_Postcard_2_Friends.png" type="button">2 · Friends Tiles</button>
-        <button class="pill" data-src="./Happy%20Birthday/Postcards/Happy_Birthday_Postcard_3_Scrapbook.png" type="button">3 · Digicam Scrapbook</button>
-        <button class="pill" data-src="./Happy%20Birthday/Postcards/Happy_Birthday_Postcard_4_Collage.png" type="button">4 · 12-Photo Collage</button>
+        <button class="pill active" data-src="/Ansh/Happy%20Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" type="button">1 · Gold Medal Card</button>
+        <button class="pill" data-src="/Ansh/Happy%20Birthday/Postcards/Happy_Birthday_Postcard_2_Friends.png" type="button">2 · Friends Tiles</button>
+        <button class="pill" data-src="/Ansh/Happy%20Birthday/Postcards/Happy_Birthday_Postcard_3_Scrapbook.png" type="button">3 · Digicam Scrapbook</button>
+        <button class="pill" data-src="/Ansh/Happy%20Birthday/Postcards/Happy_Birthday_Postcard_4_Collage.png" type="button">4 · 12-Photo Collage</button>
       </div>
       <div class="postcard-img-wrap">
-        <img id="postcardImg" src="./Happy%20Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" alt="Printable Happy Birthday Postcard featuring Gold Medal photo" />
+        <img id="postcardImg" src="/Ansh/Happy%20Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" alt="Printable Happy Birthday Postcard featuring Gold Medal photo" />
       </div>
       <div class="ctrl-row print-actions">
         <button class="pill active" id="printCardBtn" type="button">🖨 Print Card</button>
-        <a class="pill" id="downloadCardImg" href="./Happy%20Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" target="_blank" rel="noopener" download>⬇ Save PNG</a>
-        <a class="pill active" href="./Happy%20Birthday/Happy_Birthday_Ansh_Foldable_Postcard.pdf" target="_blank" rel="noopener">📄 Open Foldable PDF (Print &amp; Fold Inside)</a>
+        <a class="pill" id="downloadCardImg" href="/Ansh/Happy%20Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" target="_blank" rel="noopener" download>⬇ Save PNG</a>
+        <a class="pill active" href="/Ansh/Happy%20Birthday/Happy_Birthday_Ansh_Foldable_Postcard.pdf" target="_blank" rel="noopener">📄 Open Foldable PDF (Print &amp; Fold Inside)</a>
       </div>
       <p class="print-note" style="margin:10px 0 0; color:var(--muted); text-align:center;">
         Foldable PDF has two A4 landscape pages: Gold Medal cover + back on Page 1, and lined writing space inside on Page 2.
@@ -425,7 +425,7 @@
     </div>
   </div>
 
-  <script src="./portraits_data.js"></script>
+  <script src="/Ansh/portraits_data.js?v=2"></script>
   <script>
     (() => {
       const stage = document.getElementById("stage");
@@ -611,7 +611,8 @@
       }
 
       function encodeUrl(path) {
-        return path.split("/").map(encodeURIComponent).join("/");
+        const clean = path.startsWith("/") ? path : "/Ansh/" + path.replace(/^\.\//, "");
+        return clean.split("/").map((seg) => seg ? encodeURIComponent(decodeURIComponent(seg)) : "").join("/");
       }
 
       function samplePortraitToCells(img, rotationDeg = 0) {
