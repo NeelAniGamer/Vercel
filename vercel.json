@@ -208,6 +208,14 @@
     {
       "source": "/r/:code",
       "destination": "/q?id=:code"
+    },
+    {
+      "source": "/ansh",
+      "destination": "/Ansh"
+    },
+    {
+      "source": "/ansh/",
+      "destination": "/Ansh/"
     }
   ],
   "redirects": [

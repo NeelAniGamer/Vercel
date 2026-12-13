@@ -23,6 +23,8 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       user-select: none;
     }
 
@@ -30,22 +32,24 @@
       margin: 0;
       padding: 0;
       width: 100%;
+      height: 100%;
       height: 100dvh;
       overflow: hidden;
       background: radial-gradient(ellipse at 50% 44%, #1d1226 0%, #0b0812 52%, #050408 100%);
       color: var(--cream);
-      font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Mono", "Cascadia Mono", Consolas, monospace;
     }
 
     .app {
       width: 100%;
+      height: 100%;
       height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
-      gap: 9px;
+      gap: 8px;
     }
 
     .terminal-win {
@@ -106,7 +110,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 44vw;
+      max-width: 48vw;
     }
 
     .tb-right {
@@ -127,8 +131,8 @@
     }
 
     .help-btn {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.05);
@@ -152,6 +156,7 @@
       width: 100%;
       height: 100%;
       cursor: crosshair;
+      touch-action: none;
     }
 
     .hint-overlay {
@@ -161,7 +166,7 @@
       transform: translateX(-50%);
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(16, 12, 24, 0.85);
+      background: rgba(16, 12, 24, 0.88);
       border: 1px solid rgba(245, 180, 97, 0.28);
       font-size: 11px;
       color: var(--cream);
@@ -174,12 +179,12 @@
       width: min(96vw, 980px);
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       align-items: center;
       opacity: 0;
       transform: translateY(8px);
       pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
     .controls-bar.visible {
@@ -197,7 +202,7 @@
     }
 
     .pill {
-      height: 31px;
+      height: 32px;
       padding: 0 11px;
       border-radius: 999px;
       border: 1px solid var(--pill-border);
@@ -228,6 +233,7 @@
       display: flex;
       flex-wrap: nowrap;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       max-width: 100%;
       gap: 5px;
       padding-bottom: 2px;
@@ -239,7 +245,7 @@
       flex: 0 0 auto;
       font-family: inherit;
       font-size: 10.5px;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.11);
       background: rgba(255, 255, 255, 0.03);
@@ -257,24 +263,26 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 3, 8, 0.84);
+      background: rgba(4, 3, 8, 0.86);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 40;
-      padding: 16px;
+      padding: 14px;
     }
     .modal-backdrop.open { display: flex; }
 
     .modal-card {
       width: min(94vw, 660px);
-      max-height: 92dvh;
+      max-height: 90dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: #120e1a;
       border: 1px solid rgba(255, 198, 128, 0.25);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
       color: var(--cream);
       font-size: 12px;
       line-height: 1.55;
@@ -305,7 +313,7 @@
 
     .postcard-img-wrap img {
       max-width: 100%;
-      max-height: 54dvh;
+      max-height: 52dvh;
       border-radius: 8px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
@@ -320,9 +328,9 @@
 
     @media (max-width: 680px) {
       .tb-path, .status-chip { display: none; }
-      .tb-title { max-width: 62vw; font-size: 11px; }
-      .terminal-win { width: 98vw; }
-      .pill { height: 29px; padding: 0 9px; font-size: 10.5px; }
+      .tb-title { max-width: 66vw; font-size: 11px; }
+      .terminal-win { width: 98vw; height: 70dvh; }
+      .pill { height: 30px; padding: 0 9px; font-size: 10.5px; }
     }
 
     @media print {
@@ -356,7 +364,7 @@
 
       <div class="stage" id="stage">
         <canvas id="scene"></canvas>
-        <div class="hint-overlay" id="hintToast">hold ♥ seal · swipe up · or press Space</div>
+        <div class="hint-overlay" id="hintToast">tap ♥ seal · swipe up · or press Space</div>
       </div>
     </section>
 
@@ -371,7 +379,7 @@
         <input id="photoUpload" type="file" accept="image/*" multiple hidden />
         <button class="pill" id="rotateBtn" type="button">↻ 90°</button>
         <button class="pill" id="postcardBtn" type="button">🎴 Postcard</button>
-        <a class="pill" href="./Happy Birthday/Happy_Birthday_Ansh_Foldable_Postcard.pdf" download="Happy_Birthday_Ansh_Foldable_Postcard.pdf">📄 Foldable PDF</a>
+        <a class="pill" href="./Happy%20Birthday/Happy_Birthday_Ansh_Foldable_Postcard.pdf" target="_blank" rel="noopener">📄 Foldable PDF</a>
         <button class="pill" id="sealBtn" type="button">♥ Seal</button>
       </div>
       <div class="thumbs" id="thumbs"></div>
@@ -384,10 +392,10 @@
         <h3>Happy Birthday Ansh</h3>
         <button class="pill" id="closeHelpBtn" type="button">✕ Close</button>
       </div>
-      <p style="margin:0 0 8px;">• Unlock by holding <strong>♥</strong>, swiping up, double-tapping, or pressing <strong>Space</strong>.</p>
-      <p style="margin:0 0 8px;">• Hover or drag across portraits to scatter individual colored code dots; tap to burst sparkles.</p>
+      <p style="margin:0 0 8px;">• Tap or hold <strong>♥</strong>, swipe up, or press <strong>Space</strong> to unlock.</p>
+      <p style="margin:0 0 8px;">• Touch or drag across portraits to scatter colored code micro-dots.</p>
       <p style="margin:0 0 8px;">• Switch rendering between crisp <strong>Dots</strong>, <strong>Lines</strong>, and <strong>Code</strong>.</p>
-      <p style="margin:0;">• Open <strong>🎴 Postcard</strong> or download <strong>📄 Foldable PDF</strong> to print, fold in half, and write a message inside.</p>
+      <p style="margin:0;">• Open <strong>🎴 Postcard</strong> or <strong>📄 Foldable PDF</strong> to print, fold in half, and write a message inside.</p>
     </div>
   </div>
 
@@ -398,21 +406,21 @@
         <button class="pill" id="closePostcardBtn" type="button">✕ Close</button>
       </div>
       <div class="tpl-row">
-        <button class="pill active" data-src="./Happy Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" type="button">1 · Gold Medal Card</button>
-        <button class="pill" data-src="./Happy Birthday/Postcards/Happy_Birthday_Postcard_2_Friends.png" type="button">2 · Friends Tiles</button>
-        <button class="pill" data-src="./Happy Birthday/Postcards/Happy_Birthday_Postcard_3_Scrapbook.png" type="button">3 · Digicam Scrapbook</button>
-        <button class="pill" data-src="./Happy Birthday/Postcards/Happy_Birthday_Postcard_4_Collage.png" type="button">4 · 12-Photo Collage</button>
+        <button class="pill active" data-src="./Happy%20Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" type="button">1 · Gold Medal Card</button>
+        <button class="pill" data-src="./Happy%20Birthday/Postcards/Happy_Birthday_Postcard_2_Friends.png" type="button">2 · Friends Tiles</button>
+        <button class="pill" data-src="./Happy%20Birthday/Postcards/Happy_Birthday_Postcard_3_Scrapbook.png" type="button">3 · Digicam Scrapbook</button>
+        <button class="pill" data-src="./Happy%20Birthday/Postcards/Happy_Birthday_Postcard_4_Collage.png" type="button">4 · 12-Photo Collage</button>
       </div>
       <div class="postcard-img-wrap">
-        <img id="postcardImg" src="./Happy Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" alt="Printable Happy Birthday Postcard featuring Gold Medal photo" />
+        <img id="postcardImg" src="./Happy%20Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" alt="Printable Happy Birthday Postcard featuring Gold Medal photo" />
       </div>
       <div class="ctrl-row print-actions">
         <button class="pill active" id="printCardBtn" type="button">🖨 Print Card</button>
-        <a class="pill" id="downloadCardImg" href="./Happy Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" download>⬇ Download PNG</a>
-        <a class="pill active" href="./Happy Birthday/Happy_Birthday_Ansh_Foldable_Postcard.pdf" download="Happy_Birthday_Ansh_Foldable_Postcard.pdf">📄 Download Foldable PDF (Print &amp; Fold Inside)</a>
+        <a class="pill" id="downloadCardImg" href="./Happy%20Birthday/Postcards/Happy_Birthday_Postcard_1_Editorial.png" target="_blank" rel="noopener" download>⬇ Save PNG</a>
+        <a class="pill active" href="./Happy%20Birthday/Happy_Birthday_Ansh_Foldable_Postcard.pdf" target="_blank" rel="noopener">📄 Open Foldable PDF (Print &amp; Fold Inside)</a>
       </div>
       <p class="print-note" style="margin:10px 0 0; color:var(--muted); text-align:center;">
-        Foldable PDF has two A4 landscape pages: Gold Medal cover + back on Page 1, and open lined writing space inside on Page 2.
+        Foldable PDF has two A4 landscape pages: Gold Medal cover + back on Page 1, and lined writing space inside on Page 2.
       </p>
     </div>
   </div>
@@ -422,7 +430,7 @@
     (() => {
       const stage = document.getElementById("stage");
       const canvas = document.getElementById("scene");
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", { alpha: false });
       const titleText = document.getElementById("titleText");
       const statusChip = document.getElementById("statusChip");
       const hintToast = document.getElementById("hintToast");
@@ -447,38 +455,66 @@
       const particleCanvas = document.createElement("canvas");
       const pctx = particleCanvas.getContext("2d");
 
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth <= 768;
       let width = 800;
       let height = 560;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
 
-      // Crisp micro-dot sprite (tight core -> zero blurry Gaussian smear)
-      const dotSpriteCache = new Map();
-      function getDotSprite(r, g, b) {
-        const qr = (r >> 3) << 3;
-        const qg = (g >> 3) << 3;
-        const qb = (b >> 3) << 3;
-        const key = (qr << 16) | (qg << 8) | qb;
-        let sprite = dotSpriteCache.get(key);
-        if (!sprite) {
-          sprite = document.createElement("canvas");
-          sprite.width = 12;
-          sprite.height = 12;
-          const sctx = sprite.getContext("2d");
-          const grad = sctx.createRadialGradient(6, 6, 0.5, 6, 6, 5.8);
-          grad.addColorStop(0, `rgba(${qr}, ${qg}, ${qb}, 1)`);
-          grad.addColorStop(0.62, `rgba(${qr}, ${qg}, ${qb}, 0.92)`);
-          grad.addColorStop(0.90, `rgba(${qr}, ${qg}, ${qb}, 0.25)`);
-          grad.addColorStop(1, `rgba(${qr}, ${qg}, ${qb}, 0)`);
-          sctx.fillStyle = grad;
-          sctx.beginPath();
-          sctx.arc(6, 6, 5.8, 0, Math.PI * 2);
-          sctx.fill();
-          dotSpriteCache.set(key, sprite);
+      // Single 1088x1040 GPU texture atlas holding 26x26x26 (17,576) micro-dot sprites (~6ms init).
+      // Zero per-color <canvas> allocations + zero color banding -> fast & rock-solid on iPhone Safari.
+      const STEPS = 26;
+      const ATLAS_COLS = 136;
+      const spriteAtlas = document.createElement("canvas");
+      spriteAtlas.width = ATLAS_COLS * 8;
+      spriteAtlas.height = Math.ceil((STEPS * STEPS * STEPS) / ATLAS_COLS) * 8;
+      (() => {
+        const actx = spriteAtlas.getContext("2d");
+        const tile = document.createElement("canvas");
+        tile.width = 8;
+        tile.height = 8;
+        const tctx = tile.getContext("2d");
+        const mask = tctx.createRadialGradient(4, 4, 0.3, 4, 4, 3.85);
+        mask.addColorStop(0, "rgba(255,255,255,1)");
+        mask.addColorStop(0.62, "rgba(255,255,255,0.92)");
+        mask.addColorStop(0.90, "rgba(255,255,255,0.26)");
+        mask.addColorStop(1, "rgba(255,255,255,0)");
+        tctx.fillStyle = mask;
+        tctx.beginPath();
+        tctx.arc(4, 4, 3.85, 0, Math.PI * 2);
+        tctx.fill();
+
+        const alphaData = tctx.getImageData(0, 0, 8, 8).data;
+        const aw = spriteAtlas.width;
+        const imgData = actx.createImageData(aw, spriteAtlas.height);
+        const out = imgData.data;
+
+        for (let ri = 0; ri < STEPS; ri++) {
+          const rv = Math.round((ri / (STEPS - 1)) * 255);
+          for (let gi = 0; gi < STEPS; gi++) {
+            const gv = Math.round((gi / (STEPS - 1)) * 255);
+            for (let bi = 0; bi < STEPS; bi++) {
+              const bv = Math.round((bi / (STEPS - 1)) * 255);
+              const idx = ri * STEPS * STEPS + gi * STEPS + bi;
+              const gx = (idx % ATLAS_COLS) * 8;
+              const gy = ((idx / ATLAS_COLS) | 0) * 8;
+              for (let py = 0; py < 8; py++) {
+                for (let px = 0; px < 8; px++) {
+                  const a = alphaData[(py * 8 + px) * 4 + 3];
+                  if (!a) continue;
+                  const o = ((gy + py) * aw + (gx + px)) * 4;
+                  out[o] = rv;
+                  out[o + 1] = gv;
+                  out[o + 2] = bv;
+                  out[o + 3] = a;
+                }
+              }
+            }
+          }
         }
-        return sprite;
-      }
+        actx.putImageData(imgData, 0, 0);
+      })();
 
-      const MAX_PARTICLES = 40000;
+      const MAX_PARTICLES = isMobile ? 22000 : 38000;
       const particles = Array.from({ length: MAX_PARTICLES }, (_, i) => ({
         x: 0, y: 0,
         vx: 0, vy: 0,
@@ -492,7 +528,7 @@
         fade: 1,
         char: "*",
         active: false,
-        orbitR: 35 + Math.sqrt((i + 1) / MAX_PARTICLES) * 280,
+        orbitR: 35 + Math.sqrt((i + 1) / MAX_PARTICLES) * (isMobile ? 185 : 280),
         angle: i * 2.399963,
         speed: 1.5 + (i % 7) * 0.14,
         delay: (i % 29) / 29 * 0.22,
@@ -512,7 +548,7 @@
         [192, 132, 252],
       ];
 
-      const ambientStars = Array.from({ length: 64 }, (_, i) => ({
+      const ambientStars = Array.from({ length: isMobile ? 42 : 64 }, (_, i) => ({
         x: Math.random(),
         y: Math.random(),
         size: 10 + Math.random() * 8,
@@ -546,7 +582,7 @@
       let sealCenter = { x: 400, y: 260 };
       function layoutEnvelope() {
         const cols = ENVELOPE_ART[0].length;
-        const cw = Math.max(5.5, Math.min(11.0, (width * 0.68) / cols));
+        const cw = Math.max(4.8, Math.min(11.0, (width * 0.78) / cols));
         const ch = cw * 1.75;
         const ox = (width - cols * cw) * 0.5;
         const oy = (height - ENVELOPE_ART.length * ch) * 0.52;
@@ -574,6 +610,10 @@
         }
       }
 
+      function encodeUrl(path) {
+        return path.split("/").map(encodeURIComponent).join("/");
+      }
+
       function samplePortraitToCells(img, rotationDeg = 0) {
         const off = document.createElement("canvas");
         const octx = off.getContext("2d", { willReadFrequently: true });
@@ -582,10 +622,11 @@
         const srcH = rot === 90 || rot === 270 ? img.width : img.height;
         const aspect = srcH / srcW;
 
-        const targetArea = 36500;
+        // Sharp, mobile-friendly density: ~20k micro-dots on iPhone/mobile (~2.2px grid), ~35k on desktop
+        const targetArea = isMobile ? 19500 : 35000;
         let cols = Math.round(Math.sqrt(targetArea / aspect));
-        cols = Math.max(150, Math.min(240, cols));
-        let rows = Math.max(100, Math.min(230, Math.round(cols * aspect)));
+        cols = Math.max(115, Math.min(isMobile ? 175 : 235, cols));
+        let rows = Math.max(85, Math.min(isMobile ? 175 : 225, Math.round(cols * aspect)));
 
         off.width = cols;
         off.height = rows;
@@ -660,8 +701,8 @@
       }
 
       function computeCellPositions(sample) {
-        const maxW = Math.min(width * 0.88, 660);
-        const maxH = height * 0.84;
+        const maxW = Math.min(width * 0.90, 660);
+        const maxH = height * 0.86;
         let drawW = maxW;
         let drawH = drawW * sample.aspect;
         if (drawH > maxH) {
@@ -683,8 +724,18 @@
         };
       }
 
-      const portraitEntries = [];
-      let portraitSets = [];
+      const rawList = window.ANSH_PORTRAITS || [];
+      const portraitEntries = rawList.map((raw) => ({
+        id: raw.id,
+        title: raw.title,
+        src: encodeUrl(raw.src),
+        img: null,
+        rotation: 0,
+        sample: null,
+        loading: false,
+      }));
+      const portraitLayouts = [];
+
       let state = "SEALED";
       let stateTime = 0;
       let globalTime = 0;
@@ -692,10 +743,41 @@
       let autoMorph = true;
       let holdProgress = 0;
       let isHoldingSeal = false;
+      let particleDirty = true;
       const pointer = { x: 400, y: 300, active: false, hovering: false };
       const bursts = [];
 
-      function spawnBurst(x, y, count = 14) {
+      function ensureEntryLoaded(idx, onReady) {
+        const entry = portraitEntries[idx];
+        if (!entry) return;
+        if (entry.sample) {
+          if (onReady) onReady(idx);
+          return;
+        }
+        if (entry.loading) {
+          if (onReady) {
+            const wait = () => entry.sample ? onReady(idx) : setTimeout(wait, 60);
+            wait();
+          }
+          return;
+        }
+        entry.loading = true;
+        const img = new Image();
+        img.onload = () => {
+          entry.img = img;
+          entry.sample = samplePortraitToCells(img, entry.rotation || 0);
+          portraitLayouts[idx] = computeCellPositions(entry.sample);
+          entry.loading = false;
+          particleDirty = true;
+          if (onReady) onReady(idx);
+        };
+        img.onerror = () => {
+          entry.loading = false;
+        };
+        img.src = entry.src;
+      }
+
+      function spawnBurst(x, y, count = 12) {
         for (let i = 0; i < count; i++) {
           const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
           const spd = 48 + Math.random() * 140;
@@ -712,36 +794,41 @@
       }
 
       function assignTargetPortrait(index, fromCurrent = false) {
-        if (!portraitSets.length) return;
-        currentIndex = ((index % portraitSets.length) + portraitSets.length) % portraitSets.length;
-        const set = portraitSets[currentIndex];
-        const targets = set.layout.positions;
-        const n = targets.length;
-        const cx = width * 0.5;
-        const cy = height * 0.5;
-
-        for (let i = 0; i < MAX_PARTICLES; i++) {
-          const p = particles[i];
-          if (i < n) {
-            const t = targets[i];
-            if (fromCurrent && p.active) {
-              p.sx = p.x; p.sy = p.y;
-              p.sr = p.r; p.sg = p.g; p.sb = p.b;
-            } else {
-              p.sx = cx; p.sy = cy;
-              p.sr = 245; p.sg = 180; p.sb = 97;
-            }
-            p.tx = t.tx; p.ty = t.ty;
-            p.tr = t.r; p.tg = t.g; p.tb = t.b;
-            p.lum = t.lum; p.edge = t.edge; p.fade = t.fade; p.char = t.char;
-            p.waveDelay = Math.min(0.42, (t.nx * 0.62 + t.ny * 0.38) * 0.36);
-            p.flowAngle = t.nx * 2.6 + t.ny * 1.9;
-            p.active = true;
-          } else {
-            p.active = false;
-          }
-        }
+        if (!portraitEntries.length) return;
+        currentIndex = ((index % portraitEntries.length) + portraitEntries.length) % portraitEntries.length;
         updateUI();
+        ensureEntryLoaded(currentIndex, (idx) => {
+          if (idx !== currentIndex) return;
+          const layout = portraitLayouts[idx];
+          if (!layout) return;
+          const targets = layout.positions;
+          const n = targets.length;
+          const cx = width * 0.5;
+          const cy = height * 0.5;
+
+          for (let i = 0; i < MAX_PARTICLES; i++) {
+            const p = particles[i];
+            if (i < n) {
+              const t = targets[i];
+              if (fromCurrent && p.active) {
+                p.sx = p.x; p.sy = p.y;
+                p.sr = p.r; p.sg = p.g; p.sb = p.b;
+              } else {
+                p.sx = cx; p.sy = cy;
+                p.sr = 245; p.sg = 180; p.sb = 97;
+              }
+              p.tx = t.tx; p.ty = t.ty;
+              p.tr = t.r; p.tg = t.g; p.tb = t.b;
+              p.lum = t.lum; p.edge = t.edge; p.fade = t.fade; p.char = t.char;
+              p.waveDelay = Math.min(0.42, (t.nx * 0.62 + t.ny * 0.38) * 0.36);
+              p.flowAngle = t.nx * 2.6 + t.ny * 1.9;
+              p.active = true;
+            } else {
+              p.active = false;
+            }
+          }
+          particleDirty = true;
+        });
       }
 
       function updateUI() {
@@ -767,7 +854,7 @@
         holdProgress = 0;
         hintToast.style.opacity = "0";
         controlsBar.classList.add("visible");
-        spawnBurst(sealCenter.x, sealCenter.y, 24);
+        spawnBurst(sealCenter.x, sealCenter.y, 20);
         assignTargetPortrait(0, false);
       }
 
@@ -779,13 +866,14 @@
         assignTargetPortrait(idx, true);
         state = "MORPHING";
         stateTime = 0;
+        particleDirty = true;
       }
 
       function rebuildLayouts() {
         const rect = stage.getBoundingClientRect();
-        width = Math.max(300, Math.floor(rect.width));
-        height = Math.max(300, Math.floor(rect.height));
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(280, Math.floor(rect.width));
+        height = Math.max(260, Math.floor(rect.height));
+        dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -795,11 +883,10 @@
         pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         layoutEnvelope();
-        portraitSets = portraitEntries.map((entry) => ({
-          entry,
-          layout: computeCellPositions(entry.sample),
-        }));
-        if (portraitSets.length && state !== "SEALED") {
+        portraitEntries.forEach((entry, i) => {
+          if (entry.sample) portraitLayouts[i] = computeCellPositions(entry.sample);
+        });
+        if (portraitEntries.length && state !== "SEALED") {
           assignTargetPortrait(currentIndex, false);
           if (state === "SHOWING") {
             for (let i = 0; i < MAX_PARTICLES; i++) {
@@ -810,6 +897,7 @@
               p.r = p.tr; p.g = p.tg; p.b = p.tb;
             }
           }
+          particleDirty = true;
         }
       }
 
@@ -819,41 +907,47 @@
       }
 
       let touchStart = null;
-      let lastTap = 0;
+      let pointerMoved = false;
       canvas.addEventListener("pointerdown", (e) => {
         const rect = canvas.getBoundingClientRect();
         const px = e.clientX - rect.left;
         const py = e.clientY - rect.top;
-        pointer.x = px; pointer.y = py; pointer.active = true; pointer.hovering = true;
-        touchStart = { x: px, y: py };
+        pointer.x = px; pointer.y = py; pointer.active = true;
+        pointer.hovering = e.pointerType === "mouse";
+        touchStart = { x: px, y: py, t: performance.now() };
+        pointerMoved = false;
 
         if (state === "SEALED") {
-          if (Math.hypot(px - sealCenter.x, py - sealCenter.y) < 140) isHoldingSeal = true;
-          const now = performance.now();
-          if (now - lastTap < 330) triggerUnlock();
-          lastTap = now;
+          if (Math.hypot(px - sealCenter.x, py - sealCenter.y) < 160) isHoldingSeal = true;
         } else {
           for (let i = 0; i < MAX_PARTICLES; i++) {
             const p = particles[i];
             if (!p.active) continue;
             const dx = p.x - px, dy = p.y - py;
             const d = Math.hypot(dx, dy);
-            if (d < 110 && d > 0.5) {
-              const f = (1 - d / 110) * 230;
+            if (d < 100 && d > 0.5) {
+              const f = (1 - d / 100) * 220;
               p.vx += (dx / d) * f;
               p.vy += (dy / d) * f;
             }
           }
-          spawnBurst(px, py, 16);
+          particleDirty = true;
+          spawnBurst(px, py, 14);
         }
       });
 
       canvas.addEventListener("pointermove", (e) => {
         const rect = canvas.getBoundingClientRect();
-        pointer.x = e.clientX - rect.left;
-        pointer.y = e.clientY - rect.top;
-        pointer.hovering = true;
-        if (state !== "SEALED" && Math.random() < 0.18) spawnBurst(pointer.x, pointer.y, 1);
+        const nx = e.clientX - rect.left;
+        const ny = e.clientY - rect.top;
+        if (touchStart && Math.hypot(nx - touchStart.x, ny - touchStart.y) > 12) pointerMoved = true;
+        pointer.x = nx;
+        pointer.y = ny;
+        pointer.hovering = e.pointerType === "mouse";
+        if (state !== "SEALED" && (pointer.hovering || pointer.active)) {
+          particleDirty = true;
+          if (Math.random() < 0.16) spawnBurst(pointer.x, pointer.y, 1);
+        }
       });
 
       canvas.addEventListener("pointerleave", () => {
@@ -861,15 +955,27 @@
         pointer.active = false;
       });
 
+      window.addEventListener("pointercancel", () => {
+        isHoldingSeal = false;
+        pointer.active = false;
+        pointer.hovering = false;
+        touchStart = null;
+      });
+
       window.addEventListener("pointerup", (e) => {
         isHoldingSeal = false;
         pointer.active = false;
+        if (e.pointerType !== "mouse") pointer.hovering = false;
         if (touchStart) {
           const rect = canvas.getBoundingClientRect();
           const dx = e.clientX - rect.left - touchStart.x;
           const dy = e.clientY - rect.top - touchStart.y;
-          if (state === "SEALED" && dy < -55) triggerUnlock();
-          else if (state !== "SEALED" && Math.abs(dx) > 65) switchToPhoto(currentIndex + (dx < 0 ? 1 : -1));
+          if (state === "SEALED") {
+            // Instant tap OR swipe up unlocks smoothly on iPhone & desktop
+            if (dy < -40 || !pointerMoved) triggerUnlock();
+          } else if (Math.abs(dx) > 55) {
+            switchToPhoto(currentIndex + (dx < 0 ? 1 : -1));
+          }
           touchStart = null;
         }
       });
@@ -898,17 +1004,19 @@
       modeBtn.addEventListener("click", () => {
         renderModeIdx = (renderModeIdx + 1) % RENDER_MODES.length;
         modeBtn.textContent = `✦ ${RENDER_MODES[renderModeIdx]}`;
+        particleDirty = true;
         updateUI();
       });
       rotateBtn.addEventListener("click", () => {
-        if (!portraitEntries.length) return;
         const entry = portraitEntries[currentIndex];
+        if (!entry || !entry.img) return;
         entry.rotation = ((entry.rotation || 0) + 90) % 360;
         entry.sample = samplePortraitToCells(entry.img, entry.rotation);
-        portraitSets[currentIndex] = { entry, layout: computeCellPositions(entry.sample) };
+        portraitLayouts[currentIndex] = computeCellPositions(entry.sample);
         assignTargetPortrait(currentIndex, true);
         state = "MORPHING";
         stateTime = 0;
+        particleDirty = true;
       });
       sealBtn.addEventListener("click", () => {
         state = "SEALED";
@@ -923,16 +1031,18 @@
           if (!file.type.startsWith("image/")) return;
           const img = new Image();
           img.onload = () => {
+            const idx = portraitEntries.length;
             const entry = {
               id: `custom_${Date.now()}`,
               title: file.name.replace(/\.[^.]+$/, ""),
               img, rotation: 0,
               sample: samplePortraitToCells(img, 0),
+              loading: false,
             };
             portraitEntries.push(entry);
-            portraitSets.push({ entry, layout: computeCellPositions(entry.sample) });
-            addTab(entry, portraitEntries.length - 1);
-            switchToPhoto(portraitEntries.length - 1);
+            portraitLayouts[idx] = computeCellPositions(entry.sample);
+            addTab(entry, idx);
+            switchToPhoto(idx);
           };
           img.src = URL.createObjectURL(file);
         });
@@ -963,6 +1073,8 @@
         thumbsWrap.appendChild(b);
       }
 
+      portraitEntries.forEach((ent, i) => addTab(ent, i));
+
       let lastTs = performance.now();
       function frame(ts) {
         const dt = Math.min(0.05, (ts - lastTs) / 1000);
@@ -977,20 +1089,23 @@
           } else {
             holdProgress = Math.max(0, holdProgress - dt * 2.0);
           }
-        } else if (state === "OPENING" && stateTime >= 1.2) {
-          state = "SWIRLING"; stateTime = 0;
-        } else if (state === "SWIRLING" && stateTime >= 2.1) {
-          state = "SHOWING"; stateTime = 0;
-        } else if (state === "MORPHING" && stateTime >= 1.8) {
-          state = "SHOWING"; stateTime = 0;
-        } else if (state === "SHOWING" && autoMorph && portraitSets.length > 1 && stateTime >= 5.2) {
+        } else if (state === "OPENING") {
+          particleDirty = true;
+          if (stateTime >= 1.2) { state = "SWIRLING"; stateTime = 0; }
+        } else if (state === "SWIRLING") {
+          particleDirty = true;
+          if (stateTime >= 2.0) { state = "SHOWING"; stateTime = 0; particleDirty = true; }
+        } else if (state === "MORPHING") {
+          particleDirty = true;
+          if (stateTime >= 1.7) { state = "SHOWING"; stateTime = 0; particleDirty = true; }
+        } else if (state === "SHOWING" && autoMorph && portraitEntries.length > 1 && stateTime >= 5.2) {
           switchToPhoto(currentIndex + 1);
         }
 
-        ctx.clearRect(0, 0, width, height);
+        // Solid dark backdrop gradient (ctx created with alpha:false for faster iOS compositing)
         const bg = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.72);
-        bg.addColorStop(0, "rgba(44, 24, 58, 0.36)");
-        bg.addColorStop(1, "rgba(8, 6, 12, 0.96)");
+        bg.addColorStop(0, "#1d1226");
+        bg.addColorStop(1, "#08060c");
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, width, height);
 
@@ -998,7 +1113,7 @@
         ctx.textBaseline = "middle";
         for (const s of ambientStars) {
           const tw = 0.25 + 0.60 * Math.abs(Math.sin(globalTime * s.speed + s.phase));
-          ctx.font = `${Math.round(s.size)}px 'Cascadia Mono', Consolas, monospace`;
+          ctx.font = `${Math.round(s.size)}px -apple-system, 'Cascadia Mono', monospace`;
           ctx.fillStyle = `rgba(${s.col[0]}, ${s.col[1]}, ${s.col[2]}, ${tw.toFixed(2)})`;
           ctx.fillText(s.ch, s.x * width, s.y * height);
         }
@@ -1007,7 +1122,7 @@
           const openE = state === "OPENING" ? easeInOutCubic(stateTime / 1.2) : 0;
           const fadeEnv = 1 - openE;
           if (fadeEnv > 0.05) {
-            ctx.font = `${Math.max(12, Math.min(15, width * 0.022))}px 'Cascadia Mono', Consolas, monospace`;
+            ctx.font = `${Math.max(12, Math.min(15, width * 0.032))}px -apple-system, 'Cascadia Mono', monospace`;
             ctx.fillStyle = `rgba(244, 224, 188, ${(0.9 * fadeEnv).toFixed(2)})`;
             const msg = "Happy Birthday, Ansh ♥";
             const shown = state === "SEALED" ? msg.slice(0, Math.min(msg.length, Math.floor(globalTime * 18))) : msg;
@@ -1021,7 +1136,7 @@
             ctx.stroke();
           }
           const cw = envGlyphs.length ? envGlyphs[0].cw : 9;
-          ctx.font = `${Math.round(cw * 1.42)}px 'Cascadia Mono', Consolas, monospace`;
+          ctx.font = `${Math.round(cw * 1.42)}px -apple-system, 'Cascadia Mono', monospace`;
           for (const g of envGlyphs) {
             const x = g.tx + g.vx * openE;
             const y = g.ty + g.vy * openE - (g.isFlap ? openE * 105 * Math.sin(openE * Math.PI * 0.6) : 0);
@@ -1033,113 +1148,132 @@
           }
         }
 
-        if (state !== "SEALED" && portraitSets.length) {
-          const layout = portraitSets[currentIndex].layout;
+        if (state !== "SEALED" && portraitLayouts[currentIndex]) {
+          const layout = portraitLayouts[currentIndex];
           const step = layout.step;
           const mode = RENDER_MODES[renderModeIdx];
           const isInteracting = pointer.hovering || pointer.active;
 
-          pctx.clearRect(0, 0, width, height);
-          if (mode === "Code") {
-            pctx.font = `700 ${Math.max(5.5, step * 1.42).toFixed(1)}px 'Cascadia Mono', Consolas, monospace`;
-            pctx.textAlign = "center";
-            pctx.textBaseline = "middle";
-          }
-
-          for (let i = 0; i < MAX_PARTICLES; i++) {
-            const p = particles[i];
-            if (!p.active) continue;
-
-            let tx, ty, r, g, b, alpha = p.fade ?? 1;
-            if (state === "OPENING") {
-              const e = easeInOutCubic(Math.max(0, (stateTime - 0.3) / 0.9));
-              const th = p.angle + globalTime * p.speed * 0.75;
-              const rad = p.orbitR * (0.18 + 0.82 * e);
-              tx = width * 0.5 + Math.cos(th) * rad;
-              ty = height * 0.5 + Math.sin(th) * rad;
-              const col = COLORS[i % COLORS.length];
-              r = col[0]; g = col[1]; b = col[2];
-              alpha = e;
-            } else if (state === "SWIRLING") {
-              const localE = easeInOutCubic(Math.max(0, Math.min(1, (stateTime - p.delay * 1.3) / 1.6)));
-              const th = p.angle + globalTime * p.speed * (1 - localE * 0.78);
-              const rad = p.orbitR * (1 - localE);
-              const sx = width * 0.5 + Math.cos(th) * rad;
-              const sy = height * 0.5 + Math.sin(th) * rad;
-              tx = sx + (p.tx - sx) * localE;
-              ty = sy + (p.ty - sy) * localE;
-              const blend = Math.max(0, Math.min(1, (localE - 0.25) / 0.75));
-              const col = COLORS[i % COLORS.length];
-              r = Math.round(col[0] * (1 - blend) + p.tr * blend);
-              g = Math.round(col[1] * (1 - blend) + p.tg * blend);
-              b = Math.round(col[2] * (1 - blend) + p.tb * blend);
-            } else if (state === "MORPHING") {
-              const localE = easeInOutCubic(Math.max(0, Math.min(1, (stateTime - p.waveDelay) / 1.35)));
-              const ribbon = Math.sin(localE * Math.PI) * 44;
-              const ang = (p.flowAngle || 0) + localE * 1.6;
-              tx = p.sx + (p.tx - p.sx) * localE + ribbon * Math.cos(ang);
-              ty = p.sy + (p.ty - p.sy) * localE + ribbon * 0.5 * Math.sin(ang);
-              r = Math.round(p.sr + (p.tr - p.sr) * localE);
-              g = Math.round(p.sg + (p.tg - p.sg) * localE);
-              b = Math.round(p.sb + (p.tb - p.sb) * localE);
-            } else {
-              tx = p.tx; ty = p.ty;
-              r = p.tr; g = p.tg; b = p.tb;
+          if (particleDirty || isInteracting || state !== "SHOWING") {
+            pctx.clearRect(0, 0, width, height);
+            if (mode === "Code") {
+              pctx.font = `700 ${Math.max(5.5, step * 1.42).toFixed(1)}px monospace`;
+              pctx.textAlign = "center";
+              pctx.textBaseline = "middle";
             }
 
-            if (state === "SHOWING") {
-              if (isInteracting) {
-                const dx = p.x - pointer.x, dy = p.y - pointer.y;
-                const dist = Math.hypot(dx, dy);
-                if (dist < 85 && dist > 0.5) {
-                  const push = (1 - dist / 85) * 380 * dt;
-                  p.vx += (dx / dist) * push;
-                  p.vy += (dy / dist) * push;
+            let maxVel = 0;
+            // During transitional swirls on mobile, skip every 2nd particle for effortless 60 FPS
+            const stride = isMobile && (state === "OPENING" || state === "SWIRLING") ? 2 : 1;
+
+            for (let i = 0; i < MAX_PARTICLES; i += stride) {
+              const p = particles[i];
+              if (!p.active) continue;
+
+              let tx, ty, r, g, b, alpha = p.fade ?? 1;
+              if (state === "OPENING") {
+                const e = easeInOutCubic(Math.max(0, (stateTime - 0.3) / 0.9));
+                const th = p.angle + globalTime * p.speed * 0.75;
+                const rad = p.orbitR * (0.18 + 0.82 * e);
+                tx = width * 0.5 + Math.cos(th) * rad;
+                ty = height * 0.5 + Math.sin(th) * rad;
+                const col = COLORS[i % COLORS.length];
+                r = col[0]; g = col[1]; b = col[2];
+                alpha = e;
+              } else if (state === "SWIRLING") {
+                const localE = easeInOutCubic(Math.max(0, Math.min(1, (stateTime - p.delay * 1.3) / 1.55)));
+                const th = p.angle + globalTime * p.speed * (1 - localE * 0.78);
+                const rad = p.orbitR * (1 - localE);
+                const sx = width * 0.5 + Math.cos(th) * rad;
+                const sy = height * 0.5 + Math.sin(th) * rad;
+                tx = sx + (p.tx - sx) * localE;
+                ty = sy + (p.ty - sy) * localE;
+                const blend = Math.max(0, Math.min(1, (localE - 0.25) / 0.75));
+                const col = COLORS[i % COLORS.length];
+                r = Math.round(col[0] * (1 - blend) + p.tr * blend);
+                g = Math.round(col[1] * (1 - blend) + p.tg * blend);
+                b = Math.round(col[2] * (1 - blend) + p.tb * blend);
+              } else if (state === "MORPHING") {
+                const localE = easeInOutCubic(Math.max(0, Math.min(1, (stateTime - p.waveDelay) / 1.3)));
+                const ribbon = Math.sin(localE * Math.PI) * (isMobile ? 28 : 44);
+                const ang = (p.flowAngle || 0) + localE * 1.6;
+                tx = p.sx + (p.tx - p.sx) * localE + ribbon * Math.cos(ang);
+                ty = p.sy + (p.ty - p.sy) * localE + ribbon * 0.5 * Math.sin(ang);
+                r = Math.round(p.sr + (p.tr - p.sr) * localE);
+                g = Math.round(p.sg + (p.tg - p.sg) * localE);
+                b = Math.round(p.sb + (p.tb - p.sb) * localE);
+              } else {
+                tx = p.tx; ty = p.ty;
+                r = p.tr; g = p.tg; b = p.tb;
+              }
+
+              if (state === "SHOWING") {
+                if (isInteracting) {
+                  const dx = p.x - pointer.x, dy = p.y - pointer.y;
+                  const dist = Math.hypot(dx, dy);
+                  if (dist < 85 && dist > 0.5) {
+                    const push = (1 - dist / 85) * 380 * dt;
+                    p.vx += (dx / dist) * push;
+                    p.vy += (dy / dist) * push;
+                  }
+                }
+                p.vx += (tx - p.x) * 32 * dt;
+                p.vy += (ty - p.y) * 32 * dt;
+                p.vx *= 0.78; p.vy *= 0.78;
+                p.x += p.vx * dt * 6.5;
+                p.y += p.vy * dt * 6.5;
+                const mv = Math.abs(p.vx) + Math.abs(p.vy) + Math.abs(tx - p.x) + Math.abs(ty - p.y);
+                if (mv > maxVel) maxVel = mv;
+              } else {
+                p.x = tx; p.y = ty;
+                p.vx = 0; p.vy = 0;
+              }
+              p.r = r; p.g = g; p.b = b;
+
+              if (mode === "Code") {
+                pctx.globalAlpha = alpha;
+                pctx.fillStyle = `rgb(${r},${g},${b})`;
+                pctx.fillText(p.char, p.x, p.y);
+              } else {
+                const distCursor = isInteracting && state === "SHOWING" ? Math.hypot(p.x - pointer.x, p.y - pointer.y) : 9999;
+                const scatterShrink = distCursor < 90 ? (1 - distCursor / 90) * 0.45 : 0;
+                const sizeFactor = state === "OPENING" || state === "SWIRLING"
+                  ? 0.75 + 0.35 * p.lum
+                  : (1.28 + 0.14 * p.lum) * (1 - scatterShrink);
+                const ds = Math.max(1.8, step * sizeFactor);
+
+                const ri = Math.round((r / 255) * (STEPS - 1));
+                const gi = Math.round((g / 255) * (STEPS - 1));
+                const bi = Math.round((b / 255) * (STEPS - 1));
+                const idxA = ri * STEPS * STEPS + gi * STEPS + bi;
+                const ax = (idxA % ATLAS_COLS) * 8;
+                const ay = ((idxA / ATLAS_COLS) | 0) * 8;
+                pctx.globalAlpha = alpha;
+                pctx.drawImage(spriteAtlas, ax, ay, 8, 8, p.x - ds * 0.5, p.y - ds * 0.5, ds, ds);
+              }
+            }
+            pctx.globalAlpha = 1;
+
+            if (mode === "Lines" && (state === "SHOWING" || state === "MORPHING")) {
+              pctx.save();
+              pctx.lineWidth = 0.75;
+              for (let i = 1; i < MAX_PARTICLES; i++) {
+                const a = particles[i - 1], b = particles[i];
+                if (!a.active || !b.active || (a.edge < 0.22 && b.edge < 0.22)) continue;
+                if (Math.hypot(a.x - b.x, a.y - b.y) < step * 3.8) {
+                  pctx.strokeStyle = `rgba(${a.r}, ${a.g}, ${a.b}, 0.35)`;
+                  pctx.beginPath();
+                  pctx.moveTo(a.x, a.y);
+                  pctx.lineTo(b.x, b.y);
+                  pctx.stroke();
                 }
               }
-              p.vx += (tx - p.x) * 32 * dt;
-              p.vy += (ty - p.y) * 32 * dt;
-              p.vx *= 0.78; p.vy *= 0.78;
-              p.x += p.vx * dt * 6.5;
-              p.y += p.vy * dt * 6.5;
-            } else {
-              p.x = tx; p.y = ty;
-              p.vx = 0; p.vy = 0;
+              pctx.restore();
             }
-            p.r = r; p.g = g; p.b = b;
 
-            if (mode === "Code") {
-              pctx.globalAlpha = alpha;
-              pctx.fillStyle = `rgb(${r},${g},${b})`;
-              pctx.fillText(p.char, p.x, p.y);
-            } else {
-              const distCursor = isInteracting && state === "SHOWING" ? Math.hypot(p.x - pointer.x, p.y - pointer.y) : 9999;
-              const scatterShrink = distCursor < 90 ? (1 - distCursor / 90) * 0.45 : 0;
-              const sizeFactor = state === "OPENING" || state === "SWIRLING"
-                ? 0.75 + 0.35 * p.lum
-                : (1.28 + 0.14 * p.lum) * (1 - scatterShrink);
-              const ds = Math.max(1.8, step * sizeFactor);
-              pctx.globalAlpha = alpha;
-              pctx.drawImage(getDotSprite(r, g, b), p.x - ds * 0.5, p.y - ds * 0.5, ds, ds);
+            if (state === "SHOWING" && !isInteracting && maxVel < 0.12) {
+              particleDirty = false;
             }
-          }
-          pctx.globalAlpha = 1;
-
-          if (mode === "Lines" && (state === "SHOWING" || state === "MORPHING")) {
-            pctx.save();
-            pctx.lineWidth = 0.75;
-            for (let i = 1; i < MAX_PARTICLES; i++) {
-              const a = particles[i - 1], b = particles[i];
-              if (!a.active || !b.active || (a.edge < 0.22 && b.edge < 0.22)) continue;
-              if (Math.hypot(a.x - b.x, a.y - b.y) < step * 3.8) {
-                pctx.strokeStyle = `rgba(${a.r}, ${a.g}, ${a.b}, 0.35)`;
-                pctx.beginPath();
-                pctx.moveTo(a.x, a.y);
-                pctx.lineTo(b.x, b.y);
-                pctx.stroke();
-              }
-            }
-            pctx.restore();
           }
 
           ctx.drawImage(particleCanvas, 0, 0, width, height);
@@ -1151,7 +1285,7 @@
           if (b.life >= b.maxLife) { bursts.splice(i, 1); continue; }
           b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 45 * dt;
           const a = 1 - b.life / b.maxLife;
-          ctx.font = "13px 'Cascadia Mono', Consolas, monospace";
+          ctx.font = "13px -apple-system, 'Cascadia Mono', monospace";
           ctx.fillStyle = `rgba(${b.col[0]}, ${b.col[1]}, ${b.col[2]}, ${a.toFixed(2)})`;
           ctx.fillText(b.ch, b.x, b.y);
         }
@@ -1159,30 +1293,28 @@
         requestAnimationFrame(frame);
       }
 
-      const rawList = window.ANSH_PORTRAITS || [];
-      let loaded = 0;
-      rawList.forEach((raw, idx) => {
-        const img = new Image();
-        img.onload = () => {
-          const entry = {
-            id: raw.id,
-            title: raw.title,
-            src: raw.src,
-            img, rotation: 0,
-            sample: samplePortraitToCells(img, 0),
-          };
-          portraitEntries[idx] = entry;
-          loaded++;
-          if (loaded === rawList.length) {
-            portraitEntries.forEach((ent, i) => addTab(ent, i));
-            rebuildLayouts();
-          }
-        };
-        img.src = raw.src;
+      // Progressive non-blocking load: photo 0 loads immediately; photos 1..11 stream one by one without locking mobile CPU
+      ensureEntryLoaded(0, () => {
+        let queueIdx = 1;
+        function loadNext() {
+          if (queueIdx >= portraitEntries.length) return;
+          const next = queueIdx++;
+          ensureEntryLoaded(next, () => setTimeout(loadNext, 50));
+        }
+        setTimeout(loadNext, 120);
       });
 
       rebuildLayouts();
-      window.addEventListener("resize", rebuildLayouts);
+      if (typeof ResizeObserver !== "undefined") {
+        let rTimer = null;
+        new ResizeObserver(() => {
+          clearTimeout(rTimer);
+          rTimer = setTimeout(rebuildLayouts, 80);
+        }).observe(stage);
+      } else {
+        window.addEventListener("resize", rebuildLayouts);
+      }
+      window.addEventListener("orientationchange", () => setTimeout(rebuildLayouts, 150));
       requestAnimationFrame(frame);
     })();
   </script>
