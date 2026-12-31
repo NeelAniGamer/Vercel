@@ -33,3 +33,6 @@ paths-ignore:
   - 'scripts/**'
   - 'Traffic/assets/**'
   - 'android/**'
+  - 'docs/archify/**'
+  - 'scratch/**'
+  - 'rattle/**'

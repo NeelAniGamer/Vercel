@@ -225,6 +225,7 @@
 
   if (typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'undefined' && self instanceof WorkerGlobalScope) {
     self.onmessage = function (ev) {
+      if (ev.origin && self.location && ev.origin !== self.location.origin) return;
       const msg = ev.data || {};
       const id = msg.id;
       try {
