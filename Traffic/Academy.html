@@ -49,7 +49,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Course",
-  "name": "Mumbai Traffic Academy â€” Road Safety Course",
+  "name": "Mumbai Traffic Academy — Road Safety Course",
   "description": "Complete 56 interactive driving lessons covering Indian traffic rules, road signs, pedestrian safety, and traffic law compliance with quizzes and certificates.",
   "provider": {"@type": "Organization", "name": "Class Of Learners", "url": "https://advancedlogiclabs.dpdns.org/"},
   "numberOfCredits": "56 Levels",
@@ -6216,7 +6216,7 @@
                 var sub = document.getElementById('weekly-sub');
                 if (card && title) {
                   title.textContent = lvName;
-                  if (sub) sub.textContent = pick.tag + (mods.length ? ' Â· ' + mods.join(' + ') : '') + ' Â· Tap to drive';
+                  if (sub) sub.textContent = pick.tag + (mods.length ? ' · ' + mods.join(' + ') : '') + ' · Tap to drive';
                   card.style.display = 'block';
                 }
                 window._startWeekly = function () {
@@ -6228,7 +6228,7 @@
                 };
               } catch (e) {}
             }
-            // LVS scripts are deferred â€” resolve names once they land
+            // LVS scripts are deferred — resolve names once they land
             if (document.readyState === 'loading') {
               document.addEventListener('DOMContentLoaded', function () { setTimeout(renderWeekly, 400); });
             } else {
@@ -7600,7 +7600,7 @@ function _onbComplete() {
             tagHdr.setAttribute('font-weight', '800')
             tagHdr.setAttribute('letter-spacing', '0.04em')
             tagHdr.setAttribute('fill', isDone ? (isLight ? '#047857' : '#34d399') : (isCurrent ? (isLight ? '#b45309' : '#fde047') : (isLight ? '#64748b' : '#94a3b8')))
-            tagHdr.textContent = `LESSON ${lvlId} Â· ${isDone ? 'DONE' : (isCurrent ? 'UP NEXT' : 'LOCKED')}`
+            tagHdr.textContent = `LESSON ${lvlId} · ${isDone ? 'DONE' : (isCurrent ? 'UP NEXT' : 'LOCKED')}`
             tagG.appendChild(tagHdr)
 
             const tagTtl = document.createElementNS('http://www.w3.org/2000/svg', 'text')
@@ -7610,9 +7610,9 @@ function _onbComplete() {
             tagTtl.setAttribute('font-size', isMobile ? '10.5' : '12')
             tagTtl.setAttribute('font-weight', '700')
             tagTtl.setAttribute('fill', isLight ? '#0f172a' : '#f8fafc')
-            const cleanTitle = (n.lv.name || `Lesson ${lvlId}`).replace(/^Lesson\s+\d+\s*[-â€“:]\s*/i, '')
+            const cleanTitle = (n.lv.name || `Lesson ${lvlId}`).replace(/^Lesson\s+\d+\s*[-–:]\s*/i, '')
             const maxLen = isMobile ? 20 : 28
-            tagTtl.textContent = cleanTitle.length > maxLen ? (cleanTitle.substring(0, maxLen - 1) + 'â€¦') : cleanTitle
+            tagTtl.textContent = cleanTitle.length > maxLen ? (cleanTitle.substring(0, maxLen - 1) + '…') : cleanTitle
             tagG.appendChild(tagTtl)
 
             g.appendChild(tagG)
@@ -8281,7 +8281,7 @@ function _onbComplete() {
           <div id="syl-icon" style="width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;"></div>
           <div>
             <div id="syl-title" style="font-family: 'Lora', serif; font-size: 1.4rem; font-weight: 700; color: var(--text);">Signal Basics</div>
-            <div id="syl-subtitle" style="font-size: 0.85rem; color: var(--muted); margin-top: 2px;">Level 1 â€” Andheri Junction</div>
+            <div id="syl-subtitle" style="font-size: 0.85rem; color: var(--muted); margin-top: 2px;">Level 1 — Andheri Junction</div>
           </div>
         </div>
         <button type="button" data-academy-action="syl-close" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: var(--hover); color: var(--text); font-size: 1.3rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">&times;</button>
@@ -8490,7 +8490,7 @@ function _onbComplete() {
               <span class="tut-legend-num">2</span>
               <div class="tut-legend-content">
                 <span class="tut-legend-title">Grade & Standard Filter</span>
-                <span class="tut-legend-desc">Adapts scenarios and legal complexity from Primary School (Std 1â€“4) up to Secondary School (Std 5â€“10).</span>
+                <span class="tut-legend-desc">Adapts scenarios and legal complexity from Primary School (Std 1–4) up to Secondary School (Std 5–10).</span>
               </div>
             </div>
             <div class="tut-legend-item">

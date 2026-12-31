@@ -6,13 +6,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="description" content="View driver stats, violation telemetry, achievements, and leaderboard for Traffic Academy." />
-    <meta property="og:title" content="Traffic Academy â€” Driver Dashboard" />
+    <meta property="og:title" content="Traffic Academy — Driver Dashboard" />
     <meta property="og:description" content="Track driving stats, achievements, and leaderboard progress." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/Traffic/TrafficDashboard" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/Icon.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Traffic Academy â€” Driver Dashboard" />
+    <meta name="twitter:title" content="Traffic Academy — Driver Dashboard" />
     <meta name="twitter:description" content="Track driving stats, achievements, and leaderboard progress." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/traffic.jpg" />
     <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/Traffic/TrafficDashboard" />
@@ -726,7 +726,7 @@
       .leaderboard-row.you { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.08); }
       body.lm .leaderboard-row.you { border-color: #f59e0b; background: #fffbeb; }
       .leaderboard-row.you::before { background: linear-gradient(180deg, var(--accent), var(--teal)); }
-      .leaderboard-row.you .name::after { content: ' Â· You'; color: var(--accent); font-size: 0.75rem; font-weight: 700; }
+      .leaderboard-row.you .name::after { content: ' · You'; color: var(--accent); font-size: 0.75rem; font-weight: 700; }
 
 
       .tier-badge {
@@ -2658,7 +2658,7 @@
         const n = tUser.name || S.name || 'Driver'
         let c = 0
         if (S.comp) c = Object.keys(S.comp).filter(k => S.comp[k] && S.comp[k].score > 0).length
-        return `I completed my Traffic Hero Certification! ${n} â€” ${c}/${LEVEL_TOTAL} lessons done.`
+        return `I completed my Traffic Hero Certification! ${n} — ${c}/${LEVEL_TOTAL} lessons done.`
       }
 
       async function _certImageFile() {

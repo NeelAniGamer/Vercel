@@ -1179,10 +1179,12 @@ initBmcBadge()
     }
   }
 
+  var _memUser = null
+
   var ColUserData = {
     getUser: function () {
-      var online = ColCookie.get('col_user')
-      if (online && (online.name || online.username || online.email)) return online
+      var live = (typeof global !== 'undefined' && global.colUser && !global.colUser.isLocal) ? global.colUser : _memUser
+      if (live && (live.name || live.username || live.email)) return live
       var local = ColCookie.get('col_local_user')
       if (local && (local.name || local.username)) return local
       try {
@@ -1205,11 +1207,12 @@ initBmcBadge()
         role: user.role || 'learner',
         lastActive: Date.now()
       }
-      ColCookie.set('col_user', safe, 365)
-      ColCookie.set('col_user_hint', safe.name, 365)
+      _memUser = safe
+      ColCookie.remove('col_user')
+      ColCookie.remove('col_user_hint')
       try {
         if (typeof localStorage !== 'undefined') {
-          localStorage.setItem('col_user', JSON.stringify(safe))
+          localStorage.removeItem('col_user')
         }
       } catch (e) {}
     },
@@ -1231,6 +1234,7 @@ initBmcBadge()
     },
 
     clearUser: function () {
+      _memUser = null
       ColCookie.remove('col_user')
       ColCookie.remove('col_user_hint')
       try {
