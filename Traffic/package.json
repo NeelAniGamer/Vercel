@@ -29,17 +29,17 @@
     "@types/howler": "^2.2.11",
     "@types/node": "^26.6.12",
     "@types/three": "^0.188.0",
-    "electron": "^45.2.3",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "electron-updater": "^6.8.11",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.7",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",
     "howler": "^2.2.4",
-    "sarvamai": "^1.1.18",
+    "sarvamai": "^1.1.25",
     "three": "^0.188.0",
     "zustand": "^5.1.1"
   },
