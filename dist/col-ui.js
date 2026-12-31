@@ -2363,8 +2363,12 @@ document.addEventListener('keydown', function (e) {
 
     if (!('IntersectionObserver' in window) || REDUCED_MOTION) {
       document.querySelectorAll('img[data-src], img[data-col-src]').forEach(function (img) {
-        var s = img.getAttribute('data-col-src') || img.getAttribute('data-src')
-        if (s) { img.setAttribute('src', s); img.removeAttribute('data-col-src'); img.removeAttribute('data-src') }
+        var s = (img.getAttribute('data-col-src') || img.getAttribute('data-src') || '').trim()
+        if (s && /^(?:https?:|blob:|data:image\/(?:png|jpe?g|webp|gif|bmp|avif)[;,]|\/(?!\/)|\.\.?\/)/i.test(s)) {
+          img.setAttribute('src', s)
+        }
+        img.removeAttribute('data-col-src')
+        img.removeAttribute('data-src')
         wireMediaPreview(img)
       })
       return

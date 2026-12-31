@@ -90,25 +90,34 @@
     $('#viewGridBtn').classList.toggle('act', viewMode === 'grid');
     $('#viewListBtn').classList.toggle('act', viewMode !== 'grid');
 
+    function safeImgSrc(u) {
+      var s = String(u || '').trim();
+      if (!s) return '';
+      if (/^(?:https?:|blob:|data:image\/(?:png|jpe?g|webp|gif|bmp|avif)[;,])/i.test(s)) return s;
+      if (/^\/(?!\/)/.test(s) || /^\.?\.?\//.test(s)) return s;
+      return '';
+    }
     if (viewMode === 'grid') {
       $('#qrGrid').innerHTML = list.map(function (q) {
-        var thumb = q.thumb ? '<img class="thumb" src="' + q.thumb + '" alt="" loading="lazy" />' : '<div class="thumb" style="display:grid;place-items:center;color:var(--faint)">No preview</div>';
-        return '<article class="qr-card' + (q.paused ? ' paused' : '') + '" data-open="' + q.id + '" tabindex="0" role="button" aria-label="Open ' + esc(nameOf(q)) + '">' +
+        var safeThumb = safeImgSrc(q.thumb);
+        var thumb = safeThumb ? '<img class="thumb" src="' + esc(safeThumb) + '" alt="" loading="lazy" />' : '<div class="thumb" style="display:grid;place-items:center;color:var(--faint)">No preview</div>';
+        return '<article class="qr-card' + (q.paused ? ' paused' : '') + '" data-open="' + esc(q.id) + '" tabindex="0" role="button" aria-label="Open ' + esc(nameOf(q)) + '">' +
           thumb +
           '<h3>' + esc(nameOf(q)) + '</h3>' +
           '<div class="meta"><span class="pill">' + esc(q.typeName || q.type || 'QR') + '</span>' + statusPill(q) +
           (q.folderId ? '<span class="pill">' + esc((folders.find(function (f) { return String(f.id) === String(q.folderId); }) || {}).name || 'Folder') + '</span>' : '') + '</div>' +
-          '<div class="foot"><span class="mut small">' + scansOf(q) + ' scans · ' + esc(q.date || '') + '</span><span style="flex:1"></span>' +
-          '<button class="btn sm" type="button" data-act="edit" data-id="' + q.id + '">Edit</button>' +
-          '<button class="btn sm ghost" type="button" data-act="menu" data-id="' + q.id + '" aria-label="More actions">···</button></div></article>';
+          '<div class="foot"><span class="mut small">' + esc(scansOf(q)) + ' scans · ' + esc(q.date || '') + '</span><span style="flex:1"></span>' +
+          '<button class="btn sm" type="button" data-act="edit" data-id="' + esc(q.id) + '">Edit</button>' +
+          '<button class="btn sm ghost" type="button" data-act="menu" data-id="' + esc(q.id) + '" aria-label="More actions">···</button></div></article>';
       }).join('');
     } else {
       $('#qrList').innerHTML = list.map(function (q) {
-        return '<div class="list-row" data-open="' + q.id + '" tabindex="0" role="button">' +
-          (q.thumb ? '<img src="' + q.thumb + '" alt="" loading="lazy" />' : '<span style="width:48px;height:48px;display:grid;place-items:center;background:var(--surface-2);border-radius:8px;color:var(--faint)">QR</span>') +
-          '<span style="flex:1;min-width:0"><strong style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(nameOf(q)) + '</strong><span class="mut small">' + esc(q.typeName || q.type || '') + ' · ' + scansOf(q) + ' scans · ' + esc(q.date || '') + '</span></span>' +
+        var safeThumb = safeImgSrc(q.thumb);
+        return '<div class="list-row" data-open="' + esc(q.id) + '" tabindex="0" role="button">' +
+          (safeThumb ? '<img src="' + esc(safeThumb) + '" alt="" loading="lazy" />' : '<span style="width:48px;height:48px;display:grid;place-items:center;background:var(--surface-2);border-radius:8px;color:var(--faint)">QR</span>') +
+          '<span style="flex:1;min-width:0"><strong style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(nameOf(q)) + '</strong><span class="mut small">' + esc(q.typeName || q.type || '') + ' · ' + esc(scansOf(q)) + ' scans · ' + esc(q.date || '') + '</span></span>' +
           statusPill(q) +
-          '<button class="btn sm" type="button" data-act="edit" data-id="' + q.id + '">Edit</button></div>';
+          '<button class="btn sm" type="button" data-act="edit" data-id="' + esc(q.id) + '">Edit</button></div>';
       }).join('');
     }
     bindOpeners();
@@ -122,10 +131,18 @@
       host.innerHTML = '<div style="padding:26px 4px;text-align:center"><p class="mut" style="margin-bottom:14px">No codes yet — your first one takes about a minute.</p><a class="btn pri" href="/qube-studio">Create your first QR</a></div>';
       return;
     }
+    function safeDashThumb(u) {
+      var s = String(u || '').trim();
+      if (!s) return '';
+      if (/^(?:https?:|blob:|data:image\/(?:png|jpe?g|webp|gif|bmp|avif)[;,])/i.test(s)) return s;
+      if (/^\/(?!\/)/.test(s) || /^\.?\.?\//.test(s)) return s;
+      return '';
+    }
     host.innerHTML = recent.map(function (q) {
-      return '<div class="list-row" data-dashopen="' + q.id + '" tabindex="0" role="button" aria-label="Open ' + esc(nameOf(q)) + '">' +
-        (q.thumb ? '<img src="' + q.thumb + '" alt="" loading="lazy" />' : '<span style="width:44px;height:44px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--faint);font:600 10px var(--font-mono)">QR</span>') +
-        '<span style="flex:1;min-width:0"><strong style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(nameOf(q)) + '</strong><span class="mut small">' + esc(q.typeName || q.type || '') + ' · ' + scansOf(q) + ' scans · ' + esc(q.date || '') + '</span></span>' +
+      var safeThumb = safeDashThumb(q.thumb);
+      return '<div class="list-row" data-dashopen="' + esc(q.id) + '" tabindex="0" role="button" aria-label="Open ' + esc(nameOf(q)) + '">' +
+        (safeThumb ? '<img src="' + esc(safeThumb) + '" alt="" loading="lazy" />' : '<span style="width:44px;height:44px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--faint);font:600 10px var(--font-mono)">QR</span>') +
+        '<span style="flex:1;min-width:0"><strong style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(nameOf(q)) + '</strong><span class="mut small">' + esc(q.typeName || q.type || '') + ' · ' + esc(scansOf(q)) + ' scans · ' + esc(q.date || '') + '</span></span>' +
         statusPill(q) + '</div>';
     }).join('');
     $$('[data-dashopen]').forEach(function (el) {
@@ -141,7 +158,7 @@
       });
       el.addEventListener('keydown', function (e) { if (e.key === 'Enter') openInspector(+el.dataset.open); });
     });
-    $$('[data-act="edit"]').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); location.href = '/qube-studio?id=' + b.dataset.id; }); });
+    $$('[data-act="edit"]').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); location.href = '/qube-studio?id=' + encodeURIComponent(b.dataset.id); }); });
     $$('[data-act="menu"]').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); openInspector(+b.dataset.id); }); });
   }
 
@@ -173,14 +190,14 @@
     var folderOpts = '<option value="">No folder</option>' + folders.map(function (f) { return '<option value="' + esc(f.id) + '"' + (String(q.folderId || '') === String(f.id) ? ' selected' : '') + '>' + esc(f.name) + '</option>'; }).join('');
     body.innerHTML =
       '<div style="display:flex;justify-content:center;margin-bottom:14px"><div id="inspQr" style="width:220px;height:220px;display:grid;place-items:center;background:var(--surface-2);border:1px dashed var(--line-2);border-radius:14px;padding:10px" role="img" aria-label="QR preview"></div></div>' +
-      '<div class="row">' + statusPill(q) + '<span class="pill">' + esc(q.typeName || q.type || 'QR') + '</span><span class="pill">' + scansOf(q) + ' scans</span></div>' +
+      '<div class="row">' + statusPill(q) + '<span class="pill">' + esc(q.typeName || q.type || 'QR') + '</span><span class="pill">' + esc(scansOf(q)) + ' scans</span></div>' +
       (q.shortUrl ? '<div class="field" style="margin-top:14px"><label>Dynamic short link</label><div class="row"><input class="fi mono" id="inspShort" type="text" readonly value="' + esc(q.shortUrl) + '" style="flex:1" /><button class="btn sm" type="button" id="inspCopy">Copy</button></div></div>' : '') +
       '<div class="field" style="margin-top:12px"><label for="inspName">Name</label><input class="fi" id="inspName" type="text" value="' + esc(nameOf(q)) + '" maxlength="80" /></div>' +
       '<div class="field" style="margin-top:12px"><label for="inspDest">' + (q.isDynamic ? 'Destination (editable after printing)' : 'Content (static — baked into the code)') + '</label><textarea class="ta" id="inspDest" rows="3">' + esc(currentDestination(q)) + '</textarea></div>' +
       '<div class="field" style="margin-top:12px"><label for="inspFolder">Folder</label><select class="fi" id="inspFolder">' + folderOpts + '</select></div>' +
       '<div class="stack" style="margin-top:18px">' +
       '<button class="btn pri" type="button" id="inspSave">Save changes</button>' +
-      '<div class="grid2"><a class="btn" href="/qube-studio?id=' + q.id + '">Edit in Studio</a><button class="btn" type="button" id="inspExport">Export &amp; print…</button></div>' +
+      '<div class="grid2"><a class="btn" href="/qube-studio?id=' + encodeURIComponent(q.id) + '">Edit in Studio</a><button class="btn" type="button" id="inspExport">Export &amp; print…</button></div>' +
       '<div class="grid2"><button class="btn" type="button" id="inspPause">' + (q.paused ? 'Resume code' : 'Pause code') + '</button><button class="btn" type="button" id="inspDup">Duplicate</button></div>' +
       '<button class="btn danger" type="button" id="inspDelete">Delete code</button>' +
       '</div>' +

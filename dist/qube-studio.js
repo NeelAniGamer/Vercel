@@ -389,7 +389,7 @@
     var box = $('#healthBox'), txt = $('#healthText');
     if (!box) return;
     var data = (entry.opts && entry.opts.data) || '';
-    var bytes = 0;
+    var bytes;
     try { bytes = new TextEncoder().encode(data).length; } catch (e) { bytes = data.length; }
     var ec = (opts.qrOptions && opts.qrOptions.errorCorrectionLevel) || 'H';
     var caps = { L: 2200, M: 1600, Q: 1100, H: 750 };
@@ -437,7 +437,7 @@
     }).join('') : '<p class="mut" style="grid-column:1/-1">No formats match that search.</p>';
     $$('#typeGrid .type-card').forEach(function (b) { b.addEventListener('click', function () { selectType(b.dataset.type, true); }); });
   }
-  function selectType(id, saveFields) {
+  function selectType(id, _saveFields) {
     selType = id;
     previewCode = null;
     var t = typeById(id);
@@ -522,13 +522,24 @@
     var hasLogo = !!opts.image;
     $('#logoPreview').style.display = hasLogo ? '' : 'none';
     $('#logoDropEmpty').style.display = hasLogo ? 'none' : '';
-    if (hasLogo) $('#logoPreview').src = opts.image;
+    if (hasLogo) {
+      var safeLogo = safeImgSrc(opts.image);
+      if (safeLogo) $('#logoPreview').src = safeLogo;
+      else $('#logoPreview').removeAttribute('src');
+    }
     $$('#frameGrid .frame-btn').forEach(function (b) { b.classList.toggle('sel', b.dataset.frame === selFrame); });
+  }
+  function safeImgSrc(u) {
+    var s = String(u || '').trim();
+    if (!s) return '';
+    if (/^(?:https?:|blob:|data:image\/(?:png|jpe?g|webp|gif|bmp|avif)[;,])/i.test(s)) return s;
+    if (/^\/(?!\/)/.test(s) || /^\.?\.?\//.test(s)) return s;
+    return '';
   }
   function renderFrameGrid() {
     var frames = window.QRC ? Object.keys(QRC.FRAME_DEF) : ['none', 'scan', 'card'];
     $('#frameGrid').innerHTML = frames.map(function (f) {
-      return '<button type="button" class="frame-btn' + (f === selFrame ? ' sel' : '') + '" data-frame="' + f + '"><span class="mini"><i></i></span>' + esc(FRAME_LABELS[f] || f) + '</button>';
+      return '<button type="button" class="frame-btn' + (f === selFrame ? ' sel' : '') + '" data-frame="' + esc(f) + '"><span class="mini"><i></i></span>' + esc(FRAME_LABELS[f] || f) + '</button>';
     }).join('');
     $$('#frameGrid .frame-btn').forEach(function (b) {
       b.addEventListener('click', function () {
