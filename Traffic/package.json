@@ -85,7 +85,10 @@
     "electron@44.4.5": true
   },
   "overrides": {
-    "tar": "^8.1.0",
-    "minimatch": "^11.0.10"
+    "tar": "^8.2.3",
+    "minimatch": "^11.0.31",
+    "ws": "^8.23.4",
+    "js-yaml": "^4.3.3",
+    "semver": "^7.8.6"
   }
 }
