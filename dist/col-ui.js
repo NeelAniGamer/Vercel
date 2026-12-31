@@ -192,8 +192,7 @@
       my = window.innerHeight / 3,
       rx = mx,
       ry = my
-    let isMoving = false,
-      ringRaf = null
+    let ringRaf = null
 
     let lastRingTime = null
     function updateRing(now) {
@@ -269,7 +268,6 @@
   // 2. Mobile Menu & In-App Updater — Engineered for 720p→2K
   const mmb = document.getElementById('mmb'),
     nl = document.getElementById('navLinks') || document.querySelector('.top-nav .nav-links, .nav .nav-links') || document.querySelector('.top-nav .nav-links, .nav .nav-links')
-  const isGamePage2 = /Driving|Academy|solar|gesture|rpg/i.test(location.pathname)
   if (mmb) {
     mmb.innerHTML = '<span class="m-line"></span><span class="m-line"></span><span class="m-line"></span>'
     mmb.setAttribute('aria-label', 'Toggle navigation menu')
@@ -651,7 +649,7 @@
                     setTimeout(() => {
                       this.style.display = 'none'
                     }, 1000)
-                    alert('Downloading update... Please open your notifications or file manager to install the new version.')
+                    if (typeof window.toast === 'function') { window.toast('Downloading update... Check notifications or your file manager to install.', '#10b981') }
                   }
                   const drawer = getOrCreateMobileDrawer()
                   const deck = drawer ? drawer.querySelector('.cmd-actions-deck') : null
@@ -1672,7 +1670,7 @@ window.toggleTheme = function (el) {
     requestAnimationFrame(handleAutoDismiss)
   }
   window.addEventListener('load', handleAutoDismiss, { once: true })
-  setTimeout(handleAutoDismiss, 3200)
+  setTimeout(function () { handleAutoDismiss() }, 3200)
 })()
 
 // ==========================================================================
@@ -2126,7 +2124,7 @@ document.addEventListener('keydown', function (e) {
         if (typeof img.decode === 'function') {
           img.decode().then(finish, function () {})
         }
-        setTimeout(finish, 650)
+        setTimeout(function () { finish() }, 650)
       }))
     })
     return waits.length ? Promise.all(waits) : Promise.resolve()
@@ -2319,11 +2317,12 @@ document.addEventListener('keydown', function (e) {
         var now = performance.now()
         var y = window.scrollY || 0
         var dy = Math.abs(y - lastScrollY)
-        var dt = Math.max(1, now - lastScrollTs)
+        var rawDt = now - lastScrollTs
+        var dt = Math.max(1, Math.min(34, rawDt))
         var vel = dy / dt
         lastScrollY = y
         lastScrollTs = now
-        if (vel > 0.75) {isFastScrolling = true}
+        if (vel > 0.75 || dy >= 22) {isFastScrolling = true}
         clearTimeout(settleTimer)
         settleTimer = setTimeout(function () {
           isFastScrolling = false

@@ -2,29 +2,6 @@
 
 let supabaseClient = null
 
-// Shared fallback login modal for pages without #colAuthModal in markup
-function injectLoginModal() {
-  if (document.getElementById('loginMo')) return
-  const mo = document.createElement('div')
-  mo.className = 'col-auth-mo'
-  mo.id = 'loginMo'
-  mo.innerHTML =
-    '<div class="col-auth-md"><div class="col-auth-hd"><h2>Authenticate</h2><p>Unlock dashboard storage and cloud sync.</p></div><div class="col-auth-body"><div id="loggedOutPanel" style="display:flex;justify-content:center;align-items:center;width:100%;margin-bottom:15px;"><div id="gSignInBtnContainer" style="width:100%;display:flex;justify-content:center;"></div></div><div id="loggedInPanel" style="display:none;"><label class="col-auth-lbl" for="miEmail">Account Email</label><input class="col-auth-inp" id="miEmail" type="email" readonly style="opacity:0.6;cursor:not-allowed;"><label class="col-auth-lbl" for="miName">Display Name</label><input class="col-auth-inp" id="miName" type="text" placeholder="Choose a display name..." maxlength="40"><button type="button" class="col-auth-btn" data-col-mo="save-username" style="margin-bottom:10px;">Save Name</button><button type="button" class="col-auth-danger" data-col-mo="logout">Disconnect Account</button></div><button type="button" class="col-auth-btn" data-col-mo="close" style="margin-top:10px;background:transparent;color:var(--dim,#8891AA);border:1px solid var(--line,rgba(255,255,255,.08));">Close</button></div></div>'
-  document.body.appendChild(mo)
-  mo.addEventListener('click', function (e) {
-    if (e.target === this) {
-      window.closeMo()
-      return
-    }
-    const btn = e.target && e.target.closest ? e.target.closest('[data-col-mo]') : null
-    if (!btn) return
-    const act = btn.getAttribute('data-col-mo')
-    if (act === 'save-username' && typeof window.updateUsername === 'function') window.updateUsername()
-    else if (act === 'logout' && typeof window.doLogout === 'function') window.doLogout()
-    else if (act === 'close') window.closeMo()
-  })
-}
-
 window.openLogin = function () {
   if (typeof window.openGlobalLogin === 'function') {
     window.openGlobalLogin()
@@ -121,7 +98,7 @@ window.closeMo = function () {
     if (cryptoObj && typeof cryptoObj.getRandomValues === 'function') {
       const limit = Math.floor(0x100000000 / range) * range
       const buf = new Uint32Array(1)
-      let val = 0
+      let val
       do {
         cryptoObj.getRandomValues(buf)
         val = buf[0]
@@ -256,7 +233,7 @@ window.closeMo = function () {
     let client = window.supabaseClient
     if (!client) {
       for (let i = 0; i < 25 && !window.supabaseClient; i++) {
-        await new Promise(function (r) { setTimeout(r, 100) })
+        await new Promise(function (r) { setTimeout(function () { r() }, 100) })
       }
       client = window.supabaseClient
     }

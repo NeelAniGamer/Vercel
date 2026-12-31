@@ -1670,7 +1670,7 @@ window.toggleTheme = function (el) {
     requestAnimationFrame(handleAutoDismiss)
   }
   window.addEventListener('load', handleAutoDismiss, { once: true })
-  setTimeout(handleAutoDismiss, 3200)
+  setTimeout(function () { handleAutoDismiss() }, 3200)
 })()
 
 // ==========================================================================
@@ -2124,7 +2124,7 @@ document.addEventListener('keydown', function (e) {
         if (typeof img.decode === 'function') {
           img.decode().then(finish, function () {})
         }
-        setTimeout(finish, 650)
+        setTimeout(function () { finish() }, 650)
       }))
     })
     return waits.length ? Promise.all(waits) : Promise.resolve()

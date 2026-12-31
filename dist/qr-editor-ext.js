@@ -354,7 +354,7 @@
     if (!$('lyColor')) return
     bind(); write(); hideNative()
     if (window.__editEntry) QRX.restore(window.__editEntry)
-    setTimeout(preview, 350)
+    setTimeout(function () { preview() }, 350)
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init()
 })()

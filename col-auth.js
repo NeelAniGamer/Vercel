@@ -233,7 +233,7 @@ window.closeMo = function () {
     let client = window.supabaseClient
     if (!client) {
       for (let i = 0; i < 25 && !window.supabaseClient; i++) {
-        await new Promise(function (r) { setTimeout(r, 100) })
+        await new Promise(function (r) { setTimeout(function () { r() }, 100) })
       }
       client = window.supabaseClient
     }

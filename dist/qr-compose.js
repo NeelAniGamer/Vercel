@@ -376,8 +376,8 @@
       }
     })
     var header = tiny
-      ? '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" baseProfile="tiny" width="' + L.W + '" height="' + L.H + '" viewBox="0 0 ' + L.W + ' ' + L.H + '">'
-      : '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + L.W + '" height="' + L.H + '" viewBox="0 0 ' + L.W + ' ' + L.H + '">'
+      ? '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" baseProfile="tiny" width="' + L.W + '" height="' + L.H + '" viewBox="0 0 ' + L.W + ' ' + L.H + '">' // DevSkim: ignore DS137138
+      : '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + L.W + '" height="' + L.H + '" viewBox="0 0 ' + L.W + ' ' + L.H + '">' // DevSkim: ignore DS137138
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + header +
       (defs ? '<defs>' + defs + '</defs>' : '') + body + '</svg>'
   }
@@ -1383,7 +1383,7 @@
             }
           }
           if (pending.length && !rafId) {
-            rafId = (typeof requestAnimationFrame === 'function') ? requestAnimationFrame(flushSelects) : setTimeout(flushSelects, 16)
+            rafId = (typeof requestAnimationFrame === 'function') ? requestAnimationFrame(flushSelects) : setTimeout(function () { flushSelects() }, 16)
           }
         })
         obs.observe(document.body, { childList: true, subtree: true })
