@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="author" content="Class Of Learners Studio" />
-    <meta name="description" content="Master touch typing, real coding syntax, and competitive multiplayer racing with mechanical switch audio clicks, speed heatmaps, and 200 progressive levels." />
+    <meta name="description" content="Master touch typing, Python/C++/JS code syntax &amp; multiplayer racing free with 200 levels, speed heatmaps, and mechanical switch sound — online, Windows &amp; Android." />
     <meta name="keywords" content="typing tutor, learn to type, typing speed test, WPM test, touch typing course, coding typing practice, free typing game, keyboard practice, typing instructor, competitive typing game, typing test online free, learn coding by typing, typing speed improvement, advanced typing instructor, mechanical keyboard typing sound, cherry mx sound simulator">
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -111,17 +111,17 @@
     <meta name="twitter:description" content="Master touch typing, real code syntax, and competitive keyboard sprints with synthesized mechanical switches and 200 levels." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/ati.jpg" />
     <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/ati" />
-    <title>Advanced Typing Instructor 1.4 | Cyber Typing Engine</title>
-    <link rel="icon" type="image/png" href="Icon.png" />
+    <title>Free Touch Typing Tutor &amp; WPM Speed Test | ATI 1.4</title>
+    <link rel="icon" type="image/png" href="assets/images/Icon.png" />
 
     <!-- Google Fonts: Space Grotesk (High-tech display) + JetBrains Mono (Terminal) + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" /></noscript>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=optional" /></noscript>
 
-    <link rel="stylesheet" href="col-ui.css?v=20260923-nav3" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
+    <link rel="stylesheet" href="col-ui.css?v=20261219-perf1" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261219-perf1" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -251,8 +251,8 @@
         align-items: center;
         padding: 16px 40px;
         background: var(--nav-bg);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
         border-bottom: 1px solid var(--border-light);
         position: sticky;
         top: 0;
@@ -414,7 +414,7 @@
         letter-spacing: 1px;
         color: var(--text-dim);
         font-family: var(--font-mono);
-        backdrop-filter: blur(8px);
+        backdrop-filter: none;
         flex-wrap: wrap;
         gap: 10px;
         z-index: 99;
@@ -569,7 +569,7 @@
         align-items: center;
         gap: 8px;
         transition: 0.25s;
-        backdrop-filter: blur(8px);
+        backdrop-filter: none;
       }
       .btn-secondary:hover {
         background: rgba(217, 138, 102, 0.12);
@@ -589,7 +589,7 @@
         border-radius: 20px;
         overflow: hidden;
         box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.85), 0 0 35px rgba(217, 138, 102, 0.12);
-        backdrop-filter: blur(16px);
+        backdrop-filter: none;
         position: relative;
         text-align: left;
       }
@@ -1023,7 +1023,7 @@
         border-radius: 16px;
         padding: 28px 22px;
         text-align: center;
-        backdrop-filter: blur(14px);
+        backdrop-filter: none;
         position: relative;
         overflow: hidden;
         transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1124,7 +1124,7 @@
         padding: 38px 30px;
         position: relative;
         overflow: hidden;
-        backdrop-filter: blur(14px);
+        backdrop-filter: none;
         box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
         display: flex;
         flex-direction: column;
@@ -1202,7 +1202,7 @@
         border: 1px solid rgba(143, 168, 150, 0.25);
         border-radius: 20px;
         padding: 36px;
-        backdrop-filter: blur(14px);
+        backdrop-filter: none;
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 40px;
@@ -1387,7 +1387,7 @@
         padding: 36px;
         max-width: 100%;
         overflow-x: clip;
-        backdrop-filter: blur(14px);
+        backdrop-filter: none;
       }
       .chapter-nav-bar {
         display: flex;
@@ -1478,7 +1478,7 @@
         border-radius: 20px;
         padding: 36px;
         text-align: center;
-        backdrop-filter: blur(14px);
+        backdrop-filter: none;
       }
       .keyboard-svg-deck {
         width: 100%;
@@ -1548,7 +1548,7 @@
         border-radius: 20px;
         overflow-x: auto;
         box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
-        backdrop-filter: blur(14px);
+        backdrop-filter: none;
       }
       .matrix-table {
         width: 100%;
@@ -1731,7 +1731,7 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        backdrop-filter: blur(12px);
+        backdrop-filter: none;
         transition: 0.3s;
       }
       .platform-card.recommended {
@@ -1834,7 +1834,7 @@
         gap: 14px;
         z-index: 1002;
         box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 20px rgba(217, 138, 102, 0.15);
-        backdrop-filter: blur(14px);
+        backdrop-filter: none;
         font-family: var(--font-mono);
         font-size: 0.76rem;
         transition: bottom 0.25s ease;
@@ -1983,7 +1983,7 @@
           background: rgba(17, 24, 39, 0.8) !important;
           border: 1px solid var(--card-border) !important;
           border-radius: 50% !important;
-          backdrop-filter: blur(14px) !important;
+          backdrop-filter: none !important;
           cursor: pointer;
           color: var(--text-main);
         }
@@ -2060,7 +2060,7 @@
     <link rel="manifest" href="manifest.json" />
   </head>
   <body>
-    <div class="loader col-skeleton-screen sk-theme-terracotta" id="loader" role="status" aria-busy="true" aria-label="Loading Typing Instructor">
+    <div class="loader col-skeleton-screen sk-sweep sk-theme-terracotta" id="loader" role="status" aria-busy="true" aria-label="Loading Typing Instructor">
   <div class="sk-ambient-glow" aria-hidden="true"></div>
   <div class="sk-ambient-glow-left" aria-hidden="true"></div>
   <div class="sk-hud-subnav" aria-hidden="true">
@@ -2138,7 +2138,7 @@
     <!-- Main Global Navigation -->
             <div class="top-nav-shield" aria-hidden="true"></div>
     <nav class="top-nav" id="topNav" data-page="projects">
-      <a href="/" class="nav-brand"><img src="Class.png" alt="Class Of Learners" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" /><span class="brand-name">Class Of Learners</span></a>
+      <a href="/" class="nav-brand"><img src="assets/images/Class.png" alt="Class Of Learners" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" /><span class="brand-name">Class Of Learners</span></a>
       <div class="nav-links" id="navLinks">
         <a href="/" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>Home</a>
         <a href="about" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>About</a>
@@ -2155,10 +2155,10 @@
               <a href="solar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="12" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>Solar Engine</a>
               <a href="gesture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 010 8h-1" /><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" /><line x1="6" y1="1" x2="6" y2="4" /><line x1="10" y1="1" x2="10" y2="4" /><line x1="14" y1="1" x2="14" y2="4" /></svg>Perceptus Flow</a>
               <a href="rpg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>RPG Game</a>
-              <a href="qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="1" /><rect x="14" y="2" width="8" height="8" rx="1" /><rect x="2" y="14" width="8" height="8" rx="1" /><rect x="14" y="14" width="4" height="4" /><rect x="20" y="14" width="2" height="2" /><rect x="14" y="20" width="2" height="2" /><rect x="20" y="20" width="2" height="2" /></svg>QR Studio Matrix</a>
+              <a href="qr-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="1" /><rect x="14" y="2" width="8" height="8" rx="1" /><rect x="2" y="14" width="8" height="8" rx="1" /><rect x="14" y="14" width="4" height="4" /><rect x="20" y="14" width="2" height="2" /><rect x="14" y="20" width="2" height="2" /><rect x="20" y="20" width="2" height="2" /></svg>KoraQR Studio</a>
               <a href="Terra3D/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" /></svg>Terra3D Atlas</a>
               <a href="Career"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>Career Compass</a>
-              <a href="Database_Logic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /><line x1="9" y1="7" x2="16" y2="7" /><line x1="9" y1="11" x2="14" y2="11" /></svg>Database Logic DB</a>
+              <a href="civiclogic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /><line x1="9" y1="7" x2="16" y2="7" /><line x1="9" y1="11" x2="14" y2="11" /></svg>CivicLogic DB</a>
               <a href="CastFlow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>CastFlow Studio</a>
               <a href="cereal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="23" /><line x1="8" y1="23" x2="16" y2="23" /></svg>Cereal AI App</a>
             </div>
@@ -2853,7 +2853,7 @@ all fall flask falls salads ask dads</pre>
       <div class="laptop-mockup-frame">
         <div class="laptop-notch"><div class="webcam-lens"></div></div>
         <div class="laptop-screen">
-          <img id="mainShowcaseImg" src="ATI 1.webp" alt="ATI Main Interface View" width="1280" height="800" loading="lazy" decoding="async" />
+          <img id="mainShowcaseImg" src="assets/images/ATI 1.webp" alt="ATI Main Interface View" width="1280" height="800" loading="lazy" decoding="async" />
         </div>
       </div>
       <div class="laptop-base-chassis"></div>
@@ -2870,19 +2870,19 @@ all fall flask falls salads ask dads</pre>
       </div>
 
       <div class="gallery-thumb-strip">
-        <div class="thumb-item active" onclick="updateSlideUI(0)"><img src="ATI 1.webp" alt="Thumbnail 1" loading="lazy" decoding="async" /></div>
-        <div class="thumb-item" onclick="updateSlideUI(1)"><img src="ATI 2.webp" alt="Thumbnail 2" loading="lazy" decoding="async" /></div>
-        <div class="thumb-item" onclick="updateSlideUI(2)"><img src="ATI 3.webp" alt="Thumbnail 3" loading="lazy" decoding="async" /></div>
-        <div class="thumb-item" onclick="updateSlideUI(3)"><img src="ATI 4.webp" alt="Thumbnail 4" loading="lazy" decoding="async" /></div>
-        <div class="thumb-item" onclick="updateSlideUI(4)"><img src="ATI 5.webp" alt="Thumbnail 5" loading="lazy" decoding="async" /></div>
-        <div class="thumb-item" onclick="updateSlideUI(5)"><img src="ATI 6.webp" alt="Thumbnail 6" loading="lazy" decoding="async" /></div>
-        <div class="thumb-item" onclick="updateSlideUI(6)"><img src="ATI 7.webp" alt="Thumbnail 7" loading="lazy" decoding="async" /></div>
-        <div class="thumb-item" onclick="updateSlideUI(7)"><img src="ATI 8.webp" alt="Thumbnail 8" loading="lazy" decoding="async" /></div>
-        <div class="thumb-item" onclick="updateSlideUI(8)"><img src="ATI 9.webp" alt="Thumbnail 9" loading="lazy" decoding="async" /></div>
-        <div class="thumb-item" onclick="updateSlideUI(9)"><img src="ATI 10.webp" alt="Thumbnail 10" loading="lazy" decoding="async" /></div>
-        <div class="thumb-item" onclick="updateSlideUI(10)"><img src="ATI 11.webp" alt="Thumbnail 11" loading="lazy" decoding="async" /></div>
-        <div class="thumb-item" onclick="updateSlideUI(11)"><img src="ATI 12.webp" alt="Thumbnail 12" loading="lazy" decoding="async" /></div>
-        <div class="thumb-item" onclick="updateSlideUI(12)"><img src="ATI 13.webp" alt="Thumbnail 13" loading="lazy" decoding="async" /></div>
+        <div class="thumb-item active" onclick="updateSlideUI(0)"><img src="assets/images/ATI 1.webp" alt="Thumbnail 1" loading="lazy" decoding="async" /></div>
+        <div class="thumb-item" onclick="updateSlideUI(1)"><img src="assets/images/ATI 2.webp" alt="Thumbnail 2" loading="lazy" decoding="async" /></div>
+        <div class="thumb-item" onclick="updateSlideUI(2)"><img src="assets/images/ATI 3.webp" alt="Thumbnail 3" loading="lazy" decoding="async" /></div>
+        <div class="thumb-item" onclick="updateSlideUI(3)"><img src="assets/images/ATI 4.webp" alt="Thumbnail 4" loading="lazy" decoding="async" /></div>
+        <div class="thumb-item" onclick="updateSlideUI(4)"><img src="assets/images/ATI 5.webp" alt="Thumbnail 5" loading="lazy" decoding="async" /></div>
+        <div class="thumb-item" onclick="updateSlideUI(5)"><img src="assets/images/ATI 6.webp" alt="Thumbnail 6" loading="lazy" decoding="async" /></div>
+        <div class="thumb-item" onclick="updateSlideUI(6)"><img src="assets/images/ATI 7.webp" alt="Thumbnail 7" loading="lazy" decoding="async" /></div>
+        <div class="thumb-item" onclick="updateSlideUI(7)"><img src="assets/images/ATI 8.webp" alt="Thumbnail 8" loading="lazy" decoding="async" /></div>
+        <div class="thumb-item" onclick="updateSlideUI(8)"><img src="assets/images/ATI 9.webp" alt="Thumbnail 9" loading="lazy" decoding="async" /></div>
+        <div class="thumb-item" onclick="updateSlideUI(9)"><img src="assets/images/ATI 10.webp" alt="Thumbnail 10" loading="lazy" decoding="async" /></div>
+        <div class="thumb-item" onclick="updateSlideUI(10)"><img src="assets/images/ATI 11.webp" alt="Thumbnail 11" loading="lazy" decoding="async" /></div>
+        <div class="thumb-item" onclick="updateSlideUI(11)"><img src="assets/images/ATI 12.webp" alt="Thumbnail 12" loading="lazy" decoding="async" /></div>
+        <div class="thumb-item" onclick="updateSlideUI(12)"><img src="assets/images/ATI 13.webp" alt="Thumbnail 13" loading="lazy" decoding="async" /></div>
       </div>
     </section>
 
@@ -3546,19 +3546,19 @@ all fall flask falls salads ask dads</pre>
       // 5. SCREENSHOT SHOWCASE CAROUSEL (ALL 13 SLIDES)
       // ==========================================
       const SLIDE_CAPTIONS = [
-        "01 â€” Organic Innovation Touch Typing Dashboard & Progression",
-        "02 â€” Stage Selection & 200 Levels Learning Map",
-        "03 â€” Adaptive Practice Canvas & Finger Anchor Guidance",
-        "04 â€” Real-Time Developer Code Syntax Highlighting",
-        "05 â€” Interactive Heatmap & Weak Key Telemetry",
-        "06 â€” Mechanical Switch Synthesizer & Audio Forge",
-        "07 â€” Deep WPM Velocity & Consistency Analytics",
-        "08 â€” Multiplayer Race Arena & Room Code Lobby",
-        "09 â€” Live Head-to-Head Multiplayer Race Speedway",
-        "10 â€” Daily Speed Sprint & Global Velocity Leaderboard",
-        "11 â€” Developer Special Characters & Punctuation Drill",
-        "12 â€” Custom Code Snippet & Literature Import Studio",
-        "13 â€” Grandmaster Achievement Badges & Vault"
+        "01 — Organic Innovation Touch Typing Dashboard & Progression",
+        "02 — Stage Selection & 200 Levels Learning Map",
+        "03 — Adaptive Practice Canvas & Finger Anchor Guidance",
+        "04 — Real-Time Developer Code Syntax Highlighting",
+        "05 — Interactive Heatmap & Weak Key Telemetry",
+        "06 — Mechanical Switch Synthesizer & Audio Forge",
+        "07 — Deep WPM Velocity & Consistency Analytics",
+        "08 — Multiplayer Race Arena & Room Code Lobby",
+        "09 — Live Head-to-Head Multiplayer Race Speedway",
+        "10 — Daily Speed Sprint & Global Velocity Leaderboard",
+        "11 — Developer Special Characters & Punctuation Drill",
+        "12 — Custom Code Snippet & Literature Import Studio",
+        "13 — Grandmaster Achievement Badges & Vault"
       ];
       let currentSlide = 0;
 
@@ -3667,40 +3667,55 @@ all fall flask falls salads ask dads</pre>
           });
         }
 
+        let _isScrolling = false, _scrollTimer = null;
+        window.addEventListener('scroll', () => {
+          _isScrolling = true;
+          clearTimeout(_scrollTimer);
+          _scrollTimer = setTimeout(() => { _isScrolling = false; }, 140);
+        }, { passive: true });
+        let _canvasVis = true;
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((es) => { _canvasVis = es[0].isIntersecting; }, { threshold: 0.01 }).observe(canvas);
+        }
+        let _cFrame = 0;
         function render() {
+          if (document.hidden || _isScrolling || !_canvasVis || ((++_cFrame & 1) !== 0)) {
+            requestAnimationFrame(render);
+            return;
+          }
           ctx.clearRect(0, 0, width, height);
           const isLight = document.body.classList.contains('lm') || document.documentElement.classList.contains('lm');
           ctx.fillStyle = isLight ? 'rgba(201, 125, 90, 0.35)' : 'rgba(217, 138, 102, 0.35)';
           ctx.strokeStyle = isLight ? 'rgba(143, 168, 150, 0.12)' : 'rgba(143, 168, 150, 0.08)';
           ctx.lineWidth = 1;
 
+          ctx.beginPath();
           for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
             p.x += p.vx;
             p.y += p.vy;
-
             if (p.x < 0) p.x = width;
             else if (p.x > width) p.x = 0;
             if (p.y < 0) p.y = height;
             else if (p.y > height) p.y = 0;
-
-            ctx.beginPath();
+            ctx.moveTo(p.x + p.radius, p.y);
             ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fill();
-
+          }
+          ctx.fill();
+          ctx.beginPath();
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
             for (let j = i + 1; j < particles.length; j++) {
               const p2 = particles[j];
               const dx = p.x - p2.x;
               const dy = p.y - p2.y;
-              const dist = Math.sqrt(dx * dx + dy * dy);
-              if (dist < 110) {
-                ctx.beginPath();
+              if (dx * dx + dy * dy < 12100) {
                 ctx.moveTo(p.x, p.y);
                 ctx.lineTo(p2.x, p2.y);
-                ctx.stroke();
               }
             }
           }
+          ctx.stroke();
           requestAnimationFrame(render);
         }
         requestAnimationFrame(render);

@@ -2,7 +2,8 @@
 ;(function () {
   // Vercel Speed Insights for legacy/static pages. The React GamePage uses
   // the package component directly; this covers the other HTML entrypoints.
-  if (!window.si) {
+  const _isLocalDev = /^(localhost|127\.0\.0\.1|::1)$/.test(location.hostname) || location.protocol === 'file:'
+  if (!window.si && !_isLocalDev) {
     window.si = function () { (window.siq = window.siq || []).push(arguments); };
     const speedInsightsScript = document.createElement('script');
     speedInsightsScript.defer = true;
@@ -148,7 +149,7 @@
   // Hardware-accelerated GPU layers run at full unthrottled refresh rates.
   function initAmbientVisuals() {
     if (document.querySelector('.col-ambient-bg')) {return;}
-    if (document.getElementById('apple-liquid-backdrop') || document.documentElement.classList.contains('apple-glass') || document.documentElement.classList.contains('is-iphone')) {
+    if ((document.body && document.body.getAttribute('data-col-no-ambient') === '1') || document.getElementById('apple-liquid-backdrop') || document.documentElement.classList.contains('apple-glass') || document.documentElement.classList.contains('is-iphone')) {
       return;
     }
     const bg = document.createElement('div');
@@ -191,8 +192,7 @@
       my = window.innerHeight / 3,
       rx = mx,
       ry = my
-    let isMoving = false,
-      ringRaf = null
+    let ringRaf = null
 
     let lastRingTime = null
     function updateRing(now) {
@@ -268,7 +268,6 @@
   // 2. Mobile Menu & In-App Updater — Engineered for 720p→2K
   const mmb = document.getElementById('mmb'),
     nl = document.getElementById('navLinks') || document.querySelector('.top-nav .nav-links, .nav .nav-links') || document.querySelector('.top-nav .nav-links, .nav .nav-links')
-  const isGamePage2 = /Driving|Academy|solar|gesture|rpg/i.test(location.pathname)
   if (mmb) {
     mmb.innerHTML = '<span class="m-line"></span><span class="m-line"></span><span class="m-line"></span>'
     mmb.setAttribute('aria-label', 'Toggle navigation menu')
@@ -350,7 +349,7 @@
           '<div class="cmd-panel">' +
             '<div class="cmd-header">' +
               '<div class="cmd-brand">' +
-                '<img src="/Class.png" alt="Class Of Learners" class="cmd-logo" width="36" height="36" />' +
+                '<img src="/assets/images/Class.png" alt="Class Of Learners" class="cmd-logo" width="36" height="36" />' +
                 '<div class="cmd-brand-text">' +
                   '<span class="cmd-brand-name">Class Of Learners</span>' +
                   '<span class="cmd-brand-badge">v1.4</span>' +
@@ -394,10 +393,10 @@
                   '<a href="/solar" class="cmd-acc-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><span>Solar Engine</span></a>' +
                   '<a href="/gesture" class="cmd-acc-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg><span>Perceptus Flow</span></a>' +
                   '<a href="/rpg" class="cmd-acc-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>RPG Game</span></a>' +
-                  '<a href="/qr" class="cmd-acc-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="8" height="8" rx="1"/><rect x="14" y="2" width="8" height="8" rx="1"/><rect x="2" y="14" width="8" height="8" rx="1"/><rect x="14" y="14" width="4" height="4"/><rect x="20" y="14" width="2" height="2"/><rect x="14" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg><span>KoraQR</span></a>' +
+                  '<a href="/qr-editor" class="cmd-acc-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="8" height="8" rx="1"/><rect x="14" y="2" width="8" height="8" rx="1"/><rect x="2" y="14" width="8" height="8" rx="1"/><rect x="14" y="14" width="4" height="4"/><rect x="20" y="14" width="2" height="2"/><rect x="14" y="20" width="2" height="2"/><rect x="20" y="20" width="2" height="2"/></svg><span>KoraQR Studio</span></a>' +
                   '<a href="/Terra3D/" class="cmd-acc-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg><span>Terra3D Atlas</span></a>' +
                   '<a href="/Career" class="cmd-acc-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Career Compass</span></a>' +
-                  '<a href="/Database_Logic" class="cmd-acc-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg><span>Database Logic DB</span></a>' +
+                  '<a href="/civiclogic" class="cmd-acc-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg><span>CivicLogic DB</span></a>' +
                   '<a href="/CastFlow" class="cmd-acc-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>CastFlow Studio</span></a>' +
                   '<a href="/cereal" class="cmd-acc-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg><span>Cereal AI App</span></a>' +
                   '<a href="/Traffic/Driving" class="cmd-acc-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span>Traffic Academy</span></a>' +
@@ -650,7 +649,7 @@
                     setTimeout(() => {
                       this.style.display = 'none'
                     }, 1000)
-                    alert('Downloading update... Please open your notifications or file manager to install the new version.')
+                    if (typeof window.toast === 'function') { window.toast('Downloading update... Check notifications or your file manager to install.', '#10b981') }
                   }
                   const drawer = getOrCreateMobileDrawer()
                   const deck = drawer ? drawer.querySelector('.cmd-actions-deck') : null
@@ -804,7 +803,7 @@ window.addEventListener('col-apk-verified', function (e) {
 // 6. Mobile Bottom Menu Bar (5-item thumb navigation, smooth scroll, haptics, safe-area aware)
 function initBottomBar() {
   const isGame = /Driving|Academy|TrafficSetup/i.test(location.pathname)
-  const isKoraQr = /^\/(qr|qr-editor|qr-compare|q)(\.html)?$/i.test(location.pathname)
+  const isKoraQr = /^\/(qr|qr-editor|qr-compare|q|qube|qube-studio|qube-library)(\.html)?$/i.test(location.pathname)
   if (isGame || isKoraQr) {return}
 
   function createOrUpdateBar() {
@@ -903,7 +902,12 @@ function initBottomBar() {
   } else {
     createOrUpdateBar()
   }
-  window.addEventListener('resize', createOrUpdateBar)
+  if (window.matchMedia) {
+    var mqlBar = window.matchMedia('(min-width: 1025px)')
+    if (mqlBar.addEventListener) mqlBar.addEventListener('change', createOrUpdateBar)
+    else if (mqlBar.addListener) mqlBar.addListener(createOrUpdateBar)
+  }
+  window.addEventListener('resize', window.colDebounce ? window.colDebounce(createOrUpdateBar, 150) : createOrUpdateBar, { passive: true })
 }
 initBottomBar()
 
@@ -922,7 +926,7 @@ function initBmcBadge() {
     badge.id = 'bmc-floating-badge'
     badge.className = 'bmc-floating-badge'
     badge.setAttribute('aria-label', 'Support Creator')
-    badge.innerHTML = '<button type="button" class="bmc-dismiss" aria-label="Dismiss support badge" title="Dismiss">&times;</button><a href="https://www.buymeacoffee.com/NeelAniGamer" target="_blank" rel="noopener noreferrer" title="Buy Me A Coffee" aria-label="Buy Me A Coffee"><img src="/bmc-button.svg" draggable="false" onerror="if(this.src.indexOf(\'img.buymeacoffee.com\')===-1)this.src=\'https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=NeelAniGamer&button_colour=5F7FFF&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00\'" alt="Buy Me A Coffee" width="180" height="40" loading="lazy" /></a>'
+    badge.innerHTML = '<button type="button" class="bmc-dismiss" aria-label="Dismiss support badge" title="Dismiss">&times;</button><a href="https://www.buymeacoffee.com/NeelAniGamer" target="_blank" rel="noopener noreferrer" title="Buy Me A Coffee" aria-label="Buy Me A Coffee"><img src="/assets/images/bmc-button.svg" draggable="false" onerror="if(this.src.indexOf(\'img.buymeacoffee.com\')===-1)this.src=\'https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=NeelAniGamer&button_colour=5F7FFF&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00\'" alt="Buy Me A Coffee" width="180" height="40" loading="lazy" /></a>'
 
     document.body.appendChild(badge)
 
@@ -1013,6 +1017,8 @@ function initBmcBadge() {
     }
 
     function onUp() {
+      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('touchmove', onMove)
       if (!pointerDown) {return}
       pointerDown = false
       if (dragRaf) {
@@ -1050,12 +1056,18 @@ function initBmcBadge() {
       true
     )
 
-    badge.addEventListener('mousedown', onDown)
-    badge.addEventListener('touchstart', onDown, { passive: true })
-    window.addEventListener('mousemove', onMove)
-    window.addEventListener('touchmove', onMove, { passive: false })
-    window.addEventListener('mouseup', onUp)
-    window.addEventListener('touchend', onUp)
+    badge.addEventListener('mousedown', function (e) {
+      onDown(e)
+      if (!pointerDown) return
+      window.addEventListener('mousemove', onMove)
+      window.addEventListener('mouseup', onUp, { once: true })
+    })
+    badge.addEventListener('touchstart', function (e) {
+      onDown(e)
+      if (!pointerDown) return
+      window.addEventListener('touchmove', onMove, { passive: false })
+      window.addEventListener('touchend', onUp, { once: true })
+    }, { passive: true })
     badge.style.cursor = 'grab'
   }
 
@@ -1188,10 +1200,12 @@ initBmcBadge()
     }
   }
 
+  var _memUser = null
+
   var ColUserData = {
     getUser: function () {
-      var online = ColCookie.get('col_user')
-      if (online && (online.name || online.username || online.email)) return online
+      var live = (typeof global !== 'undefined' && global.colUser && !global.colUser.isLocal) ? global.colUser : _memUser
+      if (live && (live.name || live.username || live.email)) return live
       var local = ColCookie.get('col_local_user')
       if (local && (local.name || local.username)) return local
       try {
@@ -1214,11 +1228,12 @@ initBmcBadge()
         role: user.role || 'learner',
         lastActive: Date.now()
       }
-      ColCookie.set('col_user', safe, 365)
+      _memUser = safe
+      ColCookie.remove('col_user')
       ColCookie.set('col_user_hint', safe.name, 365)
       try {
         if (typeof localStorage !== 'undefined') {
-          localStorage.setItem('col_user', JSON.stringify(safe))
+          localStorage.removeItem('col_user')
         }
       } catch (e) {}
     },
@@ -1240,6 +1255,7 @@ initBmcBadge()
     },
 
     clearUser: function () {
+      _memUser = null
       ColCookie.remove('col_user')
       ColCookie.remove('col_user_hint')
       try {
@@ -1590,8 +1606,7 @@ window.toggleTheme = function (el) {
       l.style.visibility = 'visible'
       l.style.transform = 'none'
       l.style.pointerEvents = 'all'
-      l.offsetHeight // force reflow with instant reveal
-      l.style.transition = prevTransition || ''
+      requestAnimationFrame(function () { l.style.transition = prevTransition || '' })
     }
   }
 
@@ -1655,6 +1670,7 @@ window.toggleTheme = function (el) {
     requestAnimationFrame(handleAutoDismiss)
   }
   window.addEventListener('load', handleAutoDismiss, { once: true })
+  setTimeout(handleAutoDismiss, 3200)
 })()
 
 // ==========================================================================
@@ -1722,8 +1738,7 @@ window.toggleTheme = function (el) {
     }
     if (banner) {
       banner.style.display = 'block'
-      banner.offsetHeight
-      banner.classList.add('open')
+      requestAnimationFrame(function () { banner.classList.add('open') })
     }
   }
 
@@ -1816,177 +1831,579 @@ document.addEventListener('keydown', function (e) {
 })
 
 // ==========================================================================
-// Progressive Scroll-Triggered Section & Media Skeletons (WhatsApp-style)
+// Progressive Exact-Mirror Scroll Skeleton & Media Hydration Engine
 // ==========================================================================
 ;(function () {
-  if (typeof window === 'undefined' || typeof document === 'undefined') return
-  if (navigator.webdriver || /[?&]noskel(=|&|$)/i.test(window.location.search)) return
+  if (typeof window === 'undefined' || typeof document === 'undefined') {return}
+  try {
+    if (/[?&]noskel(=|&|$)/i.test(window.location.search)) {return}
+  } catch (e) {}
 
-  var lastScrollY = window.scrollY || 0
-  var lastScrollTs = performance.now()
-  var scrollVelocity = 0
-  var velocityDecayTimer = null
+  var TRANSPARENT_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+  var TEST_SCROLL_SKEL = false
+  try {
+    TEST_SCROLL_SKEL = /[?&]testscrollskel(=|&|$)/i.test(window.location.search)
+  } catch (e) {}
+  var INSTANT_WEBDRIVER = Boolean(navigator.webdriver && !TEST_SCROLL_SKEL)
+  var REDUCED_MOTION = false
+  try {
+    REDUCED_MOTION = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  } catch (e) {}
 
-  window.addEventListener(
-    'scroll',
-    function () {
-      var now = performance.now()
-      var y = window.scrollY || 0
-      var dt = Math.max(8, now - lastScrollTs)
-      scrollVelocity = Math.abs(y - lastScrollY) / (dt / 1000)
-      lastScrollY = y
-      lastScrollTs = now
-      if (velocityDecayTimer) clearTimeout(velocityDecayTimer)
-      velocityDecayTimer = setTimeout(function () {
-        scrollVelocity = 0
-      }, 110)
-    },
-    { passive: true }
-  )
+  var pillSelector = [
+    '.badge', '.bflag', '.tag', '.pill', '.chip', '.btn', '.btn-p', '.btn-g', '.btn-hero',
+    '.nav-btn', '.suite-tab', '.ofc-pill', '.plink', '.arch-badge', '.m-item', '.pn', '.sey',
+    '.status-pill', '.status-badge', '.btn-action', '.btn-share', '.btn-locked', '.h-filter',
+    '.h-filter-status', '.history-tool-btn', '.ft-pill span'
+  ].join(', ')
 
-  function createOverlay() {
-    var overlay = document.createElement('div')
-    overlay.className = 'col-scroll-skel-overlay'
-    overlay.setAttribute('aria-hidden', 'true')
-    overlay.innerHTML =
-      '<div class="col-scroll-skel-head">' +
-      '<div class="col-scroll-skel-title col-scroll-shimmer"></div>' +
-      '<div class="col-scroll-skel-sub col-scroll-shimmer"></div>' +
-      '</div>' +
-      '<div class="col-scroll-skel-grid">' +
-      '<div class="col-scroll-skel-card"><div class="col-scroll-skel-thumb col-scroll-shimmer"></div><div class="col-scroll-skel-line col-scroll-shimmer"></div><div class="col-scroll-skel-line short col-scroll-shimmer"></div></div>' +
-      '<div class="col-scroll-skel-card"><div class="col-scroll-skel-thumb col-scroll-shimmer"></div><div class="col-scroll-skel-line col-scroll-shimmer"></div><div class="col-scroll-skel-line short col-scroll-shimmer"></div></div>' +
-      '</div>'
-    return overlay
-  }
+  var accentPillSelector = '.btn-p, .bflag, .bflag-prime, .pri, .is-active, .act, .btn-hero, .nav-dl-btn'
+
+  var hostObserver = null
+  var isFastScrolling = false
+  var lastScrollY = 0
+  var lastScrollTs = 0
+  var settleTimer = null
+  var pendingRevealQueue = new Set()
 
   function wireMediaPreview(img) {
-    if (!img || img.dataset.colMediaWired) return
+    if (!img || img.dataset.colMediaWired) {return}
     img.dataset.colMediaWired = '1'
     var box = img.closest('.pv')
-    if (!box) return
+    if (!box) {return}
 
     function markLoaded() {
       box.classList.remove('col-media-loading')
       box.classList.add('col-media-loaded')
     }
 
-    if (img.complete && img.naturalWidth > 0) {
+    if (
+      img.complete &&
+      img.naturalWidth > 0 &&
+      img.getAttribute('src') !== TRANSPARENT_PX &&
+      !img.getAttribute('data-col-src') &&
+      !img.getAttribute('data-src')
+    ) {
       markLoaded()
       return
     }
 
     box.classList.add('col-media-loading')
-    img.addEventListener('load', markLoaded, { once: true })
+    img.addEventListener('load', function () {
+      if (img.getAttribute('src') === TRANSPARENT_PX || img.getAttribute('data-col-src') || img.getAttribute('data-src')) {return}
+      markLoaded()
+    })
     img.addEventListener('error', markLoaded, { once: true })
-    if (typeof img.decode === 'function' && img.getAttribute('src')) {
-      img.decode().then(markLoaded, function () {})
+  }
+
+  function isSkippedContext(el) {
+    if (!el || !el.tagName) {return true}
+    if (
+      el.closest(
+        '#loader, .col-skeleton-screen, header, nav, .top-nav, .topbar, .mo, .modal-overlay, .col-auth-mo, .col-cmd-modal, .col-cookie-banner, .col-bottom-bar, #colMobileDrawer, #lockScreen, [data-col-no-skeleton], .career-grid, .career-card, .career-skeleton, .studio-layout, .studio-grid, #viewStudio, #stepContent, .studio-shell'
+      )
+    ) {
+      return true
+    }
+    if (el.hasAttribute('hidden') || el.hasAttribute('inert') || el.getAttribute('aria-hidden') === 'true') {
+      return true
+    }
+    return false
+  }
+
+  function readAttrBox(el) {
+    var wa = el.getAttribute('width')
+    var ha = el.getAttribute('height')
+    var w = wa && /^\d+(?:\.\d+)?$/.test(wa) ? Math.round(parseFloat(wa)) : 0
+    var h = ha && /^\d+(?:\.\d+)?$/.test(ha) ? Math.round(parseFloat(ha)) : 0
+    return (w > 0 && h > 0) ? { w: w, h: h } : null
+  }
+
+  function getElementMetricsSnapshot(root) {
+    var svgRects = []
+    var svgs = root.getElementsByTagName('svg')
+    for (var i = 0; i < svgs.length; i++) {
+      var sv = svgs[i]
+      if (sv.closest && sv.closest('.pv')) {continue}
+      var inStage = Boolean(sv.closest && sv.closest('.vg, .pf-stage'))
+      var attrBox = !inStage ? readAttrBox(sv) : null
+      var r = attrBox || sv.getBoundingClientRect()
+      svgRects.push({ w: Math.round(r.w || r.width || 0), h: Math.round(r.h || r.height || 0), inStage: inStage })
+    }
+    var imgRects = []
+    var medias = root.querySelectorAll('img, video, canvas, iframe')
+    for (var j = 0; j < medias.length; j++) {
+      var m = medias[j]
+      if (m.closest && m.closest('.pv')) {continue}
+      var mBox = readAttrBox(m)
+      var rm = mBox || m.getBoundingClientRect()
+      imgRects.push({ w: Math.round(rm.w || rm.width || 0), h: Math.round(rm.h || rm.height || 0) })
+    }
+    return { svgRects: svgRects, imgRects: imgRects }
+  }
+
+  function cloneSkippingPv(node) {
+    var out = node.cloneNode(false)
+    if (node.nodeType !== 1) {return out}
+    if (node.classList && node.classList.contains('pv')) {return out}
+    var kids = node.childNodes
+    for (var i = 0; i < kids.length; i++) {
+      out.appendChild(cloneSkippingPv(kids[i]))
+    }
+    return out
+  }
+
+  function transformCloneToSkeleton(clone, snapshot) {
+    clone.removeAttribute('id')
+    clone.removeAttribute('data-delay')
+    clone.removeAttribute('data-cat')
+    clone.querySelectorAll('[data-cat]').forEach(function (n) { n.removeAttribute('data-cat') })
+    clone.setAttribute('aria-hidden', 'true')
+    clone.setAttribute('inert', '')
+    clone.className = (clone.className ? clone.className + ' ' : '') + 'col-sk-overlay'
+    clone.classList.remove(
+      'col-sk-host', 'col-sk-pending', 'col-sk-ready',
+      'col-scroll-skel-host', 'col-scroll-skel-pending', 'col-scroll-skel-ready',
+      'rv', 'vis', 'in-view', 'rev'
+    )
+
+    clone.querySelectorAll('script, style, noscript, template').forEach(function (n) {
+      if (n.parentNode) {n.parentNode.removeChild(n)}
+    })
+    clone.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id') })
+    clone.querySelectorAll('[style*="will-change"]').forEach(function (n) { n.style.willChange = 'auto' })
+    clone.querySelectorAll('[for]').forEach(function (n) { n.removeAttribute('for') })
+    clone.querySelectorAll('[name]').forEach(function (n) { n.removeAttribute('name') })
+
+    clone.querySelectorAll('a, button, input, select, textarea, summary').forEach(function (el) {
+      el.setAttribute('tabindex', '-1')
+      if (el.tagName === 'A') {el.removeAttribute('href')}
+      if (/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) {el.setAttribute('disabled', 'true')}
+      el.removeAttribute('onclick')
+      el.removeAttribute('onchange')
+      el.removeAttribute('oninput')
+    })
+
+    // Replace SVG icons/illustrations outside .pv BEFORE clearing .pv
+    var cloneSvgs = Array.from(clone.querySelectorAll('svg')).filter(function (s) { return !s.closest('.pv') })
+    cloneSvgs.forEach(function (svg, idx) {
+      var meta = snapshot.svgRects[idx] || { w: 20, h: 20, inStage: false }
+      var w = meta.w || parseInt(svg.getAttribute('width'), 10) || 20
+      var h = meta.h || parseInt(svg.getAttribute('height'), 10) || 20
+      var rep
+      if (w > 46 || h > 46 || meta.inStage) {
+        rep = document.createElement('div')
+        rep.className = 'col-sk-media-bone'
+        rep.style.width = w ? w + 'px' : '100%'
+        rep.style.height = h ? h + 'px' : '140px'
+        rep.style.borderRadius = '12px'
+        rep.style.margin = 'auto'
+      } else {
+        rep = document.createElement('span')
+        rep.className = 'col-sk-icon-bone'
+        rep.style.width = Math.max(10, Math.min(w || 18, 40)) + 'px'
+        rep.style.height = Math.max(10, Math.min(h || 18, 40)) + 'px'
+      }
+      if (svg.parentNode) {svg.parentNode.replaceChild(rep, svg)}
+    })
+
+    // Replace standalone media outside .pv cleanly without copying img network requests
+    var cloneMedia = Array.from(clone.querySelectorAll('img, video, canvas, iframe')).filter(function (m) { return !m.closest('.pv') })
+    cloneMedia.forEach(function (m, idx) {
+      var meta = snapshot.imgRects[idx] || { w: 120, h: 80 }
+      var rep = document.createElement('div')
+      rep.className = 'col-sk-media-bone'
+      if (meta.w > 0) {rep.style.width = meta.w + 'px'}
+      if (meta.h > 0) {rep.style.height = meta.h + 'px'}
+      rep.style.maxWidth = '100%'
+      rep.style.borderRadius = (m.tagName === 'IMG' && meta.w > 0 && meta.w <= 64 && meta.h <= 64 && Math.abs(meta.w - meta.h) <= 4) ? '50%' : '12px'
+      if (m.parentNode) {m.parentNode.replaceChild(rep, m)}
+    })
+
+    // Collapse preview stage boxes (.pv) cleanly while keeping exact box dimensions
+    clone.querySelectorAll('.pv').forEach(function (pv) {
+      pv.classList.add('col-sk-media-bone')
+      pv.innerHTML = ''
+    })
+
+    clone.querySelectorAll(pillSelector).forEach(function (pill) {
+      pill.classList.add('col-sk-pill-bone')
+      if (pill.matches(accentPillSelector)) {pill.classList.add('col-sk-pill-accent')}
+    })
+
+    clone.querySelectorAll('.arch-metric-bar, .progress-track, .progress').forEach(function (bar) {
+      bar.classList.add('col-sk-line-box')
+      bar.innerHTML = ''
+    })
+
+    clone.querySelectorAll('h1, h2, h3, h4, h5, h6, .st, .pname, .vp-title, .arch-title').forEach(function (hd) {
+      hd.classList.add('col-sk-heading-bone')
+    })
+
+    var walker = document.createTreeWalker(clone, NodeFilter.SHOW_TEXT, null)
+    var textNodes = []
+    var cur = walker.nextNode()
+    while (cur) {
+      if (cur.nodeValue && /\S/.test(cur.nodeValue)) {
+        var pe = cur.parentElement
+        if (
+          pe &&
+          !pe.closest('.col-sk-pill-bone, .col-sk-media-bone, .col-sk-icon-bone, .col-sk-line-box') &&
+          !/^(SCRIPT|STYLE|NOSCRIPT|SVG|TEXTAREA)$/.test(pe.tagName)
+        ) {
+          textNodes.push(cur)
+        }
+      }
+      cur = walker.nextNode()
+    }
+    textNodes.forEach(function (tn) {
+      var span = document.createElement('span')
+      span.className = 'col-sk-text-bars'
+      span.textContent = tn.nodeValue
+      if (tn.parentNode) {tn.parentNode.replaceChild(span, tn)}
+    })
+  }
+
+  function deferHostImages(host) {
+    host.querySelectorAll('img').forEach(function (img) {
+      wireMediaPreview(img)
+      if (img.dataset.colImgDeferred) {return}
+      var src = img.getAttribute('src')
+      if (!src || src === TRANSPARENT_PX || src.indexOf('data:') === 0) {return}
+      if (img.complete && img.naturalWidth > 0) {return}
+      var hasSizedBox = (img.getAttribute('width') && img.getAttribute('height')) || img.closest('.pv, .hero-img, .bento-media, .img-wrap, .card-img')
+      if (!hasSizedBox) {
+        img.setAttribute('loading', 'lazy')
+        return
+      }
+      img.dataset.colImgDeferred = '1'
+      img.setAttribute('data-col-src', src)
+      img.setAttribute('src', TRANSPARENT_PX)
+      var srcset = img.getAttribute('srcset')
+      if (srcset) {
+        img.setAttribute('data-col-srcset', srcset)
+        img.removeAttribute('srcset')
+      }
+    })
+  }
+
+  function restoreDeferredImages(root) {
+    var imgs = []
+    root.querySelectorAll('img[data-src], img[data-col-src]').forEach(function (img) {
+      var s = img.getAttribute('data-col-src') || img.getAttribute('data-src')
+      var ss = img.getAttribute('data-col-srcset')
+      img.decoding = 'async'
+      if (s) {
+        img.setAttribute('src', s)
+        img.removeAttribute('data-col-src')
+        img.removeAttribute('data-src')
+      }
+      if (ss) {
+        img.setAttribute('srcset', ss)
+        img.removeAttribute('data-col-srcset')
+      }
+      wireMediaPreview(img)
+      imgs.push(img)
+    })
+    return imgs
+  }
+
+  function waitForHostImages(imgs) {
+    var waits = []
+    imgs.forEach(function (img) {
+      if (img.complete && img.naturalWidth > 0) {return}
+      waits.push(new Promise(function (resolve) {
+        var settled = false
+        var finish = function () {
+          if (settled) {return}
+          settled = true
+          resolve()
+        }
+        img.addEventListener('load', finish, { once: true })
+        img.addEventListener('error', finish, { once: true })
+        if (typeof img.decode === 'function') {
+          img.decode().then(finish, function () {})
+        }
+        setTimeout(finish, 650)
+      }))
+    })
+    return waits.length ? Promise.all(waits) : Promise.resolve()
+  }
+
+  function hydrateHost(host, immediate) {
+    if (!host || host.dataset.colSkDone === '1' || host.dataset.colSkHydrating === '1') {return}
+    host.dataset.colSkHydrating = '1'
+    if (hostObserver) {hostObserver.unobserve(host)}
+
+    var imgs = restoreDeferredImages(host)
+    var minBeatMs = (immediate || INSTANT_WEBDRIVER || REDUCED_MOTION) ? 0 : 260
+    var startTs = performance.now()
+
+    waitForHostImages(imgs).then(function () {
+      var elapsed = performance.now() - startTs
+      var remaining = Math.max(0, minBeatMs - elapsed)
+      var commitReveal = function () {
+        host.dataset.colSkDone = '1'
+        delete host.dataset.colSkHydrating
+        host.classList.remove('col-sk-pending')
+        host.classList.add('col-sk-ready')
+        if (host.classList.contains('pc')) {host.classList.add('in-view', 'rev')}
+        if (host.classList.contains('rv')) {host.classList.add('vis')}
+        var ov = host.querySelector(':scope > .col-sk-overlay')
+        if (ov) {
+          ov.classList.add('col-sk-fading')
+          setTimeout(function () {
+            if (ov.parentNode) {ov.parentNode.removeChild(ov)}
+          }, immediate ? 40 : 300)
+        }
+      }
+      if (remaining > 0) {
+        setTimeout(function () { requestAnimationFrame(commitReveal) }, remaining)
+      } else {
+        requestAnimationFrame(commitReveal)
+      }
+    })
+  }
+
+  function attachPreparedItem(item) {
+    var h = item.host
+    if (!h || h.dataset.colSkAttached === '1') {return}
+    h.dataset.colSkAttached = '1'
+    deferHostImages(h)
+    var clone = cloneSkippingPv(h)
+    transformCloneToSkeleton(clone, item.snapshot)
+    h.classList.add('col-sk-host', 'col-sk-pending')
+    h.appendChild(clone)
+    if (hostObserver) {hostObserver.observe(h)}
+  }
+
+  function attachHostsSliced(pendingHosts) {
+    if (!pendingHosts || !pendingHosts.length) {return}
+    // One single clean READ pass across all targets (zero read/write interleaving!)
+    var prepared = []
+    for (var i = 0; i < pendingHosts.length; i++) {
+      var h = pendingHosts[i]
+      if (!h || h.dataset.colSkAttached === '1') {continue}
+      prepared.push({ host: h, snapshot: getElementMetricsSnapshot(h) })
+    }
+    if (!prepared.length) {return}
+    var idx = 0
+    var firstBatch = Math.min(4, prepared.length)
+    for (var k = 0; k < firstBatch; k++) {
+      attachPreparedItem(prepared[idx++])
+    }
+    if (idx >= prepared.length) {return}
+    function pump() {
+      var t0 = performance.now()
+      while (idx < prepared.length) {
+        attachPreparedItem(prepared[idx++])
+        if (performance.now() - t0 >= 6) {break}
+      }
+      if (idx < prepared.length) {
+        requestAnimationFrame(pump)
+      }
+    }
+    requestAnimationFrame(pump)
+  }
+
+  function collectScrollTargets() {
+    var root = document.querySelector('main') || document.body
+    if (!root) {return []}
+
+    var selected = []
+    var selectedSet = new Set()
+
+    function addIfValid(el) {
+      if (!el || selectedSet.has(el) || el.dataset.colSkDone === '1' || el.dataset.colSkAttached === '1') {return false}
+      if (isSkippedContext(el)) {return false}
+      selectedSet.add(el)
+      selected.push(el)
+      return true
+    }
+
+    var cardSelectors = [
+      '.ps > .sh', '.arch-section > .arch-header', '.section > .section-header', '.section-wrap > .section-header',
+      '.pgrid > .pc', '.vp-grid > .vp-card', '.arch-grid > .arch-card',
+      '.feat-grid > .feat', '.bento-grid > *', '.team-grid > *', '.tools-grid > *',
+      '.features-row > *', '.mk-grid > *', '.pillars-grid > *', '.faq > details',
+      '.studio-marquee-section', '.suite-filter-wrap', '.stats-bar', '.stats-deck',
+      '.table-wrap', '.cmp-card', '.chart-grid > *'
+    ].join(', ')
+
+    root.querySelectorAll(cardSelectors).forEach(function (el) {
+      if (selected.some(function (s) { return s.contains(el) || el.contains(s) })) {return}
+      addIfValid(el)
+    })
+
+    var bandSelectors = 'section, .mk-section, .agreement-section, .block, .controls-section, .features-section, .notify-section, .career-seo-guide, .section-wrap, footer.sf, footer.site-footer'
+    document.querySelectorAll(bandSelectors).forEach(function (sec) {
+      if (selectedSet.has(sec)) {return}
+      if (sec.classList.contains('hero') || sec.id === 'heroSection' || sec.classList.contains('hero-section')) {return}
+      if (selected.some(function (s) { return s.contains(sec) || sec.contains(s) })) {return}
+      addIfValid(sec)
+    })
+
+    var foldY = Math.max(window.innerHeight * 0.88, 520)
+    var hashTarget = (window.location.hash || '').slice(1)
+    var targetEl = hashTarget ? document.getElementById(hashTarget) : null
+    var measured = selected.map(function (el) {
+      return { el: el, cs: getComputedStyle(el), rect: el.getBoundingClientRect() }
+    })
+
+    var pendingBelowFold = []
+    measured.forEach(function (item) {
+      var cs = item.cs
+      var r = item.rect
+      if (cs.display === 'none' || cs.display === 'contents' || cs.visibility === 'hidden') {return}
+      if (r.width < 32 || r.height < 32) {return}
+      var isHashMatch = targetEl && (item.el === targetEl || item.el.contains(targetEl) || targetEl.contains(item.el))
+      if (r.top < foldY || isHashMatch) {
+        item.el.dataset.colSkDone = '1'
+        restoreDeferredImages(item.el)
+        item.el.querySelectorAll('img').forEach(wireMediaPreview)
+        return
+      }
+      pendingBelowFold.push(item.el)
+    })
+
+    return pendingBelowFold
+  }
+
+  function hydrateAboveViewportAndVisible() {
+    var vh = window.innerHeight || 800
+    document.querySelectorAll('.col-sk-host.col-sk-pending').forEach(function (host) {
+      var r = host.getBoundingClientRect()
+      if (r.bottom < -40) {
+        hydrateHost(host, true)
+      } else if (r.top < vh + 40 && r.bottom > -20) {
+        hydrateHost(host, false)
+      }
+    })
+  }
+
+  function flushPendingQueue() {
+    if (isFastScrolling || !pendingRevealQueue.size) {return}
+    var batch = Array.from(pendingRevealQueue)
+    pendingRevealQueue.clear()
+    batch.forEach(function (host) { hydrateHost(host, false) })
+  }
+
+  function ensureObservers() {
+    if (!hostObserver && 'IntersectionObserver' in window) {
+      hostObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var host = entry.target
+          if (!entry.isIntersecting) {
+            pendingRevealQueue.delete(host)
+            if (entry.boundingClientRect && entry.boundingClientRect.bottom < 0) {
+              hydrateHost(host, true)
+            }
+            return
+          }
+          if (isFastScrolling) {
+            pendingRevealQueue.add(host)
+          } else {
+            hydrateHost(host, false)
+          }
+        })
+      }, { rootMargin: '36px 0px 36px 0px', threshold: 0.01 })
+    }
+
+    if (!window.__colSkScrollWired) {
+      window.__colSkScrollWired = true
+      lastScrollY = window.scrollY || 0
+      lastScrollTs = performance.now()
+      window.addEventListener('scroll', function () {
+        var now = performance.now()
+        var y = window.scrollY || 0
+        var dy = Math.abs(y - lastScrollY)
+        var rawDt = now - lastScrollTs
+        var dt = Math.max(1, Math.min(34, rawDt))
+        var vel = dy / dt
+        lastScrollY = y
+        lastScrollTs = now
+        if (vel > 0.75 || dy >= 22) {isFastScrolling = true}
+        clearTimeout(settleTimer)
+        settleTimer = setTimeout(function () {
+          isFastScrolling = false
+          flushPendingQueue()
+          hydrateAboveViewportAndVisible()
+        }, 95)
+      }, { passive: true })
+
+      document.addEventListener('focusin', function (e) {
+        var h = e.target && e.target.closest ? e.target.closest('.col-sk-host.col-sk-pending') : null
+        if (h) {hydrateHost(h, true)}
+      })
+      document.addEventListener('beforematch', function (e) {
+        var h = e.target && e.target.closest ? e.target.closest('.col-sk-host.col-sk-pending') : null
+        if (h) {hydrateHost(h, true)}
+      })
+      window.addEventListener('hashchange', function () {
+        var id = (window.location.hash || '').slice(1)
+        if (!id) {return}
+        var t = document.getElementById(id)
+        if (t) {
+          var h = t.closest('.col-sk-host.col-sk-pending') || (t.classList.contains('col-sk-pending') ? t : null)
+          if (h) {hydrateHost(h, true)}
+          t.querySelectorAll('.col-sk-host.col-sk-pending').forEach(function (c) { hydrateHost(c, true) })
+        }
+      })
     }
   }
 
-  function hydrateSection(section) {
-    if (!section || section.dataset.colHydrated === '1') return
-    section.dataset.colHydrated = '1'
-
-    var deferredImgs = section.querySelectorAll('img[data-src]')
-    var pendingPromises = []
-    deferredImgs.forEach(function (img) {
-      var src = img.getAttribute('data-src')
-      if (src) {
-        img.setAttribute('src', src)
-        img.removeAttribute('data-src')
-      }
-      wireMediaPreview(img)
-      if (!img.complete) {
-        pendingPromises.push(
-          new Promise(function (resolve) {
-            var done = function () {
-              resolve()
-            }
-            img.addEventListener('load', done, { once: true })
-            img.addEventListener('error', done, { once: true })
-            setTimeout(done, 450)
-          })
-        )
-      }
+  function hydrateAll() {
+    document.querySelectorAll('.col-sk-host.col-sk-pending').forEach(function (h) {
+      hydrateHost(h, true)
     })
-
-    section.querySelectorAll('.pv img').forEach(wireMediaPreview)
-
-    var reveal = function () {
-      section.classList.remove('col-scroll-skel-pending')
-      section.classList.add('col-scroll-skel-ready')
-      var ov = section.querySelector(':scope > .col-scroll-skel-overlay')
-      if (ov) {
-        setTimeout(function () {
-          if (ov.parentNode) ov.parentNode.removeChild(ov)
-        }, 300)
-      }
-    }
-
-    if (pendingPromises.length > 0) {
-      Promise.all(pendingPromises).then(function () {
-        requestAnimationFrame(reveal)
-      })
-    } else {
-      requestAnimationFrame(reveal)
-    }
   }
 
   function initProgressiveScrollSkeletons() {
-    var sections = document.querySelectorAll('section.ps, section.arch-section, [data-col-progressive]')
+    ensureObservers()
+
+    if (!('IntersectionObserver' in window) || REDUCED_MOTION) {
+      document.querySelectorAll('img[data-src], img[data-col-src]').forEach(function (img) {
+        var s = img.getAttribute('data-col-src') || img.getAttribute('data-src')
+        if (s) { img.setAttribute('src', s); img.removeAttribute('data-col-src'); img.removeAttribute('data-src') }
+        wireMediaPreview(img)
+      })
+      return
+    }
+
+    var pendingHosts = collectScrollTargets()
     document.querySelectorAll('.pv img').forEach(wireMediaPreview)
-    if (!sections.length || !('IntersectionObserver' in window)) return
+    attachHostsSliced(pendingHosts)
 
-    var vh = window.innerHeight || 800
-    var io = new IntersectionObserver(
-      function (entries) {
+    var looseDeferred = document.querySelectorAll('img[data-src]')
+    if (looseDeferred.length) {
+      var imgIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return
-          var target = entry.target
-          io.unobserve(target)
-
-          // WhatsApp-style fast-scroll protection: wait briefly if flick-scrolling
-          if (scrollVelocity > 1800) {
-            setTimeout(function () {
-              hydrateSection(target)
-            }, 95)
-          } else {
-            hydrateSection(target)
-          }
+          if (!entry.isIntersecting) {return}
+          var img = entry.target
+          imgIO.unobserve(img)
+          if (img.closest('.col-sk-host.col-sk-pending')) {return}
+          var src = img.getAttribute('data-src')
+          if (src) { img.setAttribute('src', src); img.removeAttribute('data-src') }
+          wireMediaPreview(img)
         })
-      },
-      { rootMargin: '240px 0px 240px 0px', threshold: 0.01 }
-    )
-
-    sections.forEach(function (sec) {
-      if (sec.dataset.colHydrated === '1') return
-      var rect = sec.getBoundingClientRect()
-      if (rect.top <= vh * 0.92) {
-        sec.dataset.colHydrated = '1'
-        return
-      }
-      sec.classList.add('col-scroll-skel-host', 'col-scroll-skel-pending')
-      if (!sec.querySelector(':scope > .col-scroll-skel-overlay')) {
-        sec.insertBefore(createOverlay(), sec.firstChild)
-      }
-      io.observe(sec)
-    })
+      }, { rootMargin: '160px 0px', threshold: 0.01 })
+      looseDeferred.forEach(function (img) {
+        if (!img.closest('.col-sk-host.col-sk-pending')) {imgIO.observe(img)}
+      })
+    }
   }
 
   window.ColProgressiveLoader = {
     refresh: initProgressiveScrollSkeletons,
-    hydrate: hydrateSection
+    hydrate: hydrateHost,
+    hydrateAll: hydrateAll
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initProgressiveScrollSkeletons)
+    document.addEventListener('DOMContentLoaded', function () {
+      requestAnimationFrame(initProgressiveScrollSkeletons)
+    })
   } else {
-    initProgressiveScrollSkeletons()
+    requestAnimationFrame(initProgressiveScrollSkeletons)
   }
 })()
-
-
-
-
-

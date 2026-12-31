@@ -55,7 +55,9 @@ const EXTRA_KEYS = [
   'topEmployers',
   'tools',
   'portfolioProjects',
-  'exitOpportunities'
+  'exitOpportunities',
+  'regionalSalary',
+  'era'
 ];
 
 function loadCareers() {

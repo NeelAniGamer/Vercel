@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0D12" id="themeMeta" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Qube Library — manage dynamic QR codes, folders, scan analytics, templates, teams, custom domains and API keys. Free forever." />
+    <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/qube-library" />
+    <meta property="og:site_name" content="Class Of Learners" />
+    <meta property="og:title" content="Library &amp; Analytics | Qube" />
+    <meta property="og:description" content="Qube Library — manage dynamic QR codes, folders, scan analytics, templates, teams, custom domains and API keys. Free forever." />
+    <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/qube-library" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/qr.jpg" />
+    <meta property="og:image:alt" content="Qube Library &amp; Analytics" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Library &amp; Analytics | Qube" />
+    <meta name="twitter:description" content="Manage dynamic QR codes, folders, scan analytics, templates, teams, and custom domains in Qube Library." />
+    <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/qr.jpg" />
+    <title>Library &amp; Analytics | Qube</title>
+    <link rel="icon" type="image/png" href="assets/images/Icon.png" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=optional" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=optional" /></noscript>
+    <link rel="stylesheet" href="col-ui.css?v=20261219-perf1" />
+    <link rel="stylesheet" href="col-skeleton.css?v=20261231-skel1" />
+    <link rel="stylesheet" href="qube.css" />
+    <script defer src="col-ui.js"></script>
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+          document.documentElement.classList.toggle('lm', mode === 'light');
+          document.documentElement.dataset.theme = mode;
+        } catch (e) {}
+      })();
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js" integrity="sha384-50pczvCB0no/P1Foou0eD0Bul/9JKfIgx04I0bMpay6npYYwWTUgQxlGS5T7yKmn" crossorigin="anonymous"></script>
+    <script>window.QRC_BRAND = 'Qube';</script>
+    <script defer src="qr-dynamic.js"></script>
+    <script defer src="qr-compose.js"></script>
+    <script defer src="col-auth.js"></script>
+    <script defer src="qube-library.js"></script>
+  </head>
+  <body data-col-no-ambient="1">
+<div class="loader col-skeleton-screen sk-theme-qube sk-sweep" id="loader" role="status" aria-busy="true" aria-label="Loading Qube Library">
+  <div class="sk-ambient-glow" aria-hidden="true"></div>
+  <header class="sk-nav" aria-hidden="true">
+    <div class="sk-nav-brand">
+      <div class="sk-box sk-shimmer-accent" style="width: 34px; height: 34px; border-radius: 9px;"></div>
+      <div class="sk-pill sk-brand-text sk-shimmer" style="width: 108px;"></div>
+    </div>
+    <div class="sk-nav-actions">
+      <div class="sk-nav-label sk-shimmer" style="width: 68px;"></div>
+      <div class="sk-pill sk-shimmer-accent" style="width: 82px; height: 34px;"></div>
+      <div class="sk-circle sk-shimmer" style="width: 34px; height: 34px;"></div>
+    </div>
+  </header>
+  <div class="sk-workspace-2col" aria-hidden="true">
+    <aside class="sk-sidebar">
+      <div class="sk-pill sk-shimmer-accent" style="width: 100%; height: 40px;"></div>
+      <div class="sk-pill sk-shimmer" style="width: 100%; height: 40px;"></div>
+      <div class="sk-pill sk-shimmer" style="width: 100%; height: 40px;"></div>
+      <div class="sk-pill sk-shimmer" style="width: 100%; height: 40px;"></div>
+      <div class="sk-pill sk-shimmer" style="width: 100%; height: 40px;"></div>
+      <div class="sk-pill sk-shimmer" style="width: 100%; height: 40px;"></div>
+    </aside>
+    <div style="display:flex; flex-direction:column; gap:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="sk-title-bar sk-shimmer" style="width: 180px; height: 32px;"></div>
+        <div class="sk-pill sk-shimmer-accent" style="width: 112px; height: 38px;"></div>
+      </div>
+      <div class="sk-kpi-row">
+        <div class="sk-card"><div class="sk-title-bar sk-shimmer" style="width: 48px; height: 28px;"></div><div class="sk-lede-line sk-shimmer" style="width: 84px;"></div></div>
+        <div class="sk-card"><div class="sk-title-bar sk-shimmer" style="width: 48px; height: 28px;"></div><div class="sk-lede-line sk-shimmer" style="width: 96px;"></div></div>
+        <div class="sk-card"><div class="sk-title-bar sk-shimmer" style="width: 48px; height: 28px;"></div><div class="sk-lede-line sk-shimmer" style="width: 80px;"></div></div>
+        <div class="sk-card"><div class="sk-title-bar sk-shimmer" style="width: 48px; height: 28px;"></div><div class="sk-lede-line sk-shimmer" style="width: 64px;"></div></div>
+      </div>
+      <div class="sk-grid sk-grid-2">
+        <div class="sk-card"><div class="sk-title-bar sk-shimmer" style="width: 140px; height: 20px;"></div><div class="sk-box sk-shimmer" style="height: 60px;"></div><div class="sk-box sk-shimmer" style="height: 60px;"></div></div>
+        <div class="sk-card"><div class="sk-title-bar sk-shimmer" style="width: 140px; height: 20px;"></div><div class="sk-pill sk-shimmer-accent" style="height: 40px;"></div><div class="sk-pill sk-shimmer" style="height: 40px;"></div><div class="sk-pill sk-shimmer" style="height: 40px;"></div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="sk-status-dock" aria-hidden="true">
+    <div class="sk-status-pill">
+      <span class="sk-pulse-live"></span>
+      <span class="sk-status-text"><span>Qube Library</span> &middot; Syncing Codes</span>
+      <div class="sk-progress-bar"><div class="sk-progress-fill"></div></div>
+    </div>
+  </footer>
+</div>
+    <a class="skip-link" href="#libMain">Skip to library</a>
+    <div class="app">
+      <header class="topbar" id="topbar">
+        <div class="topbar-in">
+          <a class="brand" href="/qube" aria-label="Qube home">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="qg" x1="0" y1="0" x2="48" y2="48"><stop offset="0" stop-color="#8B7CFF"/><stop offset=".55" stop-color="#C86BFF"/><stop offset="1" stop-color="#FF6B4A"/></linearGradient></defs><rect x="3" y="3" width="15" height="15" rx="4" fill="none" stroke="url(#qg)" stroke-width="4"/><rect x="30" y="3" width="15" height="15" rx="4" fill="none" stroke="url(#qg)" stroke-width="4"/><rect x="3" y="30" width="15" height="15" rx="4" fill="none" stroke="url(#qg)" stroke-width="4"/><rect x="30" y="30" width="15" height="15" rx="4" fill="url(#qg)"/></svg>
+            <span>Qube<small>Library</small></span>
+          </a>
+          <nav class="topnav" aria-label="Qube Library">
+            <a class="nav-link" href="/qube-studio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="nl-t">Studio</span></a>
+            <button class="btn pri sm" type="button" id="authBtn">Sign in</button>
+            <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+          </nav>
+        </div>
+      </header>
+
+      <main id="libMain">
+        <div class="lib">
+          <aside class="lib-side" aria-label="Library sections">
+            <button class="lib-nav act" type="button" data-libview="dashboard"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Dashboard</button>
+            <button class="lib-nav" type="button" data-libview="library"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Library<span class="cnt" id="navCount">0</span></button>
+            <button class="lib-nav" type="button" data-libview="stats"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>Analytics</button>
+            <button class="lib-nav" type="button" data-libview="templates"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Templates</button>
+            <span class="lbl">Workspace</span>
+            <button class="lib-nav" type="button" data-libview="team"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Team</button>
+            <button class="lib-nav" type="button" data-libview="domains"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Domains</button>
+            <button class="lib-nav" type="button" data-libview="api"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>API keys</button>
+            <button class="lib-nav" type="button" data-libview="settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 0 2.83 0 2 2 0 0 0 0-2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 0-2 2 2 2 0 0 0-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 0-2.83 0 2 2 0 0 0 0 2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V21a2 2 0 0 0 2 2 2 2 0 0 0 2-2v-.09a1.65 1.65 0 0 0 1-1.51z"/></svg>Settings</button>
+            <span class="lbl">Folders</span>
+            <div id="folderNav"></div>
+            <button class="lib-nav" type="button" id="addFolderBtn" style="color:var(--accent)">+ New folder</button>
+            <p class="mut small" id="storageStatus" style="padding:10px" role="status">Local storage</p>
+          </aside>
+
+          <div class="lib-main">
+            <section id="view-dashboard" aria-labelledby="dashH">
+              <div class="studio-head" style="margin-bottom:12px">
+                <div><h2 id="dashH" style="font-size:clamp(24px,3vw,34px)">Dashboard</h2><p class="sub" id="dashSub">Your codes at a glance. Everything stays on this device until you sign in.</p></div>
+                <a class="btn pri" href="/qube-studio">+ New QR</a>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-card"><div class="v" id="statTotal">0</div><div class="l">Total codes</div></div>
+                <div class="stat-card"><div class="v" id="statDyn">0</div><div class="l">Dynamic (editable)</div></div>
+                <div class="stat-card"><div class="v" id="statScans">0</div><div class="l">Total scans</div></div>
+                <div class="stat-card"><div class="v" id="statFolders">0</div><div class="l">Folders</div></div>
+              </div>
+              <div class="dash-cols">
+                <div class="panel">
+                  <div class="panel-h">
+                    <div><h2 style="font-size:16px">Recent codes</h2><p class="d">Pick up where you left off.</p></div>
+                    <button class="btn sm" type="button" data-libview="library">View all</button>
+                  </div>
+                  <div class="stack" id="dashRecent"><div class="col-sk-qube-card" aria-hidden="true"><span class="col-skel-bar" style="width:55%;"></span><span class="col-skel-bar" style="width:38%;height:11px;"></span></div><div class="col-sk-qube-card" aria-hidden="true"><span class="col-skel-bar" style="width:62%;"></span><span class="col-skel-bar" style="width:42%;height:11px;"></span></div></div>
+                </div>
+                <div class="panel">
+                  <div class="panel-h"><div><h2 style="font-size:16px">Quick actions</h2><p class="d">Jump straight in.</p></div></div>
+                  <div class="stack">
+                    <a class="btn pri" href="/qube-studio">+ Create a QR code</a>
+                    <button class="btn" type="button" data-libview="templates">Start from a template</button>
+                    <button class="btn" type="button" data-libview="stats">See scan analytics</button>
+                    <button class="btn" type="button" data-libview="settings">Import a backup</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="view-library" style="display:none" aria-labelledby="libH">
+              <div class="studio-head" style="margin-bottom:12px">
+                <div><h1 id="libH" style="font-size:clamp(24px,3vw,34px)">Your QR codes</h1><p class="sub" id="libSub">Everything on this device, synced when you sign in.</p></div>
+                <a class="btn pri" href="/qube-studio">+ New QR</a>
+              </div>
+              <div class="toolbar">
+                <input class="fi grow" id="libSearch" type="search" placeholder="Search codes, types, destinations…" aria-label="Search library" />
+                <select class="fi" id="libTypeFilter" aria-label="Filter by type"><option value="all">All types</option></select>
+                <select class="fi" id="libFolderFilter" aria-label="Filter by folder"><option value="all">All folders</option><option value="">No folder</option></select>
+                <select class="fi" id="libSort" aria-label="Sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option><option value="type">Type A–Z</option><option value="scans">Most scans</option></select>
+                <div class="seg" role="group" aria-label="View mode">
+                  <button type="button" id="viewGridBtn" class="act" aria-label="Grid view">▦</button>
+                  <button type="button" id="viewListBtn" aria-label="List view">☰</button>
+                </div>
+              </div>
+              <p class="mut small" id="libCountLine" aria-live="polite"></p>
+              <div id="qrGridWrap"><div class="qr-grid" id="qrGrid"><div class="col-sk-qube-card" aria-hidden="true"><div class="col-skel-bar" style="height:140px;border-radius:10px;"></div><span class="col-skel-bar" style="width:68%;"></span><span class="col-skel-bar" style="width:48%;height:11px;"></span></div><div class="col-sk-qube-card" aria-hidden="true"><div class="col-skel-bar" style="height:140px;border-radius:10px;"></div><span class="col-skel-bar" style="width:62%;"></span><span class="col-skel-bar" style="width:44%;height:11px;"></span></div></div></div>
+              <div id="qrListWrap" style="display:none"><div class="stack" id="qrList"></div></div>
+              <div class="empty" id="qrEmpty" style="display:none">
+                <h3 style="margin-bottom:8px">No QR codes yet</h3>
+                <p>Create your first code in the Studio — it takes ten seconds.</p>
+                <a class="btn pri" href="/qube-studio" style="margin-top:16px">Create a QR code</a>
+              </div>
+            </section>
+
+            <section id="view-stats" style="display:none" aria-labelledby="statsH">
+              <div class="studio-head" style="margin-bottom:12px">
+                <div><h2 id="statsH" style="font-size:clamp(24px,3vw,34px)">Analytics</h2><p class="sub">Scans for dynamic codes — device, place and custom events.</p></div>
+                <div class="row">
+                  <select class="fi" id="statsCode" aria-label="Choose a code" style="width:auto"></select>
+                  <div class="seg" id="statsRange" role="group" aria-label="Range">
+                    <button type="button" data-days="7">7d</button><button type="button" data-days="30" class="act">30d</button><button type="button" data-days="90">90d</button><button type="button" data-days="3650">All</button>
+                  </div>
+                </div>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-card"><div class="v" id="stTotal">0</div><div class="l">Scans in range</div></div>
+                <div class="stat-card"><div class="v" id="stUnique">0</div><div class="l">Unique visitors</div></div>
+                <div class="stat-card"><div class="v" id="stToday">0</div><div class="l">Today</div></div>
+                <div class="stat-card"><div class="v" id="stWeek">0</div><div class="l">Last 7 days</div></div>
+              </div>
+              <div class="panel" style="margin-bottom:16px">
+                <div class="panel-h"><div><h3 style="font-size:17px">Scans over time</h3><p class="d" id="statsChartNote">Select a dynamic code to see its chart.</p></div>
+                  <div class="row"><button class="btn sm" type="button" id="expCsvBtn">Export CSV</button><button class="btn sm" type="button" id="expXlsBtn">Export XLS</button><button class="btn sm danger" type="button" id="resetScansBtn">Reset scans</button></div></div>
+                <div style="min-height:240px"><canvas id="statsChart" aria-label="Scan chart"></canvas></div>
+              </div>
+              <div class="grid2" id="statsBreakdowns"></div>
+              <h3 style="margin:18px 0 10px;font-size:17px">Recent scans</h3>
+              <div class="table-wrap"><table class="tbl"><thead><tr><th>When</th><th>Device</th><th>Browser / OS</th><th>Country</th><th>City</th><th>Language</th><th>Referrer</th></tr></thead><tbody id="recentScansBody"></tbody></table></div>
+            </section>
+
+            <section id="view-templates" style="display:none" aria-labelledby="tmplH">
+              <div class="studio-head" style="margin-bottom:12px"><div><h2 id="tmplH" style="font-size:clamp(24px,3vw,34px)">Templates</h2><p class="sub">Start from a style, then make it yours in the Studio.</p></div></div>
+              <div class="qr-grid" id="templateGrid"></div>
+              <h3 style="margin:22px 0 10px;font-size:17px">Your saved templates</h3>
+              <div class="stack" id="savedTemplates"></div>
+            </section>
+
+            <section id="view-team" style="display:none" aria-labelledby="teamH">
+              <div class="studio-head" style="margin-bottom:12px"><div><h2 id="teamH" style="font-size:clamp(24px,3vw,34px)">Team</h2><p class="sub">Workspaces let collaborators edit destinations and designs together.</p></div></div>
+              <div id="teamBody"><p class="mut">Sign in to create a workspace.</p></div>
+            </section>
+
+            <section id="view-domains" style="display:none" aria-labelledby="domH">
+              <div class="studio-head" style="margin-bottom:12px"><div><h2 id="domH" style="font-size:clamp(24px,3vw,34px)">Custom domains</h2><p class="sub">Brand your short links. Add a CNAME to your domain, then verify.</p></div></div>
+              <div id="domainsBody"><p class="mut">Sign in to manage domains.</p></div>
+            </section>
+
+            <section id="view-api" style="display:none" aria-labelledby="apiH">
+              <div class="studio-head" style="margin-bottom:12px"><div><h2 id="apiH" style="font-size:clamp(24px,3vw,34px)">API keys</h2><p class="sub">Create codes programmatically. Keys are shown once — store them safely.</p></div></div>
+              <div id="apiBody"><p class="mut">Sign in to manage API keys.</p></div>
+            </section>
+
+            <section id="view-settings" style="display:none" aria-labelledby="setH">
+              <div class="studio-head" style="margin-bottom:12px"><div><h2 id="setH" style="font-size:clamp(24px,3vw,34px)">Settings</h2><p class="sub">Account, backups and defaults.</p></div></div>
+              <div class="stack">
+                <div class="panel">
+                  <div class="panel-h"><div><h3 style="font-size:17px">Account</h3><p class="d" id="accountLine">Not signed in — codes live on this device.</p></div><button class="btn sm" type="button" id="accountBtn">Sign in</button></div>
+                  <p class="mut small" style="margin:0">Signing in syncs your library to the cloud, unlocks workspaces, custom domains, API keys and hosted media uploads.</p>
+                </div>
+                <div class="panel">
+                  <div class="panel-h"><div><h3 style="font-size:17px">Backup</h3><p class="d">Export every code (designs, destinations, settings) as JSON.</p></div></div>
+                  <div class="row">
+                    <button class="btn" type="button" id="exportJsonBtn">Export library JSON</button>
+                    <button class="btn" type="button" id="importJsonBtn">Import JSON</button>
+                    <input type="file" id="importFile" accept="application/json,.json" class="sr-only" />
+                  </div>
+                </div>
+                <div class="panel">
+                  <div class="panel-h"><div><h3 style="font-size:17px">Defaults</h3><p class="d">Remembered export choices for the Studio.</p></div></div>
+                  <div class="grid2">
+                    <div class="field"><label for="defFormat">Default format</label><select class="fi" id="defFormat"><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option><option value="svg">SVG</option><option value="svg-tiny">SVG Tiny</option><option value="eps">EPS</option><option value="pdf">Print PDF</option></select></div>
+                    <div class="field"><label for="defSize">Default size</label><select class="fi" id="defSize"><option value="512">512px</option><option value="1024">1024px</option><option value="2048">2048px</option><option value="4096">4096px</option></select></div>
+                  </div>
+                </div>
+                <div class="panel" style="border-color:color-mix(in srgb, var(--bad) 45%, transparent)">
+                  <div class="panel-h"><div><h3 style="font-size:17px">Danger zone</h3><p class="d">Remove every code from this device. Cloud copies are not deleted.</p></div><button class="btn danger" type="button" id="clearAllBtn">Clear local library</button></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="wrap foot-in">
+          <div><a class="brand" href="/qube" style="font-size:18px"><span>Qube</span></a><p class="mut small" style="margin-top:6px">QR codes, squared. By Class Of Learners.</p></div>
+          <nav class="footer-links" aria-label="Footer"><a href="/qube">Overview</a><a href="/qube-studio">Studio</a><a href="/">Home</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="feedback">Feedback</a></nav>
+        </div>
+      </footer>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="inspector" aria-label="QR details" aria-hidden="true">
+      <div class="drawer-h"><strong id="inspTitle">QR details</strong><button class="icon-btn" type="button" id="inspClose" aria-label="Close details">✕</button></div>
+      <div class="drawer-b" id="inspBody"></div>
+    </aside>
+    <div class="modal" id="keyModal" role="dialog" aria-modal="true" aria-label="New API key">
+      <h2 style="font-size:20px;margin-bottom:8px">New API key</h2>
+      <p class="mut small">Copy it now — it is shown only once. The stored copy is a hash.</p>
+      <div class="field" style="margin-top:12px"><label for="newKeyOut">API key</label><input class="fi mono" id="newKeyOut" type="text" readonly /></div>
+      <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" type="button" id="keyCopyBtn">Copy</button><button class="btn pri" type="button" id="keyDoneBtn">Done</button></div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

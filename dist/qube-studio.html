@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0D12" id="themeMeta" />
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="Create dynamic QR codes in Qube Studio with 32 formats, custom frames, logos, UPI payments, menus, and print-ready SVG/PDF exports. Free with no watermarks." />
+    <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/qube-studio" />
+    <meta property="og:site_name" content="Class Of Learners" />
+    <meta property="og:title" content="Qube Studio — Free Dynamic QR Code Generator" />
+    <meta property="og:description" content="32 formats, custom frames, logos, UPI pay, menus, smart routing and unlimited SVG/PNG/PDF exports — 100% free." />
+    <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/qube-studio" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/qr.jpg" />
+    <meta property="og:image:alt" content="Qube Studio free QR code generator" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Qube Studio — Free Dynamic QR Code Generator" />
+    <meta name="twitter:description" content="32 formats, custom frames, logos, UPI pay, menus, smart routing and unlimited SVG/PNG/PDF exports — 100% free." />
+    <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/qr.jpg" />
+    <title>Qube Studio — Free Dynamic QR Code Generator &amp; SVG Maker</title>
+    <link rel="icon" type="image/png" href="assets/images/Icon.png" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=optional" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=Oswald:wght@600;700&family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=optional" /></noscript>
+    <link rel="stylesheet" href="col-ui.css?v=20261219-perf1" />
+    <link rel="stylesheet" href="col-skeleton.css?v=20261231-skel1" />
+    <link rel="stylesheet" href="qube.css" />
+    <script defer src="col-ui.js"></script>
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+          document.documentElement.classList.toggle('lm', mode === 'light');
+          document.documentElement.dataset.theme = mode;
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Qube Studio",
+        "url": "https://advancedlogiclabs.dpdns.org/qube-studio",
+        "description": "Free dynamic QR code studio with 32 formats, custom frames, typography, print sheets, smart redirects, password protection and vector exports.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web browser",
+        "browserRequirements": "Requires JavaScript.",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://advancedlogiclabs.dpdns.org/#website" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js" integrity="sha384-50pczvCB0no/P1Foou0eD0Bul/9JKfIgx04I0bMpay6npYYwWTUgQxlGS5T7yKmn" crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" integrity="sha384-hStSInNIZ8ljtOVrmrgf7zdHMapaLBWoSnPTtF0nzsybp4+LuhDz6sHuEVpWIX8o" crossorigin="anonymous"></script>
+    <script>window.QRC_BRAND = 'Qube';</script>
+    <script defer src="qr-dynamic.js"></script>
+    <script defer src="qr-compose.js"></script>
+    <script defer src="col-auth.js"></script>
+    <script defer src="qube-studio.js"></script>
+  </head>
+  <body data-col-no-ambient="1">
+<div class="loader col-skeleton-screen sk-theme-qube sk-sweep" id="loader" role="status" aria-busy="true" aria-label="Loading Qube Studio">
+  <div class="sk-ambient-glow" aria-hidden="true"></div>
+  <header class="sk-nav" aria-hidden="true">
+    <div class="sk-nav-brand">
+      <div class="sk-box sk-shimmer-accent" style="width: 34px; height: 34px; border-radius: 9px;"></div>
+      <div class="sk-pill sk-brand-text sk-shimmer" style="width: 96px;"></div>
+    </div>
+    <div class="sk-nav-links">
+      <div class="sk-nav-label sk-shimmer" style="width: 64px;"></div>
+      <div class="sk-nav-label sk-shimmer" style="width: 54px;"></div>
+      <div class="sk-nav-label sk-shimmer" style="width: 54px;"></div>
+      <div class="sk-nav-label sk-shimmer" style="width: 82px;"></div>
+      <div class="sk-circle sk-shimmer" style="width: 34px; height: 34px;"></div>
+    </div>
+  </header>
+  <div class="sk-editorial-wrap" aria-hidden="true" style="max-width:1280px; margin:0 auto;">
+    <div style="width:100%; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="sk-title-bar sk-shimmer" style="width: 240px; height: 36px;"></div>
+        <div class="sk-lede-line sk-shimmer" style="width: min(460px, 80vw);"></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <div class="sk-pill sk-shimmer-accent" style="width: 98px; height: 34px;"></div>
+        <div class="sk-pill sk-shimmer" style="width: 132px; height: 34px;"></div>
+        <div class="sk-pill sk-shimmer" style="width: 92px; height: 34px;"></div>
+      </div>
+    </div>
+    <div class="sk-workspace-2col" style="grid-template-columns: minmax(0, 1fr) 340px; padding: 0;">
+      <div class="sk-card">
+        <div class="sk-title-bar sk-shimmer" style="width: 180px; height: 22px;"></div>
+        <div class="sk-box sk-shimmer" style="width: 100%; height: 40px;"></div>
+        <div class="sk-grid sk-grid-3" style="gap: 12px;">
+          <div class="sk-box sk-shimmer-accent" style="height: 82px;"></div>
+          <div class="sk-box sk-shimmer" style="height: 82px;"></div>
+          <div class="sk-box sk-shimmer" style="height: 82px;"></div>
+          <div class="sk-box sk-shimmer" style="height: 82px;"></div>
+          <div class="sk-box sk-shimmer" style="height: 82px;"></div>
+          <div class="sk-box sk-shimmer" style="height: 82px;"></div>
+        </div>
+      </div>
+      <div class="sk-card" style="align-items:center;">
+        <div class="sk-qr-matrix">
+          <div class="sk-qr-finder"></div><div class="sk-box sk-shimmer"></div><div class="sk-qr-finder"></div>
+          <div class="sk-box sk-shimmer"></div><div class="sk-box sk-shimmer-accent"></div><div class="sk-box sk-shimmer"></div>
+          <div class="sk-qr-finder"></div><div class="sk-box sk-shimmer"></div><div class="sk-box sk-shimmer"></div>
+        </div>
+        <div class="sk-pill sk-shimmer-accent" style="width: 100%; height: 40px;"></div>
+        <div class="sk-pill sk-shimmer" style="width: 100%; height: 38px;"></div>
+      </div>
+    </div>
+  </div>
+  <footer class="sk-status-dock" aria-hidden="true">
+    <div class="sk-status-pill">
+      <span class="sk-pulse-live"></span>
+      <span class="sk-status-text"><span>Qube Studio</span> &middot; Initializing Designer</span>
+      <div class="sk-progress-bar"><div class="sk-progress-fill"></div></div>
+    </div>
+  </footer>
+</div>
+    <a class="skip-link" href="#studioMain">Skip to studio</a>
+    <div class="app">
+      <header class="topbar" id="topbar">
+        <div class="topbar-in">
+          <a class="brand" href="/qube" aria-label="Qube home">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="qg" x1="0" y1="0" x2="48" y2="48"><stop offset="0" stop-color="#8B7CFF"/><stop offset=".55" stop-color="#C86BFF"/><stop offset="1" stop-color="#FF6B4A"/></linearGradient></defs><rect x="3" y="3" width="15" height="15" rx="4" fill="none" stroke="url(#qg)" stroke-width="4"/><rect x="30" y="3" width="15" height="15" rx="4" fill="none" stroke="url(#qg)" stroke-width="4"/><rect x="3" y="30" width="15" height="15" rx="4" fill="none" stroke="url(#qg)" stroke-width="4"/><rect x="30" y="30" width="15" height="15" rx="4" fill="url(#qg)"/></svg>
+            <span>Qube<small>Studio</small></span>
+          </a>
+          <nav class="topnav" aria-label="Qube Studio">
+            <button class="nav-link act" type="button" data-view="studio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="nl-t">Studio</span></button>
+            <button class="nav-link" type="button" data-view="bulk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span class="nl-t">Bulk</span></button>
+            <button class="nav-link" type="button" data-view="scan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg><span class="nl-t">Scan</span></button>
+            <a class="nav-link" href="/qube-library"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="nl-t">Dashboard</span><span class="pill" id="libCount" hidden>0</span></a>
+            <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+          </nav>
+        </div>
+      </header>
+
+      <main id="studioMain">
+        <div class="studio">
+          <div class="studio-head">
+            <div>
+              <h1 id="studioTitle">Create a QR code</h1>
+              <p class="sub">Every paid feature, free: dynamic destinations, analytics, frames, logos and print-ready exports — no watermarks. <strong class="reassure">Nothing leaves your browser until you save.</strong></p>
+              <div class="draft-row" id="draftRow" hidden>
+                <span class="pill ok" id="draftChip">Draft saved on this device</span>
+                <span class="mut small" id="draftTime"></span>
+              </div>
+            </div>
+            <div class="steps" role="tablist" aria-label="Studio steps">
+              <button class="step-btn act" type="button" data-goto="stepFormat"><span class="n">1</span> Format</button>
+              <button class="step-btn" type="button" data-goto="stepContent"><span class="n">2</span> Content &amp; rules</button>
+              <button class="step-btn" type="button" data-goto="stepDesign"><span class="n">3</span> Design</button>
+            </div>
+          </div>
+
+          <div class="restore-bar" id="restoreBar" hidden role="status">
+            <div>
+              <strong>Welcome back.</strong>
+              <span class="mut">We found an unsaved draft from your last visit to this device.</span>
+            </div>
+            <div class="row">
+              <button class="btn pri sm" type="button" id="restoreDraftBtn">Restore draft</button>
+              <button class="btn sm ghost" type="button" id="discardDraftBtn">Start fresh</button>
+            </div>
+          </div>
+
+          <div id="viewStudio" data-col-no-skeleton="1">
+            <div id="kqrExportPageHost" style="display:none"></div>
+            <div class="studio-grid">
+              <div class="main-col">
+                <section class="panel" id="stepFormat" aria-labelledby="fmtH">
+                  <div class="panel-h">
+                    <div><h2 id="fmtH">Choose a format</h2><p class="d">Dynamic pages stay editable after printing. Static payloads are baked in.</p></div>
+                    <button class="btn sm" type="button" id="openPalette">⌘K <span class="faint">Search</span></button>
+                  </div>
+                  <div class="type-tools">
+                    <input class="fi" id="typeSearch" type="search" placeholder="Search formats — try “UPI”, “menu”, “wifi”…" aria-label="Search QR formats" />
+                  </div>
+                  <div class="chips" id="typeFilterChips" role="tablist" aria-label="Format categories"></div>
+                  <div class="type-grid" id="typeGrid" style="min-height:700px"></div>
+                </section>
+
+                <section class="panel" id="stepContent" aria-labelledby="contentH">
+                  <div class="panel-h">
+                    <div><h2 id="contentH">Content</h2><p class="d" id="contentDesc">Where should this code lead?</p></div>
+                    <span class="pill" id="typeModePill">Dynamic</span>
+                  </div>
+                  <div class="stack" id="cfArea"></div>
+
+                  <div id="dynRules" style="margin-top:20px">
+                    <div class="panel-h" style="margin-bottom:10px">
+                      <div><h3 style="font-size:16px">Rules, tracking &amp; protection</h3><p class="d">Only used by dynamic codes. Everything is optional.</p></div>
+                    </div>
+                    <div class="stack" id="advArea">
+                      <div class="grid2">
+                        <div class="field"><label for="advName">QR name</label><input class="fi" id="advName" type="text" placeholder="Spring menu — table tents" maxlength="80" /></div>
+                        <div class="field"><label for="advFolderId">Folder</label><select class="fi" id="advFolderId"><option value="">No folder</option></select></div>
+                      </div>
+                      <div class="grid3">
+                        <div class="field"><label for="advUtmS">UTM source</label><input class="fi" id="advUtmS" type="text" placeholder="poster" /></div>
+                        <div class="field"><label for="advUtmM">UTM medium</label><input class="fi" id="advUtmM" type="text" placeholder="qr" /></div>
+                        <div class="field"><label for="advUtmC">UTM campaign</label><input class="fi" id="advUtmC" type="text" placeholder="launch" /></div>
+                      </div>
+                      <div class="grid3">
+                        <div class="field"><label for="pxGa4">GA4 measurement ID</label><input class="fi" id="pxGa4" type="text" placeholder="G-XXXXXXXXXX" /></div>
+                        <div class="field"><label for="pxGtm">Google Tag Manager ID</label><input class="fi" id="pxGtm" type="text" placeholder="GTM-XXXXXXX" /></div>
+                        <div class="field"><label for="pxMeta">Meta Pixel ID</label><input class="fi" id="pxMeta" type="text" placeholder="1234567890" /></div>
+                      </div>
+                      <div class="grid2">
+                        <div class="field"><label for="advExpiry">Expires on</label><input class="fi" id="advExpiry" type="datetime-local" /></div>
+                        <div class="field"><label for="advMaxScans">Max scans (0 = unlimited)</label><input class="fi" id="advMaxScans" type="number" min="0" step="1" placeholder="0" /></div>
+                      </div>
+                      <div class="grid2">
+                        <div class="field"><label for="advSchedStart">Active from</label><input class="fi" id="advSchedStart" type="datetime-local" /></div>
+                        <div class="field"><label for="advSchedEnd">Active until</label><input class="fi" id="advSchedEnd" type="datetime-local" /></div>
+                      </div>
+                      <label class="ck"><input type="checkbox" id="advPwdOn" /> Password-protect the destination (PBKDF2, hashed locally)</label>
+                      <div class="field" id="advPwdWrap" style="display:none"><label for="advPwd">Passcode</label><input class="fi" id="advPwd" type="password" autocomplete="new-password" placeholder="Scanners must enter this" /></div>
+                      <details>
+                        <summary style="cursor:pointer;font-weight:600">Smart redirects (optional)</summary>
+                        <div class="stack" style="margin-top:12px">
+                          <div class="grid3">
+                            <div class="field"><label for="advIos">iOS URL</label><input class="fi" id="advIos" type="url" placeholder="https://apps.apple.com/…" /></div>
+                            <div class="field"><label for="advAndroid">Android URL</label><input class="fi" id="advAndroid" type="url" placeholder="https://play.google.com/…" /></div>
+                            <div class="field"><label for="advDesktop">Desktop URL</label><input class="fi" id="advDesktop" type="url" placeholder="https://example.com" /></div>
+                          </div>
+                          <div class="field"><label for="advFallback">Fallback URL</label><input class="fi" id="advFallback" type="url" placeholder="Shown if a rule blocks the scan" /></div>
+                          <div class="field"><label for="advLangRules">Language redirects (code | URL, one per line)</label><textarea class="ta" id="advLangRules" rows="2" placeholder="hi | https://example.com/hi"></textarea></div>
+                          <div class="field"><label for="advDaypart">Time redirects (HH:MM-HH:MM | URL)</label><textarea class="ta" id="advDaypart" rows="2" placeholder="09:00-17:00 | https://example.com/open"></textarea></div>
+                          <div class="field"><label for="advAB">A/B test URLs (one per line)</label><textarea class="ta" id="advAB" rows="2" placeholder="https://example.com/a"></textarea></div>
+                        </div>
+                      </details>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="panel" id="stepDesign" aria-labelledby="designH">
+                  <div class="panel-h">
+                    <div><h2 id="designH">Design</h2><p class="d">Style, frame, logo and label — the preview matches every export.</p></div>
+                    <div class="row">
+                      <button class="btn sm" type="button" id="saveTemplateBtn">Save as template</button>
+                      <button class="btn sm ghost" type="button" id="resetDesignBtn">Reset</button>
+                    </div>
+                  </div>
+                  <div class="row" style="margin-bottom:14px" id="presetRow" aria-label="Style presets"></div>
+                  <div class="tabs" role="tablist" aria-label="Design sections">
+                    <button class="tab-btn act" type="button" data-tab="style" role="tab">Modules</button>
+                    <button class="tab-btn" type="button" data-tab="frame" role="tab">Frame &amp; label</button>
+                    <button class="tab-btn" type="button" data-tab="logo" role="tab">Logo</button>
+                    <button class="tab-btn" type="button" data-tab="canvas" role="tab">Canvas</button>
+                  </div>
+
+                  <div class="tab-pane act" id="pane-style">
+                    <div class="stack">
+                      <div class="grid2">
+                        <div class="field"><label for="dotType">Module shape</label><select class="fi" id="dotType"></select></div>
+                        <div class="field"><label for="errLevel">Error correction</label><select class="fi" id="errLevel"><option value="L">L · 7% (cleanest)</option><option value="M">M · 15%</option><option value="Q">Q · 25%</option><option value="H" selected>H · 30% (logos)</option></select></div>
+                      </div>
+                      <div class="grid2">
+                        <div class="field"><label for="csqType">Finder outer shape</label><select class="fi" id="csqType"></select></div>
+                        <div class="field"><label for="cdtType">Finder centre shape</label><select class="fi" id="cdtType"></select></div>
+                      </div>
+                      <div class="grid3">
+                        <div class="field"><label for="fgColor">Modules colour</label><input class="fi" id="fgColor" type="color" value="#161A22" /></div>
+                        <div class="field"><label for="fgColor2">Gradient end</label><input class="fi" id="fgColor2" type="color" value="#6A5AE0" /></div>
+                        <div class="field"><label>Gradient</label><label class="ck" style="min-height:42px"><input type="checkbox" id="fgGrad" /> Use gradient</label></div>
+                      </div>
+                      <div class="grid3">
+                        <div class="field"><label for="csqColor">Finder colour</label><input class="fi" id="csqColor" type="color" value="#161A22" /></div>
+                        <div class="field"><label for="cdtColor">Centre colour</label><input class="fi" id="cdtColor" type="color" value="#161A22" /></div>
+                        <div class="field"><label for="bgColor">Background</label><input class="fi" id="bgColor" type="color" value="#FFFFFF" /></div>
+                      </div>
+                      <label class="ck"><input type="checkbox" id="bgTransparent" /> Transparent QR background (PNG/SVG/WebP)</label>
+                      <p class="mut small" style="margin:0">Scanners need contrast. Keep modules dark on light (or light on dark) and avoid thin styles at small print sizes.</p>
+                    </div>
+                  </div>
+
+                  <div class="tab-pane" id="pane-frame">
+                    <div class="stack">
+                      <div class="field"><label>Frame preset</label><div class="frame-grid" id="frameGrid"></div></div>
+                      <div class="grid3">
+                        <div class="field"><label for="frColor">Frame colour</label><input class="fi" id="frColor" type="color" value="#161A22" /></div>
+                        <div class="field"><label for="frColor2">Frame gradient end</label><input class="fi" id="frColor2" type="color" value="#FF6B4A" /></div>
+                        <div class="field"><label>Frame gradient</label><label class="ck" style="min-height:42px"><input type="checkbox" id="frGrad" /> Use gradient</label></div>
+                      </div>
+                      <div class="grid3">
+                        <div class="field"><label for="frWidth">Border weight <span class="faint" id="frWidthV"></span></label><input class="rg" id="frWidth" type="range" min="0" max="6" step="0.1" /></div>
+                        <div class="field"><label for="frRadius">Corner radius <span class="faint" id="frRadiusV"></span></label><input class="rg" id="frRadius" type="range" min="0" max="50" step="1" /></div>
+                        <div class="field"><label for="frPad">Padding <span class="faint" id="frPadV"></span></label><input class="rg" id="frPad" type="range" min="0" max="30" step="0.5" /></div>
+                      </div>
+                      <div class="grid2">
+                        <div class="field"><label for="frDash">Edge style</label><select class="fi" id="frDash"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select></div>
+                        <div class="field"><label>Effects</label><div class="row"><label class="ck"><input type="checkbox" id="frShadow" /> Shadow</label><label class="ck"><input type="checkbox" id="frGlow" /> Neon glow</label></div></div>
+                      </div>
+                      <div class="grid2">
+                        <div class="field"><label for="lblText">Label</label><input class="fi" id="lblText" type="text" maxlength="44" placeholder="SCAN ME" /></div>
+                        <div class="field"><label for="lblSub">Sub-label</label><input class="fi" id="lblSub" type="text" maxlength="64" placeholder="Optional second line" /></div>
+                      </div>
+                      <div class="grid3">
+                        <div class="field"><label for="lblFont">Font</label><select class="fi" id="lblFont"></select></div>
+                        <div class="field"><label for="lblWeight">Weight</label><select class="fi" id="lblWeight"><option value="500">500</option><option value="600">600</option><option value="700" selected>700</option><option value="800">800</option></select></div>
+                        <div class="field"><label for="lblPos">Label position</label><select class="fi" id="lblPos"><option value="bottom">Bottom</option><option value="top">Top</option></select></div>
+                      </div>
+                      <div class="grid2">
+                        <div class="field"><label for="lblSize">Label size <span class="faint" id="lblSizeV"></span></label><input class="rg" id="lblSize" type="range" min="60" max="170" step="5" /></div>
+                        <div class="field"><label for="lblTracking">Tracking <span class="faint" id="lblTrackingV"></span></label><input class="rg" id="lblTracking" type="range" min="0" max="8" step="0.5" /></div>
+                      </div>
+                      <div class="grid2">
+                        <div class="field"><label for="lblColor">Label colour</label><input class="fi" id="lblColor" type="color" value="#161A22" /></div>
+                        <div class="field"><label for="lblBarRadius">Label bar radius <span class="faint" id="lblBarRadiusV"></span></label><input class="rg" id="lblBarRadius" type="range" min="0" max="50" step="1" /></div>
+                      </div>
+                      <label class="ck"><input type="checkbox" id="lblUpper" checked /> Uppercase label</label>
+                    </div>
+                  </div>
+
+                  <div class="tab-pane" id="pane-logo">
+                    <div class="stack">
+                      <div class="dropzone" id="logoDrop" role="button" tabindex="0" aria-label="Upload centre logo">
+                        <div id="logoDropEmpty"><strong>Drop a logo here</strong><br /><span class="small">or click to browse · PNG, JPG, SVG, WebP</span></div>
+                        <img id="logoPreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" style="display:none" />
+                      </div>
+                      <input type="file" id="logoFile" accept="image/*" class="sr-only" />
+                      <div class="field"><label for="logoUrl">…or paste an image URL</label><input class="fi" id="logoUrl" type="url" placeholder="https://example.com/logo.svg" /></div>
+                      <div class="grid2">
+                        <div class="field"><label for="logoSize">Logo size <span class="faint" id="logoSizeV"></span></label><input class="rg" id="logoSize" type="range" min="0.15" max="0.45" step="0.01" /></div>
+                        <div class="field"><label for="logoMargin">Logo padding <span class="faint" id="logoMarginV"></span></label><input class="rg" id="logoMargin" type="range" min="0" max="20" step="1" /></div>
+                      </div>
+                      <label class="ck"><input type="checkbox" id="logoHideDots" checked /> Clear modules behind logo</label>
+                      <button class="btn sm danger" type="button" id="logoRemove">Remove logo</button>
+                      <p class="mut small" style="margin:0">Keep the logo under ~30% of the code and use error correction H so scans stay reliable.</p>
+                    </div>
+                  </div>
+
+                  <div class="tab-pane" id="pane-canvas">
+                    <div class="stack">
+                      <div class="grid2">
+                        <div class="field"><label for="cardBg">Card background</label><input class="fi" id="cardBg" type="color" value="#FFFFFF" /></div>
+                        <div class="field"><label for="cardBg2">Card gradient end</label><input class="fi" id="cardBg2" type="color" value="#F1EEE6" /></div>
+                      </div>
+                      <div class="row">
+                        <label class="ck"><input type="checkbox" id="cardGrad" /> Card gradient</label>
+                        <label class="ck"><input type="checkbox" id="cardTransparent" /> Transparent card</label>
+                      </div>
+                      <div class="field"><label for="bgImageUrl">Background photo URL (behind card)</label><input class="fi" id="bgImageUrl" type="url" placeholder="https://example.com/hero.jpg" /></div>
+                      <div class="grid2">
+                        <div class="field"><label for="bgOpacity">Photo opacity <span class="faint" id="bgOpacityV"></span></label><input class="rg" id="bgOpacity" type="range" min="0.2" max="1" step="0.05" /></div>
+                        <div class="field"><label for="bgBlur">Photo blur <span class="faint" id="bgBlurV"></span></label><input class="rg" id="bgBlur" type="range" min="0" max="20" step="1" /></div>
+                      </div>
+                      <div class="grid2">
+                        <div class="field"><label for="quietZone">Quiet-zone margin <span class="faint" id="quietV"></span></label><input class="rg" id="quietZone" type="range" min="0" max="20" step="1" /></div>
+                        <div class="field"><label for="exportSize">Default export size</label><select class="fi" id="exportSize"><option value="512">512px</option><option value="1024" selected>1024px</option><option value="2048">2048px</option><option value="4096">4096px</option></select></div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <aside class="side-col" aria-label="Preview and export">
+                <section class="panel" aria-labelledby="proofH">
+                  <div class="panel-h">
+                    <div><h2 id="proofH" style="font-size:17px">Live proof</h2><p class="d">Exports match this exactly.</p></div>
+                    <span class="pill" id="proofTypePill">Website</span>
+                  </div>
+                  <div id="saveSuccess" class="health" style="display:none;margin-bottom:12px">
+                    <span class="dot"></span><span style="flex:1;min-width:0">Saved. <a href="#" id="savedLink" class="mono" style="word-break:break-all"></a></span>
+                    <button class="btn sm" type="button" id="copySaved">Copy</button>
+                  </div>
+                  <div class="proof">
+                    <div class="proof-box" id="qrWrap" role="img" aria-label="QR preview"></div>
+                    <div class="health" id="healthBox"><span class="dot"></span><span id="healthText">Scannable ✓</span></div>
+                    <div class="proof-actions">
+                      <button class="btn pri" type="button" id="saveBtn">Save to library</button>
+                      <button class="btn" type="button" id="downloadBtn">Download PNG</button>
+                      <button class="btn" type="button" id="exportBtn">Export &amp; print…</button>
+                      <button class="btn ghost" type="button" id="verifyBtn">Verify scan</button>
+                    </div>
+                    <p class="mut small" style="margin:0;text-align:center">Free forever · No watermarks · <a href="/qube-library">Open dashboard</a></p>
+                  </div>
+                </section>
+                <section class="panel" aria-labelledby="tmplH">
+                  <div class="panel-h"><div><h2 id="tmplH" style="font-size:16px">Your templates</h2><p class="d">Reusable brand styles.</p></div></div>
+                  <div class="stack" id="templateList"><p class="mut small" style="margin:0">No saved templates yet — design once, save above.</p></div>
+                </section>
+              </aside>
+            </div>
+          </div>
+
+          <section id="viewBulk" class="panel" style="display:none" aria-labelledby="bulkH">
+            <div class="panel-h">
+              <div><h2 id="bulkH">Bulk Studio</h2><p class="d">Up to 500 codes in one ZIP, with your current style.</p></div>
+              <span class="pill ok">Free</span>
+            </div>
+            <div class="stack">
+              <div class="field"><label for="seqTemplate">Sequential template (use {n} for the number)</label>
+                <div class="row"><input class="fi" id="seqTemplate" type="text" value="table-{n},https://example.com/menu?t={n}" style="flex:2;min-width:180px" />
+                <input class="fi" id="seqStart" type="number" value="1" min="1" style="width:84px" aria-label="Sequence start" />
+                <input class="fi" id="seqEnd" type="number" value="20" min="1" style="width:84px" aria-label="Sequence end" />
+                <button class="btn sm" type="button" id="seqFillBtn">Generate list</button></div>
+              </div>
+              <div class="row">
+                <label class="field" style="flex-direction:row;align-items:center;gap:8px"><span class="fl">Format</span>
+                  <select class="fi" id="bulkFormat" style="width:auto"><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option><option value="svg">SVG</option><option value="svg-tiny">SVG Tiny</option><option value="eps">EPS</option></select></label>
+                <label class="ck"><input type="checkbox" id="bulkDynamic" /> Save as dynamic (trackable, editable)</label>
+                <button class="btn sm" type="button" id="bulkUploadBtn">Upload CSV / TXT</button>
+                <input type="file" id="bulkFile" accept=".txt,.csv" class="sr-only" />
+              </div>
+              <div class="field"><label for="bulkData">Items — one per line as <span class="mono">name,URL</span></label>
+                <textarea class="ta mono" id="bulkData" rows="8" placeholder="promo-1,https://example.com/promo-1&#10;promo-2,https://example.com/promo-2"></textarea></div>
+              <div class="progress" aria-hidden="true"><i id="bulkBar"></i></div>
+              <div class="row"><span class="mut small" id="bulkProgress" role="status">Ready</span><span style="flex:1"></span>
+                <button class="btn pri" type="button" id="bulkGenBtn">Generate ZIP</button></div>
+            </div>
+          </section>
+
+          <section id="viewScan" class="panel" style="display:none" aria-labelledby="scanH">
+            <div class="panel-h"><div><h2 id="scanH">Scan a QR code</h2><p class="d">Verify a design reads correctly before you print it — in your browser, nothing is uploaded.</p></div></div>
+            <div class="stack">
+              <div class="row">
+                <button class="btn sm" type="button" data-scantab="camera">Camera</button>
+                <button class="btn sm ghost" type="button" data-scantab="image">Image file</button>
+              </div>
+              <div id="scanCameraBox">
+                <div class="scan-frame"><video id="scanVideo" playsinline autoplay muted></video></div>
+                <div class="row" style="margin-top:10px"><button class="btn pri sm" type="button" id="camStartBtn">Start camera</button><button class="btn sm" type="button" id="camStopBtn" disabled>Stop</button></div>
+              </div>
+              <div id="scanImageBox" style="display:none">
+                <div class="dropzone" id="decodeDrop" role="button" tabindex="0"><strong>Drop a QR image</strong><br /><span class="small">or click to browse · PNG, JPG, WebP</span></div>
+                <input type="file" id="decodeFile" accept="image/*" class="sr-only" />
+              </div>
+              <div class="field"><label for="scanResult">Decoded content</label><textarea class="ta mono" id="scanResult" rows="4" readonly placeholder="Nothing scanned yet"></textarea></div>
+              <div class="row"><button class="btn sm" type="button" id="scanUseBtn" disabled>Use as URL content</button><button class="btn sm ghost" type="button" id="scanCopyBtn" disabled>Copy</button></div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="wrap foot-in">
+          <div><a class="brand" href="/qube" style="font-size:18px"><span>Qube</span></a><p class="mut small" style="margin-top:6px">QR codes, squared. By Class Of Learners.</p></div>
+          <nav class="footer-links" aria-label="Footer"><a href="/qube">Overview</a><a href="/qube-library">Library</a><a href="/">Home</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="feedback">Feedback</a></nav>
+        </div>
+      </footer>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+    <div class="cmdk" id="palette" role="dialog" aria-modal="true" aria-label="Search QR formats">
+      <input id="paletteInput" type="search" placeholder="Search 32 formats…  (Enter to select, Esc to close)" autocomplete="off" />
+      <div class="items" id="paletteItems"></div>
+    </div>
+    <input type="file" id="mediaFile" class="sr-only" />
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

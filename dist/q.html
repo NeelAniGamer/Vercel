@@ -6,7 +6,7 @@
   <meta name="description" content="KoraQR Dynamic Link &amp; Micro-Landing Service by Class Of Learners." />
   <meta name="google-site-verification" content="bWaer2b60VA1y3RMV48HYGPv8vlMUcvlFGxY3e6SAqU" />
   <title>Redirecting... | KoraQR</title>
-  <link rel="icon" type="image/png" href="Icon.png">
+  <link rel="icon" type="image/png" href="assets/images/Icon.png">
   <link rel="preconnect" href="https://hvukxajztizsuhfubjws.supabase.co" crossorigin />
   <link rel="dns-prefetch" href="https://hvukxajztizsuhfubjws.supabase.co" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,8 +30,8 @@
   </script>
   <link rel="stylesheet" href="qr-tokens.css" />
   <link rel="stylesheet" href="qr-components.css" />
-  <link rel="stylesheet" href="col-ui.css" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
+  <link rel="stylesheet" href="col-ui.css?v=20261219-perf1" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261219-perf1" />
   <link rel="stylesheet" href="qr-skin.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -375,7 +375,7 @@
   <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
 </head>
 <body>
-  <div class="loader col-skeleton-screen" id="loader" role="status" aria-busy="true" aria-label="Loading KoraQR Link">
+  <div class="loader col-skeleton-screen sk-sweep" id="loader" role="status" aria-busy="true" aria-label="Loading KoraQR Link">
     <div class="sk-editorial-wrap" aria-hidden="true" style="justify-content: center; min-height: 88vh; padding: 24px;">
       <div class="sk-card" style="max-width: 440px; width: 100%; align-items: center; text-align: center; padding: 36px 28px; gap: 18px; border-radius: 14px;">
         <div class="sk-circle sk-shimmer-accent" style="width: 64px; height: 64px;"></div>
@@ -457,10 +457,8 @@
 
       let sbClient = null;
       try {
-        let cfg = {};
-        for (const u of ['config.json', '/config.json']) {
-          try { const r = await fetch(u); if (r.ok) { cfg = await r.json(); break; } } catch (e) {}
-        }
+        window.__colConfigPromise = window.__colConfigPromise || fetch('/config.json', { signal: AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+        const cfg = (await window.__colConfigPromise) || {};
         if (cfg.auth && cfg.auth.url && typeof window.supabase !== 'undefined') {
           sbClient = window.supabase.createClient(cfg.auth.url, cfg.auth.key);
         }
@@ -544,17 +542,27 @@
         };
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
         const safe = u => {
-          const v = String(u || '').trim();
-          if (!v) return '#';
+          const v = String(u || '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+          if (!v || /^(?:javascript|vbscript|data|blob|file):/i.test(v)) return '#';
           if (/^(https?:\/\/|mailto:|tel:|sms:|smsto:|geo:|upi:|bitcoin:|ethereum:|solana:)/i.test(v)) return v;
           if (/^[\w-]+(\.[\w-]+)+/.test(v)) return 'https://' + v;
           return '#';
         };
+        const safeMedia = u => {
+          const v = String(u || '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+          if (!v) return '';
+          if (/^https?:\/\//i.test(v)) return v;
+          if (/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(v)) return v;
+          if (/^[\w-]+(\.[\w-]+)+/.test(v)) return 'https://' + v;
+          return '';
+        };
         const saveBlob = (name, text, mime) => {
+          const objUrl = URL.createObjectURL(new Blob([text], { type: mime }));
           const a = document.createElement('a');
-          a.href = URL.createObjectURL(new Blob([text], { type: mime }));
+          a.href = objUrl;
           a.download = name;
           a.click();
+          setTimeout(() => URL.revokeObjectURL(objUrl), 10000);
         };
 
         const firePixels = (px) => {
@@ -768,8 +776,8 @@
             body = (p.url ? link('Open / Download PDF', p.url, 'btn-primary') : '<div class="msg">No document URL attached.</div>');
           } else if (p.t === 'images') {
             badge = 'Photo Gallery';
-            const imgs = (p.imgs || []).filter(Boolean);
-            body = `<div class="gallery-grid">${imgs.map(u => `<a class="gallery-item" href="${esc(safe(u))}" target="_blank" rel="noopener noreferrer"><img src="${esc(safe(u))}" alt="Gallery photo" loading="lazy" decoding="async"></a>`).join('')}</div>` +
+            const imgs = (p.imgs || []).map(safeMedia).filter(Boolean);
+            body = `<div class="gallery-grid">${imgs.map(u => `<a class="gallery-item" href="${esc(safe(u))}" target="_blank" rel="noopener noreferrer"><img src="${esc(u)}" alt="Gallery photo" loading="lazy" decoding="async"></a>`).join('')}</div>` +
               (imgs[0] ? link('Open First Full Image', imgs[0], 'btn-secondary') : '');
           } else if (p.t === 'video') {
             badge = 'Video Showcase';
@@ -790,7 +798,8 @@
             body = p.url ? link('Start Survey', p.url, 'btn-primary') : '';
           } else if (p.t === 'landing') {
             badge = 'Landing Page';
-            const cover = p.img ? `<img src="${esc(safe(p.img))}" alt="${esc(p.title || 'Cover')}" style="width:100%;max-height:200px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);" loading="lazy" decoding="async">` : '';
+            const coverUrl = safeMedia(p.img);
+            const cover = coverUrl ? `<img src="${esc(coverUrl)}" alt="${esc(p.title || 'Cover')}" style="width:100%;max-height:200px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);" loading="lazy" decoding="async">` : '';
             const bullets = (p.bullets || []).length ? `<div class="kv-box">${p.bullets.map(b => `<div class="kv-row" style="justify-content:flex-start;"><span>&#10003;</span><span class="kv-v" style="text-align:left;">${esc(b)}</span></div>`).join('')}</div>` : '';
             body = cover + bullets +
               (p.ctaUrl ? link(p.ctaLabel || 'Learn More', p.ctaUrl, 'btn-primary') : '') +
@@ -798,9 +807,11 @@
           } else if (p.t === 'mp3') {
             badge = 'MP3 Audio';
             desc = p.artist || desc || 'Tap play to listen';
-            const cover = p.cover ? `<img src="${esc(safe(p.cover))}" alt="${esc(p.title || 'Cover')}" style="width:120px;height:120px;object-fit:cover;border-radius:var(--radius-sm);margin:0 auto 6px;border:1px solid var(--border-subtle);" loading="lazy" decoding="async">` : '';
+            const coverUrl = safeMedia(p.cover);
+            const cover = coverUrl ? `<img src="${esc(coverUrl)}" alt="${esc(p.title || 'Cover')}" style="width:120px;height:120px;object-fit:cover;border-radius:var(--radius-sm);margin:0 auto 6px;border:1px solid var(--border-subtle);" loading="lazy" decoding="async">` : '';
+            const audioSrc = safeMedia(p.url);
             body = cover +
-              (p.url ? `<audio id="audioEl" controls preload="metadata" style="width:100%;margin:4px 0;"><source src="${esc(safe(p.url))}"></audio><a class="btn btn-secondary" href="${esc(safe(p.url))}" download rel="noopener noreferrer">Download Audio</a>` : '<div class="msg">No audio URL configured.</div>');
+              (audioSrc ? `<audio id="audioEl" controls preload="metadata" style="width:100%;margin:4px 0;"><source src="${esc(audioSrc)}"></audio><a class="btn btn-secondary" href="${esc(audioSrc)}" download rel="noopener noreferrer">Download Audio</a>` : '<div class="msg">No audio URL configured.</div>');
             after = () => {
               const au = document.getElementById('audioEl');
               if (au && typeof DYNAMIC_QR !== 'undefined') au.addEventListener('play', () => DYNAMIC_QR.recordEvent(code, 'audio_play', p.title || ''), { once: true });
@@ -810,12 +821,14 @@
             const tracks = (p.tracks || []).filter(t => t && t.url);
             body = tracks.map((t, i) => {
               const isAudio = /\.(mp3|wav|ogg|m4a|aac)(\?|$)/i.test(t.url);
-              return `<div class="kv-box" style="gap:6px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><div style="font-weight:600;font-size:0.9rem;">${i + 1}. ${esc(t.title || 'Track')}</div>${t.artist ? `<div style="font-size:0.78rem;color:var(--ink-muted);">${esc(t.artist)}</div>` : ''}</div>${isAudio ? '' : `<a class="btn btn-secondary" style="width:auto;min-height:34px;padding:6px 12px;font-size:0.78rem;" href="${esc(safe(t.url))}" target="_blank" rel="noopener noreferrer">Play</a>`}</div>${isAudio ? `<audio controls preload="none" style="width:100%;height:34px;"><source src="${esc(safe(t.url))}"></audio>` : ''}</div>`;
+              const trackAudio = safeMedia(t.url);
+              return `<div class="kv-box" style="gap:6px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><div style="font-weight:600;font-size:0.9rem;">${i + 1}. ${esc(t.title || 'Track')}</div>${t.artist ? `<div style="font-size:0.78rem;color:var(--ink-muted);">${esc(t.artist)}</div>` : ''}</div>${isAudio ? '' : `<a class="btn btn-secondary" style="width:auto;min-height:34px;padding:6px 12px;font-size:0.78rem;" href="${esc(safe(t.url))}" target="_blank" rel="noopener noreferrer">Play</a>`}</div>${isAudio && trackAudio ? `<audio controls preload="none" style="width:100%;height:34px;"><source src="${esc(trackAudio)}"></audio>` : ''}</div>`;
             }).join('') || '<div class="msg">No tracks added.</div>';
           } else if (p.t === 'product') {
             badge = 'Product Info';
-            desc = [p.sku, p.price].filter(Boolean).join(' Â· ') || desc;
-            const img = p.img ? `<img src="${esc(safe(p.img))}" alt="${esc(p.title || 'Product')}" style="width:100%;max-height:210px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);" loading="lazy" decoding="async">` : '';
+            desc = [p.sku, p.price].filter(Boolean).join(' &middot; ') || desc;
+            const prodImg = safeMedia(p.img);
+            const img = prodImg ? `<img src="${esc(prodImg)}" alt="${esc(p.title || 'Product')}" style="width:100%;max-height:210px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);" loading="lazy" decoding="async">` : '';
             const certs = (p.certs || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">${p.certs.map(c => `<span class="brand-eyebrow" style="margin:0;">${esc(c)}</span>`).join('')}</div>` : '';
             const specs = p.specs ? `<div class="kv-box"><div class="kv-k">Ingredients / Specifications</div><div style="font-size:0.86rem;line-height:1.5;color:var(--ink-primary);white-space:pre-wrap;">${esc(p.specs)}</div></div>` : '';
             body = img + certs + specs + (p.url ? link('Buy / Official Product Page', p.url, 'btn-primary') : '');
@@ -912,6 +925,11 @@
           if (/^BEGIN:/i.test(target)) {
             hideLoader();
             app.innerHTML = `<div class="brand-eyebrow">Structured Payload</div><div class="title">Saved Content</div><div class="msg">Ready to save or copy.</div><div class="code" style="font-size:.82rem;text-align:left;letter-spacing:0;white-space:pre-wrap">${esc(target)}</div>`;
+            return;
+          }
+          target = String(target).replace(/[\u0000-\u001f\u007f]/g, '').trim();
+          if (/^(?:javascript|vbscript|data|blob|file):/i.test(target)) {
+            renderError(ICONS.warning, 'Blocked Destination', 'This QR code destination uses an unsupported or unsafe protocol.');
             return;
           }
           if (!/^(https?:|mailto:|tel:|sms:|smsto:|geo:|upi:|bitcoin:|ethereum:|solana:)/i.test(target)) {

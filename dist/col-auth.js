@@ -484,7 +484,27 @@ window.closeMo = function () {
         } catch (_ck) {}
       }
 
-      if (!window._cloudProfilesDisabled) {
+      const PROFILE_CACHE_TTL_MS = 5 * 60 * 1000
+      const profileCacheKey = 'col_profile_cache_' + userId
+      let hasFreshCache = false
+      try {
+        const rawCache = sessionStorage.getItem(profileCacheKey)
+        if (rawCache) {
+          const parsed = JSON.parse(rawCache)
+          if (parsed && parsed.ts && (Date.now() - parsed.ts < PROFILE_CACHE_TTL_MS) && parsed.data) {
+            const cp = parsed.data
+            window.colUser.uid = cp.uid || window.colUser.uid
+            window.colUser.profile = cp.profile || window.colUser.profile
+            window.colUser.username = cp.username || window.colUser.username
+            window.colUser.vehicle = cp.vehicle || window.colUser.vehicle
+            if (cp.name) window.colUser.name = cp.name
+            if (cp.picture && !window.colUser.picture) window.colUser.picture = cp.picture
+            hasFreshCache = true
+          }
+        }
+      } catch (_pcErr) {}
+
+      if (!window._cloudProfilesDisabled && !hasFreshCache) {
         try {
           const { data: upProfile, error: upError } = await supabaseClient
             .from('user_profiles')
@@ -528,6 +548,19 @@ window.closeMo = function () {
                 })
               } catch (_ck) {}
             }
+            try {
+              sessionStorage.setItem(profileCacheKey, JSON.stringify({
+                ts: Date.now(),
+                data: {
+                  uid: window.colUser.uid,
+                  profile: upProfile,
+                  username: window.colUser.username,
+                  vehicle: window.colUser.vehicle,
+                  name: window.colUser.name,
+                  picture: window.colUser.picture
+                }
+              }))
+            } catch (_pcSaveErr) {}
           } else if (!window._cloudProfilesDisabled) {
             const { data: profile, error } = await supabaseClient
               .from('profiles')
@@ -554,6 +587,7 @@ window.closeMo = function () {
       if (event === 'SIGNED_IN') broadcastAuth('SIGNED_IN')
     } else {
       try { localStorage.removeItem('col_user') } catch (_e) {}
+      try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('col_profile_cache_') === 0) sessionStorage.removeItem(k) }) } catch (_ce) {}
       if (window.ColUserData) {
         try { window.ColUserData.clearUser() } catch (_ck) {}
       }
@@ -586,12 +620,16 @@ window.closeMo = function () {
       await applySession(session, event)
     })
 
-    supabaseClient.auth.getSession().then(function (res) {
-      const s = res && res.data ? res.data.session : null
-      if (s && !window.colUser) {
-        applySession(s, 'INITIAL_SESSION')
+    setTimeout(function () {
+      if (!window.colUser && authSyncSeq === 0) {
+        supabaseClient.auth.getSession().then(function (res) {
+          const s = res && res.data ? res.data.session : null
+          if (s && !window.colUser && authSyncSeq === 0) {
+            applySession(s, 'INITIAL_SESSION')
+          }
+        }).catch(function () {})
       }
-    }).catch(function () {})
+    }, 80)
 
     injectAuthStyles()
     injectAuthUI()
@@ -1602,8 +1640,6 @@ window.closeMo = function () {
         updated_at: new Date().toISOString()
       }
       if (newUname) upPayload.username = newUname
-      await supabaseClient.from('user_profiles').upsert(upPayload, { onConflict: 'user_id' })
-
       const profPayload = {
         id: window.colUser.id,
         full_name: newName,
@@ -1611,7 +1647,12 @@ window.closeMo = function () {
         updated_at: new Date().toISOString()
       }
       if (newUname) profPayload.username = newUname
-      const { error: pErr } = await supabaseClient.from('profiles').upsert(profPayload, { onConflict: 'id' })
+      const [, profRes] = await Promise.all([
+        supabaseClient.from('user_profiles').upsert(upPayload, { onConflict: 'user_id' }),
+        supabaseClient.from('profiles').upsert(profPayload, { onConflict: 'id' })
+      ])
+      const pErr = profRes ? profRes.error : null
+      try { sessionStorage.removeItem('col_profile_cache_' + window.colUser.id) } catch (_ce) {}
       if (pErr && (pErr.code === '23505' || (pErr.message && pErr.message.includes('unique')))) {
         throw new Error('This username is already taken.')
       }

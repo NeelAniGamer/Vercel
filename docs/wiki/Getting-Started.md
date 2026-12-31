@@ -31,7 +31,7 @@ npm run build
 
 This automatically executes:
 1. **Level Validator**: Verifies maintained level configs (`level1`, `level5`, `level_custom`).
-2. **Career Data Validator**: Confirms `careers-data.js` holds 441 unique career records.
+2. **Career Data Validator**: Confirms `careers-data.js` holds 565 unique career records.
 3. **Static Assembly**: Clears and recreates `dist/` using the deny-list filter.
 4. **React Compilation**: Uses esbuild to bundle `react-src/GamePage.tsx` into `dist/Traffic/simulator-bundle.js`.
 5. **Postbuild Gates**:

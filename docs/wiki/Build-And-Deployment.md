@@ -16,7 +16,7 @@ npm run build
 
 ### Execution Flow:
 1. **Level Validation**: Executes `node Traffic/tools/validate-levels.js --scope=level1,level5,level_custom` to guarantee core simulator stability.
-2. **Career Data Validation**: Executes `node scripts/validate_career_data.js` to confirm 441 unique career records.
+2. **Career Data Validation**: Executes `node scripts/validate_career_data.js` to confirm 565 unique career records.
 3. **Directory Recreation**: Completely clears and recreates `dist/`.
 4. **Deny-List Static Copy**: Copies files from root into `dist/`, excluding development files, agent configurations, and source models.
 5. **Traffic Public Overlay**: Copies assets from `Traffic/public/` to `dist/Traffic/`.

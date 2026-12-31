@@ -3,8 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995"
-     crossorigin="anonymous"></script>
     <meta name="theme-color" content="#070A14" id="themeMeta" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -46,12 +44,12 @@
     <meta name="google-site-verification" content="bWaer2b60VA1y3RMV48HYGPv8vlMUcvlFGxY3e6SAqU" />
     <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/dashboard" />
     <title>User Dashboard | Class Of Learners</title>
-    <link rel="icon" type="image/png" href="Icon.png" />
+    <link rel="icon" type="image/png" href="assets/images/Icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" /></noscript>
-    <link rel="stylesheet" href="col-ui.css?v=20260923-nav3" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
+    <link rel="stylesheet" href="col-ui.css?v=20261219-perf1" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261219-perf1" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -571,10 +569,10 @@
     <script defer src="col-ui.js"></script>
     <script defer src="col-auth.js"></script>
     <script defer src="col-achievements.js"></script>
-    <link rel="icon" type="image/png" href="Icon.png" />
+    <link rel="icon" type="image/png" href="assets/images/Icon.png" />
   
     <meta property="og:title" content="User Dashboard | Class Of Learners" />
-    <meta property="og:description" content="Your Class Of Learners dashboard â€” progress, certificates, achievements, and synced simulator state." />
+    <meta property="og:description" content="Your Class Of Learners dashboard — progress, certificates, achievements, and synced simulator state." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/dashboard" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
@@ -582,11 +580,11 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="User Dashboard | Class Of Learners" />
-    <meta name="twitter:description" content="Your Class Of Learners dashboard â€” progress, certificates, achievements, and synced simulator state." />
+    <meta name="twitter:description" content="Your Class Of Learners dashboard — progress, certificates, achievements, and synced simulator state." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
   </head>
   <body>
-    <div class="loader col-skeleton-screen sk-theme-amber" id="loader" role="status" aria-busy="true" aria-label="Loading User Dashboard">
+    <div class="loader col-skeleton-screen sk-sweep sk-theme-amber" id="loader" role="status" aria-busy="true" aria-label="Loading User Dashboard">
   <div class="sk-ambient-glow" aria-hidden="true"></div>
   <div class="sk-ambient-glow-left" aria-hidden="true"></div>
   <header class="sk-nav" aria-hidden="true">
@@ -652,7 +650,7 @@
     </script>
             <div class="top-nav-shield" aria-hidden="true"></div>
     <nav class="top-nav" id="topNav" data-page="dashboard">
-      <a href="/" class="nav-brand"><img src="Class.png" alt="Class Of Learners" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" /><span class="brand-name">Class Of Learners</span></a>
+      <a href="/" class="nav-brand"><img src="assets/images/Class.png" alt="Class Of Learners" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" /><span class="brand-name">Class Of Learners</span></a>
       <div class="nav-links" id="navLinks">
         <a href="/" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>Home</a>
         <a href="about" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>About</a>
@@ -863,7 +861,17 @@
         document.getElementById('user-name').textContent = verifiedUser.name || 'User';
         document.getElementById('user-email').textContent = verifiedUser.email ? verifiedUser.email.toLowerCase() : '';
         
-        const role = verifiedUser.user_metadata?.role || 'student';
+        // Role comes from the RLS-protected profile row, never from
+        // self-editable user_metadata (a user could set role=parent_teacher there).
+        let role = 'student';
+        try {
+          const { data: roleRow } = await window.supabaseClient
+            .from('user_profiles')
+            .select('role')
+            .eq('user_id', verifiedUser.id)
+            .maybeSingle();
+          if (roleRow && roleRow.role) role = roleRow.role;
+        } catch (_e) {}
         const roleBadge = document.getElementById('user-role-badge');
         roleBadge.textContent = role === 'parent_teacher' ? 'Parent / Teacher' : role.charAt(0).toUpperCase() + role.slice(1);
         
@@ -1058,23 +1066,27 @@
           card.className = `trophy-card ${isCompleted ? 'unlocked' : 'locked'}`;
           card.innerHTML = `
             <span class="trophy-icon">${def.icon}</span>
-            <h3 class="trophy-name">${def.name}</h3>
-            <p class="trophy-desc">${def.desc}</p>
+            <h3 class="trophy-name">${escHtml(def.name)}</h3>
+            <p class="trophy-desc">${escHtml(def.desc)}</p>
             ${isCompleted
-              ? `<button class="btn-share" onclick="copyToClipboard('Class Of Learners Achievement: ' + '${def.name} Unlocked!')">
+              ? `<button class="btn-share" type="button">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
                   Unlocked
                 </button>`
               : `<button class="btn-locked" disabled aria-disabled="true">Locked</button>`
             }
           `;
+          if (isCompleted) {
+            const shareBtn = card.querySelector('.btn-share');
+            if (shareBtn) shareBtn.addEventListener('click', () => copyToClipboard(`Class Of Learners Achievement: ${def.name} Unlocked!`));
+          }
           grid.appendChild(card);
         });
       }
 
       async function loadTrophiesForStudent(uid) {
         const grid = document.getElementById('trophy-grid');
-        grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--dim);">Loading student trophies...</div>';
+        grid.innerHTML = Array.from({ length: 6 }, () => '<div class="col-skel-inline-card" aria-hidden="true"><div class="col-skel-bar" style="width:44px;height:44px;border-radius:50%;"></div><div class="col-skel-bar" style="width:68%;height:15px;"></div><div class="col-skel-bar" style="width:90%;height:11px;"></div><div class="col-skel-bar" style="width:74%;height:28px;border-radius:999px;margin-top:auto;"></div></div>').join('');
 
         if (!uid) return;
 
@@ -1137,7 +1149,7 @@
         const body = document.getElementById('lb-body');
         const cat = document.getElementById('category-select').value;
 
-        body.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--dim);">Updating ranks...</td></tr>';
+        body.innerHTML = Array.from({ length: 6 }, () => '<tr class="col-skel-inline-row" aria-hidden="true"><td><div class="col-skel-bar" style="width:28px;"></div></td><td><div class="col-skel-bar" style="width:58%;"></div></td><td><div class="col-skel-bar" style="width:64px;margin-left:auto;"></div></td></tr>').join('');
 
         let { data, error } = cat === 'global'
           ? await window.getGlobalLeaderboard()
@@ -1247,5 +1259,24 @@
         }
       });
     </script>
-  </body>
+      <!-- AdSense deferred until window.load for faster LCP -->
+    <script>
+      window.addEventListener('load', function () {
+        var injected = false
+        var injectAds = function () {
+          if (injected) {return}
+          injected = true
+          var s = document.createElement('script')
+          s.async = true
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995'
+          s.crossOrigin = 'anonymous'
+          document.body.appendChild(s)
+        }
+        ['pointerdown', 'keydown'].forEach(function (ev) {
+          window.addEventListener(ev, injectAds, { once: true, passive: true })
+        })
+        setTimeout(injectAds, 5500)
+      }, { once: true })
+    </script>
+</body>
 </html>

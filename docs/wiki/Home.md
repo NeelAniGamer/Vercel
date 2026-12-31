@@ -14,7 +14,7 @@
 - **Perceptus / GestureUI** &mdash; Webcam-based touchless hand gesture desktop control.
 - **CastFlow** &mdash; Phone-to-screen mirroring PWA utility.
 - **Solar System Engine** &mdash; Interactive 3D planetary physics visualization.
-- **FutureScape Career Guide** &mdash; 441-path career and education discovery engine.
+- **FutureScape Career Guide** &mdash; 565-path career and education discovery engine.
 - **CivicLogic** &mdash; 50-module Motor Vehicles Act database and RTO challan simulator.
 - **Database Logic** &mdash; Relational query modelling of statutory rules.
 - **Cereal AI** &mdash; On-device lecture recording with Gemini 2.5 Flash note extraction.

@@ -4,8 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Class of Learners - Rpg. An educational tool and resource." />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995"
-     crossorigin="anonymous"></script>
     <meta name="theme-color" content="#070A14" id="themeMeta" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -45,10 +43,10 @@
     <title>RPG Game | Coming Soon | Class Of Learners</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" /></noscript>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" /></noscript>
-    <link rel="stylesheet" href="col-ui.css?v=20260923-nav3" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=optional" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=optional" /></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=optional" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=optional" /></noscript>
+    <link rel="stylesheet" href="col-ui.css?v=20261219-perf1" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261219-perf1" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -130,7 +128,7 @@
         position: absolute;
         border-radius: 50%;
         background: rgba(255, 255, 255, 0.7);
-        animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+        animation: none;
       }
       @keyframes twinkle {
         0%,
@@ -170,7 +168,7 @@
         align-items: center;
         padding: 20px 50px;
         background: var(--nav-bg);
-        backdrop-filter: blur(10px);
+        backdrop-filter: none;
         border-bottom: 1px solid var(--border-light);
         position: sticky;
         top: 0;
@@ -426,7 +424,7 @@
         text-transform: uppercase;
         letter-spacing: 2px;
         margin-bottom: 30px;
-        animation: chipPulse 3s ease-in-out infinite;
+        animation: none;
       }
       @keyframes chipPulse {
         0%,
@@ -440,21 +438,14 @@
 
       .sword-icon {
         font-size: 6rem;
-        filter: drop-shadow(0 0 30px rgba(167, 139, 250, 0.7));
         margin-bottom: 20px;
         animation: swordFloat 4s ease-in-out infinite;
+        will-change: transform;
         display: block;
       }
       @keyframes swordFloat {
-        0%,
-        100% {
-          transform: translateY(0) rotate(-5deg);
-          filter: drop-shadow(0 0 20px rgba(167, 139, 250, 0.5));
-        }
-        50% {
-          transform: translateY(-15px) rotate(5deg);
-          filter: drop-shadow(0 0 40px rgba(167, 139, 250, 1));
-        }
+        0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+        50% { transform: translate3d(0, -10px, 0) rotate(4deg); }
       }
 
       .hero-title {
@@ -514,14 +505,17 @@
       }
       .progress-fill {
         height: 100%;
-        width: 0%;
+        width: 80%;
+        transform: scaleX(0);
+        transform-origin: left center;
+        will-change: transform;
         background: linear-gradient(90deg, #7c3aed, var(--primary), var(--gold));
         border-radius: 8px;
-        animation: progressLoad 2.5s ease-out forwards;
+        animation: progressLoad 1.2s ease-out forwards;
       }
       @keyframes progressLoad {
         to {
-          width: 80%;
+          transform: scaleX(1);
         }
       }
 
@@ -633,7 +627,7 @@
         text-align: center;
         border-top: 1px solid var(--border-light);
         background: var(--nav-bg);
-        backdrop-filter: blur(10px);
+        backdrop-filter: none;
         z-index: 100;
         margin-top: auto;
         transition: 0.3s;
@@ -668,7 +662,7 @@
         position: fixed;
         inset: 0;
         background: rgba(0, 0, 0, 0.85);
-        backdrop-filter: blur(15px);
+        backdrop-filter: none;
         z-index: 2000;
         display: flex;
         align-items: center;
@@ -684,7 +678,7 @@
 
       .md {
         background: var(--bg-mid);
-        backdrop-filter: blur(20px);
+        backdrop-filter: none;
         border: 1px solid rgba(167, 139, 250, 0.3);
         border-radius: 24px;
         width: 90%;
@@ -894,7 +888,7 @@
           left: 0;
           width: 100%;
           background: var(--nav-bg);
-          backdrop-filter: blur(15px);
+          backdrop-filter: none;
           border-radius: 16px;
           padding: 20px;
           flex-direction: column;
@@ -991,11 +985,11 @@
     <link rel="manifest" href="manifest.json" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-      <link rel="icon" type="image/png" href="Icon.png" />
+      <link rel="icon" type="image/png" href="assets/images/Icon.png" />
   
     <meta name="robots" content="noindex, nofollow" />
     <meta property="og:title" content="RPG Game | Coming Soon | Class Of Learners" />
-    <meta property="og:description" content="Quest Master â€” a browser action RPG with procedural dungeons, real-time combat, loot, and an original WebAudio chiptune score." />
+    <meta property="og:description" content="Quest Master — a browser action RPG with procedural dungeons, real-time combat, loot, and an original WebAudio chiptune score." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/rpg" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
@@ -1003,11 +997,11 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="RPG Game | Coming Soon | Class Of Learners" />
-    <meta name="twitter:description" content="Quest Master â€” a browser action RPG with procedural dungeons, real-time combat, loot, and an original WebAudio chiptune score." />
+    <meta name="twitter:description" content="Quest Master — a browser action RPG with procedural dungeons, real-time combat, loot, and an original WebAudio chiptune score." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
   </head>
   <body>
-    <div class="loader col-skeleton-screen sk-theme-violet sk-obsidian" id="loader" role="status" aria-busy="true" aria-label="Loading Quest RPG Engine">
+    <div class="loader col-skeleton-screen sk-sweep sk-theme-violet sk-obsidian" id="loader" role="status" aria-busy="true" aria-label="Loading Quest RPG Engine">
   <div class="sk-ambient-glow" aria-hidden="true"></div>
   <div class="sk-ambient-glow-left" aria-hidden="true"></div>
   <header class="sk-nav" aria-hidden="true">
@@ -1072,7 +1066,7 @@
 
             <div class="top-nav-shield" aria-hidden="true"></div>
     <nav class="top-nav" id="topNav" data-page="projects">
-      <a href="/" class="nav-brand"><img src="Class.png" alt="Class Of Learners" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" /><span class="brand-name">Class Of Learners</span></a>
+      <a href="/" class="nav-brand"><img src="assets/images/Class.png" alt="Class Of Learners" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" /><span class="brand-name">Class Of Learners</span></a>
       <div class="nav-links" id="navLinks">
         <a href="/" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>Home</a>
         <a href="about" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>About</a>
@@ -1141,16 +1135,15 @@
             const config = JSON.parse(configStr)
             const path = window.location.pathname.split('/').pop() || 'home'
             const status = config.pages[path]
-            if (status === '503') {
-              document.write(
-                '<div style="display:flex; height:100vh; width:100vw; background:#0a0f1a; color:#fff; flex-direction:column; justify-content:center; align-items:center; font-family:sans-serif; text-align:center; padding:20px;"> <div style="font-size:6rem; margin:0; font-weight:800; color:#f59e0b; font-family:monospace;">503</div> <h2 style="margin:10px 0; font-size:2rem;">System Under Maintenance</h2> <p style="color:#cbd5e1; font-size:1.1rem; max-width:500px;">Class Of Learners is currently undergoing scheduled upgrades. Please check back shortly.</p> </div>'
-              )
-              window.stop()
-            } else if (status === '404') {
-              document.write(
-                '<div style="display:flex; height:100vh; width:100vw; background:#0a0f1a; color:#fff; flex-direction:column; justify-content:center; align-items:center; font-family:sans-serif; text-align:center; padding:20px;"> <div style="font-size:6rem; margin:0; font-weight:800; color:#ef4444; font-family:monospace;">404</div> <h2 style="margin:10px 0; font-size:2rem;">Page Not Found</h2> <p style="color:#cbd5e1; font-size:1.1rem; max-width:500px;">The requested directory has been removed by the administrator or does not exist.</p> <a href="/" style="margin-top:30px; color:#38bdf8; text-decoration:none; font-weight:bold; border:1px solid #38bdf8; padding:10px 20px; border-radius:8px;">Return to Home Hub</a></div>'
-              )
-              window.stop()
+            if (status === '503' || status === '404') {
+              document.addEventListener('DOMContentLoaded', function () {
+                try {
+                  document.body.innerHTML =
+                    status === '503'
+                      ? '<div style="display:flex; height:100vh; width:100vw; background:#0a0f1a; color:#fff; flex-direction:column; justify-content:center; align-items:center; font-family:sans-serif; text-align:center; padding:20px;"> <div style="font-size:6rem; margin:0; font-weight:800; color:#f59e0b; font-family:monospace;">503</div> <h2 style="margin:10px 0; font-size:2rem;">System Under Maintenance</h2> <p style="color:#cbd5e1; font-size:1.1rem; max-width:500px;">Class Of Learners is currently undergoing scheduled upgrades. Please check back shortly.</p> </div>'
+                      : '<div style="display:flex; height:100vh; width:100vw; background:#0a0f1a; color:#fff; flex-direction:column; justify-content:center; align-items:center; font-family:sans-serif; text-align:center; padding:20px;"> <div style="font-size:6rem; margin:0; font-weight:800; color:#ef4444; font-family:monospace;">404</div> <h2 style="margin:10px 0; font-size:2rem;">Page Not Found</h2> <p style="color:#cbd5e1; font-size:1.1rem; max-width:500px;">The requested directory has been removed by the administrator or does not exist.</p> <a href="/" style="margin-top:30px; color:#38bdf8; text-decoration:none; font-weight:bold; border:1px solid #38bdf8; padding:10px 20px; border-radius:8px;">Return to Home Hub</a></div>'
+                } catch (e) {}
+              })
             }
           }
         } catch (e) {}
@@ -1160,7 +1153,7 @@
     <div class="starfield" id="starfield"></div>
 
     <section class="hero-section" style="position: relative;">
-      <canvas id="bgCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></canvas>
+      <canvas id="bgCanvas" style="position: fixed; inset: 0; width: 100%; height: 100%; max-width: 100vw; z-index: -1; pointer-events: none;"></canvas>
       <div class="coming-soon-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>In Active Development</div>
       <div class="sword-icon" style="display:flex;justify-content:center;margin:10px auto">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-glow, #a855f7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1185,7 +1178,7 @@
           <div class="progress-fill" id="progressBar"></div>
         </div>
       </div>
-      <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px">Early Concept Stage Â· Expected Release: Jan 2027</p>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px">Early Concept Stage · Expected Release: Jan 2027</p>
     </section>
 
     <section class="features-section">
@@ -1194,22 +1187,22 @@
         <div class="feature-teaser">
           <span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
           <div class="feat-name">Turn-Based Combat</div>
-          <div class="feat-desc">Strategic battles with skills, spells, And critical hits against unique enemy types.</div>
+          <div class="feat-desc">Strategic battles with skills, spells, and critical hits against unique enemy types.</div>
         </div>
         <div class="feature-teaser">
           <span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span>
           <div class="feat-name">World Exploration</div>
-          <div class="feat-desc">Handcrafted maps, secret areas, And NPCs with branching dialogue trees.</div>
+          <div class="feat-desc">Handcrafted maps, secret areas, and NPCs with branching dialogue trees.</div>
         </div>
         <div class="feature-teaser">
           <span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-          <div class="feat-name">XP & Leveling</div>
-          <div class="feat-desc">Deep character progression with skill trees, attribute points, And class upgrades.</div>
+          <div class="feat-name">XP &amp; Leveling</div>
+          <div class="feat-desc">Deep character progression with skill trees, attribute points, and class upgrades.</div>
         </div>
         <div class="feature-teaser">
           <span class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
           <div class="feat-name">Crafting System</div>
-          <div class="feat-desc">Combine Items, brew potions, And forge weapons to gain an edge in battle.</div>
+          <div class="feat-desc">Combine items, brew potions, and forge weapons to gain an edge in battle.</div>
         </div>
       </div>
     </section>
@@ -1314,5 +1307,24 @@
       </div>
     </footer>
     <script defer src="col-3d.js"></script>
-  </body>
+      <!-- AdSense deferred until window.load for faster LCP -->
+    <script>
+      window.addEventListener('load', function () {
+        var injected = false
+        var injectAds = function () {
+          if (injected) {return}
+          injected = true
+          var s = document.createElement('script')
+          s.async = true
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995'
+          s.crossOrigin = 'anonymous'
+          document.body.appendChild(s)
+        }
+        ['pointerdown', 'keydown'].forEach(function (ev) {
+          window.addEventListener(ev, injectAds, { once: true, passive: true })
+        })
+        setTimeout(injectAds, 5500)
+      }, { once: true })
+    </script>
+</body>
 </html>

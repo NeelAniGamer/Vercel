@@ -13,7 +13,7 @@ const htmlContent = `<!doctype html>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="description" content="Advanced Typing Instructor (ATI 1.4) Web Velocity Studio — Master touch typing, Python, C++, and JavaScript code syntax with AI typist simulation, WebAudio mechanical switch sound synthesis, live WPM telemetry, and keyboard radar." />
     <title>ATI Velocity Studio · Advanced Typing Instructor 1.4 · Class Of Learners</title>
-    <link rel="icon" type="image/png" href="Icon.png" />
+    <link rel="icon" type="image/png" href="assets/images/Icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1196,7 +1196,7 @@ const htmlContent = `<!doctype html>
     <!-- Navigation Bar -->
     <nav class="top-nav" id="topNav">
       <a href="/" class="nav-brand">
-        <img src="Class.png" alt="Class Of Learners Logo" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" />
+        <img src="assets/images/Class.png" alt="Class Of Learners Logo" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" />
         <span class="brand-name">Class Of Learners</span>
       </a>
       <div class="nav-links" id="navLinks">

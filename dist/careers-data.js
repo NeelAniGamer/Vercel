@@ -192,6 +192,28 @@ window.CAREERS_ALL = [
       "Computer Vision Specialist",
       "NLP / LLM Engineer",
       "AI Ethics & Alignment Researcher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "build",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -395,6 +417,28 @@ window.CAREERS_ALL = [
       "Cloud Security Specialist",
       "Chief Information Security Officer (CISO)",
       "Incident Response Commander"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "management"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "build",
+      "design",
+      "law"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -580,6 +624,26 @@ window.CAREERS_ALL = [
       "Distributed Systems Specialist",
       "Staff Software Engineer",
       "Chief Technology Officer (CTO)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -761,6 +825,27 @@ window.CAREERS_ALL = [
       "Platform Engineer",
       "FinOps Cloud Economist",
       "Infrastructure Automation Lead"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -950,6 +1035,29 @@ window.CAREERS_ALL = [
       "Quantitative Analyst",
       "Machine Learning Scientist",
       "Chief Data Officer (CDO)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "commerce"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "business",
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -1129,6 +1237,27 @@ window.CAREERS_ALL = [
       "Technical Artist",
       "Level Designer",
       "Game Director & Studio Founder"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "business",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -1305,6 +1434,27 @@ window.CAREERS_ALL = [
       "Zero-Knowledge Cryptographer",
       "DeFi Quantitative Architect",
       "Web3 Founder"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "business",
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -1487,6 +1637,25 @@ window.CAREERS_ALL = [
       "Anesthesiologist",
       "Clinical Research Director",
       "Chief Medical Officer (CMO)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "science",
+      "transport",
+      "sport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -1677,6 +1846,28 @@ window.CAREERS_ALL = [
       "CRISPR Research Scientist",
       "Bioprocess Engineer",
       "Biotech Startup Founder"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "engineering",
+      "health",
+      "science"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "business",
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -1851,6 +2042,27 @@ window.CAREERS_ALL = [
       "Bionics & Prosthetics Designer",
       "Biomedical Imaging Specialist",
       "Medical Device Regulatory Consultant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "health"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "business",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -2029,6 +2241,25 @@ window.CAREERS_ALL = [
       "Forensic Psychologist",
       "Behavioral Health Director",
       "Corporate Wellness Strategist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts"
+    ],
+    "match_interests": [
+      "health",
+      "science"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -2209,6 +2440,26 @@ window.CAREERS_ALL = [
       "Robotics Hardware Architect",
       "Drone Systems Engineer",
       "Automation Systems Lead"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "build",
+      "design",
+      "transport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -2382,6 +2633,25 @@ window.CAREERS_ALL = [
       "Satellite Systems Architect",
       "Flight Test Engineer",
       "Mission Operations Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "science",
+      "machines",
+      "build",
+      "transport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -2559,6 +2829,27 @@ window.CAREERS_ALL = [
       "Silicon Architect",
       "Analog / RF IC Designer",
       "Principal Chip Architect"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "design",
+      "teaching"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -2736,6 +3027,26 @@ window.CAREERS_ALL = [
       "Solar / Wind Project Director",
       "Hydrogen Energy Architect",
       "Chief Sustainability Officer (CSO)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "outdoors",
+      "design"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -2913,6 +3224,28 @@ window.CAREERS_ALL = [
       "Quantum Cryptography Specialist",
       "Quantum ML Scientist",
       "Principal Quantum Architect"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "build",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "science"
     ]
   },
   {
@@ -3087,6 +3420,25 @@ window.CAREERS_ALL = [
       "Planetary Scientist & Astrobiologist",
       "Observatory Operations Scientist",
       "Professor of Astronomy"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "tech",
+      "science",
+      "teaching"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -3265,6 +3617,28 @@ window.CAREERS_ALL = [
       "Quantitative Trader / Execution Specialist",
       "Risk Modeler",
       "Quantitative Portfolio Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "commerce"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "business",
+      "science"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -3441,6 +3815,26 @@ window.CAREERS_ALL = [
       "In-House General Counsel (GC)",
       "Venture Capital Legal Associate",
       "Commercial Arbitrator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "commerce",
+      "law"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "business",
+      "law"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -3620,6 +4014,29 @@ window.CAREERS_ALL = [
       "Growth Product Manager",
       "Director of Product",
       "Chief Product Officer (CPO)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "commerce",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "business",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -3795,6 +4212,25 @@ window.CAREERS_ALL = [
       "Design Systems Specialist",
       "Interaction Designer",
       "Head of Design / VP of Design"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "computing",
+      "design"
+    ],
+    "match_interests": [
+      "build",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -3961,6 +4397,26 @@ window.CAREERS_ALL = [
       "Urban Planner & Smart City Designer",
       "Landscape Architect",
       "Principal Architect & Firm Founder"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "business",
+      "build",
+      "outdoors",
+      "design",
+      "teaching"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -4136,6 +4592,25 @@ window.CAREERS_ALL = [
       "Leveraged Finance (LevFin) Specialist",
       "Vice President (VP) of Investment Banking",
       "Managing Director (MD) / PE Partner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "commerce"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -4305,6 +4780,28 @@ window.CAREERS_ALL = [
       "Policy Advisor to Ministry",
       "United Nations Delegate",
       "Cabinet Secretary"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "health",
+      "commerce",
+      "arts",
+      "any"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "law"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -4481,6 +4978,23 @@ window.CAREERS_ALL = [
       "Prosthodontist & Implantologist",
       "Pediatric Dentist",
       "Aesthetic Dental Clinic Owner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "sport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -4665,6 +5179,26 @@ window.CAREERS_ALL = [
       "Pediatric / Neonatal ICU (NICU) Specialist",
       "Flight / Transport Emergency Nurse",
       "Chief Nursing Officer (CNO)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "science"
+    ],
+    "match_interests": [
+      "health",
+      "science",
+      "people",
+      "transport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -4847,6 +5381,26 @@ window.CAREERS_ALL = [
       "Formulation & Drug Delivery Scientist",
       "Pharmacovigilance Officer",
       "Medical Science Liaison (MSL)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "business",
+      "science",
+      "design",
+      "transport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -5025,6 +5579,25 @@ window.CAREERS_ALL = [
       "Ergonomic Corporate Wellness Consultant",
       "Sports Science & Human Performance Director",
       "Private Physical Therapy Clinic Founder"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "engineering",
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "business",
+      "sport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -5204,6 +5777,27 @@ window.CAREERS_ALL = [
       "Veterinary Pathologist & Diagnostic Director",
       "One-Health Epidemiologist & Public Health Officer",
       "Veterinary Specialty Hospital Owner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "health",
+      "outdoors",
+      "people",
+      "sport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -5388,6 +5982,28 @@ window.CAREERS_ALL = [
       "Environmental Health Officer",
       "Public Health Program Director",
       "Non-Profit Humanitarian Health Lead"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "computing",
+      "health",
+      "science"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "outdoors",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -5574,6 +6190,24 @@ window.CAREERS_ALL = [
       "Structural Crashworthiness & Safety Engineer",
       "Manufacturing Automation & Tooling Engineer",
       "Chief Vehicle Architect"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -5756,6 +6390,26 @@ window.CAREERS_ALL = [
       "BIM Manager & Digital Twin Architect",
       "Urban Smart City Infrastructure Consultant",
       "Megaproject Construction Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "build",
+      "design",
+      "teaching"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -5934,6 +6588,23 @@ window.CAREERS_ALL = [
       "Polymer & Composite Materials Specialist",
       "Clean Hydrogen & Catalyst Development Engineer",
       "Chief Materials Scientist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -6110,6 +6781,26 @@ window.CAREERS_ALL = [
       "Cargo / Freight Jet Captain (FedEx, UPS)",
       "Corporate / Private VIP Jet Pilot",
       "Chief Pilot / VP of Flight Operations"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "any"
+    ],
+    "match_interests": [
+      "transport",
+      "machines",
+      "tech"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -6292,6 +6983,26 @@ window.CAREERS_ALL = [
       "Master Mariner (Ship Captain)",
       "Chief Marine Engineer",
       "Maritime Superintendent / Port Captain"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "outdoors",
+      "transport"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -6473,6 +7184,25 @@ window.CAREERS_ALL = [
       "Radiation Protection & Shielding Officer",
       "Nuclear Space Propulsion Engineer",
       "Chief Nuclear Officer (CNO)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "machines",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -6654,6 +7384,28 @@ window.CAREERS_ALL = [
       "M&A Transaction Advisory Specialist",
       "Chief Financial Officer (CFO)",
       "Head of Internal Audit & Risk Governance"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "science",
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "science",
+      "words",
+      "law"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -6835,6 +7587,27 @@ window.CAREERS_ALL = [
       "Private Equity Operations Operating Partner",
       "Corporate Turnaround & Restructuring Advisor",
       "Startup Founder / Chief Operating Officer (COO)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "engineering",
+      "health",
+      "commerce",
+      "arts",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -7021,6 +7794,28 @@ window.CAREERS_ALL = [
       "Supply Chain Risk & Resilience Consultant",
       "Operations Research Specialist",
       "Chief Supply Chain Officer (CSCO)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "engineering",
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "business",
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -7207,6 +8002,30 @@ window.CAREERS_ALL = [
       "Lifecycle Marketing & Retention Manager",
       "Product Marketing Manager (PMM)",
       "Chief Marketing Officer (CMO)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "commerce",
+      "arts",
+      "design"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "build",
+      "design",
+      "sport"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -7385,6 +8204,27 @@ window.CAREERS_ALL = [
       "Enterprise Risk Analyst (CERA)",
       "Reinsurance Underwriting Specialist",
       "Appointed Actuary / Chief Risk Officer (CRO)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "science",
+      "commerce"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "numbers",
+      "business",
+      "outdoors"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -7567,6 +8407,27 @@ window.CAREERS_ALL = [
       "Algorithmic Complexity Specialist",
       "Quantitative Research Scientist",
       "University Mathematics Professor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "computing",
+      "science"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "build",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -7747,6 +8608,24 @@ window.CAREERS_ALL = [
       "Fisheries Management Scientist",
       "Offshore Environmental Impact Consultant",
       "Ocean Climate Modeling Researcher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science"
+    ],
+    "match_interests": [
+      "business",
+      "outdoors",
+      "science"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -7929,6 +8808,26 @@ window.CAREERS_ALL = [
       "Aviation & Maritime Meteorological Consultant",
       "Broadcast TV / Digital Media Meteorologist",
       "Chief Atmospheric Scientist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "business",
+      "outdoors",
+      "science",
+      "transport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -8113,6 +9012,24 @@ window.CAREERS_ALL = [
       "High Court / Supreme Court Judge",
       "Appellate Court Senior Counsel",
       "Legal Aid & Public Defense Champion"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "commerce",
+      "law"
+    ],
+    "match_interests": [
+      "tech",
+      "law"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -8291,6 +9208,27 @@ window.CAREERS_ALL = [
       "Humanitarian Mission Director (UNHCR, UNICEF, Red Cross)",
       "Foreign Policy Think Tank Fellow",
       "National Security Council Advisor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "commerce",
+      "arts",
+      "law"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "words",
+      "law"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -8471,6 +9409,29 @@ window.CAREERS_ALL = [
       "Development Economics Program Evaluator",
       "Parliamentary Committee Advisor",
       "Think Tank Executive Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "engineering",
+      "commerce",
+      "arts",
+      "law"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "science",
+      "design",
+      "law"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -8654,6 +9615,28 @@ window.CAREERS_ALL = [
       "Colorist & DI Finishing Artist",
       "Commercial & Music Video Director",
       "Independent Film Producer / Studio Founder"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "science",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "build",
+      "design",
+      "words",
+      "sport"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -8838,6 +9821,27 @@ window.CAREERS_ALL = [
       "Lighting & Look Development Artist",
       "Virtual Production Unreal Engine Artist",
       "Overall VFX Supervisor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "machines",
+      "science",
+      "design",
+      "sport"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -9016,6 +10020,27 @@ window.CAREERS_ALL = [
       "Agritech Product Manager (Farm-to-Fork Platforms)",
       "Plant Nutrition & Soil Health Consultant",
       "Agritech Startup Founder"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "health",
+      "business",
+      "machines",
+      "build",
+      "outdoors"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -9204,6 +10229,29 @@ window.CAREERS_ALL = [
       "Academic Journal Editor-in-Chief",
       "Department Chair / University Dean",
       "Vice-Chancellor / University President"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "commerce",
+      "arts",
+      "law"
+    ],
+    "match_interests": [
+      "health",
+      "science",
+      "words",
+      "law",
+      "teaching"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -9379,6 +10427,24 @@ window.CAREERS_ALL = [
       "SCADA Systems Commissioning Engineer",
       "Solar & Battery Energy Storage (BESS) Electrician",
       "Electrical Contracting Business Owner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "machines"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -9559,6 +10625,30 @@ window.CAREERS_ALL = [
       "Head of Growth / Founding Engineer",
       "Venture Studio Builder",
       "Serial Tech Entrepreneur"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "commerce",
+      "design",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "machines",
+      "build",
+      "design"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -9734,6 +10824,26 @@ window.CAREERS_ALL = [
       "Ventricular Assist Device (VAD) Specialist",
       "Chief of Perfusion Services",
       "Perfusion Medical Device Clinical Consultant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "business",
+      "machines"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -9918,6 +11028,28 @@ window.CAREERS_ALL = [
       "Space Debris Removal Systems Architect",
       "Orbital Safety Director",
       "Space Traffic Regulatory Advisor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science"
+    ],
+    "match_interests": [
+      "science",
+      "numbers",
+      "business",
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -10086,6 +11218,27 @@ window.CAREERS_ALL = [
       "Botanical Extract Formulation Chemist",
       "Applications Technologist (Food & Beverage)",
       "Vice President of Flavor Creation & R&D"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "vocational"
+    ],
+    "match_interests": [
+      "outdoors",
+      "tech",
+      "science",
+      "food"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -10270,6 +11423,28 @@ window.CAREERS_ALL = [
       "Environmental Noise Impact Consultant",
       "Psychoacoustics & Audio Hardware Engineer",
       "Principal Acoustic Architect"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "build",
+      "outdoors",
+      "science"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -10446,6 +11621,25 @@ window.CAREERS_ALL = [
       "Carbon Removal Project Director",
       "EPA Class VI Regulatory Permitting Consultant",
       "Chief Carbon Storage Officer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "outdoors"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -10627,6 +11821,27 @@ window.CAREERS_ALL = [
       "Port Authority Legal Director",
       "Shipping Finance & Vessel Acquisition Counsel",
       "Admiralty Practice Partner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "commerce",
+      "law"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "words",
+      "law",
+      "transport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -10797,6 +12012,26 @@ window.CAREERS_ALL = [
       "Art Authenticator & Provenance Researcher",
       "Chief Museum Conservator",
       "Private Art Restoration Atelier Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "science",
+      "arts",
+      "design"
+    ],
+    "match_interests": [
+      "outdoors",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -10972,6 +12207,28 @@ window.CAREERS_ALL = [
       "Forensic Toxicologist",
       "Disaster Victim Identification (DVI) Team Lead",
       "University Professor of Forensic Medicine"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts"
+    ],
+    "match_interests": [
+      "health",
+      "science",
+      "law",
+      "teaching",
+      "sport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -11212,6 +12469,24 @@ window.CAREERS_ALL = [
       "CPA",
       "Certified Public Accountant",
       "Cost Accountant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -11437,6 +12712,26 @@ window.CAREERS_ALL = [
       "Dramatic Reader",
       "Elocutionist",
       "Ensemble Member"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "design",
+      "words",
+      "people",
+      "sport"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -11661,6 +12956,28 @@ window.CAREERS_ALL = [
       "Insurance Actuary",
       "Pricing Actuary",
       "Product Development Actuary"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "numbers",
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -11894,6 +13211,23 @@ window.CAREERS_ALL = [
       "Records Management Director",
       "Records and Information Manager",
       "Stadium Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -12116,6 +13450,25 @@ window.CAREERS_ALL = [
       "Adult Literacy Teacher",
       "Adult Remedial Education Instructor",
       "GED® Instructor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "words",
+      "teaching"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -12374,6 +13727,25 @@ window.CAREERS_ALL = [
       "Internet Marketing Manager",
       "Marketing Administrator",
       "Marketing Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -12612,6 +13984,24 @@ window.CAREERS_ALL = [
       "Inside Sales Advertising Executive",
       "Outside Sales Advertising Executive",
       "Radio Time Salesperson"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -12832,6 +14222,24 @@ window.CAREERS_ALL = [
       "Altitude Chamber Technician",
       "Flight Data Technician",
       "Wind Tunnel Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "transport"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -13065,6 +14473,26 @@ window.CAREERS_ALL = [
       "Aircraft Engineer",
       "Astronautical Engineer",
       "Flight Systems Test Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "machines",
+      "tech",
+      "science",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -13294,6 +14722,27 @@ window.CAREERS_ALL = [
       "Feed Research Technician",
       "Flavor Technician",
       "Food Quality Control Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "outdoors",
+      "science",
+      "food"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -13537,6 +14986,27 @@ window.CAREERS_ALL = [
       "Arboreal Scientist",
       "Beef Cattle Nutritionist",
       "Crop Nutrition Scientist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "health",
+      "machines",
+      "outdoors",
+      "science",
+      "food"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -13763,6 +15233,27 @@ window.CAREERS_ALL = [
       "Agricultural Research Engineer",
       "Farm Equipment Engineer",
       "Research Agricultural Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "outdoors",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -14050,6 +15541,28 @@ window.CAREERS_ALL = [
       "Cane Flume Chute Operator",
       "Carrot Harvester",
       "Cat Breeder"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "commerce",
+      "design"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "outdoors",
+      "sport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -14277,6 +15790,25 @@ window.CAREERS_ALL = [
       "Aircraft Engine Specialist",
       "Aircraft Instrument Mechanic",
       "Airframe Mechanic"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "transport",
+      "tech"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -14511,6 +16043,27 @@ window.CAREERS_ALL = [
       "Air Ambulance Captain",
       "Air Tour Pilot",
       "Airline Captain"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "transport",
+      "machines",
+      "tech"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -14722,6 +16275,27 @@ window.CAREERS_ALL = [
       "Airport Tower Controller",
       "Control Tower Operator",
       "Enroute Controller"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "aviation",
+      "engineering",
+      "computing",
+      "any"
+    ],
+    "match_interests": [
+      "transport",
+      "tech",
+      "numbers"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -14966,6 +16540,29 @@ window.CAREERS_ALL = [
       "Animal Groomer",
       "Animal Shelter Worker",
       "Animal Sitter"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "machines",
+      "people",
+      "teaching",
+      "transport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -15202,6 +16799,24 @@ window.CAREERS_ALL = [
       "Game Show Host",
       "Radio Artist",
       "Radio Disc Jockey"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "design",
+      "people",
+      "sport"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -15427,6 +17042,25 @@ window.CAREERS_ALL = [
       "Medical Anthropologist",
       "Physical Anthropologist",
       "Political Anthropologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "arts",
+      "science"
+    ],
+    "match_interests": [
+      "outdoors",
+      "science",
+      "words"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -15637,6 +17271,25 @@ window.CAREERS_ALL = [
       "Alternative Dispute Resolution Coordinator",
       "Mediation Commissioner",
       "Ombudsman"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "commerce",
+      "arts",
+      "law",
+      "vocational"
+    ],
+    "match_interests": [
+      "law"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -15855,6 +17508,24 @@ window.CAREERS_ALL = [
       "Building Architect",
       "Building Architectural Designer",
       "Structural Architect"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -16091,6 +17762,27 @@ window.CAREERS_ALL = [
       "Global Engineering Manager",
       "Mechanical Engineering Director",
       "Process Engineering Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "machines",
+      "build",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -16328,6 +18020,27 @@ window.CAREERS_ALL = [
       "Conservation Technician",
       "Digital Archivist",
       "Educational Institution Curator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "teaching",
+      "machines",
+      "outdoors",
+      "words"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -16534,6 +18247,22 @@ window.CAREERS_ALL = [
     "roles_list": [
       "Art Directors",
       "Magazine Designer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -16819,6 +18548,24 @@ window.CAREERS_ALL = [
       "Aircraft Layout Worker",
       "Aircraft Line Assembler",
       "Aircraft Part Assembler"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -17073,6 +18820,26 @@ window.CAREERS_ALL = [
       "Professional Auto Racer",
       "Professional Baseball Pitcher",
       "Professional Baseball Player"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "design",
+      "machines",
+      "transport",
+      "sport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -17297,6 +19064,26 @@ window.CAREERS_ALL = [
       "Certified Athletic Trainer",
       "Clinical Athletic Instructor",
       "Resident Athletic Trainer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "teaching",
+      "transport",
+      "sport"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -17526,6 +19313,25 @@ window.CAREERS_ALL = [
       "Meteorologist",
       "Oceanographic Meteorologist",
       "Space Scientist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "machines",
+      "outdoors",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -17755,6 +19561,22 @@ window.CAREERS_ALL = [
       "Hearing Therapist",
       "Licensed Audiologist",
       "Pediatric Audiologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -17973,6 +19795,23 @@ window.CAREERS_ALL = [
       "Auto Glass Installer",
       "Auto Glass Mechanic",
       "Automotive Glass Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -18192,6 +20031,25 @@ window.CAREERS_ALL = [
       "Auto Transmission Specialist",
       "Automotive Alignment Specialist",
       "Automotive Brake Adjuster"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "sport"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -18403,6 +20261,24 @@ window.CAREERS_ALL = [
       "Pastry Finisher",
       "Pie Baker",
       "Pie Maker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "food",
+      "machines"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -18628,6 +20504,27 @@ window.CAREERS_ALL = [
       "Hair Colorist",
       "Hair Stylist",
       "Hair and Makeup Designer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "design",
+      "people"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -18832,6 +20729,24 @@ window.CAREERS_ALL = [
       "Drink Mixer",
       "Mixologist",
       "Taproom Attendant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "food",
+      "people"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -19070,6 +20985,24 @@ window.CAREERS_ALL = [
       "Collections Clerk",
       "Collections Representative",
       "Debt Collector"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -19287,6 +21220,25 @@ window.CAREERS_ALL = [
       "Biophysicist",
       "Clinical Biochemist",
       "Physical Biochemist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "science"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -19514,6 +21466,25 @@ window.CAREERS_ALL = [
       "Biomedical Engineer",
       "Dialysis Engineer",
       "Genetic Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "health",
+      "machines",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -19735,6 +21706,26 @@ window.CAREERS_ALL = [
       "Marine Fisheries Technician",
       "Microbiology Technician",
       "Wildlife Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "machines",
+      "outdoors",
+      "science",
+      "food"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -19943,6 +21934,24 @@ window.CAREERS_ALL = [
       "Boiler Setter",
       "Boiler Tester",
       "Boilermaker Mechanic"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -20181,6 +22190,26 @@ window.CAREERS_ALL = [
       "Fixed Capital Clerk",
       "Foreign Exchange Position Clerk",
       "Mortgage Accounting Clerk"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "tech",
+      "numbers"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -20426,6 +22455,26 @@ window.CAREERS_ALL = [
       "Broadcast Operations Engineer",
       "Dimmer Board Operator",
       "Disc Recordist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "design",
+      "words",
+      "sport"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -20653,6 +22702,24 @@ window.CAREERS_ALL = [
       "Budget Examiner",
       "Budget Officer",
       "Cost Analyst"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -20866,6 +22933,24 @@ window.CAREERS_ALL = [
       "Public Transit Bus Driver",
       "Public Transit Trolley Driver",
       "School Bus Driver"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "transport",
+      "people"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -21065,6 +23150,24 @@ window.CAREERS_ALL = [
       "Calibration Technician",
       "Calibration Technologist",
       "Hydrometer Calibrator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "machines"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -21304,6 +23407,25 @@ window.CAREERS_ALL = [
       "Cardiopulmonary Technologist",
       "Cardiovascular Interventional Technologist",
       "Cardiovascular Technologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -21544,6 +23666,28 @@ window.CAREERS_ALL = [
       "Building Trades Instructor",
       "Carpentry Instructor",
       "Computer-Aided Drafting and Design Instructor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "build",
+      "design",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -21761,6 +23905,24 @@ window.CAREERS_ALL = [
       "Custom Wood Stair Builder",
       "Finish Carpenter",
       "Hardwood Floor Installer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -21991,6 +24153,23 @@ window.CAREERS_ALL = [
       "Mapper",
       "Orthophotography Technician",
       "Photo Cartographer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -22224,6 +24403,23 @@ window.CAREERS_ALL = [
       "Hotel Dining Room Cashier",
       "Snack Bar Cashier",
       "Toll Booth Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "any"
+    ],
+    "match_interests": [
+      "business",
+      "people"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -22447,6 +24643,25 @@ window.CAREERS_ALL = [
       "Head Chef",
       "Kitchen Chef",
       "Master Chef"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "food",
+      "design",
+      "business"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -22676,6 +24891,24 @@ window.CAREERS_ALL = [
       "Oxidation Engineer",
       "Plastics Engineer",
       "Polymerization Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -22887,6 +25120,25 @@ window.CAREERS_ALL = [
       "Assayer",
       "Chemical Laboratory Technician",
       "Inorganic Chemical Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -23118,6 +25370,26 @@ window.CAREERS_ALL = [
       "Formulary Chemist",
       "Industrial Chemist",
       "Inorganic Chemist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "machines",
+      "outdoors",
+      "science",
+      "food"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -23345,6 +25617,26 @@ window.CAREERS_ALL = [
       "Childcare Attendant",
       "Day Care Attendant",
       "Day Care Worker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "people",
+      "teaching"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -23562,6 +25854,22 @@ window.CAREERS_ALL = [
       "Chiropractors",
       "Chiropractic Doctor",
       "Chiropractic Physician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -23792,6 +26100,25 @@ window.CAREERS_ALL = [
       "Highway Engineering Technician",
       "Structural Engineering Technician",
       "Transportation Engineering Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "design"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -24024,6 +26351,24 @@ window.CAREERS_ALL = [
       "Geotechnical Engineer",
       "Highway Engineer",
       "Hydrographic Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -24269,6 +26614,27 @@ window.CAREERS_ALL = [
       "Fire Claims Adjuster",
       "Health Claims Examiner",
       "Health Insurance Adjuster"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "numbers",
+      "business",
+      "law"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -24518,6 +26884,24 @@ window.CAREERS_ALL = [
       "Clinical Laboratory Technologist",
       "Cytogenetic Technologist",
       "Cytologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -24751,6 +27135,24 @@ window.CAREERS_ALL = [
       "Boxing Coach",
       "Coach",
       "Football Coach"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "design",
+      "teaching",
+      "sport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -24966,6 +27368,26 @@ window.CAREERS_ALL = [
       "Community Health Representative",
       "Lay Health Advocate",
       "Peer Health Promoter"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "people"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -25203,6 +27625,25 @@ window.CAREERS_ALL = [
       "Job Analyst",
       "Job Specification Writer",
       "Occupational Analyst"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -25429,6 +27870,23 @@ window.CAREERS_ALL = [
       "Employee Benefits Director",
       "Employee Benefits Manager",
       "Wage and Salary Administrator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -25671,6 +28129,27 @@ window.CAREERS_ALL = [
       "Environmental Compliance Inspector",
       "Equal Employment Opportunity Investigator",
       "Equal Employment Opportunity Officer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "outdoors",
+      "law",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -25888,6 +28367,27 @@ window.CAREERS_ALL = [
       "Computer Scientist",
       "Control System Computer Scientist",
       "Programming Methodology and Languages Researcher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "business",
+      "science"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -26128,6 +28628,25 @@ window.CAREERS_ALL = [
       "Data Operations Director",
       "Data Processing Manager",
       "Information Systems Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "tech",
+      "business",
+      "law"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -26342,6 +28861,24 @@ window.CAREERS_ALL = [
       "Computer Hardware Engineers",
       "Computer Hardware Designer",
       "Computer Hardware Developer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -26560,6 +29097,28 @@ window.CAREERS_ALL = [
       "Network Designer",
       "Network Developer",
       "Network Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "build",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -26786,6 +29345,27 @@ window.CAREERS_ALL = [
       "Junior Software Developer",
       "Mainframe Programmer",
       "Systems Programmer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -27015,6 +29595,26 @@ window.CAREERS_ALL = [
       "Help Desk Analyst",
       "Help Desk Technician",
       "IT Support Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "machines"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -27241,6 +29841,27 @@ window.CAREERS_ALL = [
       "Information Systems Planner",
       "Programmer Analyst",
       "Systems Architect"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "business",
+      "build"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -27461,6 +30082,28 @@ window.CAREERS_ALL = [
       "Conference Concierge",
       "Front Desk Agent",
       "Guest Service Agent"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "people",
+      "food"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -27698,6 +30341,27 @@ window.CAREERS_ALL = [
       "Grassland Conservationist",
       "Land Management Forester",
       "Land Reclamation Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "business",
+      "outdoors",
+      "science",
+      "law"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -27917,6 +30581,27 @@ window.CAREERS_ALL = [
       "Construction Inspector",
       "Electrical Inspector",
       "Elevator Inspector"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "build",
+      "law",
+      "transport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -28145,6 +30830,24 @@ window.CAREERS_ALL = [
       "Asphalt Tamping Machine Operator",
       "Blacktop-Paver Operator",
       "Blade Grader Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -28436,6 +31139,24 @@ window.CAREERS_ALL = [
       "Boiler Coverer Helper",
       "Brick Carrier",
       "Brick Washer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -28667,6 +31388,26 @@ window.CAREERS_ALL = [
       "Construction Superintendent",
       "General Contractor",
       "Masonry Contractor Administrator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -28916,6 +31657,23 @@ window.CAREERS_ALL = [
       "Certified Personal Chef",
       "Chef De Partie",
       "Falafel Cart Cook"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "food"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -29148,6 +31906,24 @@ window.CAREERS_ALL = [
       "Correctional Guard",
       "Correctional Sergeant",
       "County Bailiff"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "law",
+      "any"
+    ],
+    "match_interests": [
+      "law",
+      "people"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -29380,6 +32156,26 @@ window.CAREERS_ALL = [
       "Electrical Estimator",
       "Job Estimator",
       "Production Cost Estimator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -29604,6 +32400,27 @@ window.CAREERS_ALL = [
       "Realtime Captioner",
       "Stenocaptioner",
       "Voice Writing Reporter"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "commerce",
+      "arts",
+      "law",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "words",
+      "law"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -29862,6 +32679,23 @@ window.CAREERS_ALL = [
       "Comic Book Artist",
       "Comic Illustrator",
       "Commercial Artist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "build",
+      "design"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -30087,6 +32921,25 @@ window.CAREERS_ALL = [
       "Debt Management Counselor",
       "Student Financial Aid Counselor",
       "Student Loan Counselor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "people"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -30327,6 +33180,23 @@ window.CAREERS_ALL = [
       "Customer Relations Representative",
       "Customer Support Representative",
       "Gas Distribution and Emergency Clerk"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "any"
+    ],
+    "match_interests": [
+      "people",
+      "business"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -30550,6 +33420,23 @@ window.CAREERS_ALL = [
       "Burlesque Dancer",
       "Dance Artist",
       "Dance Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "design",
+      "sport"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -30779,6 +33666,28 @@ window.CAREERS_ALL = [
       "Database Administration Manager",
       "Database Coordinator",
       "Database Developer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "business",
+      "build",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -30998,6 +33907,29 @@ window.CAREERS_ALL = [
       "Data Analytics Specialist",
       "Data Mining Analyst",
       "Data Visualization Developer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "business",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -31218,6 +34150,23 @@ window.CAREERS_ALL = [
       "Newspaper Delivery Driver",
       "Parcel Truck Driver",
       "Pizza Delivery Driver"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "transport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -31454,6 +34403,26 @@ window.CAREERS_ALL = [
       "Crown Ceramist",
       "Crown and Bridge Dental Lab Technician",
       "Crown and Bridge Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "vocational",
+      "health",
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "health",
+      "design"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -31697,6 +34666,23 @@ window.CAREERS_ALL = [
       "Orthodontist Assistant",
       "Registered Dental Assistant",
       "Surgical Dental Assistant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -31928,6 +34914,23 @@ window.CAREERS_ALL = [
       "Oral Hygienist",
       "RDH",
       "Registered Dental Hygienist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -32172,6 +35175,24 @@ window.CAREERS_ALL = [
       "Invisible Braces Orthodontist",
       "Maxillofacial Pathology",
       "Maxillofacial Prosthetics Dentist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -32408,6 +35429,27 @@ window.CAREERS_ALL = [
       "Electronic Pagination System Operator",
       "Electronic Publisher",
       "Electronic Publishing Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "tech",
+      "design",
+      "words"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -32646,6 +35688,24 @@ window.CAREERS_ALL = [
       "Echocardiography Technician",
       "Echocardiology Technologist",
       "Registered Diagnostic Medical Sonographer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "machines"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -32858,6 +35918,25 @@ window.CAREERS_ALL = [
       "School Bus Mechanic",
       "Tractor Trailer Mechanic",
       "Truck Engine Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "teaching",
+      "transport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -33094,6 +36173,24 @@ window.CAREERS_ALL = [
       "Public Health Dietitian",
       "Public Health Nutritionist",
       "Research Dietitian"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "science",
+      "food"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -33345,6 +36442,26 @@ window.CAREERS_ALL = [
       "Building Drafter",
       "Circuit Board Drafter",
       "Civil Computer-Aided Design and Drafting Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "build",
+      "design"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -33566,6 +36683,26 @@ window.CAREERS_ALL = [
       "Drywall Installer",
       "Drywall Sander",
       "Drywall Stripper"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "build",
+      "design"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -33794,6 +36931,26 @@ window.CAREERS_ALL = [
       "Environmental Economist",
       "Industrial Economist",
       "Labor Economist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "science",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "science"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -34018,6 +37175,24 @@ window.CAREERS_ALL = [
       "Copy Editor",
       "Index Editor",
       "Manuscript Editor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "design",
+      "business",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -34249,6 +37424,25 @@ window.CAREERS_ALL = [
       "Electronic Instrument Testing Technician",
       "Lighting Engineering Technician",
       "Programmable Logic Controller Programmer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -34481,6 +37675,24 @@ window.CAREERS_ALL = [
       "Electronic Design Automation Engineer",
       "Electronic Engineer",
       "Electronic Parts Designer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -34713,6 +37925,23 @@ window.CAREERS_ALL = [
       "Auto Radio Mechanic",
       "Automotive Electrician",
       "Battery Repairer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -34921,6 +38150,24 @@ window.CAREERS_ALL = [
       "Electrical Lineworker",
       "Power Lineworker",
       "Underground Conduit Installer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "transport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -35139,6 +38386,24 @@ window.CAREERS_ALL = [
       "House Wirer",
       "Licensed Electrician",
       "Lighting Fixture Installer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -35365,6 +38630,24 @@ window.CAREERS_ALL = [
       "Robotics Testing Technician",
       "Unmanned Aerial Vehicle Operator",
       "Unmanned Air Systems Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "transport"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -35599,6 +38882,25 @@ window.CAREERS_ALL = [
       "K-8 School Principal",
       "Middle School Principal",
       "Secondary School Principal"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business",
+      "outdoors",
+      "teaching"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -35814,6 +39116,24 @@ window.CAREERS_ALL = [
       "Elevator Repair and Maintenance Technician",
       "Elevator Service Technician",
       "Escalator Installer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -36049,6 +39369,23 @@ window.CAREERS_ALL = [
       "Emergency Planner",
       "Emergency Planning and Response Manager",
       "Emergency Preparedness Coordinator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -36288,6 +39625,24 @@ window.CAREERS_ALL = [
       "EMT-I/85",
       "EMT-I/99",
       "Flight Paramedic"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "transport"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -36525,6 +39880,26 @@ window.CAREERS_ALL = [
       "Marina Club Manager",
       "Skating Rink Manager",
       "Ski Resort Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "outdoors",
+      "sport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -36749,6 +40124,25 @@ window.CAREERS_ALL = [
       "Environmental Remediation Engineering Technician",
       "Environmental Technician",
       "Pollution Control Engineering Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "outdoors"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -36980,6 +40374,24 @@ window.CAREERS_ALL = [
       "Pollution Control Engineer",
       "Soil Engineer",
       "Waste Management Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "outdoors"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -37206,6 +40618,28 @@ window.CAREERS_ALL = [
       "Pollution Control Technician",
       "Public Health Sanitarian Technician",
       "Radon Inspector"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "business",
+      "machines",
+      "outdoors",
+      "science"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -37430,6 +40864,26 @@ window.CAREERS_ALL = [
       "Health Environmentalist",
       "Water Pollution Scientist",
       "Water Quality Analyst"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "health",
+      "outdoors",
+      "science",
+      "food"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -37655,6 +41109,27 @@ window.CAREERS_ALL = [
       "Malariologist",
       "Medical Epidemiologist",
       "Pharmacoepidemiologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "health",
+      "numbers",
+      "outdoors",
+      "science",
+      "law"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -37879,6 +41354,26 @@ window.CAREERS_ALL = [
       "Applied Exercise Physiologist",
       "Clinical Exercise Physiologist",
       "Kinesiotherapist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "numbers",
+      "machines",
+      "sport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -38133,6 +41628,27 @@ window.CAREERS_ALL = [
       "Christmas Tree Farm Manager",
       "Dairy Farm Manager",
       "Fish Hatchery Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "science",
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "outdoors"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -38353,6 +41869,23 @@ window.CAREERS_ALL = [
       "Custom Furrier",
       "Dance Costume Designer",
       "Dress Designer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -38579,6 +42112,23 @@ window.CAREERS_ALL = [
       "Motion Picture Camera Operator",
       "Movie Editor",
       "Movie Shot Camera Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "design",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -38810,6 +42360,25 @@ window.CAREERS_ALL = [
       "Financial Risk Analyst",
       "Institutional Commodity Analyst",
       "Organizational Investment Analyst"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -39093,6 +42662,26 @@ window.CAREERS_ALL = [
       "Casino Cage Cashier",
       "Casino Cashier",
       "Charge Authorizer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "words"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -39324,6 +42913,25 @@ window.CAREERS_ALL = [
       "Home Mortgage Disclosure Act Specialist",
       "Payroll Examiner",
       "Pension Examiner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "law"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -39562,6 +43170,24 @@ window.CAREERS_ALL = [
       "City Treasurer",
       "Comptroller",
       "Credit Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -39776,6 +43402,25 @@ window.CAREERS_ALL = [
       "Marine Firefighter",
       "Municipal Firefighter",
       "Smoke Jumper"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "law",
+      "people",
+      "build"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -40018,6 +43663,28 @@ window.CAREERS_ALL = [
       "Certified Vehicle Fire Investigator",
       "Environmental Protection Fire Control Officer",
       "Fire Hazard Inspector"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "commerce",
+      "arts",
+      "law",
+      "vocational"
+    ],
+    "match_interests": [
+      "build",
+      "outdoors",
+      "design",
+      "law"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -40254,6 +43921,27 @@ window.CAREERS_ALL = [
       "Crab Fisher",
       "Crabber",
       "Deer Hunter"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "commerce",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "outdoors",
+      "food"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -40480,6 +44168,28 @@ window.CAREERS_ALL = [
       "Group Fitness Instructor",
       "Personal Fitness Trainer",
       "Personal Trainer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "people",
+      "teaching",
+      "transport",
+      "sport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -40690,6 +44400,24 @@ window.CAREERS_ALL = [
       "Airline Flight Attendant",
       "Airplane Flight Attendant",
       "Flight Steward"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "transport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -40927,6 +44655,24 @@ window.CAREERS_ALL = [
       "Cork Floor Installer",
       "Floor Finisher",
       "Floor Refinisher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -41145,6 +44891,24 @@ window.CAREERS_ALL = [
       "Florist",
       "Florist Designer",
       "Flower Arranger"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "outdoors",
+      "design"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -41385,6 +45149,26 @@ window.CAREERS_ALL = [
       "Barback",
       "Barista",
       "Boat Hop"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "people",
+      "food"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -41592,6 +45376,23 @@ window.CAREERS_ALL = [
       "Fruit and Vegetable Parer",
       "Salad Maker",
       "Sandwich Maker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "food"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -41833,6 +45634,24 @@ window.CAREERS_ALL = [
       "Cheese Processor",
       "Coffee Roaster",
       "Cottage Cheese Maker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "food"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -42067,6 +45886,25 @@ window.CAREERS_ALL = [
       "Food and Beverage Manager",
       "Restaurant General Manager",
       "Tavern Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "food"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -42293,6 +46131,24 @@ window.CAREERS_ALL = [
       "Crime Scene Technician",
       "Criminalist Technician",
       "Fingerprint Expert"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -42529,6 +46385,28 @@ window.CAREERS_ALL = [
       "Rangelands Conservation Laborer",
       "Reforestation Worker",
       "Seedling Puller"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "commerce",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "outdoors",
+      "science"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -42751,6 +46629,25 @@ window.CAREERS_ALL = [
       "Campaign Fundraiser",
       "Donor Relations Officer",
       "Fundraising Officer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -42961,6 +46858,26 @@ window.CAREERS_ALL = [
       "Funeral Home Director",
       "Funeral Home Manager",
       "Funeral Service Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "people"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -43220,6 +47137,27 @@ window.CAREERS_ALL = [
       "Blackjack Dealer",
       "Blackjack Pit Boss",
       "Blackjack Supervisor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "people"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -43433,6 +47371,25 @@ window.CAREERS_ALL = [
       "General Maintenance Worker",
       "Maintenance Mechanic",
       "Mechanics Handyman"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "design"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -43668,6 +47625,25 @@ window.CAREERS_ALL = [
       "Office Assistant",
       "Office Clerk",
       "Real Estate Clerk"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "business"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -43893,6 +47869,24 @@ window.CAREERS_ALL = [
       "Chromosomal Disorders Counselor",
       "Mitochondrial Disorders Counselor",
       "Prenatal Genetic Counselor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "science",
+      "people"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -44114,6 +48108,23 @@ window.CAREERS_ALL = [
       "Glaciologist",
       "Physical Geographer",
       "Political Geographer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -44343,6 +48354,26 @@ window.CAREERS_ALL = [
       "Magnetometer Operator",
       "Mineral Technologist",
       "Mining Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "outdoors",
+      "science"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -44582,6 +48613,25 @@ window.CAREERS_ALL = [
       "Geochemist",
       "Geodesist",
       "Geologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "outdoors",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -44794,6 +48844,24 @@ window.CAREERS_ALL = [
       "Stained Glass Installer",
       "Stained Glass Joiner",
       "Window Glazier"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -44999,6 +49067,24 @@ window.CAREERS_ALL = [
       "Graphic Designers",
       "Graphic Artist",
       "Visual Designer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -45248,6 +49334,27 @@ window.CAREERS_ALL = [
       "Greenskeeper Laborer",
       "Grounds Caretaker",
       "Grounds Maintenance Worker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "commerce",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "outdoors"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -45517,6 +49624,23 @@ window.CAREERS_ALL = [
       "Bagger",
       "Beer Coil Cleaner",
       "Boat Detailer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -45729,6 +49853,24 @@ window.CAREERS_ALL = [
       "Hazmat Technician",
       "Irradiated Fuel Handler",
       "Lead Abatement Worker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -45955,6 +50097,24 @@ window.CAREERS_ALL = [
       "Product Safety Engineer",
       "Product Safety Test Engineer",
       "System Safety Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -46165,6 +50325,26 @@ window.CAREERS_ALL = [
       "Diabetes Educator",
       "Health Educator",
       "Public Health Educator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts"
+    ],
+    "match_interests": [
+      "health",
+      "people",
+      "teaching"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -46394,6 +50574,25 @@ window.CAREERS_ALL = [
       "Health Informatics Specialist",
       "Health Information Analyst",
       "Health Information Systems Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "machines"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -46608,6 +50807,23 @@ window.CAREERS_ALL = [
       "Furnace Fitter",
       "Gas Furnace Installer",
       "Heating, Ventilation, and Air Conditioning (HVAC) Mechanic"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -46828,6 +51044,24 @@ window.CAREERS_ALL = [
       "Dump Truck Driver",
       "Fuel Truck Driver",
       "Garbage Truck Driver"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "transport",
+      "machines"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -47058,6 +51292,27 @@ window.CAREERS_ALL = [
       "Dairy Equipment Mechanic",
       "Dairy Equipment Repairer",
       "Dragline Mechanic"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "build",
+      "outdoors",
+      "design"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -47279,6 +51534,26 @@ window.CAREERS_ALL = [
       "High School History Teacher",
       "High School Math Teacher",
       "High School Teacher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "science",
+      "words",
+      "teaching"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -47490,6 +51765,25 @@ window.CAREERS_ALL = [
       "Genealogist",
       "Historiographer",
       "Protohistorian"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "arts",
+      "education"
+    ],
+    "match_interests": [
+      "words",
+      "teaching",
+      "science"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -47733,6 +52027,25 @@ window.CAREERS_ALL = [
       "Home Health Attendant",
       "Home Hospice Aide",
       "Personal Support Worker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "health",
+      "people"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -47966,6 +52279,24 @@ window.CAREERS_ALL = [
       "Personnel Director",
       "Personnel Manager",
       "Position Description Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business",
+      "people"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -48208,6 +52539,26 @@ window.CAREERS_ALL = [
       "Job Placement Officer",
       "Job Placement Specialist",
       "Job Recruiter"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "people",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -48418,6 +52769,24 @@ window.CAREERS_ALL = [
       "Hydrogeologist",
       "Isotope Hydrologist",
       "Surface Hydrologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "outdoors",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -48644,6 +53013,24 @@ window.CAREERS_ALL = [
       "Ceramic Designer",
       "Ceramic Mold Designer",
       "Furniture Designer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -48870,6 +53257,24 @@ window.CAREERS_ALL = [
       "Production Control Technologist",
       "Time Study Technician",
       "Time Study Technologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -49089,6 +53494,23 @@ window.CAREERS_ALL = [
       "Manufacturing Engineer",
       "Packaging Engineer",
       "Production Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -49306,6 +53728,24 @@ window.CAREERS_ALL = [
       "Foundry Equipment Mechanic",
       "Hydroelectric Machinery Mechanic",
       "Industrial Conveyor Belt Repairer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -49540,6 +53980,25 @@ window.CAREERS_ALL = [
       "Plant Manager",
       "Plant Superintendent",
       "Production Control Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "tech",
+      "business",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -49838,6 +54297,23 @@ window.CAREERS_ALL = [
       "Assistant Innkeeper",
       "Catalogue Clerk",
       "Census Clerk"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -50061,6 +54537,27 @@ window.CAREERS_ALL = [
       "Information Security Analyst",
       "Information Systems Security Analyst",
       "Network Security Analyst"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "law"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -50281,6 +54778,26 @@ window.CAREERS_ALL = [
       "Curriculum and Instruction Director",
       "Instructional Materials Director",
       "School Curriculum Developer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "design",
+      "words",
+      "teaching"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -50499,6 +55016,25 @@ window.CAREERS_ALL = [
       "Cork Insulator",
       "Heat and Frost Insulator",
       "Insulation Machine Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "outdoors"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -50730,6 +55266,25 @@ window.CAREERS_ALL = [
       "Life Insurance Agent",
       "Life Insurance Salesperson",
       "Pension Agent"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "business"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -50965,6 +55520,26 @@ window.CAREERS_ALL = [
       "Insurance Writer",
       "Underwriting Account Representative",
       "Underwriting Service Representative"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "business",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -51183,6 +55758,24 @@ window.CAREERS_ALL = [
       "Interior Designer",
       "Kitchen Designer",
       "Kitchen and Bath Designer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "build",
+      "design",
+      "food"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -51398,6 +55991,24 @@ window.CAREERS_ALL = [
       "Diplomatic Interpreter",
       "Language Translator",
       "Translator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "design",
+      "words",
+      "law"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -51625,6 +56236,25 @@ window.CAREERS_ALL = [
       "Ornamental Ironworker",
       "Post Tensioning Ironworker",
       "Pre-Engineered Metal Building Ironworker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "transport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -51857,6 +56487,28 @@ window.CAREERS_ALL = [
       "Floor Cleaner",
       "Heavy Duty Custodian",
       "Industrial Plant Custodian"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "commerce",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "outdoors"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -52082,6 +56734,24 @@ window.CAREERS_ALL = [
       "Gem Cutter",
       "Gemologist",
       "Goldsmith"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -52317,6 +56987,28 @@ window.CAREERS_ALL = [
       "Circuit Court Judge",
       "County Court Judge",
       "Criminal Court Judge"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "commerce",
+      "arts",
+      "law",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "business",
+      "law",
+      "sport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -52538,6 +57230,26 @@ window.CAREERS_ALL = [
       "Elementary School Teacher",
       "Grades 1 Through 5 Teacher",
       "Kindergarten Teacher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "words",
+      "teaching",
+      "sport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -52769,6 +57481,25 @@ window.CAREERS_ALL = [
       "Labor Relations Consultant",
       "Labor Relations Representative",
       "Union Representative"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -52990,6 +57721,25 @@ window.CAREERS_ALL = [
       "Golf Course Designer",
       "Landscape Architect",
       "Landscape Designer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "outdoors",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -53239,6 +57989,26 @@ window.CAREERS_ALL = [
       "Associate Attorney",
       "Attorney",
       "Attorney At Law"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "commerce",
+      "arts",
+      "law",
+      "vocational"
+    ],
+    "match_interests": [
+      "science",
+      "law"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -53477,6 +58247,27 @@ window.CAREERS_ALL = [
       "Collection Development Librarian",
       "College Librarian",
       "Electronic Resources Librarian"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "design",
+      "words",
+      "teaching"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -53705,6 +58496,26 @@ window.CAREERS_ALL = [
       "Film Library Clerk",
       "Library Acquisitions Technician",
       "Library Aide"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "teaching",
+      "machines",
+      "words"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -53946,6 +58757,23 @@ window.CAREERS_ALL = [
       "Licensed Vocational Nurse",
       "Pediatric Licensed Practical Nurse",
       "Triage Licensed Practical Nurse"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -54180,6 +59008,25 @@ window.CAREERS_ALL = [
       "Loan Reviewer",
       "Payday Loan Officer",
       "Real Estate Loan Officer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -54413,6 +59260,24 @@ window.CAREERS_ALL = [
       "Hotel Operations Manager",
       "Innkeeper",
       "Lodging Facilities Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -54675,6 +59540,27 @@ window.CAREERS_ALL = [
       "Grapple Operator",
       "Grapple Skidder Operator",
       "Loader Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "commerce",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "outdoors"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -54904,6 +59790,26 @@ window.CAREERS_ALL = [
       "Logistics Coordinator",
       "Logistics Planner",
       "Logistics Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "design",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -55125,6 +60031,25 @@ window.CAREERS_ALL = [
       "Manual Lathe Machinist",
       "Metal Die Finisher",
       "Metal Gauge Maker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -55362,6 +60287,25 @@ window.CAREERS_ALL = [
       "Clerical Methods Analyst",
       "Commercial Specialist",
       "Industrial Analyst"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -55564,6 +60508,27 @@ window.CAREERS_ALL = [
       "Fingernail Sculptor",
       "Nail Technician",
       "Pedicurist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "design",
+      "people"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -55788,6 +60753,25 @@ window.CAREERS_ALL = [
       "Marine Structural Designer",
       "Naval Engineer",
       "Ships Equipment Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "design",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -56023,6 +61007,25 @@ window.CAREERS_ALL = [
       "Marketing Consultant",
       "Marketing Forecaster",
       "Marketing Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -56235,6 +61238,25 @@ window.CAREERS_ALL = [
       "Marriage Counselor",
       "Marriage Therapist",
       "Relationship Counselor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts"
+    ],
+    "match_interests": [
+      "health",
+      "people"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -56481,6 +61503,26 @@ window.CAREERS_ALL = [
       "Brick Chimney Builder",
       "Brick Setter",
       "Bricklayer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "numbers",
+      "build",
+      "design"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -56725,6 +61767,23 @@ window.CAREERS_ALL = [
       "Masseuse",
       "Massotherapist",
       "Rolfer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -56964,6 +62023,25 @@ window.CAREERS_ALL = [
       "Cherry Picker Operator",
       "Chip Bin Conveyor Tender",
       "Coal Tower Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "transport"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -57229,6 +62307,25 @@ window.CAREERS_ALL = [
       "Freight Clerk",
       "Incoming Freight Clerk",
       "Inventory Control Clerk"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "transport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -57458,6 +62555,23 @@ window.CAREERS_ALL = [
       "Metallographer",
       "Metallurgical Engineer",
       "Metallurgist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -57697,6 +62811,29 @@ window.CAREERS_ALL = [
       "Biostatistician",
       "Cipher Expert",
       "Cryptanalyst"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "business",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -57931,6 +63068,26 @@ window.CAREERS_ALL = [
       "Crab Picker",
       "Deboner",
       "Fish Cutter"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "transport",
+      "food"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -58156,6 +63313,23 @@ window.CAREERS_ALL = [
       "Mechanical Engineering Technician",
       "Mechanical Engineering Technologist",
       "Optomechanical Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -58383,6 +63557,25 @@ window.CAREERS_ALL = [
       "Heating and Cooling Systems Engineer",
       "Tool Engineer",
       "Tool and Die Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -58636,6 +63829,24 @@ window.CAREERS_ALL = [
       "Emergency Medical Service Coordinator",
       "Health Care Manager",
       "Health Information Services Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "health",
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -58874,6 +64085,24 @@ window.CAREERS_ALL = [
       "Morgue Attendant",
       "Ocular Care Aide",
       "Optometric Aide"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "health"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -59093,6 +64322,24 @@ window.CAREERS_ALL = [
       "Medical Dosimetrists",
       "Certified Medical Dosimetrist",
       "Qualified Medical Dosimetrist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "design",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -59315,6 +64562,24 @@ window.CAREERS_ALL = [
       "Dental Equipment Mechanic",
       "Dental Equipment Repairer",
       "Durable Medical Equipment Repairer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "machines"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -59538,6 +64803,25 @@ window.CAREERS_ALL = [
       "Health Information Coder",
       "Health Records Technician",
       "Medical Bill Coder"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "machines"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -59767,6 +65051,25 @@ window.CAREERS_ALL = [
       "Immunochemist",
       "Industrial Pharmacist",
       "Medical Health Researcher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "health",
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -60001,6 +65304,24 @@ window.CAREERS_ALL = [
       "Pathology Transcriptionist",
       "Radiology Transcriptionist",
       "Registered Medical Transcriptionist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "health"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -60246,6 +65567,24 @@ window.CAREERS_ALL = [
       "Conference Services Director",
       "Conference Services Manager",
       "Convention Planner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -60564,6 +65903,23 @@ window.CAREERS_ALL = [
       "Aluminum Pourer",
       "Annealing Furnace Operator",
       "Anodizer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -60786,6 +66142,24 @@ window.CAREERS_ALL = [
       "Public Health Microbiologist",
       "Quality Control Microbiologist",
       "Virologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "health",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -60995,6 +66369,25 @@ window.CAREERS_ALL = [
       "Junior High School Teacher",
       "Middle School PE Teacher",
       "Middle School Science Teacher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "words",
+      "teaching"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -61243,6 +66636,27 @@ window.CAREERS_ALL = [
     ],
     "roles_list": [
       "Military Careers"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "commerce",
+      "arts",
+      "law",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "law",
+      "transport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -61466,6 +66880,27 @@ window.CAREERS_ALL = [
       "Mineral Engineer",
       "Mining Engineer",
       "Seismic Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "outdoors",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -61702,6 +67137,26 @@ window.CAREERS_ALL = [
       "Hand Model",
       "Hat Model",
       "Photographer's Model"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -61927,6 +67382,23 @@ window.CAREERS_ALL = [
       "Maestro",
       "Music Adapter",
       "Music Arranger"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "design",
+      "sport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -62173,6 +67645,24 @@ window.CAREERS_ALL = [
       "Cellist",
       "Choir Member",
       "Church Organist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "design",
+      "sport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -62399,6 +67889,26 @@ window.CAREERS_ALL = [
       "Geochemical Manager",
       "Geophysical Manager",
       "Ocean Program Administrator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "outdoors",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -62629,6 +68139,27 @@ window.CAREERS_ALL = [
       "Network Coordinator",
       "Network Support Coordinator",
       "Network Support Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "business",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -62860,6 +68391,24 @@ window.CAREERS_ALL = [
       "Desk Reporter",
       "Film Critic",
       "Foreign Correspondent"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "design",
+      "tech",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -63089,6 +68638,24 @@ window.CAREERS_ALL = [
       "Radiation Engineer",
       "Reactor Engineer",
       "Reactor Projects Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -63320,6 +68887,24 @@ window.CAREERS_ALL = [
       "Nuclear Medical Technologist",
       "Radioisotope Technologist",
       "Registered Nuclear Medicine Technologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "science"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -63531,6 +69116,25 @@ window.CAREERS_ALL = [
       "Nuclear Monitoring Technician",
       "Radiation Protection Technician",
       "Radiochemical Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -63783,6 +69387,22 @@ window.CAREERS_ALL = [
       "Certified Nurse Midwife (CNM)",
       "Certified Nurse Practitioner",
       "Certified Pediatric Nurse Practitioner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -64042,6 +69662,25 @@ window.CAREERS_ALL = [
       "Hospital Aide",
       "Hospital Attendant",
       "Hospital Orderly"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "health",
+      "people"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -64293,6 +69932,26 @@ window.CAREERS_ALL = [
       "Environmental Health Sanitarian",
       "Environmental Health Technologist",
       "Ergonomics Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "numbers",
+      "machines",
+      "build",
+      "outdoors"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -64523,6 +70182,22 @@ window.CAREERS_ALL = [
       "OT",
       "Occupational Therapist",
       "Registered Occupational Therapist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -64773,6 +70448,22 @@ window.CAREERS_ALL = [
       "OT Aide",
       "Occupational Rehabilitation Aide",
       "Occupational Therapist Aide"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -65004,6 +70695,24 @@ window.CAREERS_ALL = [
       "Gas Derrick Operator",
       "Gas Floorhand",
       "Natural Gas Shothole Driller"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -65220,6 +70929,29 @@ window.CAREERS_ALL = [
       "Operations Analyst",
       "Procedure Analyst",
       "Process Analyst"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "numbers",
+      "business",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -65457,6 +71189,23 @@ window.CAREERS_ALL = [
       "Licensed Optical Dispenser",
       "Licensed Optician",
       "Optical Dispenser"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -65681,6 +71430,24 @@ window.CAREERS_ALL = [
     "roles_list": [
       "Optometrists",
       "Doctor of Optometry"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "design",
+      "sport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -65915,6 +71682,22 @@ window.CAREERS_ALL = [
       "Licensed Prosthetist",
       "Orthotic/Prosthetic Practitioner",
       "Orthotist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -66133,6 +71916,27 @@ window.CAREERS_ALL = [
       "Industrial Painter",
       "Parking Line Painter",
       "Roof Painter"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "outdoors",
+      "design",
+      "transport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -66358,6 +72162,25 @@ window.CAREERS_ALL = [
       "Automobile Refinisher",
       "Automotive Paint Technician",
       "Automotive Refinish Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "design"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -66583,6 +72406,26 @@ window.CAREERS_ALL = [
       "Legal Assistant",
       "Paralegal",
       "Summer Associate"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "commerce",
+      "arts",
+      "law",
+      "vocational"
+    ],
+    "match_interests": [
+      "science",
+      "law"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -66818,6 +72661,25 @@ window.CAREERS_ALL = [
       "Individual Pension Adviser",
       "Individual Pension Consultant",
       "Personal Financial Planner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "people"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -67047,6 +72909,28 @@ window.CAREERS_ALL = [
       "Pest Controller",
       "Rat Exterminator",
       "Rodent Exterminator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "commerce",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "outdoors"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -67268,6 +73152,22 @@ window.CAREERS_ALL = [
       "Oil Exploration Engineer",
       "Oil Well Engineer",
       "Petroleum Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -67497,6 +73397,22 @@ window.CAREERS_ALL = [
       "Druggist",
       "Hospital Pharmacist",
       "Registered Pharmacist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -67735,6 +73651,25 @@ window.CAREERS_ALL = [
       "Certified Pharmacy Technician",
       "Pharmacist Technician",
       "Pharmacy Laboratory Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -67958,6 +73893,25 @@ window.CAREERS_ALL = [
       "Certified Phlebotomy Technician",
       "Phlebotomy Technician",
       "Venipuncturist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -68182,6 +74136,26 @@ window.CAREERS_ALL = [
       "Medical Photographer",
       "News Photographer",
       "Newspaper Photojournalist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "business",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -68432,6 +74406,23 @@ window.CAREERS_ALL = [
       "Physical Therapy Assistant",
       "Physical Therapy Technician",
       "Physiotherapy Aide"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "machines"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -68667,6 +74658,22 @@ window.CAREERS_ALL = [
       "Pediatric Physical Therapist",
       "Physiotherapist",
       "Pulmonary Physical Therapist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -68900,6 +74907,23 @@ window.CAREERS_ALL = [
       "Orthopedic Physician Assistant",
       "Pediatric Physician Assistant",
       "Radiology Practitioner Assistant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "people"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -69214,6 +75238,25 @@ window.CAREERS_ALL = [
       "Attending Anesthesiologist",
       "Aviation Medicine Specialist",
       "Board Certified Family Physician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "people",
+      "transport",
+      "sport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -69456,6 +75499,26 @@ window.CAREERS_ALL = [
       "Extragalactic Astronomer",
       "Fluid Dynamicist",
       "Galactic Astronomer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "machines",
+      "science",
+      "design",
+      "sport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -69677,6 +75740,24 @@ window.CAREERS_ALL = [
       "Industrial Gas Fitter",
       "Marine Pipefitter",
       "Marine Steamfitter"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -69911,6 +75992,24 @@ window.CAREERS_ALL = [
       "Foot and Ankle Surgeon",
       "Orthopedic Podiatrist",
       "Podiatric Physician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "science",
+      "sport"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -70172,6 +76271,25 @@ window.CAREERS_ALL = [
       "Constable",
       "Cop",
       "Criminal Investigator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "law",
+      "arts",
+      "any"
+    ],
+    "match_interests": [
+      "law",
+      "people"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -70392,6 +76510,25 @@ window.CAREERS_ALL = [
       "Political Consultant",
       "Political Research Scientist",
       "Political Researcher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "law",
+      "arts"
+    ],
+    "match_interests": [
+      "law",
+      "words",
+      "people"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -70640,6 +76777,25 @@ window.CAREERS_ALL = [
       "Flat Sorting Machine Clerk",
       "Letter Carrier",
       "Mail Deliverer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "machines"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -70873,6 +77029,24 @@ window.CAREERS_ALL = [
       "Provost",
       "University Dean",
       "University Department Chair"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business",
+      "teaching"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -71319,6 +77493,28 @@ window.CAREERS_ALL = [
       "Aeronautical Engineering Professor",
       "African History Professor",
       "African Studies Professor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "numbers",
+      "machines",
+      "science",
+      "words"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -71534,6 +77730,23 @@ window.CAREERS_ALL = [
       "Power Plant Control Room Operator",
       "Power System Dispatcher",
       "Powerhouse Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -71765,6 +77978,25 @@ window.CAREERS_ALL = [
       "Head Start Director",
       "Prekindergarten Program Coordinator",
       "Preschool Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business",
+      "people",
+      "teaching"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -71986,6 +78218,26 @@ window.CAREERS_ALL = [
       "Nursery Teacher",
       "Pre-K Teacher",
       "Pre-Kindergarten Teacher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "words",
+      "teaching"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -72209,6 +78461,25 @@ window.CAREERS_ALL = [
       "Private Eye",
       "Private Investigator",
       "Skip Tracer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "commerce",
+      "arts",
+      "law",
+      "vocational"
+    ],
+    "match_interests": [
+      "law"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -72416,6 +78687,26 @@ window.CAREERS_ALL = [
       "Parole Agent",
       "Parole Officer",
       "Probation Officer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts"
+    ],
+    "match_interests": [
+      "law",
+      "people",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -72653,6 +78944,24 @@ window.CAREERS_ALL = [
       "Independent Video Producer",
       "Motion Picture Director",
       "Movie Producer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "design",
+      "words",
+      "sport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -72872,6 +79181,25 @@ window.CAREERS_ALL = [
       "Project Management Specialists",
       "Design Project Management Specialists",
       "Movie Project Management Specialists"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -73110,6 +79438,27 @@ window.CAREERS_ALL = [
       "Homeowner Association Manager",
       "Land Acquisition Manager",
       "Leasing Property Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "business",
+      "build",
+      "people"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -73346,6 +79695,27 @@ window.CAREERS_ALL = [
       "Real Estate Assessor",
       "Real Property Evaluator",
       "Residential Fee Appraiser"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "business",
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -73577,6 +79947,24 @@ window.CAREERS_ALL = [
       "Psychiatric Nursing Aide",
       "Psychiatric Orderly",
       "Psychiatric Technician Assistant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "machines",
+      "outdoors"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -73813,6 +80201,26 @@ window.CAREERS_ALL = [
       "Experimental Psychologist",
       "Forensic Psychologist",
       "Geropsychologists"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts"
+    ],
+    "match_interests": [
+      "people",
+      "health",
+      "science"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -74049,6 +80457,23 @@ window.CAREERS_ALL = [
       "Fundraising Director",
       "Public Affairs Director",
       "Public Information Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -74273,6 +80698,25 @@ window.CAREERS_ALL = [
       "Press Secretary",
       "Public Affairs Officer",
       "Public Relations Counselor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "business",
+      "outdoors",
+      "design",
+      "people"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -74512,6 +80956,25 @@ window.CAREERS_ALL = [
       "Emergency Communications Operator",
       "Emergency Operator",
       "Emergency Telecommunications Dispatcher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "tech"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -74762,6 +81225,25 @@ window.CAREERS_ALL = [
       "Cotton Buyer",
       "Director of Strategic Sourcing",
       "Equipment, Supplies, and Tools Purchasing Agent"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -74975,6 +81457,23 @@ window.CAREERS_ALL = [
       "Machined Parts Quality Inspector",
       "Petroleum Sampler",
       "Quality Assurance Inspector"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -75193,6 +81692,23 @@ window.CAREERS_ALL = [
       "Radiation Therapists",
       "Radiation Therapy Technologist",
       "Registered Radiation Therapist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -75428,6 +81944,24 @@ window.CAREERS_ALL = [
       "Radiologic Technician",
       "Registered Radiologic Technologist",
       "Skiagrapher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "machines"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -75657,6 +82191,25 @@ window.CAREERS_ALL = [
       "Dinkey Operator",
       "Engine Hostler",
       "Freight Brake Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "people",
+      "transport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -75889,6 +82442,26 @@ window.CAREERS_ALL = [
       "Land Sales Agent",
       "Licensed Real Estate Broker",
       "Right of Way Agent"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "outdoors"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -76116,6 +82689,27 @@ window.CAREERS_ALL = [
       "Dental Receptionist",
       "Front Desk Receptionist",
       "Land Leasing Information Clerk"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "tech",
+      "health",
+      "people"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -76343,6 +82937,28 @@ window.CAREERS_ALL = [
       "Mountain Bike Patroller",
       "OEC Technician",
       "Outdoor Emergency Care Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "commerce",
+      "arts",
+      "law",
+      "vocational"
+    ],
+    "match_interests": [
+      "law",
+      "machines",
+      "outdoors",
+      "sport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -76579,6 +83195,24 @@ window.CAREERS_ALL = [
       "Certified Therapeutic Recreation Specialist",
       "Drama Therapist",
       "Therapeutic Recreation Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "people",
+      "sport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -76787,6 +83421,27 @@ window.CAREERS_ALL = [
       "Recreational Activities Aide",
       "Recreational Activities Assistant",
       "Recreational Aide"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "design",
+      "people",
+      "sport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -77037,6 +83692,23 @@ window.CAREERS_ALL = [
       "Coronary Care Unit Nurse",
       "Emergency Room RN",
       "Endoscopy Registered Nurse"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "people"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -77259,6 +83931,27 @@ window.CAREERS_ALL = [
       "Employment Specialist",
       "Human Services Care Specialist",
       "Job Coach"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts"
+    ],
+    "match_interests": [
+      "health",
+      "business",
+      "people",
+      "teaching"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -77500,6 +84193,23 @@ window.CAREERS_ALL = [
       "RRT",
       "Registered Respiratory Therapist",
       "Respiratory Therapist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -77747,6 +84457,26 @@ window.CAREERS_ALL = [
       "Electronic Parts Salesperson",
       "Menswear Salesperson",
       "New Car Salesperson"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "business",
+      "machines"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -77964,6 +84694,24 @@ window.CAREERS_ALL = [
       "Residential Roofer",
       "Sheet Metal Roofer",
       "Shingles Roofer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -78187,6 +84935,24 @@ window.CAREERS_ALL = [
       "Aerospace Products Sales Engineer",
       "Missile Navigation Systems Sales Engineer",
       "Nuclear Equipment Sales Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -78424,6 +85190,24 @@ window.CAREERS_ALL = [
       "Sales Account Manager",
       "Sales Director",
       "Territory Sales Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -78643,6 +85427,25 @@ window.CAREERS_ALL = [
       "Guidance Counselor",
       "International Student Counselor",
       "School Adjustment Counselor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts"
+    ],
+    "match_interests": [
+      "people",
+      "teaching"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -78884,6 +85687,27 @@ window.CAREERS_ALL = [
       "Executive Assistant",
       "Hospital Secretary",
       "Law Secretary"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "business",
+      "law"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -79120,6 +85944,24 @@ window.CAREERS_ALL = [
       "Investment Banker",
       "Municipal Bond Trader",
       "Mutual Fund Sales Agent"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -79353,6 +86195,25 @@ window.CAREERS_ALL = [
       "Casino Investigator",
       "Casino Surveillance Officer",
       "Gambling Monitor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "commerce",
+      "arts",
+      "law",
+      "vocational"
+    ],
+    "match_interests": [
+      "law"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -79557,6 +86418,23 @@ window.CAREERS_ALL = [
       "Fab Operations Technician",
       "Semiconductor Assembler",
       "Wafer Fabricator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -79768,6 +86646,23 @@ window.CAREERS_ALL = [
       "Set Designer",
       "Stage Scenery Designer",
       "Theater Set Production Designer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "machines",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -79984,6 +86879,25 @@ window.CAREERS_ALL = [
       "Sheet Metal Former",
       "Sheet Metal Installer",
       "Sheet Metal Layout Mechanic"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "design"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -80200,6 +87114,28 @@ window.CAREERS_ALL = [
       "Facialist",
       "Licensed Esthetician",
       "Medical Esthetician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "machines",
+      "people"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -80429,6 +87365,24 @@ window.CAREERS_ALL = [
       "Edge Trimmer Mechanic",
       "Electric Golf Cart Repairers",
       "Electric Wheelchair Repairer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "outdoors"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -80663,6 +87617,24 @@ window.CAREERS_ALL = [
       "Neighborhood Service Center Director",
       "Social Service Director",
       "Social Services Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business",
+      "people"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -80881,6 +87853,26 @@ window.CAREERS_ALL = [
       "Family Service Assistant",
       "Human Services Worker",
       "Social Work Assistant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "people"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -81121,6 +88113,25 @@ window.CAREERS_ALL = [
       "Certified Children, Youth, and Family Social Worker",
       "Certified Social Workers In Health Care",
       "Child Abuse Worker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts"
+    ],
+    "match_interests": [
+      "health",
+      "people"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -81338,6 +88349,25 @@ window.CAREERS_ALL = [
       "Penologist",
       "Rural Sociologist",
       "Urban Sociologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "arts",
+      "science"
+    ],
+    "match_interests": [
+      "people",
+      "words",
+      "science"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -81581,6 +88611,28 @@ window.CAREERS_ALL = [
       "Computer Applications Engineer",
       "Computer Systems Engineer",
       "Computer Systems Software Architect"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "build",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -81783,6 +88835,24 @@ window.CAREERS_ALL = [
       "PV Panel Installer",
       "Photovoltaic (PV) Installation Technician",
       "Solar PV Installer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -82008,6 +89078,25 @@ window.CAREERS_ALL = [
       "Junior High School Special Education Teacher",
       "Kindergarten Special Education Teacher",
       "Middle School Special Education Teacher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "words",
+      "teaching"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -82217,6 +89306,24 @@ window.CAREERS_ALL = [
       "Animator",
       "Multimedia Artist",
       "Special Effects Artist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -82451,6 +89558,24 @@ window.CAREERS_ALL = [
       "Speech Pathologist",
       "Speech Therapist",
       "Speech and Language Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "words",
+      "teaching"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -82658,6 +89783,23 @@ window.CAREERS_ALL = [
       "Boiler Room Operator",
       "Heating, Ventilation, and Air Conditioning (HVAC) Mechanic Boiler Operator",
       "High Pressure Boiler Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -82882,6 +90024,25 @@ window.CAREERS_ALL = [
       "Certified Alcohol and Drug Counselor",
       "Chemical Dependency Counselor",
       "Clinical Mental Health Counselor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts"
+    ],
+    "match_interests": [
+      "health",
+      "people"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -83118,6 +90279,24 @@ window.CAREERS_ALL = [
       "Operating Room Technician",
       "Surgical First Assistant",
       "Surgical Scrub Technologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "machines"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -83358,6 +90537,25 @@ window.CAREERS_ALL = [
       "Geophysical Prospecting Surveying Technician",
       "Mapping Technician",
       "Mineral Surveying Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "science"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -83589,6 +90787,24 @@ window.CAREERS_ALL = [
       "Land Surveyor",
       "Mine Surveyor",
       "Mineral Surveyor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -83799,6 +91015,24 @@ window.CAREERS_ALL = [
       "Pollster",
       "Survey Methodologist",
       "Survey Questionnaire Designer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "science",
+      "design"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -84038,6 +91272,25 @@ window.CAREERS_ALL = [
       "Internal Revenue Service Agent",
       "Revenue Collector",
       "Revenue Enforcement Agent"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -84263,6 +91516,27 @@ window.CAREERS_ALL = [
       "Courtesy Car Driver",
       "Courtesy Van Driver",
       "Funeral Car Driver"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "numbers",
+      "law",
+      "people",
+      "transport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -84509,6 +91783,25 @@ window.CAREERS_ALL = [
       "High School Basic Skills Improvement Program Instructional Aide",
       "Middle School Paraeducator",
       "Secondary School Assistant Teacher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "words",
+      "teaching"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -84724,6 +92017,24 @@ window.CAREERS_ALL = [
       "Handbook Writer",
       "Specifications Writer",
       "Technical Communicator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "design",
+      "machines",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -84945,6 +92256,23 @@ window.CAREERS_ALL = [
       "Fiber Optic Technician",
       "Headend Technician",
       "Private Branch Exchange (PBX ) Installer and Repairer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -85182,6 +92510,25 @@ window.CAREERS_ALL = [
       "Foreign Exchange Clerk",
       "Loan Teller",
       "Money Order Clerk"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "design"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -85439,6 +92786,24 @@ window.CAREERS_ALL = [
       "Chief Financial Officer",
       "Chief Operating Officer",
       "Chief Sustainability Officer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -85657,6 +93022,27 @@ window.CAREERS_ALL = [
       "Museum Guide",
       "River Expedition Guide",
       "Sightseeing Guide"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "science",
+      "words",
+      "people"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -85881,6 +93267,24 @@ window.CAREERS_ALL = [
       "Employee Development Director",
       "Employee Development Manager",
       "Labor Training Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -86118,6 +93522,27 @@ window.CAREERS_ALL = [
       "Insurance Employee Trainer",
       "Job Training Specialist",
       "Training Coordinator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "tech",
+      "numbers",
+      "business",
+      "design",
+      "teaching"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -86357,6 +93782,27 @@ window.CAREERS_ALL = [
       "Logistics Supply Officer",
       "Marine Oil Terminal Superintendent",
       "Traffic Safety Administrator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "people",
+      "transport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -86591,6 +94037,25 @@ window.CAREERS_ALL = [
       "Travel Consultant",
       "Travel Counselor",
       "Travel Service Consultant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "business",
+      "people"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -86809,6 +94274,25 @@ window.CAREERS_ALL = [
       "Reading Tutor",
       "Spanish Tutor",
       "Standardized Test Tutor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "words",
+      "teaching"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -87032,6 +94516,25 @@ window.CAREERS_ALL = [
       "Equestrian Events Judge",
       "Handicapper",
       "Horse Show Judge"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "design",
+      "law",
+      "sport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -87246,6 +94749,25 @@ window.CAREERS_ALL = [
       "Community Development Planner",
       "Regional Planner",
       "Urban Planner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "outdoors",
+      "science",
+      "people"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -87455,6 +94977,23 @@ window.CAREERS_ALL = [
       "Equine Veterinarian",
       "Large Animal Veterinarian",
       "Poultry Pathologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "science"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -87681,6 +95220,25 @@ window.CAREERS_ALL = [
       "Veterinarian Assistant",
       "Veterinarian Helper",
       "Veterinary Attendant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "science",
+      "sport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -87927,6 +95485,25 @@ window.CAREERS_ALL = [
       "Veterinary Lab Tech",
       "Veterinary Laboratory Technician",
       "Veterinary Surgery Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "health",
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -88134,6 +95711,26 @@ window.CAREERS_ALL = [
       "Dining Car Server",
       "Restaurant Server",
       "Wine Steward"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "science",
+      "arts",
+      "vocational"
+    ],
+    "match_interests": [
+      "people",
+      "food"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -88345,6 +95942,23 @@ window.CAREERS_ALL = [
       "Waste Treatment Operator",
       "Wastewater Operator",
       "Water Plant Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -88596,6 +96210,24 @@ window.CAREERS_ALL = [
       "Boat Pilot",
       "Car Ferry Captain",
       "Car Ferry Master"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "transport",
+      "outdoors"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -88829,6 +96461,28 @@ window.CAREERS_ALL = [
       "Web Architect",
       "Web Content Developer",
       "Web Content Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "build",
+      "design",
+      "sport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -89048,6 +96702,23 @@ window.CAREERS_ALL = [
       "Cutting Torch Operator",
       "Pipe Welder",
       "Silver Solderer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -89292,6 +96963,25 @@ window.CAREERS_ALL = [
       "Freight Broker",
       "Hotel Supplies Salesperson",
       "Mortician Supplies Sales Representative"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business",
+      "machines",
+      "transport"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -89495,6 +97185,25 @@ window.CAREERS_ALL = [
       "Wind Energy Technician",
       "Wind Turbine Mechanic",
       "Wind Turbine Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "transport"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -89731,6 +97440,24 @@ window.CAREERS_ALL = [
       "Cabinet Builder",
       "Cabinet Finisher",
       "Cabinetmaker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -89965,6 +97692,25 @@ window.CAREERS_ALL = [
       "Copy Writer",
       "Copywriter",
       "Lyricist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "design"
+    ],
+    "match_interests": [
+      "design",
+      "business",
+      "science",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -90192,6 +97938,24 @@ window.CAREERS_ALL = [
       "Herpetologist",
       "Ichthyologist",
       "Lepidopterist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "outdoors",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -90353,6 +98117,26 @@ window.CAREERS_ALL = [
       "Newsletter Writer",
       "Creator Manager",
       "Brand Content Producer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "arts",
+      "design",
+      "any"
+    ],
+    "match_interests": [
+      "words",
+      "design",
+      "tech"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -90507,6 +98291,24 @@ window.CAREERS_ALL = [
       "Show Booker / Researcher",
       "Sound Designer",
       "Network Development Producer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "arts",
+      "any"
+    ],
+    "match_interests": [
+      "words",
+      "people"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -90658,6 +98460,24 @@ window.CAREERS_ALL = [
       "Caster / Commentator",
       "Team Coach",
       "Community Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "any"
+    ],
+    "match_interests": [
+      "sport",
+      "tech",
+      "business"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -90808,6 +98628,24 @@ window.CAREERS_ALL = [
       "Dubbing Artist",
       "Character Voice Actor",
       "Narration Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "arts",
+      "any"
+    ],
+    "match_interests": [
+      "words",
+      "sport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -90957,6 +98795,24 @@ window.CAREERS_ALL = [
       "Wine Buyer",
       "Bar Manager",
       "Wine Educator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "food",
+      "business"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -91112,6 +98968,26 @@ window.CAREERS_ALL = [
       "Head Brewer",
       "Distiller",
       "Quality & Lab Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "science",
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "food",
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -91260,6 +99136,24 @@ window.CAREERS_ALL = [
       "Queen Breeder",
       "Pollination Contractor",
       "Honey Processor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "science",
+      "vocational"
+    ],
+    "match_interests": [
+      "outdoors",
+      "science"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -91408,6 +99302,24 @@ window.CAREERS_ALL = [
       "Safe Technician",
       "Access Control Installer",
       "Emergency Lockout Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -91556,6 +99468,24 @@ window.CAREERS_ALL = [
       "Crematory Operator",
       "Pre-Planning Consultant",
       "Bereavement Counsellor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "health",
+      "vocational"
+    ],
+    "match_interests": [
+      "people",
+      "health"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -91712,6 +99642,25 @@ window.CAREERS_ALL = [
       "Forest Guard",
       "Wildlife Warden",
       "Education Ranger"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "science",
+      "any"
+    ],
+    "match_interests": [
+      "outdoors",
+      "law",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -91868,6 +99817,25 @@ window.CAREERS_ALL = [
       "Rope Access & Inspection Diver",
       "Dive Supervisor",
       "ROV Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "outdoors",
+      "build"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -92017,6 +99985,24 @@ window.CAREERS_ALL = [
       "Lactation Support Worker",
       "Antenatal Educator",
       "Doula Trainer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "any",
+      "health"
+    ],
+    "match_interests": [
+      "people",
+      "health"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -92252,6 +100238,26 @@ window.CAREERS_ALL = [
       "Drone Fleet Maintenance Engineer",
       "Chief Remote Pilot",
       "Aerial Cinematographer"
+    ],
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational",
+      "computing"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "space",
+      "build"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -92485,6 +100491,26 @@ window.CAREERS_ALL = [
       "Virtual Reality Interaction Designer",
       "Principal Immersive Architect",
       "Technical Artist (Shaders & Lighting)"
+    ],
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "computing",
+      "engineering",
+      "design"
+    ],
+    "match_interests": [
+      "tech",
+      "design",
+      "art",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -92713,6 +100739,26 @@ window.CAREERS_ALL = [
       "Narrative Designer",
       "Lead Game Designer",
       "Creative Director"
+    ],
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "design",
+      "arts",
+      "computing"
+    ],
+    "match_interests": [
+      "design",
+      "art",
+      "tech",
+      "social"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -92951,6 +100997,26 @@ window.CAREERS_ALL = [
       "Operating Partner (Portfolio Support)",
       "General Partner / Managing Director",
       "Angel Syndicate Lead"
+    ],
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "engineering"
+    ],
+    "match_interests": [
+      "business",
+      "numbers",
+      "tech",
+      "social"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -93174,6 +101240,25 @@ window.CAREERS_ALL = [
       "Director of Mergers & Acquisitions",
       "Managing Director (Industry Group Lead)",
       "Head of Corporate Development"
+    ],
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "economics"
+    ],
+    "match_interests": [
+      "business",
+      "numbers",
+      "social"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -93399,6 +101484,26 @@ window.CAREERS_ALL = [
       "Supply Chain Decarbonization Lead",
       "Director of ESG & Climate Strategy",
       "Chief Sustainability Officer (CSO)"
+    ],
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "science",
+      "engineering",
+      "management"
+    ],
+    "match_interests": [
+      "eco",
+      "business",
+      "science",
+      "social"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -93624,6 +101729,25 @@ window.CAREERS_ALL = [
       "BESS Storage Systems Engineer",
       "Electrical Balance of Plant (BOP) Engineer",
       "Chief Solar Engineer"
+    ],
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "eco",
+      "machines",
+      "build",
+      "tech"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -93846,6 +101970,23 @@ window.CAREERS_ALL = [
       "High-Voltage Safety Engineer",
       "Powertrain Calibration Specialist",
       "Chief EV Architect"
+    ],
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "tech",
+      "build"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -94069,6 +102210,26 @@ window.CAREERS_ALL = [
       "Patent Portfolio Strategist",
       "Chief Intellectual Property Counsel",
       "IP Partner"
+    ],
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "law",
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "law",
+      "tech",
+      "science",
+      "business"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -94300,6 +102461,23 @@ window.CAREERS_ALL = [
       "Dermatopathologist",
       "Cosmetic Dermatologist",
       "Clinical Professor of Dermatology"
+    ],
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "science",
+      "social"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -94523,6 +102701,25 @@ window.CAREERS_ALL = [
       "Chronic Disease Epidemiologist",
       "EIS Officer (CDC)",
       "Director of Public Health Surveillance"
+    ],
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "science"
+    ],
+    "match_interests": [
+      "health",
+      "science",
+      "numbers",
+      "social"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -94746,6 +102943,26 @@ window.CAREERS_ALL = [
       "VP of Artificial Intelligence",
       "AI Ethics & Safety Director",
       "Principal AI Solutions Architect"
+    ],
+    "match_streams": [
+      "vocational"
+    ],
+    "match_degrees": [
+      "computing",
+      "management",
+      "engineering"
+    ],
+    "match_interests": [
+      "tech",
+      "business",
+      "social",
+      "law"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -94970,6 +103187,26 @@ window.CAREERS_ALL = [
       "Structural Bioinformatician",
       "Pipeline Architect (Life Sciences)",
       "Director of Bioinformatics"
+    ],
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science",
+      "computing",
+      "engineering"
+    ],
+    "match_interests": [
+      "science",
+      "tech",
+      "health",
+      "numbers"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "science"
     ]
   },
   {
@@ -95194,6 +103431,26 @@ window.CAREERS_ALL = [
       "Litigation Support Specialist",
       "Anti-Money Laundering (AML) Investigator",
       "Expert Witness / Forensic Partner"
+    ],
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "commerce",
+      "law",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "law",
+      "social"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -95419,6 +103676,25 @@ window.CAREERS_ALL = [
       "Orthopedic Rehabilitation Specialist",
       "Director of Sports Science",
       "Private Sports Clinic Director"
+    ],
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "science"
+    ],
+    "match_interests": [
+      "health",
+      "sports",
+      "machines",
+      "social"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -95644,6 +103920,25 @@ window.CAREERS_ALL = [
       "Recording Studio Engineer",
       "Foley Artist",
       "Audio Director"
+    ],
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "arts",
+      "design",
+      "vocational"
+    ],
+    "match_interests": [
+      "art",
+      "creative",
+      "tech"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -95867,6 +104162,25 @@ window.CAREERS_ALL = [
       "Payload Operations Lead",
       "Spacecraft Guidance & Trajectory Officer",
       "Flight Director (Flight)"
+    ],
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "space",
+      "machines",
+      "tech",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -96090,6 +104404,25 @@ window.CAREERS_ALL = [
       "Sensory & Flavor Chemist",
       "Director of Food R&D",
       "Cellular Agriculture Cultivation Lead"
+    ],
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science",
+      "engineering"
+    ],
+    "match_interests": [
+      "science",
+      "eco",
+      "health",
+      "machines"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "science"
     ]
   },
   {
@@ -96314,6 +104647,25 @@ window.CAREERS_ALL = [
       "UiPath Solutions Architect",
       "Automation Center of Excellence (CoE) Lead",
       "Director of Digital Transformation"
+    ],
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "computing",
+      "engineering",
+      "management"
+    ],
+    "match_interests": [
+      "tech",
+      "business",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -96540,6 +104892,26 @@ window.CAREERS_ALL = [
       "Cartographer",
       "Spatial Data Scientist",
       "Enterprise GIS Manager"
+    ],
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "science",
+      "computing",
+      "engineering"
+    ],
+    "match_interests": [
+      "science",
+      "tech",
+      "eco",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "science"
     ]
   },
   {
@@ -96743,6 +105115,28 @@ window.CAREERS_ALL = [
       "Upholsterer &amp; Furniture Coverer",
       "Pattern Cutter",
       "Heritage Textile Conservator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "design",
+      "arts",
+      "any"
+    ],
+    "match_interests": [
+      "design",
+      "build",
+      "machines",
+      "art"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -96937,6 +105331,25 @@ window.CAREERS_ALL = [
       "AYUSH Pharmacy Owner",
       "Medical Officer (AYUSH)",
       "Yoga &amp; Naturopathy Practitioner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "science"
+    ],
+    "match_interests": [
+      "health",
+      "science",
+      "people"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -97110,6 +105523,25 @@ window.CAREERS_ALL = [
       "Last Mile Dispatcher",
       "Fleet Owner (multi-vehicle)",
       "Dark Store Supervisor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "any",
+      "vocational"
+    ],
+    "match_interests": [
+      "transport",
+      "outdoors",
+      "numbers"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -97285,6 +105717,28 @@ window.CAREERS_ALL = [
       "Freelance Marketer",
       "Freelance Translator",
       "Independent Studio Owner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "any",
+      "design",
+      "arts",
+      "computing"
+    ],
+    "match_interests": [
+      "design",
+      "words",
+      "tech",
+      "business"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -97456,6 +105910,26 @@ window.CAREERS_ALL = [
       "Villa / Bungalow Rental Owner",
       "Co-Living Space Operator",
       "Property Experience Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "any",
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "business",
+      "people",
+      "outdoors"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -97635,6 +106109,27 @@ window.CAREERS_ALL = [
       "Political Campaign Strategist",
       "Legislative Chief of Staff",
       "Ministerial Policy Advisor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "law",
+      "arts",
+      "management"
+    ],
+    "match_interests": [
+      "law",
+      "people",
+      "social",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -97810,6 +106305,26 @@ window.CAREERS_ALL = [
       "Judicial Law Clerk",
       "Corporate Contract Administrator",
       "Compliance Officer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "law",
+      "arts",
+      "commerce"
+    ],
+    "match_interests": [
+      "law",
+      "tech",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "law"
     ]
   },
   {
@@ -97986,6 +106501,25 @@ window.CAREERS_ALL = [
       "Underwater / Maritime Archaeologist",
       "Bioarchaeologist",
       "Heritage Tourism Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "science",
+      "arts"
+    ],
+    "match_interests": [
+      "science",
+      "outdoors",
+      "social"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "science"
     ]
   },
   {
@@ -98161,6 +106695,24 @@ window.CAREERS_ALL = [
       "Fossil Preparator",
       "Museum Science Curator",
       "Biostratigrapher for Energy/Climate"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science"
+    ],
+    "match_interests": [
+      "science",
+      "outdoors",
+      "social"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "science"
     ]
   },
   {
@@ -98343,6 +106895,27 @@ window.CAREERS_ALL = [
       "Quantitative Sociologist",
       "Census Statistician",
       "Workplace People Analytics Lead"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "arts",
+      "science",
+      "economics"
+    ],
+    "match_interests": [
+      "numbers",
+      "people",
+      "social",
+      "words"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -98514,6 +107087,26 @@ window.CAREERS_ALL = [
       "Marketplace Operations Director",
       "Merchandise Assortment Head",
       "E-Commerce P&L Owner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "management",
+      "commerce",
+      "engineering"
+    ],
+    "match_interests": [
+      "business",
+      "numbers",
+      "tech"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -98692,6 +107285,28 @@ window.CAREERS_ALL = [
       "Agile Functional Lead",
       "Digital Transformation Analyst",
       "Operations Architect"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "management",
+      "engineering",
+      "commerce",
+      "computing"
+    ],
+    "match_interests": [
+      "business",
+      "tech",
+      "numbers",
+      "people"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -98883,6 +107498,27 @@ window.CAREERS_ALL = [
       "Corps of Signals / Cyber Warfare Officer",
       "Army Aviation Helicopter Pilot",
       "Special Forces Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "arts"
+    ],
+    "match_interests": [
+      "law",
+      "machines",
+      "outdoors",
+      "people"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "safety"
     ]
   },
   {
@@ -99071,6 +107707,27 @@ window.CAREERS_ALL = [
       "Airport Rescue & Firefighting (ARFF) Specialist",
       "Urban Search & Rescue (NDRF) Diver",
       "Paramedic Firefighter"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "engineering",
+      "any"
+    ],
+    "match_interests": [
+      "law",
+      "machines",
+      "outdoors",
+      "health"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "safety"
     ]
   },
   {
@@ -99251,6 +107908,26 @@ window.CAREERS_ALL = [
       "Humanitarian Demining Specialist",
       "CBRNE First Responder",
       "Forensic Blast Investigator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "vocational"
+    ],
+    "match_interests": [
+      "law",
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "safety"
     ]
   },
   {
@@ -99430,6 +108107,26 @@ window.CAREERS_ALL = [
       "Graphic Novelist",
       "Concept Storyboard Artist",
       "Comic Colorist & Letterer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "design",
+      "arts"
+    ],
+    "match_interests": [
+      "creative",
+      "design",
+      "art",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -99611,6 +108308,27 @@ window.CAREERS_ALL = [
       "D2C Apparel Brand Curator",
       "Department Store Buying Director",
       "Trend Forecaster (WGSN)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "design",
+      "management",
+      "commerce"
+    ],
+    "match_interests": [
+      "creative",
+      "design",
+      "business",
+      "numbers"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -99784,6 +108502,27 @@ window.CAREERS_ALL = [
       "Book Proposal Specialist",
       "Speech & Op-Ed Collaborator",
       "Publishing Literary Packager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "arts",
+      "law",
+      "any"
+    ],
+    "match_interests": [
+      "words",
+      "creative",
+      "people",
+      "social"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -99957,6 +108696,27 @@ window.CAREERS_ALL = [
       "Diplomatic Speechwriter (UN / Foreign Ministry)",
       "Political Campaign Rhetorician",
       "Executive Communications Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "arts",
+      "law",
+      "management"
+    ],
+    "match_interests": [
+      "words",
+      "law",
+      "people",
+      "social"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -100132,6 +108892,27 @@ window.CAREERS_ALL = [
       "Knowledge Graph Ontologist",
       "Terminology Standardization Specialist",
       "Etymologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "arts",
+      "education",
+      "computing"
+    ],
+    "match_interests": [
+      "words",
+      "teaching",
+      "social",
+      "tech"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -100314,6 +109095,27 @@ window.CAREERS_ALL = [
       "Women's Self-Defense Specialist",
       "Traditional Arts Master (Kalaripayattu / Kung Fu)",
       "Dojo Franchise Entrepreneur"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "education",
+      "any"
+    ],
+    "match_interests": [
+      "sport",
+      "health",
+      "people",
+      "law"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -100491,6 +109293,27 @@ window.CAREERS_ALL = [
       "Player Contract Negotiator",
       "Athletic Brand Partnerships Lead",
       "Sports Lawyer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "management",
+      "law",
+      "commerce"
+    ],
+    "match_interests": [
+      "sport",
+      "business",
+      "law",
+      "people"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -100667,6 +109490,27 @@ window.CAREERS_ALL = [
       "Private Mega-Yacht Estate Director",
       "Fleet Hospitality Operations Manager",
       "Cruise Shore Excursion Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "management",
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "food",
+      "people",
+      "transport",
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "hosp"
     ]
   },
   {
@@ -100843,6 +109687,27 @@ window.CAREERS_ALL = [
       "Gastronomic Author",
       "Food Magazine Editor-in-Chief",
       "Sensory Experience Consultant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "arts",
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "food",
+      "words",
+      "creative",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "hosp"
     ]
   },
   {
@@ -101020,6 +109885,27 @@ window.CAREERS_ALL = [
       "Master Tea Taster & Blender",
       "Q-Grader Specialty Coffee Sourcing Lead",
       "Estate Agribusiness Executive"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "science",
+      "management",
+      "vocational"
+    ],
+    "match_interests": [
+      "outdoors",
+      "science",
+      "business",
+      "food"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "agri"
     ]
   },
   {
@@ -101197,6 +110083,27 @@ window.CAREERS_ALL = [
       "Disaster Response Director",
       "Peacebuilding & Conflict Resolution Specialist",
       "Child Rights Officer (UNICEF)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "arts",
+      "law",
+      "economics"
+    ],
+    "match_interests": [
+      "social",
+      "people",
+      "law",
+      "outdoors"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -101373,6 +110280,27 @@ window.CAREERS_ALL = [
       "Philanthropic Foundation Program Director",
       "Social Impact Investment Manager",
       "Development Consultant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "management",
+      "arts",
+      "commerce"
+    ],
+    "match_interests": [
+      "social",
+      "business",
+      "people",
+      "teaching"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -101541,6 +110469,25 @@ window.CAREERS_ALL = [
       "Prison Rehabilitation Counselor",
       "Director of Spiritual Care",
       "Bioethics Consultant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "arts",
+      "education"
+    ],
+    "match_interests": [
+      "people",
+      "social",
+      "words"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -101714,6 +110661,25 @@ window.CAREERS_ALL = [
       "Costume Designer for Film & OTT",
       "VIP Personal Shopper",
       "Creative Director for Photoshoots"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "design",
+      "arts"
+    ],
+    "match_interests": [
+      "creative",
+      "design",
+      "people"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -101878,6 +110844,26 @@ window.CAREERS_ALL = [
       "Corporate Office Productivity Consultant",
       "KonMari Lifestyle Consultant",
       "Home Stager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "design",
+      "arts",
+      "any"
+    ],
+    "match_interests": [
+      "design",
+      "people",
+      "creative"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -102050,6 +111036,26 @@ window.CAREERS_ALL = [
       "Traditional Ritual Officiant (Pandit/Priest/Imam)",
       "Vow Renewal & Anniversary Celebrant",
       "Memorial & Celebration of Life Officiant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "arts",
+      "any"
+    ],
+    "match_interests": [
+      "people",
+      "words",
+      "creative",
+      "social"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
     ]
   },
   {
@@ -102224,6 +111230,25 @@ window.CAREERS_ALL = [
       "Oud & Oriental Accord Specialist",
       "Sensory Cosmetic Evaluator",
       "Flavorist & Aromachemical Researcher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science",
+      "engineering"
+    ],
+    "match_interests": [
+      "science",
+      "creative",
+      "design"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "science"
     ]
   },
   {
@@ -102397,6 +111422,25 @@ window.CAREERS_ALL = [
       "Magic Consultant for Films & Theater",
       "Theatrical Wonder Speaker",
       "Escape Artist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "arts",
+      "any"
+    ],
+    "match_interests": [
+      "creative",
+      "people",
+      "words"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -102570,6 +111614,26 @@ window.CAREERS_ALL = [
       "Natural History Diorama Sculptor",
       "Zoological Specimen Conservator",
       "Forensic Wildlife Model Maker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science",
+      "design",
+      "arts"
+    ],
+    "match_interests": [
+      "science",
+      "creative",
+      "outdoors"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "science"
     ]
   },
   {
@@ -102744,6 +111808,27 @@ window.CAREERS_ALL = [
       "Esports Tournament Caster",
       "Virtual YouTuber (VTuber) Performer",
       "Creator Community Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "any",
+      "computing",
+      "arts"
+    ],
+    "match_interests": [
+      "creative",
+      "tech",
+      "people",
+      "sport"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -102916,6 +112001,25 @@ window.CAREERS_ALL = [
       "Improv Actor",
       "Corporate Host / Roastmaster",
       "Humor Columnist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "any",
+      "arts"
+    ],
+    "match_interests": [
+      "creative",
+      "words",
+      "people"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -103092,6 +112196,26 @@ window.CAREERS_ALL = [
       "AI Tool-Use & MCP Specialist",
       "Cognitive Systems Orchestrator",
       "AI Safety & Guardrail Architect"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "computing",
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "numbers"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -103269,6 +112393,27 @@ window.CAREERS_ALL = [
       "Dexterous Manipulation Researcher",
       "Embodied AI Infrastructure Lead",
       "Robotics Foundation Model Architect"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science"
+    ],
+    "match_interests": [
+      "machines",
+      "tech",
+      "build",
+      "science"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -103450,6 +112595,27 @@ window.CAREERS_ALL = [
       "Clinical Neurotech Specialist",
       "Neuromodulation Research Lead",
       "Neural Prosthetics Architect"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "engineering",
+      "health",
+      "science"
+    ],
+    "match_interests": [
+      "health",
+      "science",
+      "tech",
+      "machines"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -103627,6 +112793,27 @@ window.CAREERS_ALL = [
       "Sovereign Defense Cyber Cryptographer",
       "PKI Infrastructure Director",
       "Lattice Cryptography Researcher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "computing",
+      "science",
+      "engineering"
+    ],
+    "match_interests": [
+      "numbers",
+      "tech",
+      "law",
+      "science"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -103801,6 +112988,26 @@ window.CAREERS_ALL = [
       "Atmospheric Carbon Removal Scientist",
       "CleanTech Plant Operations Manager",
       "Carbon Verification Lead"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "eco",
+      "build",
+      "science",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -103977,6 +113184,27 @@ window.CAREERS_ALL = [
       "Astronaut Mission Operations Director",
       "Commercial Microgravity Payload Manager",
       "Space Logistics Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "design",
+      "science"
+    ],
+    "match_interests": [
+      "space",
+      "machines",
+      "build",
+      "tech"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -104157,6 +113385,26 @@ window.CAREERS_ALL = [
       "Metabolic Pathway Architect",
       "Bioprocess Scale-Up Director",
       "Novel Food Safety Scientist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science",
+      "engineering"
+    ],
+    "match_interests": [
+      "science",
+      "health",
+      "eco",
+      "build"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "science"
     ]
   },
   {
@@ -104337,6 +113585,26 @@ window.CAREERS_ALL = [
       "Trust & Safety Media Authenticity Director",
       "Courtroom Expert Witness",
       "Cyber Threat Intelligence Analyst"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "computing",
+      "engineering",
+      "law"
+    ],
+    "match_interests": [
+      "tech",
+      "law",
+      "numbers"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -104507,6 +113775,26 @@ window.CAREERS_ALL = [
       "Qubit Hardware Physicist",
       "Post-Quantum Cryptography Specialist",
       "Quantum Algorithm Researcher"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "science"
+    ],
+    "match_interests": [
+      "tech",
+      "science",
+      "machines"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -104674,6 +113962,27 @@ window.CAREERS_ALL = [
       "BCI Firmware Engineer",
       "Neuroprosthetics Researcher",
       "Clinical Neurotechnologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "engineering",
+      "health",
+      "science"
+    ],
+    "match_interests": [
+      "tech",
+      "health",
+      "science",
+      "machines"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -104839,6 +114148,25 @@ window.CAREERS_ALL = [
       "AI Evaluation Engineer",
       "LLM Infrastructure Lead",
       "AI Safety Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "computing",
+      "engineering"
+    ],
+    "match_interests": [
+      "tech",
+      "build",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
     ]
   },
   {
@@ -105006,6 +114334,27 @@ window.CAREERS_ALL = [
       "Biofoundry Automation Engineer",
       "Bioprocess Scientist",
       "Protein Design Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science",
+      "engineering",
+      "health"
+    ],
+    "match_interests": [
+      "science",
+      "health",
+      "tech",
+      "eco"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "science"
     ]
   },
   {
@@ -105170,6 +114519,26 @@ window.CAREERS_ALL = [
       "Fusion Magnet Engineer",
       "Cryogenic Systems Engineer",
       "Neutronics & Shielding Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "science",
+      "eco",
+      "machines",
+      "tech"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -105332,6 +114701,26 @@ window.CAREERS_ALL = [
       "Space Architect",
       "Lunar ISRU Process Engineer",
       "Planetary Surface Systems Lead"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "aviation"
+    ],
+    "match_interests": [
+      "space",
+      "science",
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "space"
     ]
   },
   {
@@ -105489,6 +114878,26 @@ window.CAREERS_ALL = [
       "Carbon Mineralization Scientist",
       "Carbon MRV Auditor",
       "CCUS Process Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "eco",
+      "science",
+      "build",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -105657,6 +115066,27 @@ window.CAREERS_ALL = [
       "Second Mate",
       "Harbor Pilot",
       "Marine Superintendent"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational",
+      "science"
+    ],
+    "match_interests": [
+      "transport",
+      "outdoors",
+      "machines",
+      "law"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "marine"
     ]
   },
   {
@@ -105812,6 +115242,24 @@ window.CAREERS_ALL = [
       "Second Engineer",
       "Electro-Technical Officer (ETO)",
       "Classification Society Surveyor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "marine"
     ]
   },
   {
@@ -105969,6 +115417,25 @@ window.CAREERS_ALL = [
       "Offshore Structural Engineer",
       "Yacht Designer",
       "Subsea Pipeline Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering"
+    ],
+    "match_interests": [
+      "build",
+      "machines",
+      "science",
+      "outdoors"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "marine"
     ]
   },
   {
@@ -106117,6 +115584,25 @@ window.CAREERS_ALL = [
       "Subsea ROV Pilot",
       "Underwater Welder",
       "Marine Salvage Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "engineering"
+    ],
+    "match_interests": [
+      "outdoors",
+      "machines",
+      "build"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "marine"
     ]
   },
   {
@@ -106268,6 +115754,24 @@ window.CAREERS_ALL = [
       "Physical Oceanographer",
       "Coral Reef Ecologist",
       "Fisheries Conservationist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science"
+    ],
+    "match_interests": [
+      "outdoors",
+      "science",
+      "eco"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "marine"
     ]
   },
   {
@@ -106424,6 +115928,26 @@ window.CAREERS_ALL = [
       "AgTech Solutions Lead",
       "Agri-Drone Operations Manager",
       "Soil Health Consultant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science",
+      "engineering"
+    ],
+    "match_interests": [
+      "outdoors",
+      "science",
+      "eco",
+      "tech"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "agri"
     ]
   },
   {
@@ -106578,6 +116102,26 @@ window.CAREERS_ALL = [
       "Hydroponics Engineer",
       "Greenhouse Grower",
       "Aquaponics Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science",
+      "engineering"
+    ],
+    "match_interests": [
+      "eco",
+      "build",
+      "science",
+      "food"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "agri"
     ]
   },
   {
@@ -106722,6 +116266,25 @@ window.CAREERS_ALL = [
       "Flavor Chemist",
       "Quality Assurance Manager",
       "Alt-Protein Formulation Lead"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science",
+      "engineering"
+    ],
+    "match_interests": [
+      "food",
+      "science",
+      "health"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "agri"
     ]
   },
   {
@@ -106877,6 +116440,24 @@ window.CAREERS_ALL = [
       "Wildfire Ecologist",
       "Urban Arborist",
       "Silviculturist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science"
+    ],
+    "match_interests": [
+      "outdoors",
+      "eco",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eco"
     ]
   },
   {
@@ -107022,6 +116603,24 @@ window.CAREERS_ALL = [
       "Antique Clock Restorer",
       "Movement Finisher (Anglage)",
       "Micro-Machinist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "design"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -107165,6 +116764,25 @@ window.CAREERS_ALL = [
       "Piano Technician & Tuner",
       "Traditional Instrument Craftsman",
       "Bow Maker (Archetier)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "arts"
+    ],
+    "match_interests": [
+      "art",
+      "build",
+      "sport"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -107307,6 +116925,25 @@ window.CAREERS_ALL = [
       "Monument Conservator",
       "Architectural Carver",
       "Historic Preservation Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "design"
+    ],
+    "match_interests": [
+      "build",
+      "outdoors",
+      "art"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -107449,6 +117086,24 @@ window.CAREERS_ALL = [
       "Farrier",
       "Ornamental Ironworker",
       "Toolmaker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational"
+    ],
+    "match_interests": [
+      "build",
+      "machines",
+      "art"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "trades"
     ]
   },
   {
@@ -107599,6 +117254,25 @@ window.CAREERS_ALL = [
       "Paleographer",
       "Genealogist",
       "Rare Book Librarian"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "arts",
+      "science"
+    ],
+    "match_interests": [
+      "art",
+      "science",
+      "words"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -107749,6 +117423,26 @@ window.CAREERS_ALL = [
       "Photogrammetrist",
       "GIS Analyst",
       "Hydrographic Surveyor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "outdoors",
+      "build",
+      "tech",
+      "numbers"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eng"
     ]
   },
   {
@@ -107903,6 +117597,26 @@ window.CAREERS_ALL = [
       "Pastry Chef & Chocolatier",
       "Culinary R&D Chef",
       "Private Yacht Chef"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "management"
+    ],
+    "match_interests": [
+      "food",
+      "creative",
+      "people",
+      "business"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "hosp"
     ]
   },
   {
@@ -108060,6 +117774,26 @@ window.CAREERS_ALL = [
       "Concierge Director",
       "Revenue Manager",
       "Cruise Ship Hotel Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "management",
+      "commerce"
+    ],
+    "match_interests": [
+      "people",
+      "business",
+      "food",
+      "transport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "hosp"
     ]
   },
   {
@@ -108200,6 +117934,25 @@ window.CAREERS_ALL = [
       "Senior Cabin Purser",
       "Corporate/VIP Jet Attendant",
       "Cabin Safety Instructor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "any",
+      "vocational"
+    ],
+    "match_interests": [
+      "transport",
+      "people",
+      "outdoors"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "hosp"
     ]
   },
   {
@@ -108360,6 +118113,26 @@ window.CAREERS_ALL = [
       "Search & Rescue (SAR) Specialist",
       "Industrial Fire Officer",
       "Fire Investigator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "vocational",
+      "engineering"
+    ],
+    "match_interests": [
+      "outdoors",
+      "people",
+      "build",
+      "law"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "safety"
     ]
   },
   {
@@ -108512,6 +118285,27 @@ window.CAREERS_ALL = [
       "Air Traffic Controller (Tower/Radar)",
       "Flight Operations Dispatcher",
       "Airspace Planner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "aviation",
+      "science",
+      "engineering"
+    ],
+    "match_interests": [
+      "transport",
+      "space",
+      "tech",
+      "numbers"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "safety"
     ]
   },
   {
@@ -108656,6 +118450,27 @@ window.CAREERS_ALL = [
       "Humanitarian Logistician",
       "Disaster Risk Analyst",
       "UN Field Coordinator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "management",
+      "arts",
+      "engineering"
+    ],
+    "match_interests": [
+      "people",
+      "outdoors",
+      "business",
+      "law"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "safety"
     ]
   },
   {
@@ -108794,6 +118609,25 @@ window.CAREERS_ALL = [
       "Clinical Genetic Counselor",
       "Oncology Genetics Specialist",
       "Genomic Variant Analyst"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "science"
+    ],
+    "match_interests": [
+      "health",
+      "science",
+      "people"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -108933,6 +118767,24 @@ window.CAREERS_ALL = [
       "ECMO Specialist",
       "Chief Cardiac Perfusionist",
       "Organ Perfusion Technologist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health"
+    ],
+    "match_interests": [
+      "health",
+      "machines",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -109072,6 +118924,26 @@ window.CAREERS_ALL = [
       "Certified Prosthetist-Orthotist",
       "Bionic Rehab Engineer",
       "Pediatric Orthotist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "engineering"
+    ],
+    "match_interests": [
+      "health",
+      "build",
+      "people",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "health"
     ]
   },
   {
@@ -109219,6 +119091,27 @@ window.CAREERS_ALL = [
       "Quant Trader",
       "Quant Developer",
       "Derivatives Risk Analyst"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "science",
+      "computing",
+      "engineering",
+      "economics"
+    ],
+    "match_interests": [
+      "numbers",
+      "tech",
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
     ]
   },
   {
@@ -109365,6 +119258,25 @@ window.CAREERS_ALL = [
       "Re-Recording Mixer",
       "Game Audio Engineer",
       "Acoustic Consultant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "arts",
+      "design"
+    ],
+    "match_interests": [
+      "art",
+      "creative",
+      "tech"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
     ]
   },
   {
@@ -109510,6 +119422,25 @@ window.CAREERS_ALL = [
       "Dyslexia Interventionist",
       "Sign Language Interpreter",
       "Digital Accessibility (A11y) Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "arts"
+    ],
+    "match_interests": [
+      "teaching",
+      "people",
+      "social"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "edu"
     ]
   },
   {
@@ -109650,6 +119581,9612 @@ window.CAREERS_ALL = [
       "Substation Technician",
       "Wind Turbine Electrical Tech",
       "Utility Line Foreman"
+    ],
+    "tools": null,
+    "match_streams": [
+      "vocational"
+    ],
+    "match_degrees": [
+      "vocational"
+    ],
+    "match_interests": [
+      "build",
+      "outdoors",
+      "machines"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
+    ]
+  },
+  {
+    "id": "astronaut-spaceflight-crew",
+    "title": "Astronaut & Spaceflight Crew Member",
+    "cat": "space",
+    "catName": "Aviation & Aerospace",
+    "icon": "rocket",
+    "tagline": "A scientist, engineer and operator strapped into the most expensive vehicle ever built.",
+    "desc": "Professional crew who fly, operate and live in spacecraft: piloting and docking, running experiments, maintaining systems, going outside on spacewalks, and handling emergencies hundreds of kilometres above the nearest help.",
+    "stream": "Science (PCM) / Any STEM Degree",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Autonomy already handles trajectory calculation, docking assistance and many fault alarms. What it cannot yet replace is a crew that can diagnose an unfamiliar failure, repair hardware by hand, care for an injured colleague and make a judgement call with incomplete information. Expect more automation on routine legs and more human responsibility for the exceptions.",
+    "aiTag": "protected",
+    "overview": "Astronaut is a selection outcome, not a degree you take. Agencies and commercial operators choose from people who have already done something difficult and demonstrated judgement under pressure - research scientists, test pilots, engineers, physicians, submariners, mountaineers. The job itself is mostly training on the ground: years of systems study, survival courses, simulator failures, language work and medical monitoring before a flight. Once in orbit, a crew member is a lab technician, plumber, electrician, medic, robotics operator and public representative, often in the same shift. Commercial spaceflight is widening the employer set beyond national agencies, but the numbers remain tiny and the medical, psychological and teamwork filters are severe. The people who thrive are not the ones who most want to be in space; they are the ones who remain useful to the crew when things are boring, broken or frightening.",
+    "education": {
+      "highSchoolPrereqs": "Physics, Chemistry and Mathematics at 10+2, with strong laboratory and programming experience. Biology is useful for the medical side of the work.",
+      "entranceExams": "No single entrance exam. National agencies and commercial companies run selection campaigns that screen on STEM degrees, professional experience, medical fitness and psychological assessment. A pilot track also needs logged flight hours and often test-pilot training.",
+      "undergradDegrees": [
+        "B.Tech / B.E. in Aerospace, Mechanical or Electrical Engineering",
+        "B.S. in Physics, Mathematics or Computer Science",
+        "B.S. in Biology, Geoscience or Environmental Science",
+        "Medical degree (MBBS/MD) for physician-astronaut candidates"
+      ],
+      "postgradDegrees": [
+        "M.S. / M.Tech or Ph.D. in a STEM field (common but not universal)",
+        "M.D. or equivalent for medical disciplines",
+        "M.S. in Space Systems Engineering",
+        "Test pilot school for pilot-astronaut candidates"
+      ],
+      "certifications": [
+        "FAA Class III (or equivalent national) flight medical certificate",
+        "SCUBA certification, required for neutral buoyancy training",
+        "Private pilot licence (useful, not mandatory)",
+        "Wilderness first aid and remote medicine",
+        "Russian or another partner-language proficiency for ISS programmes"
+      ],
+      "topInstitutes": [
+        "NASA Johnson Space Center - astronaut selection and training",
+        "ISRO Human Spaceflight Programme",
+        "European Space Agency astronaut training",
+        "University aerospace engineering and space systems departments"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-8 (Build A Hard Skill): Finish a demanding STEM degree and go deep in one thing - experimental physics, propulsion, robotics, medicine, software or flight test. Get responsible for something real where the failure mode is visible. Keep the body and medical record in the condition the job requires.",
+      "phase2": "Years 8-15 (Operational Excellence): Work in a high-consequence environment - aircraft test, surgery, deep-sea operations, spacecraft engineering, field research. Collect evidence you can perform under stress and in a team: expedition leadership, emergency response, publications, or flight hours. Learn a second language.",
+      "phase3": "Selection And Beyond: Apply when a call opens; most candidates are not selected the first time. After selection comes two or more years of training before a flight. Career progression runs from mission specialist to flight engineer, pilot and commander, or into commercial crew, mission control or space policy."
+    },
+    "skills": {
+      "hardSkills": [
+        "Orbital mechanics and spacecraft navigation fundamentals",
+        "Spacecraft systems operation and fault diagnosis",
+        "Extravehicular activity (spacewalk) and robotic arm operation",
+        "Scientific experiment design, execution and sample handling",
+        "Manual spacecraft control and emergency procedures",
+        "Space medicine, first aid and physiological monitoring",
+        "Technical briefing, simulation debriefing and procedure writing"
+      ],
+      "softSkills": [
+        "Calm, reversible-thinking decision making under irreversible risk",
+        "Team interdependence in a confined space you cannot leave",
+        "Long-duration attention, sleep discipline and self-management",
+        "Cross-cultural collaboration in a compressed team",
+        "Public communication without distortion",
+        "Accepting meticulous debrief and criticism of your own performance"
+      ]
+    },
+    "roles": [
+      "Astronaut Candidate",
+      "Mission Specialist",
+      "Spacecraft Pilot",
+      "Spacecraft Commander",
+      "Flight Engineer (Spacecraft)",
+      "Payload Specialist",
+      "Commercial Astronaut",
+      "Spaceflight Instructor / Analogue Crew Member"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Physically and psychologically resilient under isolation",
+        "Deeply technical and still curious about other disciplines",
+        "Comfortable with a decade of preparation for a short operational payoff",
+        "Works well in a small team without exit options"
+      ],
+      "workStyle": "Long ground-training cycles followed by short, intense flights. Simulators, medical reviews, travel and public duties fill the calendar. Missions mean weeks or months in a sealed vehicle with fixed sleep, limited privacy and constant monitoring.",
+      "pros": [
+        "A rare chance to do science in an environment that changes how the body works",
+        "Extraordinary variety: engineering, medicine, research, operations and outreach",
+        "Team bonds formed under genuine risk",
+        "Public trust and a clear sense of mission"
+      ],
+      "cons": [
+        "Extremely selective, with long odds even for excellent candidates",
+        "Years of training for a handful of flights",
+        "Real health risks: radiation, bone and muscle loss, fluid shifts, injury",
+        "Family disruption, relocation and intense public scrutiny"
+      ]
+    },
+    "reflectionQuestions": [
+      "Would you still want the work if you never flew, only trained?",
+      "How do you behave when a long task is boring and a short one is dangerous?",
+      "Can you be told, in detail, exactly how you performed badly - and stay open?",
+      "Is space itself the goal, or the kind of engineering and science you want to master?"
+    ],
+    "resources": [
+      "NASA Astronaut Selection and Training (nasa.gov)",
+      "ISRO Human Spaceflight Programme (isro.gov.in)",
+      "European Space Agency astronaut selection guidance (esa.int)",
+      "FAA Commercial Space Transportation medical and crew requirements (faa.gov)"
+    ],
+    "aka": [
+      "Astronaut",
+      "Cosmonaut",
+      "Spaceflight Crew Member",
+      "Mission Specialist",
+      "Payload Specialist",
+      "Space Flight Engineer",
+      "Commercial Astronaut",
+      "Suborbital Crew Member",
+      "Space Station Crew Member",
+      "Astronaut Candidate"
+    ],
+    "edu": "master",
+    "degrees": [
+      "engineering",
+      "science",
+      "health",
+      "computing"
+    ],
+    "interests": [
+      "space",
+      "science",
+      "machines",
+      "outdoors"
+    ],
+    "compact": false,
+    "ai_score": 20,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "masters",
+    "exams": [],
+    "skills_list": [
+      "Orbital mechanics and spacecraft navigation fundamentals",
+      "Spacecraft systems operation and fault diagnosis",
+      "Extravehicular activity (spacewalk) and robotic arm operation",
+      "Scientific experiment design, execution and sample handling",
+      "Manual spacecraft control and emergency procedures",
+      "Space medicine, first aid and physiological monitoring",
+      "Technical briefing, simulation debriefing and procedure writing"
+    ],
+    "roles_list": [
+      "Astronaut Candidate",
+      "Mission Specialist",
+      "Spacecraft Pilot",
+      "Spacecraft Commander",
+      "Flight Engineer (Spacecraft)",
+      "Payload Specialist",
+      "Commercial Astronaut",
+      "Spaceflight Instructor / Analogue Crew Member"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "health",
+      "computing"
+    ],
+    "match_interests": [
+      "space",
+      "science",
+      "machines",
+      "outdoors"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "space"
+    ]
+  },
+  {
+    "id": "port-operations-harbormaster",
+    "title": "Port Operations Manager & Harbormaster",
+    "cat": "marine",
+    "catName": "Marine & Ocean",
+    "icon": "anchor",
+    "tagline": "Keep hundreds of ships, cranes, tugs and people moving without a collision.",
+    "desc": "Planning and running the water side of a port: berth allocation, vessel traffic, pilotage, tugs, dredging, safety and security. A harbormaster is the authority responsible for the safe navigation and order of a harbour; operations managers run the terminal and the commercial choreography around it.",
+    "stream": "Any Stream (Maths & Geography Useful)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Terminal operating systems and AIS analytics now optimise berth windows, crane sequences and vessel queues better than a spreadsheet ever could. What remains human is weather judgement, labour coordination, regulatory authority and the split-second call when a ship is not where the plan says it is.",
+    "aiTag": "augmented",
+    "overview": "A port is a small city with a governing authority, a gate, a rail yard, a workforce, and a channel that has to stay deep. The harbormaster side is regulatory and navigational: deciding who moves when, setting speed and draft limits, managing pilots and tugs, and being the person on the radio when something goes wrong. The operations side is commercial: berth productivity, ship turnaround, yard planning, tariff negotiation and keeping shipping lines from diverting to a competing port. Both require a working knowledge of ships that cannot be learned purely ashore, which is why serious harbour masters usually came up through the sea - a master mariner certificate or equivalent operational background. The job is shift-structured, weather-exposed and heavily documented. Good days are quiet; bad days involve a fouled anchor, a chemical leak, a strike or a cyclone, and the difference between a scare and a casualty is the quality of the procedures and the people who follow them.",
+    "education": {
+      "highSchoolPrereqs": "Mathematics, Physics and Geography. English matters because the working language at sea is English and radio communication must be unambiguous.",
+      "entranceExams": "No single exam for the harbour master track. Maritime degree programmes (B.Sc. Nautical Science, B.Tech Marine Engineering) admit through IMU CET or state-level tests; harbour master roles usually require a Master Mariner Certificate of Competency plus sea service. Port management postgraduates enter through university admission.",
+      "undergradDegrees": [
+        "B.Sc. Nautical Science",
+        "B.Tech Marine Engineering",
+        "B.B.A. in Port and Shipping Management",
+        "B.Tech Civil or Ocean Engineering (infrastructure track)"
+      ],
+      "postgradDegrees": [
+        "M.B.A. in Shipping and Port Management",
+        "M.Sc. Maritime Operations",
+        "PG Diploma in Port Management",
+        "LL.M. in Maritime Law (for the regulatory and claims side)"
+      ],
+      "certifications": [
+        "Master Mariner Certificate of Competency (harbour master track)",
+        "IMO STCW certificates",
+        "ISPS Port Facility Security Officer",
+        "Vessel Traffic Service (VTS) operator certificate",
+        "Marine pilot licence"
+      ],
+      "topInstitutes": [
+        "Indian Maritime University (Chennai, Mumbai, Kolkata)",
+        "World Maritime University, Malmö",
+        "National Institute of Port Management (India)",
+        "Directorate General of Shipping approved maritime institutes"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-5 (Sea And Shore Basics): Sail as a cadet or junior officer, or start in terminal operations. Learn how a berth is actually won and lost, what a crane cycle costs, and how a pilot thinks approaching a channel. Collect certificates: STCW, VTS, port security.",
+      "phase2": "Years 5-12 (Specialise): Move into harbour control, pilotage, terminal planning or marine safety. Take a management qualification if you want the port side rather than the ship side. Own a shift where the decisions are yours.",
+      "phase3": "Years 12+ (Port Leadership): Harbour master, marine operations head, terminal director or port authority executive. The work shifts from operating the system to setting its procedures, representing the port to regulators and investing in dredging, tugs and automation."
+    },
+    "skills": {
+      "hardSkills": [
+        "Vessel traffic management and radio protocols",
+        "Pilotage, tug coordination and berth planning",
+        "Draft, tide, weather and channel constraint analysis",
+        "Port safety, ISPS security and emergency response",
+        "Terminal productivity metrics and ship turnaround planning",
+        "Maritime regulation, tariffs and contract negotiation",
+        "Incident investigation and procedure writing"
+      ],
+      "softSkills": [
+        "Calm radio authority in an emergency",
+        "Coordination across captains, unions, customs and crews",
+        "Sustained attention across night shifts",
+        "Negotiation where a delay costs thousands per hour",
+        "Clear written decision records"
+      ]
+    },
+    "roles": [
+      "Harbour Master",
+      "Port Operations Manager",
+      "Terminal Operations Supervisor",
+      "Vessel Traffic Services Controller",
+      "Marine Pilot",
+      "Port Safety Officer",
+      "Ship Agent / Port Agent",
+      "Marine Operations Superintendent"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Comfortable making operational decisions with incomplete information",
+        "Enjoys the machinery and logistics of large systems",
+        "Steady during weather, strikes and incidents",
+        "Willing to work shifts and be on call"
+      ],
+      "workStyle": "Port authority office, control tower, terminal and quayside. Shift work with 24/7 responsibility, weather exposure and frequent radio or phone interruptions. Senior roles are more political and commercial, less hands-on.",
+      "pros": [
+        "Central role in global trade and regional employment",
+        "A genuine blend of seamanship, logistics and management",
+        "Clear public-safety purpose when a harbour is run well",
+        "Transferable across ports and countries"
+      ],
+      "cons": [
+        "The 24/7 responsibility never fully stops",
+        "A single accident can dominate a career",
+        "Politically exposed between shipping lines, workers, regulators and neighbours",
+        "Long climb from sea time to harbour master authority"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want the sea itself, or the system that manages it?",
+      "Can you stay decisive when a ship is out of position and the weather is turning?",
+      "How do you handle being blamed publicly for a decision made under pressure?"
+    ],
+    "resources": [
+      "Indian Maritime University programmes (imu.edu.in)",
+      "Directorate General of Shipping, India (dgshipping.gov.in)",
+      "IMO STCW and port security guidance (imo.org)",
+      "Port authority public tariff and safety documents for the ports you target"
+    ],
+    "aka": [
+      "Harbour Master",
+      "Harbor Master",
+      "Harbormaster",
+      "Port Operations Manager",
+      "Port Manager",
+      "Terminal Operations Manager",
+      "Marine Operations Manager",
+      "Dockmaster",
+      "Ship Agent",
+      "Port Agent",
+      "Vessel Traffic Controller",
+      "Marine Pilot"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "engineering",
+      "management",
+      "commerce",
+      "science"
+    ],
+    "interests": [
+      "transport",
+      "business",
+      "outdoors",
+      "numbers"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us",
+      "uk",
+      "ae"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Vessel traffic management and radio protocols",
+      "Pilotage, tug coordination and berth planning",
+      "Draft, tide, weather and channel constraint analysis",
+      "Port safety, ISPS security and emergency response",
+      "Terminal productivity metrics and ship turnaround planning",
+      "Maritime regulation, tariffs and contract negotiation",
+      "Incident investigation and procedure writing"
+    ],
+    "roles_list": [
+      "Harbour Master",
+      "Port Operations Manager",
+      "Terminal Operations Supervisor",
+      "Vessel Traffic Services Controller",
+      "Marine Pilot",
+      "Port Safety Officer",
+      "Ship Agent / Port Agent",
+      "Marine Operations Superintendent"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "management",
+      "commerce",
+      "science"
+    ],
+    "match_interests": [
+      "transport",
+      "business",
+      "outdoors",
+      "numbers"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "marine"
+    ]
+  },
+  {
+    "id": "railway-loco-pilot",
+    "title": "Railway Loco Pilot / Train Driver",
+    "cat": "trades",
+    "catName": "Skilled Trades & Craft",
+    "icon": "train",
+    "tagline": "Several thousand tonnes moving because you read the signal correctly.",
+    "desc": "Operating locomotives and electrical multiple units for passenger, freight and metro services. Responsible for braking, speed, signals, rule compliance, fault response and the safety of everyone on board or on the track.",
+    "stream": "Science (PCM)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Automatic train protection, driverless metro signalling and remote diagnostic dashboards are already reducing workload on closed systems. Mixed corridors with pedestrians, level crossings and freight still depend on a human who can see, judge and stop. Automation will change the mixture of tasks rather than remove the responsibility soon.",
+    "aiTag": "augmented",
+    "overview": "This is a licensed operating role built on a long apprenticeship. In Indian Railways the ladder runs from Assistant Loco Pilot (ALP) through Loco Pilot (LP), with examinations for higher grades and for electrical or diesel traction. Behind the title is a disciplined life: learning hundreds of rules, memorising routes, managing fatigue, and doing a pre-departure inspection that can end a shift before it starts. The pay is stable and pensionable in public systems, the hours are irregular, and the responsibility is total. Metro operators, freight companies and private rail operators run comparable roles with different entry paths. The people who last are not thrill-seekers; they are rule-followers who stay alert at 4 a.m. and speak up when they are not fit. The people who get hurt are usually the ones who let a routine trip become automatic.",
+    "education": {
+      "highSchoolPrereqs": "Physics and Mathematics at 10+2. Diploma holders and ITI graduates are common entrants, but the recruitment examination is the real gate.",
+      "entranceExams": "In India: RRB Assistant Loco Pilot (CBT 1, CBT 2, aptitude test, document verification). Metro systems and private operators run their own recruitment. Medical fitness in the highest railway category is a hard filter.",
+      "undergradDegrees": [
+        "Diploma in Mechanical Engineering",
+        "Diploma in Electrical Engineering",
+        "ITI in Fitter, Electrician or Mechanic Diesel",
+        "B.Tech in Mechanical or Electrical Engineering"
+      ],
+      "postgradDegrees": [
+        "Not required for driving grades",
+        "Advanced Diploma in Rolling Stock Maintenance",
+        "PG Diploma in Railway Transport Management"
+      ],
+      "certifications": [
+        "Loco Pilot training and driving certificate",
+        "General Rules and Subsidiary Rules qualification",
+        "Railway medical fitness (A1 category)",
+        "Defensive driving and emergency handling training"
+      ],
+      "topInstitutes": [
+        "Indian Railways training institutes (ZRTI, IRITM)",
+        "Metro rail training institutes (Delhi Metro, DMRC, etc.)",
+        "National Rail and Transportation Institute, Vadodara",
+        "ITI and polytechnic colleges with electrical/mechanical trades"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (ALP And Training): Clear the recruitment exam and the medical. Learn the rule book, route knowledge and basic locomotive handling under a mentor. Most failures here are attention failures, not technical ones.",
+      "phase2": "Years 2-8 (Loco Pilot): Drive independently across a defined section, pass the promotional exams, learn different traction types. Build the habits that survive a 12-hour night shift: sleep discipline, honest fitness reporting, and a checklist you do not skip.",
+      "phase3": "Years 8+ (Senior Operations / Instruction): Loco Inspector, crew controller, instructor, safety officer or management grades. Some move to metro or private operators for a different pace and pay structure."
+    },
+    "skills": {
+      "hardSkills": [
+        "Locomotive and EMU operation, braking and speed control",
+        "Signal reading and rule application at speed",
+        "Fault diagnosis and first-line repair",
+        "Pre-departure inspection and brake tests",
+        "Emergency handling, evacuation and protection of the line",
+        "ATP / TPWS and communication systems",
+        "Crew documentation and handover"
+      ],
+      "softSkills": [
+        "Sustained attention over long, dull stretches",
+        "Calm under an emergency that lasts seconds",
+        "Discipline with routine and checklists",
+        "Honest self-assessment of fatigue and fitness",
+        "Clear communication with control and the guard"
+      ]
+    },
+    "roles": [
+      "Assistant Loco Pilot (ALP)",
+      "Loco Pilot / Train Driver",
+      "Metro Train Operator",
+      "Shunter / Yard Driver",
+      "Train Manager (Guard)",
+      "Loco Inspector",
+      "Crew Controller",
+      "Railway Instructor"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Reliable and rule-disciplined rather than improvisational",
+        "Comfortable alone for long stretches without losing alertness",
+        "Physically and medically fit to a strict standard",
+        "Willing to work nights, weekends and festival seasons"
+      ],
+      "workStyle": "Cab of a locomotive or metro train, mostly alone or with one crew member. Shift work around the clock, long runs away from home, and a strict hierarchy of rules and examinations.",
+      "pros": [
+        "Stable public employment, pension and union protection in many systems",
+        "A clear skill ladder with promotional exams",
+        "The work is tangible and important to millions of daily passengers",
+        "Training is employer-provided rather than self-funded"
+      ],
+      "cons": [
+        "Irregular hours and high fatigue risk",
+        "Enormous responsibility for other people's lives",
+        "Automation will change the role over the next two decades",
+        "Postings can be far from family and difficult to change"
+      ]
+    },
+    "reflectionQuestions": [
+      "Can you stay fully awake and correct on a night run with nothing happening?",
+      "Do you follow a checklist even when you are certain it is unnecessary?",
+      "Are you prepared to be formally accountable for a tragedy you did not intend?"
+    ],
+    "resources": [
+      "Indian Railways recruitment portal (indianrailways.gov.in)",
+      "Railway training institutes and rule book materials",
+      "Metro operator recruitment pages (DMRC and others)",
+      "National Rail and Transportation Institute (nrti.edu.in)"
+    ],
+    "aka": [
+      "Loco Pilot",
+      "Train Driver",
+      "Railway Driver",
+      "Assistant Loco Pilot",
+      "Locomotive Engineer",
+      "Engine Driver",
+      "Metro Train Operator",
+      "Shunter Driver",
+      "Railway Engine Driver",
+      "Train Operator"
+    ],
+    "edu": "diploma",
+    "degrees": [
+      "vocational",
+      "engineering",
+      "science"
+    ],
+    "interests": [
+      "transport",
+      "machines",
+      "outdoors",
+      "numbers"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "diploma",
+    "exams": [],
+    "skills_list": [
+      "Locomotive and EMU operation, braking and speed control",
+      "Signal reading and rule application at speed",
+      "Fault diagnosis and first-line repair",
+      "Pre-departure inspection and brake tests",
+      "Emergency handling, evacuation and protection of the line",
+      "ATP / TPWS and communication systems",
+      "Crew documentation and handover"
+    ],
+    "roles_list": [
+      "Assistant Loco Pilot (ALP)",
+      "Loco Pilot / Train Driver",
+      "Metro Train Operator",
+      "Shunter / Yard Driver",
+      "Train Manager (Guard)",
+      "Loco Inspector",
+      "Crew Controller",
+      "Railway Instructor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "vocational",
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "transport",
+      "machines",
+      "outdoors",
+      "numbers"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
+    ]
+  },
+  {
+    "id": "tattoo-artist-body-art",
+    "title": "Tattoo Artist & Body Art Professional",
+    "cat": "service",
+    "catName": "Human Care & Services",
+    "icon": "pen",
+    "tagline": "Permanent art on living skin, with a hygiene standard closer to surgery than to painting.",
+    "desc": "Designing and applying tattoos, cosmetic micropigmentation and piercings in licensed studios. The visible craft is drawing; the invisible craft is consent, asepsis, skin anatomy, aftercare and running a small studio.",
+    "stream": "Any Stream (Art & Design Aptitude)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Generative tools make flash sheets and colour variants cheap, so the design-ideation part is being compressed. The physical work - depth, stretch, healing, cross-contamination control - is not. Clients increasingly pay for taste, customisation and a safe studio rather than for the ability to draw a stock image.",
+    "aiTag": "creative",
+    "overview": "Tattooing sits at an odd intersection: it is a regulated public-health activity, an artistic practice and a personal-service business, and many people enter it through an apprenticeship rather than a degree. The skills that matter are not only line work. You need to read skin, manage a nervous client, refuse a bad request, keep a sterile field, price your work and keep records. Cosmetic tattooing (eyebrows, lips, scalp micropigmentation, areola restoration) has a more medical flavour and often a different licensing route. The income distribution is brutal: a small number of artists earn a lot, many earn modestly, and apprentices often pay to learn. Studio ownership changes the economics. Regulation varies enormously by city and country, which is exactly why a client should care about the studio, not just the portfolio.",
+    "education": {
+      "highSchoolPrereqs": "Art or Design subjects help, and Biology is useful for skin anatomy and infection control. A portfolio of original drawing matters more than any certificate.",
+      "entranceExams": "No entrance exam. Entry is through an apprenticeship with a licensed artist, a vocational tattoo course, or both. Bloodborne-pathogen and first-aid training are usually required before you touch skin.",
+      "undergradDegrees": [
+        "B.F.A. in Illustration, Painting or Printmaking",
+        "B.Des. in Communication Design",
+        "Diploma in Tattoo Art or Cosmetic Tattooing (vocational)",
+        "Any degree, plus a strong portfolio"
+      ],
+      "postgradDegrees": [
+        "Not required for most practice",
+        "Advanced cosmetic micropigmentation training",
+        "Medical tattoo / areola restoration training",
+        "Art history or illustration specialisation for design depth"
+      ],
+      "certifications": [
+        "Bloodborne pathogens and infection-control certificate",
+        "First Aid and CPR",
+        "Sterilisation and autoclave operation training",
+        "Local body-art or tattoo studio licence",
+        "Consent and aftercare documentation training"
+      ],
+      "topInstitutes": [
+        "Licensed studios with a recognised apprenticeship",
+        "Government art schools and ITIs for drawing fundamentals",
+        "Dermatology-adjacent micropigmentation courses",
+        "Your local health department's body-art licensing guidance"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Apprentice): Draw every day. Learn setup, breakdown, sterilisation and aftercare before you hold a machine on skin. Practise on synthetic skin and fruit. Observe how a professional handles a client who changes their mind.",
+      "phase2": "Years 2-5 (Working Artist): Build a style and a portfolio, rent a chair in a studio, and learn pricing, deposits and consent records. Most of the income comes from repeat clients and referrals, not walk-ins.",
+      "phase3": "Years 5+ (Studio Owner / Specialist): Own a studio, specialise in a style or move into cosmetic tattooing or restoration work. Teaching apprentices and selling flash add income that does not depend on your hands being present."
+    },
+    "skills": {
+      "hardSkills": [
+        "Line work, shading and colour packing",
+        "Machine setup, needle selection and tuning",
+        "Skin anatomy and healing behaviour",
+        "Aseptic technique and cross-contamination control",
+        "Custom design from references and placement",
+        "Aftercare counselling and complication recognition",
+        "Studio bookkeeping, consent records and pricing"
+      ],
+      "softSkills": [
+        "Listening to what a client actually wants",
+        "Managing a nervous or indecisive person",
+        "Saying no to a bad or unsafe request",
+        "Fine motor steadiness and patience",
+        "Boundary setting and clear written consent"
+      ]
+    },
+    "roles": [
+      "Tattoo Artist",
+      "Tattoo Apprentice",
+      "Piercer",
+      "Cosmetic Tattooist",
+      "Tattoo Removal Technician",
+      "Flash Artist / Illustrator",
+      "Tattoo Studio Owner",
+      "Body Art Instructor"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Patient with slow, precise work",
+        "Comfortable touching strangers and managing their anxiety",
+        "Artistically driven but willing to run a business",
+        "Hygiene-minded rather than squeamish"
+      ],
+      "workStyle": "Studio or chair rental, often evening and weekend heavy. Client-facing all day, sitting or standing in awkward positions, with high standards of cleanliness and consent documentation.",
+      "pros": [
+        "Creative control and a portable skill",
+        "Strong demand across cities and cultures",
+        "Can grow into studio ownership or a specialist practice",
+        "Repeat clients build genuine relationships"
+      ],
+      "cons": [
+        "Income is variable, and apprentices often pay to learn",
+        "Blood exposure and musculoskeletal strain are real hazards",
+        "Regulation is uneven, so standards depend on the studio",
+        "You are managing people all day, not just drawing"
+      ]
+    },
+    "reflectionQuestions": [
+      "Would you keep drawing daily even if nobody paid you for a year?",
+      "Can you refuse a client who wants something unsafe or badly designed?",
+      "Are you prepared to be meticulous about hygiene on a boring Tuesday?"
+    ],
+    "resources": [
+      "Local health department body-art licensing rules",
+      "OSHA bloodborne pathogens guidance (osha.gov)",
+      "Professional tattoo associations and apprenticeship directories",
+      "Dermatology resources on tattoo reactions and removal"
+    ],
+    "aka": [
+      "Tattooist",
+      "Ink Artist",
+      "Body Art Artist",
+      "Tattoo Designer",
+      "Cosmetic Tattooist",
+      "Permanent Makeup Artist",
+      "Piercer",
+      "Tattoo Studio Owner",
+      "Flash Artist",
+      "Tattoo Apprentice"
+    ],
+    "edu": "nodegree",
+    "degrees": [
+      "design",
+      "arts",
+      "vocational",
+      "any"
+    ],
+    "interests": [
+      "design",
+      "art",
+      "people",
+      "business"
+    ],
+    "compact": false,
+    "ai_score": 35,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "no-degree",
+    "exams": [],
+    "skills_list": [
+      "Line work, shading and colour packing",
+      "Machine setup, needle selection and tuning",
+      "Skin anatomy and healing behaviour",
+      "Aseptic technique and cross-contamination control",
+      "Custom design from references and placement",
+      "Aftercare counselling and complication recognition",
+      "Studio bookkeeping, consent records and pricing"
+    ],
+    "roles_list": [
+      "Tattoo Artist",
+      "Tattoo Apprentice",
+      "Piercer",
+      "Cosmetic Tattooist",
+      "Tattoo Removal Technician",
+      "Flash Artist / Illustrator",
+      "Tattoo Studio Owner",
+      "Body Art Instructor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "design",
+      "arts",
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "design",
+      "art",
+      "people",
+      "business"
+    ],
+    "match_edu": [
+      "no-degree"
+    ],
+    "match_fields": [
+      "service"
+    ]
+  },
+  {
+    "id": "aquaculture-production-manager",
+    "title": "Aquaculture Production Manager",
+    "cat": "agri",
+    "catName": "Agriculture & Food Systems",
+    "icon": "fish",
+    "tagline": "Growing fish and shrimp for a living, with a pond that can fail overnight.",
+    "desc": "Breeding, hatching, feeding and harvesting fish, shrimp, prawns and other aquatic species in ponds, tanks, raceways or recirculating systems. Includes water-quality management, disease control, biosecurity, grading and selling to processors or markets.",
+    "stream": "Science (PCB / Biology)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Water sensors, automatic feeders and camera-based behaviour monitoring make the daily round more measurable. They do not solve an oxygen crash at 3 a.m., a disease outbreak, an escape, or a buyer who rejects your size grade. Automation improves yields for operators who already understand the biology; it does not rescue ones who do not.",
+    "aiTag": "augmented",
+    "overview": "Aquaculture is farming in water, and it carries the same risks as any farm with an added layer of chemistry you cannot see. Oxygen, ammonia, pH, salinity, temperature and feed load interact, and a mistake can kill a pond in hours. Most entrants start as a hatchery or farm technician before they own anything, because the capital requirements are real: ponds or tanks, pumps, aerators, feed, testing equipment, and the cash to survive a bad season. The business side is unforgiving - farmed shrimp and fish prices move with global supply, disease can shut a region, and coastal regulation limits where you can operate. But demand for protein keeps rising, and good operators make a living on marginal land with technical skill. The successful ones keep records, test water daily, quarantine new stock, and sell before they are forced to.",
+    "education": {
+      "highSchoolPrereqs": "Biology, Chemistry and Mathematics at 10+2. Attention to detail matters more than a high rank.",
+      "entranceExams": "No single exam. B.F.Sc. admission runs through ICAR AIEEA or state entrance tests; fisheries polytechnics take diploma students directly. Coastal Aquaculture Authority registration is a business requirement, not a school one.",
+      "undergradDegrees": [
+        "B.F.Sc. - Bachelor of Fisheries Science",
+        "B.Sc. in Aquaculture, Zoology or Marine Biology",
+        "Diploma in Aquaculture Technology",
+        "B.Voc in Fisheries and Aquaculture"
+      ],
+      "postgradDegrees": [
+        "M.F.Sc. in Aquaculture",
+        "M.Sc. in Marine Biology or Fish Health",
+        "PG Diploma in Coastal Aquaculture",
+        "MBA in Agribusiness (for the commercial side)"
+      ],
+      "certifications": [
+        "Coastal Aquaculture Authority (CAA) registration in India",
+        "Water-quality testing and pond management training",
+        "Aquaculture biosecurity and disease surveillance certificate",
+        "Boat handling, first aid and water safety"
+      ],
+      "topInstitutes": [
+        "Central Institute of Fisheries Education (CIFE), Mumbai",
+        "College of Fisheries, Mangalore and other state colleges",
+        "ICAR-Central Institute of Freshwater Aquaculture (CIFA), Bhubaneswar",
+        "State fisheries polytechnics and extension centres"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Technician): Work on a farm or hatchery. Learn water testing, feeding, net handling and record keeping from people who have lost crops before. Do not buy a pond until you have seen one fail.",
+      "phase2": "Years 2-6 (Manager / Owner): Lease or own a small pond or tank system. Run one species well rather than five badly. Build a buyer relationship and a biosecurity routine. Keep financial reserves for a disease year.",
+      "phase3": "Years 6+ (Hatchery / Integrated Operation): Add a hatchery, processing, or a second site. Some move into extension, certification or feed sales. The strongest operators end up selling fingerlings and advice as well as fish."
+    },
+    "skills": {
+      "hardSkills": [
+        "Water quality management: dissolved oxygen, pH, ammonia, salinity",
+        "Hatchery broodstock conditioning and larval rearing",
+        "Feeding regimes and feed conversion tracking",
+        "Disease recognition, quarantine and biosecurity",
+        "Pond, biofloc or RAS system operation and maintenance",
+        "Harvest grading, handling and cold-chain care",
+        "Licensing, records and market price negotiation"
+      ],
+      "softSkills": [
+        "Early-morning consistency, every day, in every weather",
+        "Physical stamina in sun and water",
+        "Record discipline that survives a busy week",
+        "Troubleshooting under time pressure",
+        "Negotiating with feed suppliers and buyers"
+      ]
+    },
+    "roles": [
+      "Aquaculture Farm Manager",
+      "Hatchery Technician",
+      "Shrimp / Prawn Farmer",
+      "Fish Farm Owner-Operator",
+      "Aquaculture Extension Officer",
+      "Biofloc Operator",
+      "Fisheries Technician",
+      "Aquaponics Operator"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Willing to do physical work outdoors in all weather",
+        "Detail-obsessed enough to test water daily",
+        "Comfortable with biological and financial risk",
+        "Practical rather than squeamish about fish harvest"
+      ],
+      "workStyle": "Pond, hatchery or RAS facility. Early starts, physical labour, and emergency calls when oxygen drops. Coastal or rural locations, with seasonal market swings and paperwork for permits.",
+      "pros": [
+        "Growing protein demand and a real rural business path",
+        "Science-meets-hands work with visible results",
+        "Can start at technician level without a degree",
+        "Coastal and inland opportunities in many countries"
+      ],
+      "cons": [
+        "Disease or a water crash can wipe out a season",
+        "Weather, salinity and market prices are outside your control",
+        "Capital-intensive for ownership",
+        "Permits and environmental rules are a real barrier"
+      ]
+    },
+    "reflectionQuestions": [
+      "Can you keep a daily log and test water even when nothing seems wrong?",
+      "Do you have the reserves to survive a failed crop?",
+      "Would you rather work for a farm or own the risk?"
+    ],
+    "resources": [
+      "ICAR-Central Institute of Freshwater Aquaculture (cifa.nic.in)",
+      "Coastal Aquaculture Authority, India (caa.gov.in)",
+      "FAO aquaculture guidance (fao.org)",
+      "State fisheries department extension offices"
+    ],
+    "aka": [
+      "Fish Farm Operator",
+      "Shrimp Farmer",
+      "Prawn Farmer",
+      "Fish Hatchery Technician",
+      "Aquaponics Operator",
+      "Biofloc Farmer",
+      "Marine Farmer",
+      "Aquaculture Technician",
+      "Fingerling Producer",
+      "Pond Aquaculture Operator"
+    ],
+    "edu": "diploma",
+    "degrees": [
+      "vocational",
+      "science"
+    ],
+    "interests": [
+      "outdoors",
+      "food",
+      "science",
+      "business"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcb",
+    "edu_code": "diploma",
+    "exams": [],
+    "skills_list": [
+      "Water quality management: dissolved oxygen, pH, ammonia, salinity",
+      "Hatchery broodstock conditioning and larval rearing",
+      "Feeding regimes and feed conversion tracking",
+      "Disease recognition, quarantine and biosecurity",
+      "Pond, biofloc or RAS system operation and maintenance",
+      "Harvest grading, handling and cold-chain care",
+      "Licensing, records and market price negotiation"
+    ],
+    "roles_list": [
+      "Aquaculture Farm Manager",
+      "Hatchery Technician",
+      "Shrimp / Prawn Farmer",
+      "Fish Farm Owner-Operator",
+      "Aquaculture Extension Officer",
+      "Biofloc Operator",
+      "Fisheries Technician",
+      "Aquaponics Operator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "vocational",
+      "science"
+    ],
+    "match_interests": [
+      "outdoors",
+      "food",
+      "science",
+      "business"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "agri"
+    ]
+  },
+  {
+    "id": "space-medicine-human-factors",
+    "title": "Space Medicine & Human Factors Specialist",
+    "cat": "space",
+    "catName": "Aviation & Aerospace",
+    "icon": "heart",
+    "tagline": "Keeping people alive and functional in a place the body did not evolve for.",
+    "desc": "Clinical and research work on the physiological and psychological effects of spaceflight: bone and muscle loss, fluid shifts, radiation, sleep disruption, isolation, medical emergencies in microgravity, and the design of vehicles and procedures around human limits.",
+    "stream": "Science (PCB / Biology) / PCM For Engineering",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Wearable monitoring and decision-support models will do much of the routine interpretation of vitals and biomarkers. The specialist remains for the clinical judgement, the design of countermeasures and habitats, and the rare emergency where the question is what to do with a crewmember 400 km from a hospital.",
+    "aiTag": "protected",
+    "overview": "Space medicine is a small, hybrid field: part clinical medicine, part physiology research, part engineering, part operational support. The work runs from laboratory studies of bed rest and isolation analogues to sitting on a console during a crewed mission, advising on crew health and the medical consequences of a procedure. Human factors adds the design side - how a display, hatch, sleep schedule or surgical kit performs when the person using it is fatigued, nauseated and disoriented. Entry is usually through medicine, biomedical engineering, physiology or psychology, followed by specialised training in aerospace medicine. The field is expanding with commercial spaceflight and long-duration mission planning, but the number of full-time posts is modest. People often combine it with clinical practice, research, or flight surgeon work for an agency, military or company. Honest caution: much of the published evidence comes from small samples, analogues and animal models, so the ability to reason under uncertainty matters more than memorising a protocol.",
+    "education": {
+      "highSchoolPrereqs": "Biology, Chemistry and Physics at 10+2. Mathematics for the research and engineering side.",
+      "entranceExams": "Medicine: NEET (India) or MCAT (US) for medical school. Physiology, biomedical engineering or psychology follow their own university admissions. Aerospace medicine fellowships usually require a completed medical degree plus a residency.",
+      "undergradDegrees": [
+        "MBBS / B.S. in Biology or Physiology",
+        "B.Tech in Biomedical Engineering",
+        "B.S. in Psychology or Human Factors",
+        "B.Tech in Aerospace Engineering (for the habitat and human-systems side)"
+      ],
+      "postgradDegrees": [
+        "MD in Aerospace Medicine or Internal Medicine / Emergency Medicine",
+        "M.S. in Space Physiology or Biomedical Engineering",
+        "M.S. or Ph.D. in Human Factors / Ergonomics",
+        "MPH or a research doctorate for population health and epidemiology"
+      ],
+      "certifications": [
+        "Medical licence in the jurisdiction of practice",
+        "FAA/ASA basic or advanced aviation medical examiner training",
+        "Emergency medicine, critical care or family medicine board training",
+        "Radiation safety and biosafety training",
+        "Hyperbaric and dive medicine certification (useful for analogues)"
+      ],
+      "topInstitutes": [
+        "NASA Human Research Program and Johnson Space Center",
+        "ISRO Human Spaceflight Centre",
+        "European Space Agency and its medical facilities",
+        "Universities with aerospace medicine fellowships (e.g. UTMB, Wright State)"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-6 (Clinical Foundation): Complete medical school or a physiology / biomedical engineering degree. Get comfortable with healthy people under stress, not only sick patients. Research experience matters early.",
+      "phase2": "Years 6-10 (Specialise): Finish a clinical residency and add aerospace medicine, human factors or space physiology training. Join an analogue mission, a bed-rest study or a flight surgeon team. Publish, because the field is small and evidence-driven.",
+      "phase3": "Years 10+ (Operational And Research Leadership): Serve as crew surgeon, lead a countermeasure study, design life-support or medical equipment, or teach the next cohort. Many hold a dual appointment - clinical practice plus space programme."
+    },
+    "skills": {
+      "hardSkills": [
+        "Clinical diagnosis and emergency management",
+        "Exercise and cardiovascular physiology in microgravity",
+        "Bone, muscle and neurovestibular countermeasure design",
+        "Radiation risk assessment and epidemiology",
+        "Human factors and usability testing",
+        "Medical device and procedure design for constrained environments",
+        "Research methods with small and hard-to-get samples"
+      ],
+      "softSkills": [
+        "Clear judgement with incomplete data",
+        "Communicating risk to engineers and crew",
+        "Working inside a safety-critical hierarchy",
+        "Long-horizon patience with slow missions and slow papers",
+        "Cross-cultural teamwork"
+      ]
+    },
+    "roles": [
+      "Space Medicine Physician / Flight Surgeon",
+      "Human Factors Researcher",
+      "Space Physiology Scientist",
+      "Crew Health Support Officer",
+      "Radiation Health Specialist",
+      "Medical Operations Lead",
+      "Space Habitat Ergonomics Designer",
+      "Analogue Mission Medical Officer"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Genuinely interested in healthy human performance, not only disease",
+        "Comfortable combining medicine with engineering detail",
+        "Patient with small datasets and long research timelines",
+        "Calm in an operational emergency"
+      ],
+      "workStyle": "A mix of clinic, laboratory, mission console and design review. Some periods are ordinary office research; others are shift-based operational support during a flight or analogue mission.",
+      "pros": [
+        "A genuinely interdisciplinary field with real human stakes",
+        "Growing with commercial spaceflight and long-duration planning",
+        "Clinical skills stay useful outside the space world",
+        "Small field, so a good specialist is visible and needed"
+      ],
+      "cons": [
+        "Very few full-time space-specific posts",
+        "Evidence base is thin and studies are small",
+        "Requires both a medical or research doctorate and extra specialisation",
+        "Operational work is irregular and can be high-pressure"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to treat patients, run experiments, or design the systems around them?",
+      "Can you make a medical decision when the evacuation time is days, not hours?",
+      "Are you willing to spend a decade becoming useful before you are near a mission?"
+    ],
+    "resources": [
+      "NASA Human Research Program (nasa.gov/hrp)",
+      "Aerospace Medical Association (as-ma.org)",
+      "ISRO Human Spaceflight Programme (isro.gov.in)",
+      "Aviation, Space and Environmental Medicine journals"
+    ],
+    "aka": [
+      "Space Medicine Physician",
+      "Flight Surgeon",
+      "Aerospace Medicine Specialist",
+      "Human Factors Engineer",
+      "Space Physiologist",
+      "Crew Health Officer",
+      "Aviation Medical Examiner",
+      "Hyperbaric Medicine Physician",
+      "Ergonomics Specialist",
+      "Radiation Health Scientist"
+    ],
+    "edu": "doctorate",
+    "degrees": [
+      "health",
+      "engineering",
+      "science"
+    ],
+    "interests": [
+      "space",
+      "health",
+      "science",
+      "machines"
+    ],
+    "compact": false,
+    "ai_score": 20,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcb",
+    "edu_code": "doctorate",
+    "exams": [],
+    "skills_list": [
+      "Clinical diagnosis and emergency management",
+      "Exercise and cardiovascular physiology in microgravity",
+      "Bone, muscle and neurovestibular countermeasure design",
+      "Radiation risk assessment and epidemiology",
+      "Human factors and usability testing",
+      "Medical device and procedure design for constrained environments",
+      "Research methods with small and hard-to-get samples"
+    ],
+    "roles_list": [
+      "Space Medicine Physician / Flight Surgeon",
+      "Human Factors Researcher",
+      "Space Physiology Scientist",
+      "Crew Health Support Officer",
+      "Radiation Health Specialist",
+      "Medical Operations Lead",
+      "Space Habitat Ergonomics Designer",
+      "Analogue Mission Medical Officer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "health",
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "space",
+      "health",
+      "science",
+      "machines"
+    ],
+    "match_edu": [
+      "doctorate"
+    ],
+    "match_fields": [
+      "space"
+    ]
+  },
+  {
+    "id": "botanist-plant-ecologist",
+    "title": "Botanist & Plant Ecologist",
+    "cat": "science",
+    "catName": "Science & Deep Tech",
+    "icon": "leaf",
+    "tagline": "The people who know what a plant is, where it lives, and why it is disappearing.",
+    "desc": "Studying plants - their taxonomy, physiology, genetics, ecology and conservation. Work ranges from identifying specimens in a herbarium to modelling how a forest responds to drought, surveying a wetland, or breeding a crop for heat tolerance.",
+    "stream": "Science (PCB / Biology)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Machine learning now identifies species from photographs and DNA barcodes, and models vegetation from satellite data. It speeds up the catalogue enormously, but someone still has to verify the specimen, decide what the label means, and design the study that makes the data trustworthy.",
+    "aiTag": "augmented",
+    "overview": "Botany is a field where the romantic version - wandering through forests - and the real version - climbing a hillside with a press, writing meticulous labels, and applying for a grant to do it again - coexist. Plant ecologists now work as much with data as with a hand lens: remote sensing, genomics, ecological statistics and long-term plots. Conservation agencies, universities, botanical gardens and herbaria, agricultural institutes and environmental consultancies all employ these skills. The career is threatened less by AI than by funding cycles; many botanists string together postdocs, consultancies and agency contracts before a permanent post. Those who do well are often the ones who can both identify a plant in the field and write a defensible model or report about it. A permit to collect, a driving licence and a tolerance for heat, cold and leeches help more than people expect.",
+    "education": {
+      "highSchoolPrereqs": "Biology and Chemistry at 10+2, with Mathematics useful for the ecology and modelling side.",
+      "entranceExams": "B.Sc. admission through university / CUET-style tests; M.Sc. and Ph.D. through university entrance and interviews. ICAR and CSIR institutes run their own selection for research positions.",
+      "undergradDegrees": [
+        "B.Sc. in Botany, Biology or Environmental Science",
+        "B.Sc. in Agriculture or Forestry (applied route)",
+        "B.S. in Ecology or Plant Biology"
+      ],
+      "postgradDegrees": [
+        "M.Sc. in Botany, Plant Ecology or Conservation Biology",
+        "M.Phil or Ph.D. in a plant-related field",
+        "M.Sc. in Bioinformatics or Data Science (strong combination)",
+        "M.Tech or M.Sc. in Environmental Management"
+      ],
+      "certifications": [
+        "Field safety and first aid",
+        "Herbarium specimen preparation and collection permits",
+        "GIS and remote-sensing certificates",
+        "Statistical computing (R / Python) certificates",
+        "Environmental impact assessment training"
+      ],
+      "topInstitutes": [
+        "University botany departments across India and abroad",
+        "Botanical Survey of India (bsi.gov.in)",
+        "CSIR-National Botanical Research Institute, Lucknow",
+        "Indian Institute of Science (IISc) and ICAR plant science institutes",
+        "Royal Botanic Gardens, Kew (international reference)"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-4 (Field And Lab Foundation): Finish a Botany or Ecology degree. Learn to identify a hundred local plants without an app, keep a field notebook, and get comfortable with R or Python. Volunteer on a survey or long-term plot.",
+      "phase2": "Years 4-8 (Specialise): Do an M.Sc. or work as a research assistant. Pick a system (grassland, forest canopy, alpine, crop wild relatives) and a method (taxonomy, genomics, remote sensing, community ecology). Publish or produce a technical report that survives review.",
+      "phase3": "Years 8+ (Independent Researcher / Agency Role): Ph.D., then postdoc, agency scientist, consultancy lead or garden curator. Permanent jobs are competitive; the strong candidates can move between field, data and policy audiences."
+    },
+    "skills": {
+      "hardSkills": [
+        "Plant identification and taxonomy",
+        "Ecological survey design and vegetation sampling",
+        "Statistical analysis in R or Python",
+        "GIS and remote sensing",
+        "Herbarium and specimen curation",
+        "Plant physiology and experimental design",
+        "Scientific writing and report preparation"
+      ],
+      "softSkills": [
+        "Patience with slow, seasonal fieldwork",
+        "Careful record keeping",
+        "Comfortable working alone in remote places",
+        "Explaining uncertainty to managers and funders",
+        "Collaboration across disciplines"
+      ]
+    },
+    "roles": [
+      "Botanist",
+      "Plant Ecologist",
+      "Herbarium Curator",
+      "Conservation Biologist",
+      "Vegetation Surveyor",
+      "Environmental Consultant",
+      "Botanical Garden Officer",
+      "Plant Breeder / Research Scientist"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Happy outdoors in uncomfortable conditions",
+        "Observant and meticulous with names and records",
+        "Comfortable with uncertain funding",
+        "Curious enough to keep learning a vast taxonomy"
+      ],
+      "workStyle": "Fieldwork in bursts, then lab or office analysis. Long days, remote travel, seasonal deadlines and grant cycles. Some roles are mostly desk-based (herbaria, modelling); others are mostly outdoors.",
+      "pros": [
+        "Meaningful conservation and food-system impact",
+        "Intellectually rich and never fully mastered",
+        "Fieldwork in extraordinary places",
+        "Skills that matter in agriculture, forestry, conservation and drug discovery"
+      ],
+      "cons": [
+        "Competitive academic and agency jobs",
+        "Funding insecurity and repeated short contracts",
+        "Physical discomfort and safety risks in remote fieldwork",
+        "Public undervaluation of basic plant science"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you like plants as organisms, or the idea of being outdoors?",
+      "Can you tolerate a multi-year project with a slow payoff?",
+      "Would you rather work in an agency, a university, or a commercial consultancy?"
+    ],
+    "resources": [
+      "Botanical Survey of India (bsi.gov.in)",
+      "CSIR-National Botanical Research Institute (nbri.res.in)",
+      "Kew Gardens science and conservation resources (kew.org)",
+      "eFlora and regional flora databases"
+    ],
+    "aka": [
+      "Botanist",
+      "Plant Ecologist",
+      "Plant Taxonomist",
+      "Ethnobotanist",
+      "Plant Conservationist",
+      "Vegetation Surveyor",
+      "Plant Biologist",
+      "Floristic Researcher",
+      "Plant Systematist"
+    ],
+    "edu": "master",
+    "degrees": [
+      "science",
+      "engineering"
+    ],
+    "interests": [
+      "science",
+      "outdoors",
+      "eco",
+      "teaching"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcb",
+    "edu_code": "masters",
+    "exams": [],
+    "skills_list": [
+      "Plant identification and taxonomy",
+      "Ecological survey design and vegetation sampling",
+      "Statistical analysis in R or Python",
+      "GIS and remote sensing",
+      "Herbarium and specimen curation",
+      "Plant physiology and experimental design",
+      "Scientific writing and report preparation"
+    ],
+    "roles_list": [
+      "Botanist",
+      "Plant Ecologist",
+      "Herbarium Curator",
+      "Conservation Biologist",
+      "Vegetation Surveyor",
+      "Environmental Consultant",
+      "Botanical Garden Officer",
+      "Plant Breeder / Research Scientist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science",
+      "engineering"
+    ],
+    "match_interests": [
+      "science",
+      "outdoors",
+      "eco",
+      "teaching"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "science"
+    ]
+  },
+  {
+    "id": "ship-surveyor-classification",
+    "title": "Ship Surveyor & Classification Inspector",
+    "cat": "marine",
+    "catName": "Marine & Ocean",
+    "icon": "anchor",
+    "tagline": "The person who decides whether a ship is safe to sail, insure and insure again.",
+    "desc": "Inspecting ships, offshore units and marine equipment for structural condition, safety systems, regulatory compliance and insurance risk. Works for classification societies, flag states, port authorities, insurers or shipyards.",
+    "stream": "Science (PCM) / Engineering",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Drone hull inspections, ultrasound data and corrosion models make surveys faster and more evidence-based. The judgement remains: is this crack acceptable, what does the history say, and would you sign a certificate with people about to sail on it?",
+    "aiTag": "augmented",
+    "overview": "Marine surveying is the quality and safety gate between a ship and the sea. Classification societies set technical rules and certify that a vessel meets them; flag-state inspectors enforce international conventions; port-state control officers can detain a ship in port; insurance surveyors assess risk for underwriters. The work combines engineering knowledge with regulatory literacy and a lot of travel - dry docks, anchorages, shipyards and small launches in bad weather. Entry is usually through a marine engineering or naval architecture degree, or from sea-going experience as an engineer or deck officer. Senior surveyors have a reputation that rests on consistency: a survey that misses a structural problem can end a career, and one that invents problems loses clients. It suits people who like evidence, checklists and an argument that can be settled with a measurement.",
+    "education": {
+      "highSchoolPrereqs": "Physics, Chemistry and Mathematics at 10+2.",
+      "entranceExams": "Maritime degree admission through IMU CET or state tests. Classification societies hire graduate engineers and then train them internally; experienced seafarers can enter as surveyor trainees with a Certificate of Competency.",
+      "undergradDegrees": [
+        "B.Tech in Naval Architecture and Ocean Engineering",
+        "B.Tech in Marine Engineering",
+        "B.Sc. Nautical Science",
+        "B.Tech in Mechanical or Structural Engineering"
+      ],
+      "postgradDegrees": [
+        "M.Tech in Naval Architecture or Marine Structures",
+        "M.Sc. in Maritime Safety and Surveying",
+        "MBA in Shipping Management",
+        "LL.M. in Maritime Law (for claims and regulatory work)"
+      ],
+      "certifications": [
+        "Marine Engineer Officer of the Watch / Chief Engineer CoC (sea-going route)",
+        "Nondestructive testing (NDT) Level II certifications",
+        "ISO 9001 / ISM / ISPS auditor training",
+        "Hull and machinery surveyor training from a classification society",
+        "Welding inspection and coating inspection certificates"
+      ],
+      "topInstitutes": [
+        "Indian Maritime University",
+        "IIT / NIT naval architecture departments",
+        "Classification society training academies (Lloyd's Register, DNV, ABS, Bureau Veritas, IRS)",
+        "World Maritime University for postgraduate study"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-4 (Engineering Foundation): Finish a marine, naval architecture or mechanical degree. Get on ships, in a shipyard or into a design office so you have seen what you will later inspect.",
+      "phase2": "Years 4-9 (Trainee Surveyor): Join a classification society, flag administration, insurer or port authority as a trainee. Learn the rules, the paperwork, the dry-dock sequence and how to handle a shipowner who disagrees.",
+      "phase3": "Years 9+ (Senior Surveyor / Technical Authority): Lead major surveys, specialise in hull, machinery, electrical, offshore or a specific vessel type, and eventually manage a team or a technical office."
+    },
+    "skills": {
+      "hardSkills": [
+        "Hull structural inspection and defect assessment",
+        "Machinery, piping and electrical system inspection",
+        "International conventions and classification rules",
+        "Nondestructive testing interpretation",
+        "Damage and repair assessment",
+        "Survey reporting and evidence handling",
+        "Auditing, ISM/ISPS and quality systems"
+      ],
+      "softSkills": [
+        "Firm judgement that can withstand commercial pressure",
+        "Clear, defensible written reports",
+        "Cross-cultural communication in shipyards and ports",
+        "Physical stamina for tanks, holds and dry docks",
+        "Integrity when a client wants a certificate"
+      ]
+    },
+    "roles": [
+      "Classification Surveyor",
+      "Flag State Inspector",
+      "Port State Control Officer",
+      "Hull and Machinery Surveyor",
+      "Marine Insurance Surveyor",
+      "Shipyard Quality Inspector",
+      "Marine Warranty Surveyor",
+      "Technical Manager (Shipping Company)"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Comfortable enforcing a rule against a paying client",
+        "Technical and detail-obsessed",
+        "Physically able to work in confined spaces",
+        "Willing to travel and be away at short notice"
+      ],
+      "workStyle": "Frequent travel to docks, anchorages and shipyards, often in heat or cold. Long inspection days, detailed reports, and phone calls from owners and insurers. Senior roles become more office-based but remain accountable for field decisions.",
+      "pros": [
+        "Central to maritime safety and environmental protection",
+        "Strong global demand and transferable credentials",
+        "A mix of engineering, law and diplomacy",
+        "Respected professional path with sea or shore entry"
+      ],
+      "cons": [
+        "Heavy travel and time away from family",
+        "Physical demands of tanks, holds and weather",
+        "Commercial pressure to pass a flawed ship",
+        "One missed defect can be catastrophic"
+      ]
+    },
+    "reflectionQuestions": [
+      "Could you refuse to certify a ship when the owner is unhappy?",
+      "Do you want the sea life or the shore life?",
+      "Are you comfortable being alone in a dark tank with a torch and a checklist?"
+    ],
+    "resources": [
+      "International Maritime Organization conventions (imo.org)",
+      "Indian Register of Shipping (irclass.org)",
+      "Directorate General of Shipping, India (dgshipping.gov.in)",
+      "IACS member classification society rulebooks"
+    ],
+    "aka": [
+      "Ship Surveyor",
+      "Flag State Inspector",
+      "Port State Control Officer",
+      "Classification Society Surveyor",
+      "Hull Surveyor",
+      "Marine Warranty Surveyor",
+      "Ship Inspector",
+      "Maritime Auditor",
+      "Drydock Inspector"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "engineering",
+      "science"
+    ],
+    "interests": [
+      "transport",
+      "machines",
+      "build",
+      "outdoors"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us",
+      "uk",
+      "ae"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Hull structural inspection and defect assessment",
+      "Machinery, piping and electrical system inspection",
+      "International conventions and classification rules",
+      "Nondestructive testing interpretation",
+      "Damage and repair assessment",
+      "Survey reporting and evidence handling",
+      "Auditing, ISM/ISPS and quality systems"
+    ],
+    "roles_list": [
+      "Classification Surveyor",
+      "Flag State Inspector",
+      "Port State Control Officer",
+      "Hull and Machinery Surveyor",
+      "Marine Insurance Surveyor",
+      "Shipyard Quality Inspector",
+      "Marine Warranty Surveyor",
+      "Technical Manager (Shipping Company)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "transport",
+      "machines",
+      "build",
+      "outdoors"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "marine"
+    ]
+  },
+  {
+    "id": "agricultural-extension-officer",
+    "title": "Agricultural Extension Officer",
+    "cat": "agri",
+    "catName": "Agriculture & Food Systems",
+    "icon": "leaf",
+    "tagline": "Translating research into advice a farmer can actually use next season.",
+    "desc": "Working between agricultural research, government programmes and farming communities: field demonstrations, crop advisory, pest surveillance, livestock guidance, farmer training, and monitoring whether a new practice actually gets adopted.",
+    "stream": "Science (PCB / PCM)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Mobile advisory apps and AI crop diagnostics reach farmers directly, which changes the job from delivering information to curating it, testing it locally and helping people trust it. A chatbot cannot stand in a field and see that the yellowing leaf is waterlogging, not a nutrient deficiency.",
+    "aiTag": "people",
+    "overview": "Extension is the bridge between a laboratory and a farm. In India it runs through state agriculture departments, KVKs (Krishi Vigyan Kendras), ICAR institutes, NGOs, cooperatives and private agri-input companies. The work is part technical and part social: you need enough agronomy, animal science or horticulture to be credible, and enough listening to know why a farmer with a good reason is not adopting a recommendation. Success is measured in changed practice, not in the number of handouts distributed. It is a public-facing role with a vehicle, a lot of rural travel and a mix of bureaucracy and genuine relationships. Trust is the whole career: once a village knows that you only recommend what you would use yourself, your advice carries. Once you sell a product instead of a practice, it does not.",
+    "education": {
+      "highSchoolPrereqs": "Biology, Chemistry and Mathematics at 10+2. Agricultural science is the natural undergraduate route.",
+      "entranceExams": "B.Sc. Agriculture admission via ICAR AIEEA or state agricultural university tests. Public extension posts in India are filled through state PSC or agricultural service exams after graduation.",
+      "undergradDegrees": [
+        "B.Sc. Agriculture (Hons.)",
+        "B.Sc. Horticulture",
+        "B.V.Sc. and A.H. (for livestock extension)",
+        "B.Tech in Agricultural Engineering"
+      ],
+      "postgradDegrees": [
+        "M.Sc. in Agronomy, Extension Education or Plant Protection",
+        "M.V.Sc. for veterinary extension",
+        "MBA in Agribusiness (for private advisory roles)",
+        "Ph.D. for research or KVK leadership"
+      ],
+      "certifications": [
+        "State agricultural service examination clearance",
+        "Integrated Pest Management training",
+        "Farmer Field School facilitation certificate",
+        "GIS and farm record-keeping basics",
+        "Public speaking and extension pedagogy"
+      ],
+      "topInstitutes": [
+        "State Agricultural Universities and their KVKs",
+        "Indian Council of Agricultural Research (ICAR) institutes",
+        "National Institute of Agricultural Extension Management (MANAGE), Hyderabad",
+        "Anand Agricultural University and other extension-focused institutions"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-4 (Farm Credibility): Complete an agriculture-related degree and spend real time on farms. Learn the local crops, the local calendar and enough of the local language to be understood without a translator.",
+      "phase2": "Years 4-8 (Frontline Extension): Work as an extension officer or KVK scientist. Run demonstrations, collect data, answer queries, and learn how a recommendation survives contact with a farmer's budget.",
+      "phase3": "Years 8+ (Programme Leadership): Block or district-level management, training design, agritech advisory, policy work or your own farmer-facing service. The best senior extension people still know what is happening in a field."
+    },
+    "skills": {
+      "hardSkills": [
+        "Crop agronomy, pest and disease identification",
+        "Livestock and horticulture basics",
+        "Adult education and demonstration design",
+        "Survey and adoption monitoring",
+        "Digital advisory tools and farm records",
+        "Rural programme management",
+        "Report writing in a bureaucratic system"
+      ],
+      "softSkills": [
+        "Listening to people who have been given bad advice before",
+        "Explaining without condescension",
+        "Building long-term local trust",
+        "Patience with slow adoption",
+        "Working across castes, classes and local politics"
+      ]
+    },
+    "roles": [
+      "Agricultural Extension Officer",
+      "Krishi Vigyan Kendra (KVK) Scientist",
+      "Farm Advisor",
+      "Rural Development Officer",
+      "Plant Protection Officer",
+      "Agri-Input Technical Advisor",
+      "Farmer Training Coordinator",
+      "Livestock Extension Officer"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Genuinely likes rural life and long drives",
+        "Practical and open to being wrong",
+        "Patient with slow institutional processes",
+        "Respectful of farmers as decision-makers, not empty vessels"
+      ],
+      "workStyle": "Field-based: farms, village meetings, demonstrations, offices and paperwork. Extensive travel on rural roads, hot seasons, and a phone that rings at odd hours. Public-sector roles are secure but slow; private advisory roles pay more and carry sales pressure.",
+      "pros": [
+        "Direct effect on livelihoods and food production",
+        "Strong community relationships",
+        "Stable public employment in many systems",
+        "Broad, practical skill set"
+      ],
+      "cons": [
+        "Bureaucracy and slow promotion in public systems",
+        "Private roles can blur into sales work",
+        "Physically demanding travel and weather",
+        "Adoption is slow, so your wins are hard to see"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you actually enjoy being in a village, or just the idea of helping?",
+      "Can you keep giving the same advice when nobody follows it for three years?",
+      "Would you rather work for the state, a research institute, an NGO or a company?"
+    ],
+    "resources": [
+      "MANAGE - National Institute of Agricultural Extension Management (manage.gov.in)",
+      "ICAR Agricultural Extension Division (icar.org.in)",
+      "FAO extension and rural advisory services guidance (fao.org)",
+      "State agricultural department scheme documents"
+    ],
+    "aka": [
+      "Agricultural Extension Officer",
+      "Farm Advisor",
+      "KVK Scientist",
+      "Agriculture Extension Agent",
+      "Crop Advisory Officer",
+      "Farmer Field School Facilitator",
+      "Rural Advisory Officer",
+      "Agri Input Technical Advisor",
+      "Plant Protection Officer",
+      "Livestock Extension Officer"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "science",
+      "vocational"
+    ],
+    "interests": [
+      "food",
+      "outdoors",
+      "people",
+      "teaching"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcb",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Crop agronomy, pest and disease identification",
+      "Livestock and horticulture basics",
+      "Adult education and demonstration design",
+      "Survey and adoption monitoring",
+      "Digital advisory tools and farm records",
+      "Rural programme management",
+      "Report writing in a bureaucratic system"
+    ],
+    "roles_list": [
+      "Agricultural Extension Officer",
+      "Krishi Vigyan Kendra (KVK) Scientist",
+      "Farm Advisor",
+      "Rural Development Officer",
+      "Plant Protection Officer",
+      "Agri-Input Technical Advisor",
+      "Farmer Training Coordinator",
+      "Livestock Extension Officer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science",
+      "vocational"
+    ],
+    "match_interests": [
+      "food",
+      "outdoors",
+      "people",
+      "teaching"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "agri"
+    ]
+  },
+  {
+    "id": "nursery-protected-cultivation",
+    "title": "Nursery & Protected Cultivation Manager",
+    "cat": "agri",
+    "catName": "Agriculture & Food Systems",
+    "icon": "leaf",
+    "tagline": "Fruit, flowers and trees grown with a level of control that fieldwork alone cannot give.",
+    "desc": "Managing the cultivation of fruits, vegetables, flowers, ornamental plants and trees in nurseries, orchards, greenhouses and landscapes. Includes propagation, irrigation, pest control, substrate and nutrition, post-harvest handling and selling plants or produce.",
+    "stream": "Science (PCB)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Greenhouse controllers, imaging-based pest detection and demand forecasting make precision possible. They do not replace the eye that sees a plant is stressed before the sensor does, or the judgement about whether to sell now or hold for a festival market.",
+    "aiTag": "augmented",
+    "overview": "Horticulture is agriculture at a finer grain: more crops, more labour, more perishability and often more margin. Nursery management is a small-business job as much as a plant-science one - you are buying substrate, scheduling propagation, managing staff, ensuring irrigation does not fail on a holiday, and convincing customers that a plant will survive their flat. Orchard and floriculture operations add harvest logistics and price risk. A horticulture graduate can work for a nursery, a landscape company, a botanical garden, a fruit exporter or a vegetable seed company, or run their own polyhouse. The work is seasonal, physical and exposed to weather, but the feedback is fast: a cutting roots or it does not, a crop ripens or it does not. Precision horticulture with sensors and controlled environments is the growing edge, and operators who can combine plant knowledge with basic engineering and accounting do best.",
+    "education": {
+      "highSchoolPrereqs": "Biology and Chemistry at 10+2. Mathematics helps for irrigation, substrates and business planning.",
+      "entranceExams": "B.Sc. Horticulture admission through ICAR AIEEA or state agricultural university tests. Diploma in Horticulture / Floriculture through state vocational institutes.",
+      "undergradDegrees": [
+        "B.Sc. Horticulture",
+        "B.Sc. Agriculture",
+        "B.Sc. Botany or Floriculture",
+        "Diploma in Horticulture / Nursery Management"
+      ],
+      "postgradDegrees": [
+        "M.Sc. Horticulture (Pomology, Floriculture, Vegetable Science)",
+        "MBA in Agribusiness",
+        "M.Sc. Plant Pathology or Entomology",
+        "Ph.D. for research or teaching"
+      ],
+      "certifications": [
+        "Integrated Pest Management training",
+        "Fertigation / irrigation system design certificate",
+        "Protected cultivation (polyhouse) management",
+        "Grading and post-harvest handling courses",
+        "Grafting and propagation workshops"
+      ],
+      "topInstitutes": [
+        "ICAR-IIHR, Bengaluru and other ICAR horticulture institutes",
+        "State horticulture universities and polytechnics",
+        "National Research Centre for Orchids, Banana, Grapes and similar crop-specific institutes",
+        "Landscape and floriculture training centres"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Nursery Hands): Learn propagation, potting, irrigation and pest scouting on a real operation. Keep a crop log. Kill some plants and understand exactly why.",
+      "phase2": "Years 3-7 (Crop Manager): Take responsibility for a greenhouse, orchard block or nursery section. Manage labour and a budget. Learn the market side - who buys, when, at what grade.",
+      "phase3": "Years 7+ (Owner / Production Head): Own a nursery or protected-cultivation unit, manage a large estate, or move into landscape design, export or breeding. The strongest operators combine cultivar knowledge with a tight cost model."
+    },
+    "skills": {
+      "hardSkills": [
+        "Plant propagation: cuttings, grafting, budding, tissue culture basics",
+        "Irrigation and fertigation system management",
+        "Pest, disease and weed identification",
+        "Protected cultivation and climate control",
+        "Post-harvest handling, grading and storage",
+        "Crop planning and market timing",
+        "Nursery accounting and labour supervision"
+      ],
+      "softSkills": [
+        "Daily observation and consistency",
+        "Managing casual labour fairly",
+        "Selling plants to people who may kill them",
+        "Physical persistence in heat and cold",
+        "Seasonal financial discipline"
+      ]
+    },
+    "roles": [
+      "Nursery Manager",
+      "Horticulturist",
+      "Orchard Manager",
+      "Floriculture Supervisor",
+      "Landscape Horticulturist",
+      "Greenhouse Manager",
+      "Plant Propagator",
+      "Horticulture Extension Officer"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Likes plants more than the idea of plants",
+        "Detail-oriented enough to spot a pest early",
+        "Comfortable with business risk and perishable stock",
+        "Physically active in variable weather"
+      ],
+      "workStyle": "Nursery, orchard, polyhouse or landscape site. Early mornings, seasonal peaks, weekend watering and phone calls about wilting plants. Owner-operators carry the financial risk; institutional roles are steadier.",
+      "pros": [
+        "Fast feedback and visible results",
+        "Growing demand for local food and ornamental plants",
+        "A clear path to self-employment",
+        "Work with living systems in the open air"
+      ],
+      "cons": [
+        "Weather, pests and perishability can erase a season",
+        "Modest margins in many small nurseries",
+        "Labour management is a large part of the job",
+        "Land access and capital limit ownership"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to grow plants or sell them?",
+      "Can you handle a crop loss without losing your nerve?",
+      "Are you prepared for early mornings and weekend irrigation?"
+    ],
+    "resources": [
+      "ICAR-Indian Institute of Horticultural Research (iihr.res.in)",
+      "State horticulture department scheme portals",
+      "FAO horticulture publications (fao.org)",
+      "National Horticulture Board, India (nhb.gov.in)"
+    ],
+    "aka": [
+      "Nursery Manager",
+      "Plant Propagator",
+      "Polyhouse Manager",
+      "Protected Cultivation Manager",
+      "Vegetable Grower",
+      "Cut Flower Grower",
+      "Plant Nursery Operator",
+      "Greenhouse Grower",
+      "Orchard Supervisor",
+      "Landscape Plant Specialist"
+    ],
+    "edu": "diploma",
+    "degrees": [
+      "science",
+      "vocational",
+      "design"
+    ],
+    "interests": [
+      "food",
+      "outdoors",
+      "eco",
+      "design"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcb",
+    "edu_code": "diploma",
+    "exams": [],
+    "skills_list": [
+      "Plant propagation: cuttings, grafting, budding, tissue culture basics",
+      "Irrigation and fertigation system management",
+      "Pest, disease and weed identification",
+      "Protected cultivation and climate control",
+      "Post-harvest handling, grading and storage",
+      "Crop planning and market timing",
+      "Nursery accounting and labour supervision"
+    ],
+    "roles_list": [
+      "Nursery Manager",
+      "Horticulturist",
+      "Orchard Manager",
+      "Floriculture Supervisor",
+      "Landscape Horticulturist",
+      "Greenhouse Manager",
+      "Plant Propagator",
+      "Horticulture Extension Officer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcb"
+    ],
+    "match_degrees": [
+      "science",
+      "vocational",
+      "design"
+    ],
+    "match_interests": [
+      "food",
+      "outdoors",
+      "eco",
+      "design"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "agri"
+    ]
+  },
+  {
+    "id": "bank-probationary-officer",
+    "title": "Bank Probationary Officer",
+    "cat": "biz",
+    "catName": "Business & Finance",
+    "icon": "bank",
+    "tagline": "A generalist management entry into banking, with a licence to handle other people's money.",
+    "desc": "Management-trainee entry into retail and commercial banking: branch operations, credit appraisal, deposits, customer relationships, rural lending and treasury rotations. In India, the Probationary Officer is the main officer cadre of public sector banks.",
+    "stream": "Commerce & Math / Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Core banking software already automates teller work, reconciliation and much of the loan file. Officers survive because credit judgement, fraud intuition and the relationship with a borrower are not a form. Sales targets and digital channels will compress the routine branch roles and raise the bar for the rest.",
+    "aiTag": "augmented",
+    "overview": "Banking is one of the few large-scale careers where a generalist degree and a competitive exam can lead to real management responsibility in a few years. In Indian public sector banks, the Probationary Officer (PO) is recruited through IBPS or individual bank exams, then posted to a branch, a credit department or a rural office. The first years are a crash course in operations: know-your-customer rules, cash, clearing, loan documentation and very human problems. Promotion can follow internal exams into branch management, treasury, risk, or zonal leadership. Private banks recruit relationship managers and credit analysts on similar exams but with sharper sales expectations and different pay. The job is stable and pensionable in public banks; it is also target-driven, transferable at short notice, and exposed to fraud risk if you cut corners. The people who last are numerate, careful with signatures, and able to say no to a customer without being rude. The ones who burn out treat it as a sales floor rather than a trust profession.",
+    "education": {
+      "highSchoolPrereqs": "Mathematics and English at 10+2. Commerce is helpful but not required.",
+      "entranceExams": "IBPS PO (prelims, mains, interview) or SBI PO; individual bank recruitment exams; RBI Grade B for the central bank. Private banks run their own aptitude and group discussion rounds.",
+      "undergradDegrees": [
+        "B.Com / B.Com (Hons.)",
+        "B.B.A. or B.M.S.",
+        "B.A. Economics",
+        "Any bachelor's degree for the public bank exam route"
+      ],
+      "postgradDegrees": [
+        "MBA in Finance or Banking",
+        "M.Com",
+        "PG Diploma in Banking and Finance (e.g. NIBM)",
+        "CA or CFA for the treasury and credit side"
+      ],
+      "certifications": [
+        "JAIIB (Junior Associate of Indian Institute of Bankers)",
+        "CAIIB (Certified Associate of Indian Institute of Bankers)",
+        "NISM certifications for securities and mutual funds",
+        "Anti-money-laundering and KYC training"
+      ],
+      "topInstitutes": [
+        "National Institute of Bank Management (NIBM), Pune",
+        "Indian Institute of Banking and Finance (IIBF)",
+        "Bank training colleges and regional institutes",
+        "Commerce and economics departments of universities"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Probation): Learn the branch from the counter up. Postings can be rural; take them seriously. Clear JAIIB, build a reputation for accuracy, and find one senior officer who will explain credit rather than just sign files.",
+      "phase2": "Years 2-6 (Officer / Assistant Manager): Own a portfolio, do credit appraisals, and learn what a bad loan looks like before it is bad. Move toward the function you want: retail, SME, treasury, risk, audit or rural banking.",
+      "phase3": "Years 6+ (Branch Head / Specialist / Executive): Promote through internal exams to branch management, zonal roles, risk, or central bank and regulatory positions. Some move to fintech, consulting or private banking."
+    },
+    "skills": {
+      "hardSkills": [
+        "Banking operations and reconciliation",
+        "Credit appraisal and financial statement analysis",
+        "KYC, anti-money-laundering and fraud detection",
+        "Loan documentation and recovery processes",
+        "Deposit products and customer relationship management",
+        "Basic treasury, forex and interest-rate concepts",
+        "Regulatory compliance and audit readiness"
+      ],
+      "softSkills": [
+        "Discretion with confidential information",
+        "Clear communication with stressed customers",
+        "Saying no under commercial pressure",
+        "Numerical accuracy and patience with paperwork",
+        "Working in a hierarchical, transferable post"
+      ]
+    },
+    "roles": [
+      "Probationary Officer / Management Trainee",
+      "Assistant Manager (Banking)",
+      "Relationship Manager",
+      "Credit Analyst",
+      "Branch Manager",
+      "Rural Development Officer (Bank)",
+      "Treasury Officer",
+      "Internal Auditor (Bank)"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Careful with numbers and details",
+        "Comfortable with a formal hierarchy",
+        "Good with people who are worried about money",
+        "Willing to be posted away from home"
+      ],
+      "workStyle": "Branch office or corporate department, often customer-facing. Regular hours in principle, with month-end and audit peaks, sales targets, and the possibility of being transferred. Public banks are steadier; private banks faster and more pressured.",
+      "pros": [
+        "Clear exam-based entry for a generalist",
+        "Stable, pensionable employment in public banks",
+        "Multiple specialisation paths after entry",
+        "Transferable skills across finance and fintech"
+      ],
+      "cons": [
+        "Strong sales and recovery pressure in many roles",
+        "Transfers and postings can disrupt family life",
+        "Fraud and regulatory risk if documentation is sloppy",
+        "The exam is competitive and the early years can be repetitive"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to advise people, manage money, or both?",
+      "Can you stay accurate when a customer is begging you to break a rule?",
+      "Are you ready for a transferable public-sector life, or do you want a single city?"
+    ],
+    "resources": [
+      "IBPS official notifications and syllabus (ibps.in)",
+      "IIBF banking certificates (iibf.org.in)",
+      "Reserve Bank of India careers (rbi.org.in)",
+      "NIBM banking management resources (nibmindia.org)"
+    ],
+    "aka": [
+      "Bank PO",
+      "Probationary Officer (Bank)",
+      "Bank Officer",
+      "Bank Management Trainee",
+      "Assistant Branch Manager",
+      "Bank Operations Officer",
+      "Retail Banking Officer",
+      "Rural Credit Officer",
+      "Treasury Officer (Bank)",
+      "Bank Relationship Manager"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "commerce",
+      "management",
+      "economics",
+      "any"
+    ],
+    "interests": [
+      "numbers",
+      "business",
+      "people",
+      "law"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "commerce-math",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Banking operations and reconciliation",
+      "Credit appraisal and financial statement analysis",
+      "KYC, anti-money-laundering and fraud detection",
+      "Loan documentation and recovery processes",
+      "Deposit products and customer relationship management",
+      "Basic treasury, forex and interest-rate concepts",
+      "Regulatory compliance and audit readiness"
+    ],
+    "roles_list": [
+      "Probationary Officer / Management Trainee",
+      "Assistant Manager (Banking)",
+      "Relationship Manager",
+      "Credit Analyst",
+      "Branch Manager",
+      "Rural Development Officer (Bank)",
+      "Treasury Officer",
+      "Internal Auditor (Bank)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "economics",
+      "any"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "people",
+      "law"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
+    ]
+  },
+  {
+    "id": "anganwadi-child-development",
+    "title": "Anganwadi & Early Child Development Officer",
+    "cat": "service",
+    "catName": "Human Care & Services",
+    "icon": "heart",
+    "tagline": "The state's first contact with a child, in a room at the end of a lane.",
+    "desc": "Frontline and supervisory work in early childhood care and development: pre-school learning, nutrition support, health referrals, maternal care, and community record-keeping through India's Integrated Child Development Services (ICDS) and comparable systems elsewhere.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Scheduling, growth-chart tracking and record digitisation are increasingly automated. What is not automated is spotting that a child has stopped speaking, persuading a mother to attend a clinic, or calming a room of four-year-olds with no assistant.",
+    "aiTag": "people",
+    "overview": "Anganwadi work is one of the most important and least glamorous jobs in India. The worker runs a small centre that provides supplementary nutrition, pre-school education and basic health linkage to mothers and children under six. Supervisors, Child Development Project Officers and district programme managers run the system above them. It is a government-linked role with modest pay, enormous social importance and real physical demands: attendance registries, nutrition stock, growth monitoring, community resistance and the occasional crisis. Requirements vary by state; a bachelor's in home science, early childhood education, social work or nutrition is typical for supervisory roles, while the frontline worker qualification is often class 12 plus training. The career path can run into ICDS administration, public health, education or NGOs. The people who stay do it for the children, not the salary, and the ones who change anything are stubborn about a single child's case file.",
+    "education": {
+      "highSchoolPrereqs": "Class 12 for the frontline worker post in most states. Nutrition, home science and child development subjects help.",
+      "entranceExams": "State-wise recruitment through the Women and Child Development department, often a written test and interview. Supervisory posts are through state PSC or departmental exams. Bachelor's admission for ECE / home science is through university tests.",
+      "undergradDegrees": [
+        "B.A. / B.Sc. in Early Childhood Education",
+        "B.Sc. Home Science or Nutrition",
+        "B.A. Social Work",
+        "B.Ed. or Diploma in Nursery Teacher Training"
+      ],
+      "postgradDegrees": [
+        "M.A. in Early Childhood Education",
+        "M.Sc. Nutrition or Public Health",
+        "Master of Social Work (MSW)",
+        "M.A. in Women and Child Development Policy"
+      ],
+      "certifications": [
+        "ICDS supervisor training",
+        "Early childhood education certificate",
+        "Nutrition and growth monitoring training",
+        "First aid and child protection training",
+        "Poshan Tracker / digital records training"
+      ],
+      "topInstitutes": [
+        "Lady Irwin College, Delhi (home science / ECE)",
+        "Tata Institute of Social Sciences (TISS)",
+        "State Women and Child Development training centres",
+        "National Institute of Public Cooperation and Child Development (NIPCCD)"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Frontline): Learn the day-to-day reality: attendance, food, a crying child, a mother who missed her check-up, and a register that must still balance. Take child protection training seriously.",
+      "phase2": "Years 2-6 (Supervisor / Coordinator): Move to a supervisory post by qualification or departmental exam. Manage several centres, train workers, and reconcile stock and records. Learn how a district budget actually moves.",
+      "phase3": "Years 6+ (Project Officer / Programme Lead): CDPO, district programme manager, NGO programme lead or specialisation in nutrition, child protection or ECE policy. Some move into public health or classroom teaching."
+    },
+    "skills": {
+      "hardSkills": [
+        "Early childhood learning activities and child observation",
+        "Nutrition, growth monitoring and referral basics",
+        "Maternal and child health record keeping",
+        "Government scheme implementation and accounting",
+        "Community mobilisation and home visits",
+        "Digital records (Poshan Tracker or equivalent)",
+        "Child protection and safeguarding procedures"
+      ],
+      "softSkills": [
+        "Patience with children and with adults",
+        "Explaining a health referral without shaming a family",
+        "Working in a low-resource room with high expectations",
+        "Maintaining records under interruption",
+        "Navigating local politics without losing the plot"
+      ]
+    },
+    "roles": [
+      "Anganwadi Worker",
+      "Anganwadi Supervisor",
+      "Child Development Project Officer (CDPO)",
+      "ICDS District Coordinator",
+      "Nutrition Counsellor",
+      "Early Childhood Educator",
+      "Child Protection Officer",
+      "Community Health Worker"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Genuinely enjoys young children and their families",
+        "Patient with a system that moves slowly",
+        "Organised enough to keep a dozen registers honest",
+        "Willing to work in difficult rooms without applause"
+      ],
+      "workStyle": "A neighbourhood centre or a district office. Fixed hours on paper, but home visits, stock deliveries and family crises spill over. Supervisors travel between centres. Pay is modest; job security and social role vary by state.",
+      "pros": [
+        "Direct, visible impact on children and mothers",
+        "Stable government-linked employment in many states",
+        "A path into public health, education and social work",
+        "Deep community relationships"
+      ],
+      "cons": [
+        "Low pay for the responsibility in many states",
+        "Bureaucratic reporting and political interference",
+        "Emotionally heavy cases involving child neglect",
+        "Infrastructure and staffing shortages"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to be with children all day, or manage the system around them?",
+      "Can you keep a record honest when nobody is checking?",
+      "How will you handle a family that refuses a referral you know is necessary?"
+    ],
+    "resources": [
+      "Ministry of Women and Child Development, India (wcd.nic.in)",
+      "NIPCCD training and research (nipccd.nic.in)",
+      "Poshan Abhiyaan guidance",
+      "State ICDS recruitment and service rules"
+    ],
+    "aka": [
+      "Anganwadi Supervisor",
+      "Child Development Project Officer",
+      "ICDS Supervisor",
+      "Anganwadi Sevika",
+      "Preschool Nutrition Worker",
+      "Child Care Coordinator",
+      "Women and Child Development Officer",
+      "Early Childhood Development Worker",
+      "Nutrition Counsellor"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "education",
+      "health",
+      "arts",
+      "management"
+    ],
+    "interests": [
+      "people",
+      "teaching",
+      "health",
+      "food"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Early childhood learning activities and child observation",
+      "Nutrition, growth monitoring and referral basics",
+      "Maternal and child health record keeping",
+      "Government scheme implementation and accounting",
+      "Community mobilisation and home visits",
+      "Digital records (Poshan Tracker or equivalent)",
+      "Child protection and safeguarding procedures"
+    ],
+    "roles_list": [
+      "Anganwadi Worker",
+      "Anganwadi Supervisor",
+      "Child Development Project Officer (CDPO)",
+      "ICDS District Coordinator",
+      "Nutrition Counsellor",
+      "Early Childhood Educator",
+      "Child Protection Officer",
+      "Community Health Worker"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "education",
+      "health",
+      "arts",
+      "management"
+    ],
+    "match_interests": [
+      "people",
+      "teaching",
+      "health",
+      "food"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "service"
+    ]
+  },
+  {
+    "id": "panchayat-rural-development",
+    "title": "Panchayat & Rural Development Officer",
+    "cat": "law",
+    "catName": "Law & Public Safety",
+    "icon": "building",
+    "tagline": "Government at the level where a road, a drain and a family's paperwork meet.",
+    "desc": "Administration and programme work in local government: gram panchayat operations, rural housing, water and sanitation, employment guarantee schemes, community assets, and the block and district offices that supervise them.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiTag": "people",
+    "aiImpact": "Case-management software, GIS asset maps and automated eligibility checks reduce the clerical load. They do not resolve a disputed beneficiary list, a politically blocked road, or a village meeting where the record and the memory disagree. The officer is the place where an algorithm's output meets a person who can appeal it.",
+    "overview": "This is the administrative layer that most citizens actually meet. A panchayat secretary keeps the books, convenes the meetings, and turns a state scheme into a muster roll and a road. Block development officers supervise dozens of panchayats and a budget that is always late. The work is part management, part social negotiation and part audit defence. State public service commissions recruit for many posts; the Union Public Service Commission route (IAS/IFS) leads to the district and policy levels. Qualifications are usually a bachelor's, with public administration, political science, commerce or social work being common. The job is secure and locally relevant, but it is also politically exposed and often under-resourced. Success looks like a completed asset that nobody stole from, a beneficiary list that is fair, and a meeting minute that can survive an audit. If you like the machinery of a small state and do not need a large salary, it is one of the most consequential careers available.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Social science, economics and mathematics help for the administrative tests.",
+      "entranceExams": "State Public Service Commission exams (e.g., state civil services), UPSC Civil Services for the IAS track, and state-level panchayat secretary recruitment tests. Block development officer posts vary by state.",
+      "undergradDegrees": [
+        "B.A. in Political Science, Public Administration or Economics",
+        "B.Com for the financial management side",
+        "B.S.W. or B.A. Social Work",
+        "Any bachelor's degree for state civil service exams"
+      ],
+      "postgradDegrees": [
+        "M.A. in Public Administration or Political Science",
+        "Master of Social Work",
+        "M.Com or MBA for financial administration",
+        "Rural Management (IRMA or equivalent)"
+      ],
+      "certifications": [
+        "State civil service training academy completion",
+        "Audit and public finance training",
+        "Disaster management and first response",
+        "GIS / rural asset mapping courses"
+      ],
+      "topInstitutes": [
+        "Lal Bahadur Shastri National Academy of Administration (LBSNAA)",
+        "State administrative academies and ATIs",
+        "Institute of Rural Management Anand (IRMA)",
+        "TISS and university public administration departments"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Block Level): Learn how a scheme becomes a payment. Sit in on beneficiary verification, audit queries and a village meeting where everyone has a different map of the same land.",
+      "phase2": "Years 3-8 (BDO / District Officer): Run a block or a department. Own a budget, a staff, and a political superior who wants results yesterday. Learn to write a clear file note, because that is how decisions survive.",
+      "phase3": "Years 8+ (District / State Leadership): Move into district administration, state department, policy or elected office. The strongest senior officers keep some contact with an actual village."
+    },
+    "skills": {
+      "hardSkills": [
+        "Scheme implementation and budget management",
+        "Public financial rules and audit preparation",
+        "Meeting procedure, resolutions and record keeping",
+        "Muster rolls, beneficiary databases and social audits",
+        "Rural asset planning and procurement",
+        "Land records and revenue basics",
+        "Disaster response coordination"
+      ],
+      "softSkills": [
+        "Listening across caste, class and party lines",
+        "Firm negotiation without humiliation",
+        "Handling political pressure with a written record",
+        "Patience with a slow bureaucracy",
+        "Public speaking in a divided room"
+      ]
+    },
+    "roles": [
+      "Panchayat Secretary",
+      "Block Development Officer (BDO)",
+      "Rural Development Officer",
+      "District Programme Coordinator",
+      "MGNREGA Coordinator",
+      "Revenue Officer / Tehsildar",
+      "Sub-Divisional Magistrate (SDM)",
+      "Social Audit Facilitator"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Interested in how systems actually work",
+        "Comfortable with conflict and public scrutiny",
+        "Willing to live in a small town or village",
+        "Process-minded rather than shortcut-minded"
+      ],
+      "workStyle": "Block and district offices, village meetings and field inspections. Long hours in the political weather, with transfers and postings that can be abrupt. Public-sector pay and security, but a very public inbox.",
+      "pros": [
+        "Direct influence over people's daily infrastructure",
+        "Stable government career with a clear ladder",
+        "Deep understanding of how the state actually functions",
+        "Community standing and access"
+      ],
+      "cons": [
+        "Political pressure and transfer risk",
+        "Slow bureaucracy and limited staff",
+        "Public blame for failures you inherited",
+        "Modest pay relative to the responsibility"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to serve the public, or to have authority?",
+      "Can you take a decision that will make a local politician angry?",
+      "Would you live in a district town for a decade?"
+    ],
+    "resources": [
+      "Ministry of Panchayati Raj, India (panchayat.gov.in)",
+      "Ministry of Rural Development (rural.nic.in)",
+      "UPSC and State PSC syllabi",
+      "Audit and social audit guidance for MGNREGA"
+    ],
+    "aka": [
+      "Panchayat Officer",
+      "Block Development Officer",
+      "Rural Development Officer",
+      "Panchayat Secretary",
+      "MGNREGA Coordinator",
+      "District Rural Development Officer",
+      "Gram Panchayat Secretary",
+      "Local Government Officer",
+      "Revenue Officer",
+      "Sub-Divisional Magistrate"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "arts",
+      "commerce",
+      "law",
+      "management"
+    ],
+    "interests": [
+      "law",
+      "people",
+      "business",
+      "teaching"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Scheme implementation and budget management",
+      "Public financial rules and audit preparation",
+      "Meeting procedure, resolutions and record keeping",
+      "Muster rolls, beneficiary databases and social audits",
+      "Rural asset planning and procurement",
+      "Land records and revenue basics",
+      "Disaster response coordination"
+    ],
+    "roles_list": [
+      "Panchayat Secretary",
+      "Block Development Officer (BDO)",
+      "Rural Development Officer",
+      "District Programme Coordinator",
+      "MGNREGA Coordinator",
+      "Revenue Officer / Tehsildar",
+      "Sub-Divisional Magistrate (SDM)",
+      "Social Audit Facilitator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "arts",
+      "commerce",
+      "law",
+      "management"
+    ],
+    "match_interests": [
+      "law",
+      "people",
+      "business",
+      "teaching"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "law"
+    ]
+  },
+  {
+    "id": "intelligence-analyst",
+    "title": "Intelligence Analyst",
+    "cat": "law",
+    "catName": "Law & Public Safety",
+    "icon": "search",
+    "tagline": "Turning fragments into a judgement someone has to act on.",
+    "desc": "Collecting, verifying and interpreting information for government, defence, law enforcement or corporate security. Includes open-source research, signals and financial analysis, threat assessment, and written briefings that separate what is known from what is merely believed.",
+    "stream": "Any Stream (Humanities / Science / Computing)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Machine translation, link analysis and summarisation compress the collection phase enormously. They also generate confident nonsense at scale. The analyst's value moves further toward source evaluation, competing hypotheses and the discipline of saying \"we do not know\" in a briefing that a decision-maker will read in two minutes.",
+    "aiTag": "protected",
+    "overview": "Intelligence analysis is a craft of uncertainty. The analyst gathers material from human sources, intercepted communications, satellite imagery, financial records or public reporting, tests it against other evidence, and writes a product that a minister, commander or security chief can use. In India the routes run through the civil services, armed forces, police, central agencies and research organisations; in the US and UK through agency graduate programmes and military commissioning. Corporate threat intelligence, geopolitical risk firms and financial crime units are the growing private-sector analogue. Security clearance, discretion and a clean record are hard gates. The intellectual demands are real: you must hold several explanations at once and update when the evidence changes. The ethical demands are equally real, because an analysis can justify a detention or a war. Most of the job is reading, writing and persuading, not cinematic fieldwork. It suits people who like puzzles, sources and an argument that must stand up in a room of senior people who disagree.",
+    "education": {
+      "highSchoolPrereqs": "History, geography, mathematics and a strong second language at 10+2. Economics and computer science help for the financial and cyber sides.",
+      "entranceExams": "UPSC Civil Services (for the Indian government track), defence services exams (NDA/CDS/SSB), or police recruitment. In the US/UK, agency graduate programmes and military officer selection. Corporate roles hire on degrees and internships.",
+      "undergradDegrees": [
+        "B.A. in Political Science, International Relations or History",
+        "B.Sc. in Computer Science or Mathematics",
+        "B.Com / B.A. Economics (financial intelligence)",
+        "B.Tech in Electronics or Communications (technical intelligence)"
+      ],
+      "postgradDegrees": [
+        "M.A. in Security Studies, International Relations or Area Studies",
+        "M.Sc. in Data Science or Cyber Security",
+        "MBA for corporate intelligence",
+        "Ph.D. in a language or regional specialisation (rare and valuable)"
+      ],
+      "certifications": [
+        "Security clearance (government track)",
+        "OSINT and digital verification certificates",
+        "GIS and imagery analysis training",
+        "Financial crime / AML certificates",
+        "Language proficiency (Chinese, Urdu, Arabic, Russian, Persian, etc.)"
+      ],
+      "topInstitutes": [
+        "National Defence Academy and Indian Military Academy",
+        "Jawaharlal Nehru University and University of Delhi (regional studies)",
+        "National Academy of Direct Taxes / civil service academies",
+        "King's College London, Georgetown and comparable security studies programmes"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Learn Evidence): Do a rigorous undergraduate degree, a language and a region. Intern in a think tank, a police intelligence unit or a corporate threat team. Learn to write a one-page brief with sourced claims.",
+      "phase2": "Years 3-8 (Analyst): Enter an agency, military unit, police team or company. Own a subject. Learn collection systems, classification, and the difference between a source who is lying and one who is mistaken.",
+      "phase3": "Years 8+ (Senior Analyst / Desk Lead): Lead a covered area, brief decision-makers, mentor juniors, or move to policy, diplomacy or corporate intelligence leadership."
+    },
+    "skills": {
+      "hardSkills": [
+        "Structured analytic techniques and competing hypotheses",
+        "Open-source and social-media verification",
+        "Link analysis, geospatial reasoning and data exploitation",
+        "Regional history, language and culture",
+        "Briefing and written intelligence products",
+        "Legal and ethical limits on collection",
+        "Basic forensics and evidentiary standards"
+      ],
+      "softSkills": [
+        "Intellectual humility when the evidence changes",
+        "Discretion and resilience to a clearance process",
+        "Persuading senior people without overclaiming",
+        "Reading people and motives without paranoia",
+        "Sustaining concentration on long, fragmentary material"
+      ]
+    },
+    "roles": [
+      "Intelligence Analyst",
+      "OSINT Analyst",
+      "Geopolitical Risk Analyst",
+      "Threat Intelligence Analyst",
+      "Crime Analyst",
+      "Defence Intelligence Officer",
+      "Signals Intelligence Analyst",
+      "Financial Crime Investigator"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Curious about why people and states act as they do",
+        "Comfortable changing your mind in public",
+        "Patient with incomplete and contradictory information",
+        "Discreet and able to live with a clearance process"
+      ],
+      "workStyle": "Office-heavy: secure facilities, open-source research, meetings and written products. Operational crunch periods, some travel, and in uniformed roles deployments. Corporate roles are more meeting-driven and client-facing.",
+      "pros": [
+        "Intellectually demanding and consequential",
+        "Clear public-service purpose in government roles",
+        "Strong demand in cyber and corporate risk",
+        "A subject that never stops changing"
+      ],
+      "cons": [
+        "Clearance and vetting can exclude you for reasons outside your control",
+        "Much of your best work is unseen",
+        "Political misuse of intelligence is a real ethical hazard",
+        "High pressure to produce certainty that does not exist"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to discover things, or to advise people who decide?",
+      "Can you write \"probably\" and defend it?",
+      "Are you willing to work for an institution whose policies you may not fully control?"
+    ],
+    "resources": [
+      "Office of the Director of National Intelligence analytic standards (dni.gov)",
+      "Bellingcat open-source investigation guides",
+      "RAND and Carnegie security studies publications",
+      "UPSC Civil Services syllabus and State PSC materials"
+    ],
+    "aka": [
+      "Intelligence Analyst",
+      "OSINT Analyst",
+      "Geopolitical Risk Analyst",
+      "Threat Intelligence Analyst",
+      "Crime Analyst",
+      "Defence Intelligence Officer",
+      "Signals Intelligence Analyst",
+      "Competitive Intelligence Analyst",
+      "Financial Crime Analyst",
+      "Intelligence Officer"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "law",
+      "arts",
+      "science",
+      "computing",
+      "economics"
+    ],
+    "interests": [
+      "law",
+      "science",
+      "tech",
+      "words",
+      "numbers"
+    ],
+    "compact": false,
+    "ai_score": 20,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "arts",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Structured analytic techniques and competing hypotheses",
+      "Open-source and social-media verification",
+      "Link analysis, geospatial reasoning and data exploitation",
+      "Regional history, language and culture",
+      "Briefing and written intelligence products",
+      "Legal and ethical limits on collection",
+      "Basic forensics and evidentiary standards"
+    ],
+    "roles_list": [
+      "Intelligence Analyst",
+      "OSINT Analyst",
+      "Geopolitical Risk Analyst",
+      "Threat Intelligence Analyst",
+      "Crime Analyst",
+      "Defence Intelligence Officer",
+      "Signals Intelligence Analyst",
+      "Financial Crime Investigator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "law",
+      "arts",
+      "science",
+      "computing",
+      "economics"
+    ],
+    "match_interests": [
+      "law",
+      "science",
+      "tech",
+      "words",
+      "numbers"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "law"
+    ]
+  },
+  {
+    "id": "border-protection-officer",
+    "title": "Border Protection Officer",
+    "cat": "law",
+    "catName": "Law & Public Safety",
+    "icon": "shield",
+    "tagline": "The checkpoint between a country and everyone who wants in or out.",
+    "desc": "Law-enforcement work at land, air and sea ports of entry: inspecting people, vehicles and goods, enforcing immigration and customs law, conducting patrols and checkpoints, and responding to smuggling, trafficking and unauthorised crossings.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiTag": "protected",
+    "aiImpact": "Biometric gates, licence-plate readers, cargo scanning and risk-scoring systems already decide who gets a second look. They also produce false positives at scale. The officer remains for the lawful search, the interview, the judgement about a frightened child, and the accountability when a system flags the wrong person.",
+    "overview": "Border work is a uniformed law-enforcement career with a strong operational core and a heavy legal-administrative layer. Officers inspect documents, question travellers, search vehicles, work with canine units, and can end up in a courtroom explaining why a search was lawful. In India, the Border Security Force, Sashastra Seema Bal, Indo-Tibetan Border Police, Assam Rifles and Customs/Immigration departments cover different frontiers and ports; in the US, Customs and Border Protection is the largest single employer, with Border Patrol, field operations and air/marine branches. Recruitment includes a written exam, physical standards, a medical and a background check. The work is shift-based, outdoors, and can be posted to remote or high-tension areas. It attracts people who want a service job with a clear chain of command, and it repels people who need regular hours or a quiet office. The ethical pressure is real: enforcement discretion over a frightened traveller is where the law meets a human being. Good officers know the statute, keep the camera and the record straight, and do not mistake authority for a licence.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Physical fitness and a clean record matter as much as marks.",
+      "entranceExams": "India: SSC GD Constable, CAPF Assistant Commandant, or UPSC defence/civil services; Customs and Immigration have separate recruitment. US: CBP Officer entrance exam, physical fitness test, medical and polygraph. Many countries use a civil-service exam plus physical and background checks.",
+      "undergradDegrees": [
+        "Any bachelor's degree (criminology, law, public administration are useful)",
+        "B.A. in Political Science or International Relations",
+        "LL.B. for the legal-inspection route",
+        "B.Tech for the technical (screening equipment, cyber) side"
+      ],
+      "postgradDegrees": [
+        "M.A. in Security Studies or Criminology",
+        "LL.M. in Immigration or International Law",
+        "MBA for management roles",
+        "Forensic science postgraduate qualifications"
+      ],
+      "certifications": [
+        "Basic training academy (BSF/CBP or equivalent)",
+        "Firearms and defensive tactics qualification",
+        "Immigration and customs law training",
+        "Marine or canine handling qualifications"
+      ],
+      "topInstitutes": [
+        "Sardar Vallabhbhai Patel National Police Academy",
+        "BSF Training Centre / SSB Academy",
+        "US Federal Law Enforcement Training Centers",
+        "National Academy of Customs, Indirect Taxes and Narcotics"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Officer Training): Clear the exam and physical. Survive the academy. Learn the legal limits of a search, a detention and a use of force before you learn the shortcuts.",
+      "phase2": "Years 3-10 (Field Operations): Work a port, checkpoint or patrol sector. Volunteer for a speciality - canine, marine, cyber, investigations, intelligence, training.",
+      "phase3": "Years 10+ (Supervisor / Specialist): Move into supervision, investigative units, policy, training or an international posting. The senior ranks become political and managerial; keep the legal compass."
+    },
+    "skills": {
+      "hardSkills": [
+        "Immigration and customs law application",
+        "Document fraud detection and interview technique",
+        "Vehicle, cargo and personal search procedures",
+        "Surveillance and evidence handling",
+        "Firearms safety and defensive tactics",
+        "Use of screening and biometric systems",
+        "Report writing and courtroom testimony"
+      ],
+      "softSkills": [
+        "Remaining courteous while under threat",
+        "De-escalation and split-second judgement",
+        "Physical and mental stamina on shifts",
+        "Integrity when nobody is watching",
+        "Working with interpreters and vulnerable people"
+      ]
+    },
+    "roles": [
+      "Border Patrol Agent",
+      "Customs Inspector",
+      "Immigration Officer",
+      "Port of Entry Officer",
+      "Marine Interdiction Agent",
+      "Canine Handler",
+      "Border Intelligence Officer",
+      "Supervisory Border Officer"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Comfortable with authority and accountability",
+        "Physically active and steady under stress",
+        "Willing to work nights, weekends and remote posts",
+        "Fair-minded when the law and sympathy disagree"
+      ],
+      "workStyle": "Uniformed shift work at remote border posts, airports, seaports or checkpoints. Outdoors in all weather, with periods of tedium punctuated by urgency. Rotating shifts and postings disrupt family routine; some units are marine or canine.",
+      "pros": [
+        "Stable government employment with a clear rank structure",
+        "Real public-safety and national-security purpose",
+        "Specialist paths: marine, canine, cyber, investigations",
+        "Pension and benefits in most agencies"
+      ],
+      "cons": [
+        "Political controversy around immigration policy",
+        "Physical danger and shift strain",
+        "Remote postings and rigid hierarchy",
+        "Enforcement discretion can put you in morally difficult situations"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to inspect goods, patrol a frontier, or investigate networks?",
+      "Can you apply a policy you disagree with and still stay fair?",
+      "How will you behave when a traveller has no documents and no English?"
+    ],
+    "resources": [
+      "US Customs and Border Protection careers (cbp.gov)",
+      "Border Security Force, India (bsf.gov.in)",
+      "Sashastra Seema Bal (ssb.gov.in)",
+      "Central Board of Indirect Taxes and Customs (cbic.gov.in)"
+    ],
+    "aka": [
+      "Border Patrol Agent",
+      "Customs Inspector",
+      "Immigration Inspector",
+      "Port of Entry Officer",
+      "Marine Interdiction Agent",
+      "Canine Handler",
+      "Border Intelligence Officer",
+      "Supervisory Border Officer",
+      "Immigration Officer",
+      "Frontier Security Officer"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "law",
+      "arts",
+      "science",
+      "management",
+      "any"
+    ],
+    "interests": [
+      "law",
+      "outdoors",
+      "people",
+      "sport"
+    ],
+    "compact": false,
+    "ai_score": 20,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Immigration and customs law application",
+      "Document fraud detection and interview technique",
+      "Vehicle, cargo and personal search procedures",
+      "Surveillance and evidence handling",
+      "Firearms safety and defensive tactics",
+      "Use of screening and biometric systems",
+      "Report writing and courtroom testimony"
+    ],
+    "roles_list": [
+      "Border Patrol Agent",
+      "Customs Inspector",
+      "Immigration Officer",
+      "Port of Entry Officer",
+      "Marine Interdiction Agent",
+      "Canine Handler",
+      "Border Intelligence Officer",
+      "Supervisory Border Officer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "law",
+      "arts",
+      "science",
+      "management",
+      "any"
+    ],
+    "match_interests": [
+      "law",
+      "outdoors",
+      "people",
+      "sport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "law"
+    ]
+  },
+  {
+    "id": "coast-guard-officer",
+    "title": "Coast Guard Officer",
+    "cat": "safety",
+    "catName": "Public Safety & Defense",
+    "icon": "anchor",
+    "tagline": "A navy-shaped job with a police mandate, in the country's own waters.",
+    "desc": "Maritime law enforcement and search-and-rescue: intercepting smuggling or trafficking vessels, enforcing fisheries and pollution law, protecting ports and offshore assets, and responding to distress at sea.",
+    "stream": "Science (PCM)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Radar fusion, satellite AIS and drone patrols make the sea more visible. The boarding party still has to step onto a rolling deck, and the rescue swimmer still enters the water. Autonomy improves detection; it does not take responsibility for a life.",
+    "aiTag": "protected",
+    "overview": "A coast guard is a military-structured maritime service with a civilian law-enforcement mission. Officers command cutters and patrol boats, fly maritime patrol aircraft, lead boarding teams, or run engineering, communications, intelligence and search-and-rescue operations. In India, entry is through the Indian Coast Guard through a written exam and interview for Assistant Commandant roles, with branches including General Duty, Pilot, Technical and Law; in the US, through the Coast Guard Academy, Officer Candidate School or the reserve. The work is sea-going, physically demanding and often dangerous. It is also one of the few careers where a 2 a.m. phone call can end with a real rescue. Promotion is structured, postings rotate, and family life absorbs long absences. You need to be comfortable with military discipline, but the best officers are also cool-headed problem-solvers who can talk a frightened captain into cooperation. It is a good fit if you want public service, seamanship, and a clear chain of command; a bad fit if you need a predictable schedule or find hierarchies exhausting.",
+    "education": {
+      "highSchoolPrereqs": "Physics, Chemistry and Mathematics at 10+2 for the General Duty and Technical branches. English fluency and swimming ability matter.",
+      "entranceExams": "India: Indian Coast Guard Assistant Commandant recruitment (written exam, interview, medical). US: Coast Guard Academy admission or OCS via the ASVAB/ASTB and officer selection. Marine engineering or pilot candidates need branch-specific qualifications.",
+      "undergradDegrees": [
+        "B.Tech in Mechanical, Electrical or Marine Engineering",
+        "B.Sc. in Nautical Science",
+        "B.Sc. in Physics or Mathematics",
+        "LL.B. for the Law branch"
+      ],
+      "postgradDegrees": [
+        "M.Tech in Marine Systems or Naval Engineering",
+        "M.Sc. in Maritime Administration",
+        "LL.M. in Maritime Law",
+        "Staff college qualifications for senior ranks"
+      ],
+      "certifications": [
+        "Coast Guard basic training (military and maritime)",
+        "STCW certificates for cutter crew",
+        "Search and rescue swimmer or boat coxswain qualifications",
+        "Firefighting and damage-control training",
+        "Marine pollution response training"
+      ],
+      "topInstitutes": [
+        "Indian Coast Guard Academy, Mangaluru",
+        "US Coast Guard Academy, New London",
+        "Indian Naval Academy (shared training elements)",
+        "National Maritime institutes for STCW training"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Junior Officer): Sea duty on a patrol vessel or ship. Learn seamanship, boarding, navigation and damage control. Stay fit and learn from the coxswain who has done it for twenty years.",
+      "phase2": "Years 3-8 (Department Head / Command): Lead a boarding team, a department or a small vessel. Take on search and rescue, pollution response, or a staff role in operations, intelligence or training.",
+      "phase3": "Years 8+ (Command / Senior Leadership): Command a cutter, run a station, or move into policy, acquisitions and senior command. Postgraduate education and inter-service staff work become the differentiators."
+    },
+    "skills": {
+      "hardSkills": [
+        "Seamanship, navigation and ship handling",
+        "Maritime law, fisheries and pollution enforcement",
+        "Search and rescue coordination",
+        "Boarding, interdiction and evidence handling",
+        "Damage control and firefighting at sea",
+        "Radar, communications and maritime domain awareness",
+        "Marine engineering or aviation systems (branch-dependent)"
+      ],
+      "softSkills": [
+        "Calm under physical danger",
+        "Clear command presence in a hierarchical team",
+        "Judgement when the law and the rescue compete",
+        "Fitness and personal discipline",
+        "Working with foreign crews and other agencies"
+      ]
+    },
+    "roles": [
+      "Coast Guard Officer",
+      "Cutter Commanding Officer",
+      "Maritime Boarding Officer",
+      "Search and Rescue Controller",
+      "Coast Guard Aviator / Pilot",
+      "Marine Engineer Officer",
+      "Coast Guard Intelligence Officer",
+      "Pollution Response Officer"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Wants a uniformed public-service life",
+        "Physically confident in the water and on deck",
+        "Accepts hierarchy and irregular postings",
+        "Can make a decision when seasick and tired"
+      ],
+      "workStyle": "Sea duty, shore stations and training academies. Deployments of weeks to months, watches, and 24-hour readiness. Physical training is part of the job for the whole career.",
+      "pros": [
+        "Clear public purpose and real rescues",
+        "Structured career with pension and rank progression",
+        "Unique seamanship and leadership training",
+        "Community and service culture"
+      ],
+      "cons": [
+        "Dangerous boarding and rescue work",
+        "Long absences and frequent postings",
+        "Military discipline and hierarchy",
+        "Political and legal constraints on enforcement"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to command people or operate ships?",
+      "How do you handle seasickness, fear and a rescue that fails?",
+      "Are you ready for a decade of rotating postings?"
+    ],
+    "resources": [
+      "Indian Coast Guard (indiancoastguard.gov.in)",
+      "US Coast Guard careers (gocoastguard.com)",
+      "IMO maritime search and rescue guidance (imo.org)",
+      "Indian Coast Guard Academy admissions"
+    ],
+    "aka": [
+      "Coast Guard Officer",
+      "Coast Guard Commander",
+      "Maritime Enforcement Officer",
+      "Coast Guard Boarding Officer",
+      "Coast Guard Aviator",
+      "Coast Guard Engineer",
+      "Search and Rescue Officer",
+      "Marine Law Enforcement Officer",
+      "Coast Guard Intelligence Officer",
+      "Cutter Officer"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "engineering",
+      "science",
+      "law"
+    ],
+    "interests": [
+      "law",
+      "transport",
+      "outdoors",
+      "sport"
+    ],
+    "compact": false,
+    "ai_score": 20,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Seamanship, navigation and ship handling",
+      "Maritime law, fisheries and pollution enforcement",
+      "Search and rescue coordination",
+      "Boarding, interdiction and evidence handling",
+      "Damage control and firefighting at sea",
+      "Radar, communications and maritime domain awareness",
+      "Marine engineering or aviation systems (branch-dependent)"
+    ],
+    "roles_list": [
+      "Coast Guard Officer",
+      "Cutter Commanding Officer",
+      "Maritime Boarding Officer",
+      "Search and Rescue Controller",
+      "Coast Guard Aviator / Pilot",
+      "Marine Engineer Officer",
+      "Coast Guard Intelligence Officer",
+      "Pollution Response Officer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "law"
+    ],
+    "match_interests": [
+      "law",
+      "transport",
+      "outdoors",
+      "sport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "safety"
+    ]
+  },
+  {
+    "id": "company-secretary-governance",
+    "title": "Company Secretary & Corporate Governance Officer",
+    "cat": "biz",
+    "catName": "Business & Finance",
+    "icon": "document",
+    "tagline": "The person who keeps a board legal, a minute accurate and a director's conflict recorded.",
+    "desc": "Advising boards on governance, keeping statutory registers, preparing board and shareholder meetings, filing with the corporate regulator, coordinating disclosure and auditing whether the company follows its own constitution.",
+    "stream": "Commerce & Math / Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Filing portals, document management and compliance calendars remove much of the chasing. They do not decide whether a related-party transaction is a conflict, or whether the minute honestly reflects what the board argued. The role moves from paperwork to judgement.",
+    "aiTag": "augmented",
+    "overview": "The company secretary is a statutory officer in many jurisdictions, not an administrative assistant. In India the role is a licensed profession through the Institute of Company Secretaries of India, with its own exams and practice rights; in the UK and elsewhere it is a senior governance post often held by lawyers or accountants. The work sits between law, accounting and boardroom diplomacy: annual filings, share allotments, dividend records, insider-trading policy, whistle-blower mechanisms, data protection, and the minutes that can be evidence in a dispute. A good CS is the board's conscience on process and a gatekeeper who can tell a powerful director no. The hours are heavy around results season, and the liability is personal if a filing is false. It suits people who like precision, confidentiality and the small print of organisations. It is less suited to people who want to be in the deal itself rather than ensuring the deal is lawfully recorded.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2; commerce and mathematics are natural preparation. English drafting skill is essential.",
+      "entranceExams": "India: CS Executive Entrance Test (CSEET), then the ICSI Executive and Professional programmes, plus practical training. Alternative: LL.B. or CA/CMA for the corporate governance route in other countries.",
+      "undergradDegrees": [
+        "B.Com (Hons.)",
+        "B.B.A. / B.M.S.",
+        "LL.B. (corporate law)",
+        "B.A. Economics or Political Science"
+      ],
+      "postgradDegrees": [
+        "CS Professional (ICSI)",
+        "LL.M. in Corporate Law",
+        "MBA in Finance",
+        "Chartered Governances qualification (e.g., CGI in the UK)"
+      ],
+      "certifications": [
+        "ICSI membership (India)",
+        "Certified Corporate Governance Professional",
+        "Company law and SEBI compliance training",
+        "Anti-money-laundering and insider-trading compliance",
+        "Data protection / privacy certification"
+      ],
+      "topInstitutes": [
+        "Institute of Company Secretaries of India (ICSI)",
+        "National Law School of India University",
+        "The Chartered Governance Institute (UK, Canada, Australia)",
+        "ICAI / NIRC corporate law programmes"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Compliance Associate): Learn filings, registers and board papers in a company or CS firm. Get every date and every signature right. Build a reputation for being unembarrassable about asking for missing documents.",
+      "phase2": "Years 3-8 (Company Secretary / Manager): Own a subsidiary or a listed entity's secretarial function. Draft resolutions, run an AGM, handle a regulator query, and advise on a related-party transaction.",
+      "phase3": "Years 8+ (Group CS / Governance Head): Board-level role across a group, investor-relations support, M&A coordination, and policy design. Some move into independent directorship or governance consulting."
+    },
+    "skills": {
+      "hardSkills": [
+        "Company law and securities regulation",
+        "Board and shareholder meeting procedure",
+        "Statutory registers, filings and disclosure",
+        "Drafting resolutions, minutes and policies",
+        "Insider trading, related-party and AML compliance",
+        "Corporate restructuring and share capital records",
+        "Data protection and record retention"
+      ],
+      "softSkills": [
+        "Discretion and confidentiality",
+        "The nerve to correct a powerful person",
+        "Exact written language",
+        "Diplomacy across legal, finance and board",
+        "Deadline discipline under pressure"
+      ]
+    },
+    "roles": [
+      "Company Secretary",
+      "Corporate Secretary",
+      "Governance Officer",
+      "Board Secretary",
+      "Compliance Secretary",
+      "Chartered Secretary",
+      "Corporate Governance Advisor",
+      "Secretarial Auditor"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Meticulous with dates, signatures and wording",
+        "Comfortable being the person who says no",
+        "Interested in how organisations are governed",
+        "Discreet and steady under boardroom pressure"
+      ],
+      "workStyle": "Office-based with board meetings, regulatory deadlines and results-season peaks. Much of the work is reading, drafting and chasing documents. Senior CS roles sit in the boardroom; junior roles are in a compliance team or a CS firm.",
+      "pros": [
+        "Board-level exposure early",
+        "Portable professional qualification",
+        "Strong demand for listed-company compliance",
+        "A clear ethical role in an organisation"
+      ],
+      "cons": [
+        "Personal liability for errors",
+        "Peaks of extreme deadline pressure",
+        "Often under-appreciated until something goes wrong",
+        "Requires years of exams plus practical training"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you enjoy rules and precise documents, or do you want to make deals?",
+      "Could you challenge a chairman on a procedural matter?",
+      "Are you willing to study while working for several years?"
+    ],
+    "resources": [
+      "Institute of Company Secretaries of India (icsi.edu)",
+      "Securities and Exchange Board of India (sebi.gov.in)",
+      "Ministry of Corporate Affairs (mca.gov.in)",
+      "The Chartered Governance Institute (cgi.org)"
+    ],
+    "aka": [
+      "Company Secretary",
+      "Corporate Secretary",
+      "Governance Officer",
+      "Board Secretary",
+      "Compliance Secretary",
+      "Chartered Secretary",
+      "Corporate Governance Advisor",
+      "Secretarial Auditor",
+      "Governance Manager",
+      "Company Law Associate"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "commerce",
+      "law",
+      "management",
+      "economics"
+    ],
+    "interests": [
+      "numbers",
+      "business",
+      "law",
+      "words"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "uk",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "commerce-math",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Company law and securities regulation",
+      "Board and shareholder meeting procedure",
+      "Statutory registers, filings and disclosure",
+      "Drafting resolutions, minutes and policies",
+      "Insider trading, related-party and AML compliance",
+      "Corporate restructuring and share capital records",
+      "Data protection and record retention"
+    ],
+    "roles_list": [
+      "Company Secretary",
+      "Corporate Secretary",
+      "Governance Officer",
+      "Board Secretary",
+      "Compliance Secretary",
+      "Chartered Secretary",
+      "Corporate Governance Advisor",
+      "Secretarial Auditor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "commerce",
+      "law",
+      "management",
+      "economics"
+    ],
+    "match_interests": [
+      "numbers",
+      "business",
+      "law",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
+    ]
+  },
+  {
+    "id": "judicial-assistant-court-registrar",
+    "title": "Judicial Assistant & Court Registrar",
+    "cat": "law",
+    "catName": "Law & Public Safety",
+    "icon": "gavel",
+    "tagline": "The court only works if somebody can find the file.",
+    "desc": "Managing the administrative machinery of a court: case registration, docketing, exhibits, scheduling, orders and records. Includes courtroom deputies, registrars, judicial assistants and digital case-management staff.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "E-filing, transcription and case-management systems automate much of the paper handling. They do not solve a missing exhibit, a lawyer who filed in the wrong format, or the judge who needs the right precedent in five minutes. The role shifts toward data integrity and courtroom support.",
+    "aiTag": "augmented",
+    "overview": "Court clerks are the institutional memory of a judiciary. They register a case, ensure it is listed, keep the exhibits, record the orders, and make sure the file is where it is supposed to be. In some courts they also swear witnesses, manage juries or serve as courtroom deputies; in others the role is purely administrative. In India, posts range from Lower Division Clerk and Court Assistant to Court Officer and Registrar, recruited through high court or district court exams. In the US, federal court clerks are often law-trained or have a bachelor's plus experience. The work is procedural, detail-heavy and often understaffed. A single misfiled exhibit can delay a hearing or derail an appeal. It is steady public employment with modest pay, but it puts you near the actual operation of justice in a way few jobs do. The best clerks are neutral, unflappable, and precise; the worst become gatekeepers who enjoy their power over lawyers.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2 for entry-level clerkships. Typing speed, English and computer literacy are often tested.",
+      "entranceExams": "India: High Court / District Court clerk recruitment tests (general knowledge, English, reasoning, computer proficiency, typing). US: federal court clerk posts often require a degree and legal experience; state courts run civil-service exams.",
+      "undergradDegrees": [
+        "B.A. in Political Science or Public Administration",
+        "B.Com for accounting and records",
+        "LL.B. for the legal clerk / judicial assistant route",
+        "Any bachelor's degree for court administration"
+      ],
+      "postgradDegrees": [
+        "LL.M. for senior court posts",
+        "M.A. Public Administration",
+        "PG Diploma in Court Management or e-Governance",
+        "MBA for registry administration"
+      ],
+      "certifications": [
+        "Court management / e-filing certificate",
+        "Computer typing and data-entry certification",
+        "Legal research skills (for judicial assistant roles)",
+        "Cybersecurity and records protection training"
+      ],
+      "topInstitutes": [
+        "National Judicial Academy, Bhopal",
+        "State Judicial Academies",
+        "Law universities (NLSIU, NALSAR) for legal assistant routes",
+        "Federal Judicial Center (US) resources"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Clerk): Learn the registry: filing, numbering, limitation, listing, certified copies and the exhibit room. Make fewer mistakes than everyone else and learn why the mistakes happened.",
+      "phase2": "Years 3-8 (Court Officer / Registrar): Supervise a section, manage case flow, handle statistics and audits, and support judges with research and records.",
+      "phase3": "Years 8+ (Registrar / Court Administrator): Run the administrative side of a court or a tribunal, manage budgets and technology, or move into judicial service if you qualify."
+    },
+    "skills": {
+      "hardSkills": [
+        "Case registration, docketing and listing procedures",
+        "Exhibit and record custody",
+        "Legal research and citation formats",
+        "E-filing and case-management systems",
+        "Courtroom protocol and witness administration",
+        "Statistics, reports and audit compliance",
+        "Typing and document drafting"
+      ],
+      "softSkills": [
+        "Impartiality around lawyers and litigants",
+        "Accuracy under repetitive pressure",
+        "Discretion with sensitive records",
+        "Calm in a courtroom conflict",
+        "Serving judges without flattering them"
+      ]
+    },
+    "roles": [
+      "Court Clerk",
+      "Judicial Assistant",
+      "Court Registrar",
+      "Courtroom Deputy",
+      "Docket Clerk",
+      "Exhibit Custodian",
+      "Court Administrator",
+      "Judicial Law Clerk"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Detail-obsessed and comfortable with repetition",
+        "Believes in process even when nobody thanks you",
+        "Neutral in a room full of advocates",
+        "Good with records and computers"
+      ],
+      "workStyle": "Court buildings, registries and judge's chambers. Fixed court hours with filing deadlines, occasional late lists, and a lot of paper or digital files. Public-sector hierarchy and modest pay.",
+      "pros": [
+        "Stable court employment",
+        "Close view of how justice actually operates",
+        "Useful legal pathway without necessarily being a lawyer",
+        "Clear procedures and transferable record skills"
+      ],
+      "cons": [
+        "Modest pay and slow promotion",
+        "Repetitive, understaffed work",
+        "Exposure to distressing cases",
+        "Political and administrative pressure on the registry"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to work inside the justice system or practise law?",
+      "Can you stay neutral when you privately agree with one side?",
+      "Are you patient with a filing that was done wrong for the fourth time?"
+    ],
+    "resources": [
+      "National Judicial Academy, India (nja.gov.in)",
+      "eCourts services and e-filing portals (ecourts.gov.in)",
+      "Federal Judicial Center (fjc.gov)",
+      "State high court recruitment notifications"
+    ],
+    "aka": [
+      "Judicial Assistant",
+      "Court Registrar",
+      "Courtroom Deputy",
+      "Exhibit Custodian",
+      "Court Administrator",
+      "Judicial Law Clerk",
+      "Court Records Officer",
+      "Registry Assistant"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "law",
+      "arts",
+      "commerce",
+      "management"
+    ],
+    "interests": [
+      "law",
+      "words",
+      "people",
+      "numbers"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Case registration, docketing and listing procedures",
+      "Exhibit and record custody",
+      "Legal research and citation formats",
+      "E-filing and case-management systems",
+      "Courtroom protocol and witness administration",
+      "Statistics, reports and audit compliance",
+      "Typing and document drafting"
+    ],
+    "roles_list": [
+      "Court Clerk",
+      "Judicial Assistant",
+      "Court Registrar",
+      "Courtroom Deputy",
+      "Docket Clerk",
+      "Exhibit Custodian",
+      "Court Administrator",
+      "Judicial Law Clerk"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "law",
+      "arts",
+      "commerce",
+      "management"
+    ],
+    "match_interests": [
+      "law",
+      "words",
+      "people",
+      "numbers"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "law"
+    ]
+  },
+  {
+    "id": "notary-document-commissioner",
+    "title": "Notary Public & Document Commissioner",
+    "cat": "law",
+    "catName": "Law & Public Safety",
+    "icon": "stamp",
+    "tagline": "A signature becomes admissible because you watched it happen.",
+    "desc": "Authenticating signatures, administering oaths and affirmations, certifying copies and powers of attorney, and witnessing affidavits. A small licensed legal role that can be a full practice or one service inside a larger firm.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "E-signature and remote online notarisation remove the physical trip but increase the identity-verification burden. A notary is essentially a trust and fraud-control role, so the work shifts toward checking identity, authority and coercion rather than stamping paper.",
+    "aiTag": "protected",
+    "overview": "Notaries are appointed by a state or national authority to witness and authenticate documents. The scope varies dramatically: in the US a notary is a relatively accessible commission, in the UK and India it is a more regulated legal appointment, and in civil-law countries it is often a full legal profession with a monopoly on certain transactions. This makes the career hard to generalise across countries. What is common is the core duty: verify identity, ensure the signer appears voluntarily and understands the document, record the act, and keep the journal. Mistakes can invalidate a property sale or enable fraud. Many notaries combine the role with law, immovable-property work, translation, immigration consulting or loan signing. It is rarely a stand-alone high income at entry, but it can be a useful licence inside another practice. The role rewards precision, a good memory for jurisdiction, and the willingness to refuse a transaction that feels coerced.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Legal studies help. In many jurisdictions you must be an adult with a clean record.",
+      "entranceExams": "US: state notary exam and commission application. India: appointment as a notary by the state government, usually for advocates or solicitors with practice experience. UK: notarial qualification through a professional body. Civil-law countries: a university law degree plus a notarial qualification exam.",
+      "undergradDegrees": [
+        "LL.B. (common route in India and the UK)",
+        "B.A. in Legal Studies (US entry-level)",
+        "B.Com for property and finance documentation",
+        "Any bachelor's degree for the US notary commission"
+      ],
+      "postgradDegrees": [
+        "LL.M. in Notarial Practice (civil-law countries)",
+        "PG Diploma in Notarial Practice (UK)",
+        "LL.M. in Property or Commercial Law",
+        "MBA for a notarial and advisory practice"
+      ],
+      "certifications": [
+        "State notary commission (US)",
+        "Notary signing agent certification",
+        "Remote online notarisation certification",
+        "Apostille / authentication process training",
+        "Journal and identity-verification training"
+      ],
+      "topInstitutes": [
+        "Faculty of Notaries Public in England and Wales",
+        "State notary commissioning agencies (US)",
+        "National Notary Association (US)",
+        "Bar council and state government notary lists (India)"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Legal Foundation): Finish a law degree or qualify in your jurisdiction, and learn property, family and commercial documents by working with them. A notary commission without legal literacy is a liability.",
+      "phase2": "Years 3-8 (Commission / Practice): Obtain the commission or notarial qualification, keep a rigorous journal, and build a reputation for refusing dodgy documents. Combine with a law, property or immigration practice.",
+      "phase3": "Years 8+ (Specialist / Firm): A notarial practice in a civil-law country, a partner role in a firm, or an apostille and international-document service. Add languages and cross-border experience."
+    },
+    "skills": {
+      "hardSkills": [
+        "Document authentication and certification procedure",
+        "Identity verification and anti-fraud checks",
+        "Jurisdiction-specific notarial law",
+        "Record keeping and notarial journal practice",
+        "Apostille and consular legalisation processes",
+        "Drafting affidavits, powers of attorney and declarations",
+        "Basic property and family law literacy"
+      ],
+      "softSkills": [
+        "Suspicion without hostility",
+        "Refusing a coerced signer politely",
+        "Meticulous attention to a signature page",
+        "Clear explanation of a document's effect",
+        "Discretion with private family and financial matters"
+      ]
+    },
+    "roles": [
+      "Notary Public",
+      "Document Commissioner",
+      "Oath Commissioner",
+      "Notary Signing Agent",
+      "Apostille Agent",
+      "Loan Signing Agent",
+      "Property Documentation Officer",
+      "Consular Authentication Specialist"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Precise about identity and paperwork",
+        "Comfortable saying no to a paying customer",
+        "Interested in law but not necessarily litigation",
+        "Patient with people in stressful life events"
+      ],
+      "workStyle": "Office or mobile appointments, often short transactions. Heavy in property, immigration, wills and cross-border paperwork. Can be a side licence inside a law practice or a full-time practice in civil-law systems. Peaks around property registrations and visa seasons.",
+      "pros": [
+        "Low barrier in some jurisdictions, high trust",
+        "Flexible and can be combined with other legal work",
+        "A real anti-fraud role in the community",
+        "International document work is a niche with demand"
+      ],
+      "cons": [
+        "Income is small unless combined with a larger practice",
+        "Liability for a bad certification",
+        "Regulation varies wildly by country",
+        "Repetitive paperwork and short appointments"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to practise law, or to authenticate documents within it?",
+      "Can you refuse a signer who seems pressured even if they insist?",
+      "Which jurisdiction's rules will you actually be operating under?"
+    ],
+    "resources": [
+      "National Notary Association (US) (nationalnotary.org)",
+      "Faculty of Notaries Public in England and Wales (notaries.org.uk)",
+      "Hague Apostille Convention guidance (hcch.net)",
+      "State government notary commissioning pages"
+    ],
+    "aka": [
+      "Notary Public",
+      "Notary",
+      "Document Commissioner",
+      "Oath Commissioner",
+      "Notary Signing Agent",
+      "Apostille Agent",
+      "Loan Signing Agent",
+      "Public Notary",
+      "Commissioner of Oaths",
+      "Authentication Officer"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "law",
+      "commerce",
+      "arts"
+    ],
+    "interests": [
+      "law",
+      "words",
+      "people",
+      "business"
+    ],
+    "compact": false,
+    "ai_score": 20,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us",
+      "uk"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Document authentication and certification procedure",
+      "Identity verification and anti-fraud checks",
+      "Jurisdiction-specific notarial law",
+      "Record keeping and notarial journal practice",
+      "Apostille and consular legalisation processes",
+      "Drafting affidavits, powers of attorney and declarations",
+      "Basic property and family law literacy"
+    ],
+    "roles_list": [
+      "Notary Public",
+      "Document Commissioner",
+      "Oath Commissioner",
+      "Notary Signing Agent",
+      "Apostille Agent",
+      "Loan Signing Agent",
+      "Property Documentation Officer",
+      "Consular Authentication Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "law",
+      "commerce",
+      "arts"
+    ],
+    "match_interests": [
+      "law",
+      "words",
+      "people",
+      "business"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "law"
+    ]
+  },
+  {
+    "id": "government-affairs-lobbying",
+    "title": "Government Affairs & Lobbying Manager",
+    "cat": "law",
+    "catName": "Law & Public Safety",
+    "icon": "megaphone",
+    "tagline": "Explaining a company or cause to the people who write the rules, on the record.",
+    "desc": "Representing an organisation to legislators, regulators and ministries: monitoring policy, drafting position papers, arranging meetings, testifying, and coordinating a coalition. Includes in-house government relations, consultancies, trade associations and civil-society advocacy.",
+    "stream": "Any Stream (Humanities / Commerce / Science)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Bill tracking, sentiment monitoring and first-draft testimony are increasingly automated. The human core is access, credibility and judgement about which argument will move a specific official. AI makes the research cheaper and the relationship more important.",
+    "aiTag": "people",
+    "overview": "Lobbying is a legitimate part of democratic systems when it is transparent, and corrosive when it is not. The job is to translate an organisation's interests into arguments that a policymaker can use: what the problem is, whom it affects, what the proposal would cost, and what a thoughtful alternative looks like. It requires knowing how a bill actually moves, which agency has the pen, and when to stop pushing. Success is often the absence of a harmful clause rather than a headline win. The career ranges from in-house roles at companies to trade associations, consultancies and NGOs. It is relationship-dense and ethically exposed: you need to be candid about whom you represent and comfortable with disclosure. Many entry routes go through legislative staff, think tanks, law firms or the civil service. If you enjoy policy but not electoral politics, this is one of the few ways to be inside the process all year.",
+    "education": {
+      "highSchoolPrereqs": "History, political science, economics and English at 10+2. A second language is a long-term asset.",
+      "entranceExams": "No single exam. Law school, public policy master's programmes, think-tank fellowships and legislative internships are the common gates. In India, UPSC civil services is a related but different route.",
+      "undergradDegrees": [
+        "B.A. in Political Science or International Relations",
+        "B.Com or Economics",
+        "LL.B.",
+        "Journalism or Communication"
+      ],
+      "postgradDegrees": [
+        "Master of Public Policy (MPP)",
+        "M.A. in Public Administration or Political Economy",
+        "LL.M. in Regulatory Law",
+        "MBA for corporate government-affairs leadership"
+      ],
+      "certifications": [
+        "Lobbying registration and ethics compliance (jurisdiction-specific)",
+        "Legislative procedure and drafting training",
+        "Data literacy and policy analysis certificates",
+        "Coalition management and public affairs courses"
+      ],
+      "topInstitutes": [
+        "Harvard Kennedy School / Blavatnik School / other MPP programmes",
+        "Indian School of Public Policy or Ashoka University (India)",
+        "National Law Schools for the law-policy route",
+        "Think tanks such as CPR, NIPFP or Brookings"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Policy Staffer / Researcher): Work for an MP, a think tank, a regulator or a company's compliance team. Learn to read a draft regulation and find the operative sentence.",
+      "phase2": "Years 3-8 (Government Affairs Manager): Own a policy portfolio. Build a network across ministries, committees and industry coalitions. Write submissions, prepare executives for meetings, and keep a truthful record.",
+      "phase3": "Years 8+ (Head of Government Affairs / Partner): Lead the function, testify before committees, run a trade association or consultancy, and manage reputational risk when a position becomes public."
+    },
+    "skills": {
+      "hardSkills": [
+        "Legislative and regulatory process knowledge",
+        "Policy analysis and position-paper drafting",
+        "Stakeholder mapping and coalition building",
+        "Regulatory compliance and lobbying disclosure",
+        "Media and public testimony preparation",
+        "Research and economic argumentation",
+        "Cross-border policy monitoring"
+      ],
+      "softSkills": [
+        "Credibility with officials who can check your facts",
+        "Discretion and ethical clarity about representation",
+        "Persuasion without overclaiming",
+        "Long-term relationship maintenance",
+        "Reading a room of competing interests"
+      ]
+    },
+    "roles": [
+      "Government Affairs Manager",
+      "Lobbyist",
+      "Public Affairs Consultant",
+      "Policy Advocate",
+      "Legislative Liaison",
+      "Government Relations Director",
+      "Trade Association Executive",
+      "Regulatory Affairs Specialist"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Interested in power and process, not only ideas",
+        "Comfortable with ambiguous, slow outcomes",
+        "Good at building trust with people who disagree",
+        "Ethically explicit about who you represent"
+      ],
+      "workStyle": "Meetings, hearings, travel to capitals, reading drafts at night, and long relationship maintenance. Some roles are corporate and discreet; others are advocacy campaigns with public events.",
+      "pros": [
+        "Influence over real policy outcomes",
+        "Cross-sector mobility: company, NGO, association, consultancy",
+        "Intellectually varied and relationship-rich",
+        "Good pay at the senior corporate end"
+      ],
+      "cons": [
+        "Reputationally exposed and ethically contested",
+        "Success is often invisible",
+        "Depends on access that can change with elections",
+        "Requires many years of network-building"
+      ]
+    },
+    "reflectionQuestions": [
+      "Whose interests can you represent in good conscience?",
+      "Do you prefer writing the policy or arguing about it?",
+      "How will you handle a client whose position you think is harmful?"
+    ],
+    "resources": [
+      "OpenSecrets lobbying disclosure (opensecrets.org)",
+      "Lobbying disclosure rules (US Senate / EU Transparency Register / India consultations)",
+      "Think tank policy resources (CPR, Brookings, NIPFP)",
+      "PRS Legislative Research (prsindia.org)"
+    ],
+    "aka": [
+      "Government Affairs Manager",
+      "Public Affairs Consultant",
+      "Policy Advocate",
+      "Legislative Liaison",
+      "Government Relations Director",
+      "Advocacy Manager",
+      "Regulatory Affairs Specialist",
+      "Trade Association Executive"
+    ],
+    "edu": "master",
+    "degrees": [
+      "law",
+      "arts",
+      "commerce",
+      "management",
+      "economics"
+    ],
+    "interests": [
+      "law",
+      "words",
+      "business",
+      "people"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "commerce-math",
+    "edu_code": "masters",
+    "exams": [],
+    "skills_list": [
+      "Legislative and regulatory process knowledge",
+      "Policy analysis and position-paper drafting",
+      "Stakeholder mapping and coalition building",
+      "Regulatory compliance and lobbying disclosure",
+      "Media and public testimony preparation",
+      "Research and economic argumentation",
+      "Cross-border policy monitoring"
+    ],
+    "roles_list": [
+      "Government Affairs Manager",
+      "Lobbyist",
+      "Public Affairs Consultant",
+      "Policy Advocate",
+      "Legislative Liaison",
+      "Government Relations Director",
+      "Trade Association Executive",
+      "Regulatory Affairs Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "law",
+      "arts",
+      "commerce",
+      "management",
+      "economics"
+    ],
+    "match_interests": [
+      "law",
+      "words",
+      "business",
+      "people"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "law"
+    ]
+  },
+  {
+    "id": "data-privacy-officer",
+    "title": "Data Privacy Officer & Data Protection Counsel",
+    "cat": "tech",
+    "catName": "Technology & AI",
+    "icon": "shield",
+    "tagline": "The person who has to know where everybody's data actually went.",
+    "desc": "Building and running a data-protection programme: records of processing, consent and lawful basis, vendor contracts, breach response, impact assessments, and advising product teams before they ship something that cannot be un-shipped.",
+    "stream": "Any Stream (Law / Computing)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Data discovery and classification tools make the inventory less manual, and AI systems create new privacy questions faster than rules can answer them. The judgement - is this purpose compatible, is this inference sensitive, is this consent real - remains legal and human.",
+    "aiTag": "protected",
+    "overview": "Privacy has moved from a legal backwater to a product constraint. A Data Protection Officer (DPO) is required for many organisations under the GDPR and comparable laws, and the role is explicitly designed to be independent. The work is part lawyer, part auditor, part product advisor and part incident commander. You need to read a data-flow diagram, challenge an engineer's retention plan, negotiate a vendor contract, and write a breach notification at 2 a.m. without overstating what is known. India's Digital Personal Data Protection Act, the EU GDPR, Brazil's LGPD and a patchwork of US state laws all create demand, but they differ in detail, so jurisdiction matters. Entry is often through law, compliance, information security or product. The best privacy officers are not the ones who say no to everything; they are the ones who can explain precisely what would make a feature lawful and then verify that it was done. The role can be lonely because you are the conscience of a revenue-driven organisation.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Law or computer science at university is the common foundation.",
+      "entranceExams": "Law: CLAT / LSAT / bar admission. Computing: standard engineering entrance. Privacy certifications (CIPP, CIPM) come later and often matter more than the degree.",
+      "undergradDegrees": [
+        "LL.B.",
+        "B.Tech in Computer Science or Information Security",
+        "B.B.A. / B.Com",
+        "B.A. in Public Policy or Philosophy (with a technical minor)"
+      ],
+      "postgradDegrees": [
+        "LL.M. in Technology or Privacy Law",
+        "M.Sc. in Cybersecurity",
+        "MBA for a product or risk leadership route",
+        "Master of Public Policy"
+      ],
+      "certifications": [
+        "CIPP/E, CIPP/US or CIPP/A (IAPP)",
+        "CIPM (privacy programme management)",
+        "CIPT (privacy engineering)",
+        "ISO 27001 / ISO 27701 lead auditor",
+        "OneTrust or similar privacy platform certification"
+      ],
+      "topInstitutes": [
+        "International Association of Privacy Professionals (IAPP)",
+        "National Law School of India University and other law schools",
+        "IIT / IIIT computing programmes",
+        "University technology-law centres (e.g. Berkeley, Oxford)"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Foundation): Work in law, security, compliance or product, and learn how data actually moves through a system. Take a CIPP or CIPM. Read enforcement decisions, not just the statute.",
+      "phase2": "Years 3-7 (Privacy Manager / DPO): Own a programme: records of processing, consent, DSARs, breach response, vendor due diligence, and privacy-by-design reviews. Build relationships with engineering and security before the first incident.",
+      "phase3": "Years 7+ (Head of Privacy / Counsel): Lead a global programme, advise the board, handle regulators, or specialise in AI governance, health data or cross-border transfers."
+    },
+    "skills": {
+      "hardSkills": [
+        "GDPR / DPDP Act / LGPD / state privacy law application",
+        "Records of processing and data mapping",
+        "Privacy impact assessments and lawful-basis analysis",
+        "Breach response and regulatory notification",
+        "Vendor and cross-border transfer contracts",
+        "Data subject request operations",
+        "Security controls and retention management"
+      ],
+      "softSkills": [
+        "Explaining legal risk to engineers without jargon",
+        "Saying no while offering a workable alternative",
+        "Discretion in a breach",
+        "Reading an organisation's real incentives",
+        "Writing precisely under time pressure"
+      ]
+    },
+    "roles": [
+      "Data Protection Officer",
+      "Privacy Counsel",
+      "Privacy Programme Manager",
+      "Privacy Engineer",
+      "Data Governance Officer",
+      "Security and Privacy Auditor",
+      "Records and Information Manager",
+      "AI Governance Specialist"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Interested in both law and how technology works",
+        "Comfortable being the person who raises a concern",
+        "Precise with language and evidence",
+        "Calm in an incident"
+      ],
+      "workStyle": "Office and cross-functional meetings, with spikes during product launches, audits and breaches. Some roles sit in legal, others in security or engineering. Regulators and executives both have to be managed.",
+      "pros": [
+        "Growing legal and social importance",
+        "Strong cross-industry demand",
+        "Intellectually varied and close to product decisions",
+        "A genuine ethical dimension"
+      ],
+      "cons": [
+        "Often seen as the department of no",
+        "Legal patchwork across countries",
+        "Breach incidents destroy weekends",
+        "Requires continuous study of fast-changing rules and AI"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to advise product teams or run a compliance machine?",
+      "Can you hold a line when the launch date is fixed?",
+      "Are you more interested in law, security, or the data itself?"
+    ],
+    "resources": [
+      "IAPP certification and research (iapp.org)",
+      "GDPR official text and European Data Protection Board guidance (edpb.europa.eu)",
+      "India DPDP Act and Data Protection Board materials (meity.gov.in)",
+      "NIST Privacy Framework (nist.gov)"
+    ],
+    "aka": [
+      "Data Privacy Officer",
+      "Data Protection Officer",
+      "Privacy Counsel",
+      "Privacy Compliance Manager",
+      "DPO",
+      "Data Governance Officer",
+      "Privacy Engineer",
+      "Privacy Operations Lead",
+      "AI Governance Specialist",
+      "Privacy Programme Manager"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "law",
+      "computing",
+      "management",
+      "science"
+    ],
+    "interests": [
+      "law",
+      "tech",
+      "numbers",
+      "words"
+    ],
+    "compact": false,
+    "ai_score": 20,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "GDPR / DPDP Act / LGPD / state privacy law application",
+      "Records of processing and data mapping",
+      "Privacy impact assessments and lawful-basis analysis",
+      "Breach response and regulatory notification",
+      "Vendor and cross-border transfer contracts",
+      "Data subject request operations",
+      "Security controls and retention management"
+    ],
+    "roles_list": [
+      "Data Protection Officer",
+      "Privacy Counsel",
+      "Privacy Programme Manager",
+      "Privacy Engineer",
+      "Data Governance Officer",
+      "Security and Privacy Auditor",
+      "Records and Information Manager",
+      "AI Governance Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "law",
+      "computing",
+      "management",
+      "science"
+    ],
+    "match_interests": [
+      "law",
+      "tech",
+      "numbers",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
+    ]
+  },
+  {
+    "id": "corporate-security-manager",
+    "title": "Corporate Security Manager",
+    "cat": "law",
+    "catName": "Law & Public Safety",
+    "icon": "shield",
+    "tagline": "Protecting people, buildings and a company's reputation before anything visible happens.",
+    "desc": "Managing physical and personnel security for an organisation: access control, executive protection, workplace violence prevention, event security, travel risk, crisis response, and the guards and vendors who deliver it.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Camera analytics, access logs and risk-scoring make anomalies easier to see. But a security manager spends most of the day on judgement: which threat is credible, which employee needs help, which vendor is cutting corners, and what to tell the CEO at 6 a.m.",
+    "aiTag": "people",
+    "overview": "Corporate security is often misunderstood as a guard force with a manager attached. In a serious company it is a risk function that touches real estate, HR, legal, IT, supply chain and the CEO's calendar. The scope ranges from a single office to factories, data centres, executives travelling to difficult countries and events with thousands of people. You need to understand threat assessment, investigations, emergency planning, budgeting, and the legal limits of detaining or searching someone. Backgrounds include military or police service, intelligence, law enforcement, facilities, and cyber security. The best managers are not the most paranoid; they are the most organised, the most discreet, and the best at persuading other departments to spend money on something that may never happen. The work is high-trust and sometimes high-stakes. It can be a second career after service, or a first career through a security degree and corporate internships.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Physical fitness and a clean background matter for many roles.",
+      "entranceExams": "No single exam. Degrees in security management, criminal justice or business are common; military, police or intelligence selection is another route. Certifications (CPP, PSP) are the professional gate later.",
+      "undergradDegrees": [
+        "B.A. in Criminal Justice or Security Studies",
+        "B.Tech in Information Security (for converged security)",
+        "B.B.A. in Risk Management",
+        "Any degree plus military or police service"
+      ],
+      "postgradDegrees": [
+        "M.S. in Security Management or Homeland Security",
+        "MBA",
+        "M.A. in Criminology",
+        "Professional certificates (CPP, PSP, CSMP)"
+      ],
+      "certifications": [
+        "Certified Protection Professional (CPP)",
+        "Physical Security Professional (PSP)",
+        "Certified Security Management Professional (CSMP)",
+        "Emergency management and incident command",
+        "Executive protection training"
+      ],
+      "topInstitutes": [
+        "ASIS International",
+        "Sardar Vallabhbhai Patel National Police Academy",
+        "University security and risk management programmes",
+        "Business Continuity Institute"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-4 (Officer / Analyst): Work in a security operations centre, a guard company, a police or military unit, or a corporate investigations team. Learn how a building actually operates and how to write a report that stands up.",
+      "phase2": "Years 4-9 (Security Manager): Own a site or region. Run access control, vendor management, investigations, travel security and an emergency plan. Do a real crisis exercise, not a binder.",
+      "phase3": "Years 9+ (Head of Security / CSO): Enterprise-level strategy, board reporting, executive protection, and convergence with cyber and resilience. Some move into consulting or security technology."
+    },
+    "skills": {
+      "hardSkills": [
+        "Physical security design and access control",
+        "Threat and vulnerability assessment",
+        "Incident command and crisis management",
+        "Corporate investigations and interview technique",
+        "Executive protection and travel risk",
+        "Security budgets, vendors and contracts",
+        "Legal limits on detention, search and use of force"
+      ],
+      "softSkills": [
+        "Discretion and confidentiality",
+        "Persuading executives to take a threat seriously",
+        "Calm in a real emergency",
+        "Fairness when an employee is the threat",
+        "Working across HR, legal and facilities"
+      ]
+    },
+    "roles": [
+      "Corporate Security Manager",
+      "Security Director",
+      "Physical Security Manager",
+      "Loss Prevention Manager",
+      "Security Operations Manager",
+      "Executive Protection Manager",
+      "Crisis Management Lead",
+      "Workplace Security Investigator"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Vigilant without being paranoid",
+        "Comfortable with authority and legal limits",
+        "Good in a crisis and boring in a meeting",
+        "Trustworthy with sensitive information"
+      ],
+      "workStyle": "Corporate office, factory, data centre or event site. Standard hours punctuated by incidents, travel and on-call duty. A lot of vendor and budget work; occasional physical risk.",
+      "pros": [
+        "Tangible protection of people and reputation",
+        "Strong second-career path from military or police",
+        "Varied, cross-functional work",
+        "Good pay at the senior corporate level"
+      ],
+      "cons": [
+        "The best work is invisible",
+        "On-call and crisis interruptions",
+        "Political exposure when something goes wrong",
+        "Can be a cost centre squeezed in good times"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to protect people or investigate them?",
+      "Can you stay fair when the CEO wants an employee removed?",
+      "Are you comfortable with the legal limits on force?"
+    ],
+    "resources": [
+      "ASIS International (asisonline.org)",
+      "Business Continuity Institute (thebci.org)",
+      "OSHA workplace violence guidance (osha.gov)",
+      "FEMA incident command training (fema.gov)"
+    ],
+    "aka": [
+      "Corporate Security Manager",
+      "Security Director",
+      "Physical Security Manager",
+      "Enterprise Security Manager",
+      "Loss Prevention Manager",
+      "Security Operations Manager",
+      "Executive Protection Manager",
+      "Crisis Management Lead",
+      "Workplace Security Investigator",
+      "Chief Security Officer"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "law",
+      "management",
+      "computing",
+      "engineering"
+    ],
+    "interests": [
+      "law",
+      "people",
+      "business",
+      "machines"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Physical security design and access control",
+      "Threat and vulnerability assessment",
+      "Incident command and crisis management",
+      "Corporate investigations and interview technique",
+      "Executive protection and travel risk",
+      "Security budgets, vendors and contracts",
+      "Legal limits on detention, search and use of force"
+    ],
+    "roles_list": [
+      "Corporate Security Manager",
+      "Security Director",
+      "Physical Security Manager",
+      "Loss Prevention Manager",
+      "Security Operations Manager",
+      "Executive Protection Manager",
+      "Crisis Management Lead",
+      "Workplace Security Investigator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "law",
+      "management",
+      "computing",
+      "engineering"
+    ],
+    "match_interests": [
+      "law",
+      "people",
+      "business",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "law"
+    ]
+  },
+  {
+    "id": "customer-success-manager",
+    "title": "Customer Success Manager",
+    "cat": "biz",
+    "catName": "Business & Finance",
+    "icon": "people",
+    "tagline": "Getting a customer from \"we bought it\" to \"we would buy it again\".",
+    "desc": "Owning the post-sale relationship for a software or service business: onboarding, adoption, renewals, escalation and expansion. Part advisor, part project manager, part commercial negotiator.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Usage dashboards and AI summaries flag accounts at risk and draft routine check-ins. They cannot rebuild trust after an outage, run a difficult renewal conversation, or decide whether the customer needs a product fix rather than more training.",
+    "aiTag": "people",
+    "overview": "Customer success exists because subscription businesses discovered that acquiring a customer is only half the job. The CSM is accountable for whether the customer gets value, renews, and expands. In practice that means running onboarding, reading usage data, arranging training, escalating bugs, managing a quarterly business review, and sometimes owning the renewal number. It is a commercial role with a service face, and companies differ in how much quota they attach. The work rewards product fluency, clear communication and the ability to say uncomfortable things to both the customer and your own sales team. It can be a first job after a bachelor's, or a second career from support, consulting or teaching. In smaller companies the role blurs into support and account management; in larger ones it specialises into enterprise, digital, or renewals. It is not for people who need every conversation to be pleasant - the value is often in the difficult conversation you stop avoiding.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Communication, basic analytics and comfort with software are the real prerequisites.",
+      "entranceExams": "No single exam. Companies hire on internships, communication tests and product knowledge. MBAs and business degrees help for enterprise roles.",
+      "undergradDegrees": [
+        "B.B.A. / B.M.S.",
+        "B.Com",
+        "B.A. in Communication or Psychology",
+        "B.Tech (for technical CSM roles)"
+      ],
+      "postgradDegrees": [
+        "MBA",
+        "M.A. in Organisational Psychology (customer behaviour)",
+        "PG Diploma in Sales or Marketing",
+        "Certifications in customer success management"
+      ],
+      "certifications": [
+        "Customer Success Manager certification (e.g. Gainsight, SuccessCOACHING)",
+        "Salesforce / HubSpot CRM certificates",
+        "Product analytics (Mixpanel, Amplitude) training",
+        "Negotiation and renewals training"
+      ],
+      "topInstitutes": [
+        "SuccessCOACHING",
+        "Gainsight Customer Success Academy",
+        "Business schools with sales and marketing programmes",
+        "Your own product and support teams"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Associate CSM / Support): Learn the product deeply and handle real customer tickets. Build the habit of writing down exactly what the customer needs rather than what they said.",
+      "phase2": "Years 2-5 (CSM): Own a book of accounts. Run onboarding, health scoring, QBRs and renewals. Get comfortable with the data and with saying \"the product does not do that yet\".",
+      "phase3": "Years 5+ (Enterprise / Lead / Head of CS): Manage strategic accounts, design the success playbook, lead a team, or move into product, sales or partnerships."
+    },
+    "skills": {
+      "hardSkills": [
+        "Product mastery and technical troubleshooting",
+        "CRM and product analytics",
+        "Onboarding and adoption planning",
+        "Renewal and expansion negotiation",
+        "Quarterly business reviews and executive communication",
+        "Escalation and incident coordination",
+        "Churn analysis and segmentation"
+      ],
+      "softSkills": [
+        "Active listening under pressure",
+        "Setting expectations early",
+        "Internal advocacy for a customer who is right",
+        "Commercial judgement without becoming pushy",
+        "Organisation across many accounts"
+      ]
+    },
+    "roles": [
+      "Customer Success Manager",
+      "Customer Success Lead",
+      "Client Success Manager",
+      "Account Manager",
+      "Onboarding Manager",
+      "Renewals Manager",
+      "Customer Experience Manager",
+      "Head of Customer Success"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Enjoys helping people get value from a tool",
+        "Comfortable with both relationships and numbers",
+        "Can deliver bad news clearly",
+        "Organised across many simultaneous accounts"
+      ],
+      "workStyle": "Office or remote, heavily meeting-based. Quarterly renewal pressure, occasional escalations, and frequent context-switching. Enterprise roles involve travel to customer sites.",
+      "pros": [
+        "Clear impact on whether a company grows",
+        "Broad skill set: product, sales, support and strategy",
+        "Good entry point into SaaS without a coding degree",
+        "Relationship-rich work"
+      ],
+      "cons": [
+        "Renewal quota pressure can turn service into sales",
+        "Emotionally draining escalations",
+        "Often under-resourced in smaller companies",
+        "Can be a vague role with unrealistic expectations"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you like solving a customer's problem or closing a deal?",
+      "Can you hold a customer accountable for their own adoption?",
+      "Are you comfortable being the internal voice for an unhappy client?"
+    ],
+    "resources": [
+      "Gainsight Customer Success resources (gainsight.com)",
+      "SuccessCOACHING certifications (successcoaching.co)",
+      "HubSpot Academy CRM courses",
+      "Product analytics documentation (Amplitude, Mixpanel)"
+    ],
+    "aka": [
+      "Customer Success Manager",
+      "Customer Success Lead",
+      "Client Success Manager",
+      "Account Manager",
+      "Customer Experience Manager",
+      "Onboarding Manager",
+      "Retention Manager",
+      "Renewals Manager",
+      "Customer Success Associate",
+      "Head of Customer Success"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "management",
+      "commerce",
+      "computing",
+      "any"
+    ],
+    "interests": [
+      "business",
+      "people",
+      "tech",
+      "words"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Product mastery and technical troubleshooting",
+      "CRM and product analytics",
+      "Onboarding and adoption planning",
+      "Renewal and expansion negotiation",
+      "Quarterly business reviews and executive communication",
+      "Escalation and incident coordination",
+      "Churn analysis and segmentation"
+    ],
+    "roles_list": [
+      "Customer Success Manager",
+      "Customer Success Lead",
+      "Client Success Manager",
+      "Account Manager",
+      "Onboarding Manager",
+      "Renewals Manager",
+      "Customer Experience Manager",
+      "Head of Customer Success"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "management",
+      "commerce",
+      "computing",
+      "any"
+    ],
+    "match_interests": [
+      "business",
+      "people",
+      "tech",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
+    ]
+  },
+  {
+    "id": "revenue-operations-manager",
+    "title": "Revenue Operations Manager",
+    "cat": "biz",
+    "catName": "Business & Finance",
+    "icon": "chart",
+    "tagline": "Making sales, marketing and success use one number instead of four.",
+    "desc": "Aligning the commercial functions through data, process and tooling: forecasting, CRM hygiene, territory and quota design, pipeline analytics, compensation support and the operational cadence of a revenue team.",
+    "stream": "Any Stream (Maths / Commerce / Computing)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Forecast models and AI note-takers already remove much of the manual reporting. The hard part remains agreeing on definitions - what counts as a qualified lead, when a deal is committed - and getting three teams to change behaviour because the data says so.",
+    "aiTag": "augmented",
+    "overview": "Revenue operations is the connective tissue between marketing, sales and customer success. It emerged because those teams were buying separate tools and reporting incompatible numbers. A RevOps manager owns the CRM, the pipeline definitions, the forecast process, the dashboards, and often the compensation mechanics. It is an analytical and political role: you need enough SQL or spreadsheet skill to trust the data, enough sales fluency to know when the forecast is fantasy, and enough diplomacy to make a VP change a habit. Backgrounds include sales operations, finance, consulting, data analysis and even quota-carrying sales. In smaller companies the role is one person and a lot of duct tape; in larger ones it is a team with systems, enablement and analytics specialists. If you like the puzzle of how an organisation actually earns money, this is one of the clearest windows into it.",
+    "education": {
+      "highSchoolPrereqs": "Mathematics and Economics at 10+2. Spreadsheet fluency is non-negotiable.",
+      "entranceExams": "No single exam. Business analytics master's programmes, MBA admissions and company internships are the common routes.",
+      "undergradDegrees": [
+        "B.B.A. / B.Com",
+        "B.Sc. in Statistics or Mathematics",
+        "B.Tech (for the data-heavy side)",
+        "B.A. Economics"
+      ],
+      "postgradDegrees": [
+        "MBA in Marketing, Finance or Operations",
+        "M.S. in Business Analytics",
+        "PG Diploma in Data Science",
+        "Salesforce / HubSpot platform certifications"
+      ],
+      "certifications": [
+        "Salesforce Administrator / Business Analyst",
+        "HubSpot RevOps certification",
+        "SQL and BI (Tableau / Power BI) certificates",
+        "Forecasting and sales compensation courses"
+      ],
+      "topInstitutes": [
+        "Salesforce Trailhead",
+        "HubSpot Academy",
+        "Business analytics programmes at universities",
+        "Revenue operations communities and conferences"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Analyst): Learn the CRM, clean the data, build a dashboard someone actually uses, and sit in on sales calls to understand what the fields mean.",
+      "phase2": "Years 2-5 (RevOps Manager): Own forecasting and the commercial cadence. Redesign a territory or a lead-routing rule. Learn to say no to a dashboard request that no one will maintain.",
+      "phase3": "Years 5+ (Head of RevOps / CRO Support): Design the whole go-to-market operating system, manage a team, and influence pricing and compensation. Some move into sales leadership or consulting."
+    },
+    "skills": {
+      "hardSkills": [
+        "CRM administration and data modelling",
+        "SQL, spreadsheet modelling and BI tools",
+        "Forecasting and pipeline analysis",
+        "Territory, quota and compensation design",
+        "Sales and marketing process mapping",
+        "Marketing attribution and funnel metrics",
+        "Data quality and governance"
+      ],
+      "softSkills": [
+        "Translating between finance, sales and marketing",
+        "Diplomacy when the data embarrasses a leader",
+        "Scepticism about vanity metrics",
+        "Clear written operating cadence",
+        "Prioritising among endless dashboard requests"
+      ]
+    },
+    "roles": [
+      "Revenue Operations Manager",
+      "Sales Operations Manager",
+      "Marketing Operations Manager",
+      "Revenue Analyst",
+      "Go-to-Market Operations Manager",
+      "CRM Administrator",
+      "Commercial Operations Analyst",
+      "Head of Revenue Operations"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Likes both numbers and how organisations behave",
+        "Impatient with inconsistent definitions",
+        "Comfortable challenging a senior sales leader",
+        "Builds systems rather than one-off reports"
+      ],
+      "workStyle": "Office or remote, with monthly and quarterly forecasting peaks. Lots of meetings with sales, marketing, finance and success leaders, plus hands-on CRM work. Less travel than quota-carrying sales.",
+      "pros": [
+        "Central view of how a business makes money",
+        "Strong demand across SaaS and services",
+        "A mix of analysis, systems and influence",
+        "A path to COO or CRO-adjacent leadership"
+      ],
+      "cons": [
+        "Accountable for numbers you do not directly control",
+        "Constant firefighting over bad CRM data",
+        "Can become an unglamorous report factory",
+        "Requires both technical and political skill"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to carry a quota or design the system around it?",
+      "Can you tell a sales VP their forecast is wrong?",
+      "Do you enjoy cleaning data as much as analysing it?"
+    ],
+    "resources": [
+      "HubSpot Academy RevOps courses",
+      "Salesforce Trailhead administrator trails",
+      "RevOps Co-op community resources",
+      "The Revenue Operations Handbook and similar practitioner books"
+    ],
+    "aka": [
+      "Revenue Operations Manager",
+      "Sales Operations Manager",
+      "Marketing Operations Manager",
+      "Revenue Analyst",
+      "Go-to-Market Operations Manager",
+      "CRM Administrator",
+      "Commercial Operations Analyst",
+      "Head of Revenue Operations",
+      "RevOps Manager",
+      "Sales Strategy Manager"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "management",
+      "commerce",
+      "computing",
+      "economics"
+    ],
+    "interests": [
+      "business",
+      "numbers",
+      "tech",
+      "people"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "commerce-math",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "CRM administration and data modelling",
+      "SQL, spreadsheet modelling and BI tools",
+      "Forecasting and pipeline analysis",
+      "Territory, quota and compensation design",
+      "Sales and marketing process mapping",
+      "Marketing attribution and funnel metrics",
+      "Data quality and governance"
+    ],
+    "roles_list": [
+      "Revenue Operations Manager",
+      "Sales Operations Manager",
+      "Marketing Operations Manager",
+      "Revenue Analyst",
+      "Go-to-Market Operations Manager",
+      "CRM Administrator",
+      "Commercial Operations Analyst",
+      "Head of Revenue Operations"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "management",
+      "commerce",
+      "computing",
+      "economics"
+    ],
+    "match_interests": [
+      "business",
+      "numbers",
+      "tech",
+      "people"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
+    ]
+  },
+  {
+    "id": "franchise-owner-multi-unit",
+    "title": "Franchise Owner & Multi-Unit Operator",
+    "cat": "biz",
+    "catName": "Business & Finance",
+    "icon": "store",
+    "tagline": "Buying a proven system, then discovering the system does not run itself.",
+    "desc": "Owning and operating franchise outlets - food, retail, services, education or fitness. Includes site selection, capital raising, staffing, compliance with the franchisor's standards, unit economics and multi-location management.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Scheduling, inventory, marketing and point-of-sale analytics are increasingly centralised by the franchisor, which lowers the technical burden and raises the importance of people management and site selection. The owner's edge is being present where the algorithm cannot see.",
+    "aiTag": "people",
+    "overview": "A franchise is a middle path between employment and starting from nothing: you buy a brand, a playbook and some support, and you accept royalties and standards in return. The failure modes are well known - a bad location, undercapitalisation, absentee ownership, and a franchisor whose support ends after the sales pitch. The successful operators treat it as a commercial real-estate and people business, not a turnkey investment. They know their break-even covers before signing, they hire and retain a manager, and they watch the P&L weekly. Multi-unit operation adds a layer of management: site supervisors, shared purchasing, and a cash-flow wheel that can fund the next unit or sink the first. Entry capital can range from modest (service franchises) to enormous (restaurant and fuel). Some people start by working inside a franchise, then buy one; others come from corporate careers with savings. It is a real small-business education, with no guaranteed salary and a high variance in outcomes.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Accounting, customer service experience and a driver's licence are practical assets.",
+      "entranceExams": "No entrance exam. Franchisors vet applicants on capital, experience and credit. Business schools and franchise development courses help for the multi-unit scale.",
+      "undergradDegrees": [
+        "B.B.A. / B.Com",
+        "Hospitality management (for food and lodging)",
+        "Any degree plus retail or service experience",
+        "B.Tech for the operations and systems side"
+      ],
+      "postgradDegrees": [
+        "MBA",
+        "PG Diploma in Entrepreneurship or Family Business",
+        "Hospitality or retail management postgraduate programmes",
+        "Franchise management certificates"
+      ],
+      "certifications": [
+        "Food safety manager certification (where relevant)",
+        "Franchisor training programme completion",
+        "Retail and hospitality operations certificates",
+        "Financial modelling and bookkeeping courses"
+      ],
+      "topInstitutes": [
+        "Your franchisor's training academy",
+        "International Franchise Association (IFA) resources",
+        "Business school entrepreneurship programmes",
+        "Hospitality management institutes for food franchises"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Learn The System): Work in a franchise or a similar small business before buying. Read the disclosure document with an accountant and a lawyer. Model the unit economics with pessimistic assumptions.",
+      "phase2": "Years 2-5 (First Unit): Own one site. Hire a manager before you need one. Watch cash, waste, staffing and the standards audit. Fix the first unit before buying the second.",
+      "phase3": "Years 5+ (Multi-Unit): Add units only when the first runs without you. Build a management layer, negotiate with the franchisor, and decide whether to stay in the brand or build your own concept."
+    },
+    "skills": {
+      "hardSkills": [
+        "Unit economics and cash-flow management",
+        "Staffing, training and retention",
+        "Site selection and lease negotiation",
+        "Inventory and supply-chain control",
+        "Brand standards and audit compliance",
+        "Local marketing",
+        "Health, safety and labour law compliance"
+      ],
+      "softSkills": [
+        "Hiring people who care when you are not there",
+        "Cash discipline and patience between units",
+        "Customer complaints handled personally",
+        "Managing a manager",
+        "Negotiating with a franchisor without burning the relationship"
+      ]
+    },
+    "roles": [
+      "Franchise Owner",
+      "Multi-Unit Franchisee",
+      "Franchise Operator",
+      "Area Developer",
+      "Restaurant Franchisee",
+      "Retail Franchise Owner",
+      "Franchise Business Consultant",
+      "Operations Director (Franchise Group)"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Wants ownership more than a salary",
+        "Can manage people and cash without drama",
+        "Willing to work weekends in the early years",
+        "Follows a system but questions a bad location"
+      ],
+      "workStyle": "On-site in the early years, then office and site visits. Early mornings, staff turnover, customer complaints and monthly franchisor reviews. Financial risk sits with you.",
+      "pros": [
+        "A proven brand and operating playbook",
+        "Clear path from one unit to a portfolio",
+        "Ownership of a real asset and team",
+        "Training and peer networks from the franchisor"
+      ],
+      "cons": [
+        "High capital risk and ongoing royalties",
+        "Little freedom to change the concept",
+        "Labour-intensive and competitive",
+        "A bad location or a weak franchisor can be fatal"
+      ]
+    },
+    "reflectionQuestions": [
+      "Can you afford to lose the capital?",
+      "Do you want to run a store, or own a portfolio of them?",
+      "Are you better at following a system or building your own?"
+    ],
+    "resources": [
+      "International Franchise Association (franchise.org)",
+      "Franchisor disclosure documents (read with an accountant)",
+      "Small Business Administration (US) or MSME resources (India)",
+      "Local chamber of commerce and franchise trade shows"
+    ],
+    "aka": [
+      "Franchise Owner",
+      "Multi-Unit Operator",
+      "Franchisee",
+      "Franchise Operator",
+      "Restaurant Franchisee",
+      "Retail Franchise Owner",
+      "Franchise Development Manager",
+      "Area Developer",
+      "Franchise Entrepreneur",
+      "Store Owner"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "management",
+      "commerce",
+      "vocational",
+      "any"
+    ],
+    "interests": [
+      "business",
+      "people",
+      "food",
+      "numbers"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Unit economics and cash-flow management",
+      "Staffing, training and retention",
+      "Site selection and lease negotiation",
+      "Inventory and supply-chain control",
+      "Brand standards and audit compliance",
+      "Local marketing",
+      "Health, safety and labour law compliance"
+    ],
+    "roles_list": [
+      "Franchise Owner",
+      "Multi-Unit Franchisee",
+      "Franchise Operator",
+      "Area Developer",
+      "Restaurant Franchisee",
+      "Retail Franchise Owner",
+      "Franchise Business Consultant",
+      "Operations Director (Franchise Group)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "management",
+      "commerce",
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "business",
+      "people",
+      "food",
+      "numbers"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
+    ]
+  },
+  {
+    "id": "chief-of-staff",
+    "title": "Chief of Staff",
+    "cat": "biz",
+    "catName": "Business & Finance",
+    "icon": "compass",
+    "tagline": "The person who makes the CEO's decisions actually reach the floor.",
+    "desc": "Running the office of the chief executive or a senior leader: setting priorities, preparing decisions, coordinating across departments, managing board and investor materials, and handling the problems nobody else owns.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Meeting notes, research and first-draft memos are increasingly automated. The role survives because someone must decide which of forty urgent things reaches the CEO, and then make sure the answer is executed without the CEO in the room.",
+    "aiTag": "people",
+    "overview": "The chief of staff role is common in startups, politics, the military and large corporations, with very different scopes. In a startup it can be a strategy and operations role with real authority; in a large company it may be more of an executive coordinator. The core skill is judgement about attention: what deserves the boss's time, what can be decided below, and what is being avoided. You need to write well, read a P&L, run a meeting, and be trusted with confidential information. It is an apprenticeship in general management, often a route to running a business unit later. The hours are long and the credit is indirect. The worst version of the job is a glorified scheduler; the best is an operator who turns a leader's intent into a system. It is a great fit for someone who likes variety, influence without a fiefdom, and seeing the whole machine.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Economics, mathematics and English writing are broadly useful.",
+      "entranceExams": "No specific exam. MBA, law, public policy or consulting backgrounds are common. Political chief-of-staff roles come through campaign and legislative work.",
+      "undergradDegrees": [
+        "B.B.A. / B.Com",
+        "B.A. Economics or Political Science",
+        "B.Tech",
+        "LL.B."
+      ],
+      "postgradDegrees": [
+        "MBA",
+        "Master of Public Policy / Public Administration",
+        "M.A. in Economics or International Relations",
+        "LL.M. for regulatory-heavy sectors"
+      ],
+      "certifications": [
+        "Project management (PMP or equivalent)",
+        "Financial modelling certificates",
+        "Executive coaching or facilitation training",
+        "Data analytics for business"
+      ],
+      "topInstitutes": [
+        "Business schools with general management programmes",
+        "Public policy schools",
+        "Consulting firms (as a training ground)",
+        "Political and legislative staff networks"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Analyst / Associate): Excel at analysis, writing and follow-through. Work directly for a demanding principal or in consulting, finance or a policy office. Learn to make a decision memo one page long.",
+      "phase2": "Years 3-7 (Chief of Staff / Chief Operating Officer's deputy): Own the executive cadence, a cross-functional initiative, and the board materials. Build relationships with every department head.",
+      "phase3": "Years 7+ (Operating Leadership): Move into a general manager, COO, founder or board role. The network and the view from the top are the real return on the apprenticeship."
+    },
+    "skills": {
+      "hardSkills": [
+        "Executive communication and memo writing",
+        "Financial analysis and budget tracking",
+        "Cross-functional project management",
+        "Board and investor preparation",
+        "Strategic planning and OKR design",
+        "Meeting design and decision records",
+        "Crisis coordination"
+      ],
+      "softSkills": [
+        "Discretion with confidential information",
+        "Reading what a leader is avoiding",
+        "Influence without formal authority",
+        "Speed with accuracy",
+        "Saying no on the boss's behalf"
+      ]
+    },
+    "roles": [
+      "Chief of Staff",
+      "Executive Chief of Staff",
+      "Strategy Manager",
+      "Business Operations Lead",
+      "Chief Operating Officer (startup)",
+      "Board Liaison",
+      "Corporate Strategy Associate",
+      "Office of the CEO Director"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Comfortable with ambiguity and shifting priorities",
+        "Excellent writer and organiser",
+        "Trustworthy with power and secrets",
+        "Likes general management more than a single craft"
+      ],
+      "workStyle": "Executive office, boardroom and late-night emails. Unpredictable hours, high exposure and many short meetings. Remote work varies; the role is usually proximity-based.",
+      "pros": [
+        "Unmatched view of how an organisation runs",
+        "Direct access to senior decision-makers",
+        "Fast learning across functions",
+        "A strong platform for operating leadership"
+      ],
+      "cons": [
+        "No clear ownership and indirect credit",
+        "Long hours and constant context switching",
+        "Vulnerable to a change of boss",
+        "Can be underused as a scheduler in weak organisations"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want influence or authority?",
+      "Can you keep your ego out of a decision that will be credited to someone else?",
+      "Are you better at analysis or at making things happen?"
+    ],
+    "resources": [
+      "The Chief of Staff Association (chiefofstaff.network)",
+      "Harvard Business Review on executive office roles",
+      "Public policy and legislative staff handbooks",
+      "Your own principal - the job is defined by them"
+    ],
+    "aka": [
+      "Chief of Staff",
+      "Executive Chief of Staff",
+      "Office of the CEO Director",
+      "Strategy Manager",
+      "Business Operations Lead",
+      "Board Liaison",
+      "Corporate Strategy Manager",
+      "Executive Director (Office of CEO)",
+      "COO (Startup)",
+      "Chief Administrative Officer"
+    ],
+    "edu": "master",
+    "degrees": [
+      "management",
+      "commerce",
+      "law",
+      "economics",
+      "arts"
+    ],
+    "interests": [
+      "business",
+      "people",
+      "words",
+      "numbers"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "masters",
+    "exams": [],
+    "skills_list": [
+      "Executive communication and memo writing",
+      "Financial analysis and budget tracking",
+      "Cross-functional project management",
+      "Board and investor preparation",
+      "Strategic planning and OKR design",
+      "Meeting design and decision records",
+      "Crisis coordination"
+    ],
+    "roles_list": [
+      "Chief of Staff",
+      "Executive Chief of Staff",
+      "Strategy Manager",
+      "Business Operations Lead",
+      "Chief Operating Officer (startup)",
+      "Board Liaison",
+      "Corporate Strategy Associate",
+      "Office of the CEO Director"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "management",
+      "commerce",
+      "law",
+      "economics",
+      "arts"
+    ],
+    "match_interests": [
+      "business",
+      "people",
+      "words",
+      "numbers"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "biz"
+    ]
+  },
+  {
+    "id": "export-import-customs-broker",
+    "title": "Export-Import Manager & Customs Broker",
+    "cat": "biz",
+    "catName": "Business & Finance",
+    "icon": "container",
+    "tagline": "Moving goods across a border legally, profitably and without a container stuck for three weeks.",
+    "desc": "Managing international trade: documentation, customs classification and clearance, shipping and freight, letters of credit, export incentives and compliance with sanctions and import rules. Customs brokers act as licensed intermediaries with the authority.",
+    "stream": "Commerce & Math",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Automated filing, tariff databases and shipment tracking reduce the clerical load. Classification decisions, valuation disputes, sanctions screening and a port officer holding your goods still require a knowledgeable human who can produce the right document under pressure.",
+    "aiTag": "augmented",
+    "overview": "International trade is a paperwork-heavy, deadline-driven business where small errors cost real money. The export-import manager coordinates suppliers, freight forwarders, customs brokers, banks and buyers; the customs broker is licensed to file entries and advise on classification, duty and compliance. In India, customs brokers are licensed under the Customs Broker Licencing Regulations; in the US, customs brokers are licensed by CBP. Knowledge of HS codes, Incoterms, letters of credit, rules of origin, export incentives and sanctions is the actual craft. The work sits at the intersection of logistics, law and finance, and it is a good career for someone who likes getting a complex transaction through a system. It can be a desk job in a trading company or a hands-on port job. The field is cyclical and exposed to tariffs and geopolitical shifts, but trade does not stop. Senior people are calm documentarians who can argue a classification with evidence.",
+    "education": {
+      "highSchoolPrereqs": "Commerce, Mathematics and English at 10+2. Export-import documentation is detail work.",
+      "entranceExams": "Customs broker licensing exams (India: CBLE; US: customs broker exam) after experience. Bachelor's admission through commerce university tests. MBA or PG Diploma in foreign trade is a common booster.",
+      "undergradDegrees": [
+        "B.Com",
+        "B.B.A. in International Business",
+        "B.A. Economics",
+        "LL.B. (for the compliance and disputes side)"
+      ],
+      "postgradDegrees": [
+        "MBA in International Business",
+        "PG Diploma in Export Management",
+        "M.Com",
+        "LL.M. in International Trade Law"
+      ],
+      "certifications": [
+        "Customs Broker Licence",
+        "DGFT / export documentation training",
+        "Incoterms and letter of credit courses",
+        "Sanctions and AML screening training",
+        "Freight forwarding (FIATA) certificates"
+      ],
+      "topInstitutes": [
+        "Indian Institute of Foreign Trade (IIFT)",
+        "National Academy of Customs, Indirect Taxes and Narcotics",
+        "FIATA and freight forwarder associations",
+        "Chartered Institute of Logistics and Transport"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Documentation / Operations): Work in a freight forwarder, trading company or customs broker and learn the documents by doing: invoices, packing lists, bills of lading, certificates of origin, shipping bills. Make zero avoidable errors.",
+      "phase2": "Years 3-7 (Manager / Licensed Broker): Own a book of shipments or obtain the broker licence. Handle a customs valuation dispute, a rejected entry, and a difficult port. Build relationships across carriers and authorities.",
+      "phase3": "Years 7+ (Trade Compliance Head / Broker Principal): Lead a trade compliance function, own a brokerage, or move into supply-chain consulting. Sanctions, e-commerce logistics and trade finance become specialities."
+    },
+    "skills": {
+      "hardSkills": [
+        "HS classification and customs valuation",
+        "Export-import documentation and Incoterms",
+        "Letters of credit and trade finance",
+        "Rules of origin and preferential duties",
+        "Sanctions and restricted-party screening",
+        "Freight modes, routing and cost estimation",
+        "Customs broker filing systems"
+      ],
+      "softSkills": [
+        "Urgency without panic when a container is held",
+        "Clear communication with foreign buyers",
+        "Negotiation with authorities and carriers",
+        "Accuracy with numbers and dates",
+        "Knowing when to escalate to a lawyer"
+      ]
+    },
+    "roles": [
+      "Export-Import Manager",
+      "Customs Broker",
+      "Trade Compliance Manager",
+      "Freight Forwarding Manager",
+      "International Logistics Coordinator",
+      "Supply Chain Manager (Trade)",
+      "Export Documentation Officer",
+      "Trade Finance Officer"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Methodical and comfortable with forms",
+        "Commercial enough to care about margins",
+        "Calm when a shipment is stuck",
+        "Interested in law, logistics and other countries"
+      ],
+      "workStyle": "Office, port and warehouse, often with early calls to foreign time zones. Deadline-driven with periodic crises. Some travel to trade fairs, plants and ports.",
+      "pros": [
+        "Global, durable industry",
+        "Licensed professional status in customs brokerage",
+        "Combines law, finance and logistics",
+        "Clear ownership of a transaction"
+      ],
+      "cons": [
+        "Paperwork-heavy and error-sensitive",
+        "Tariffs and geopolitics can change the economics overnight",
+        "Port and customs delays are outside your control",
+        "Long hours around closing dates"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you like the documents or the deal?",
+      "Can you stay precise when a client is shouting about a stuck container?",
+      "Would you rather be a broker, a trader, or a compliance officer?"
+    ],
+    "resources": [
+      "Indian Institute of Foreign Trade (iift.edu)",
+      "DGFT export-import policy (dgft.gov.in)",
+      "Customs Broker Licensing Regulations (India) / CBP broker programme (US)",
+      "World Customs Organization HS nomenclature (wcoomd.org)"
+    ],
+    "aka": [
+      "Import Manager",
+      "Customs Broker",
+      "Freight Forwarder",
+      "International Trade Manager",
+      "Logistics Manager (Trade)",
+      "Trade Compliance Manager",
+      "Shipping Coordinator",
+      "Trade Finance Officer",
+      "Export Documentation Officer"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "commerce",
+      "management",
+      "law",
+      "economics"
+    ],
+    "interests": [
+      "business",
+      "transport",
+      "numbers",
+      "law"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us",
+      "uk",
+      "ae"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "commerce-math",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "HS classification and customs valuation",
+      "Export-import documentation and Incoterms",
+      "Letters of credit and trade finance",
+      "Rules of origin and preferential duties",
+      "Sanctions and restricted-party screening",
+      "Freight modes, routing and cost estimation",
+      "Customs broker filing systems"
+    ],
+    "roles_list": [
+      "Export-Import Manager",
+      "Customs Broker",
+      "Trade Compliance Manager",
+      "Freight Forwarding Manager",
+      "International Logistics Coordinator",
+      "Supply Chain Manager (Trade)",
+      "Export Documentation Officer",
+      "Trade Finance Officer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "law",
+      "economics"
+    ],
+    "match_interests": [
+      "business",
+      "transport",
+      "numbers",
+      "law"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
+    ]
+  },
+  {
+    "id": "rural-banking-microfinance",
+    "title": "Rural Banking & Microfinance Officer",
+    "cat": "biz",
+    "catName": "Business & Finance",
+    "icon": "bank",
+    "tagline": "Small loans to people the formal system has historically walked past.",
+    "desc": "Assessing and servicing credit for rural households and small enterprises: self-help groups, joint liability lending, agricultural loans, financial literacy and recovery work at the branch and field level.",
+    "stream": "Commerce & Math / Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Alternative credit scoring and mobile repayment data can widen access, but they can also encode bias against informal earners. The field officer still has to see whether a borrower actually has the cash flow the app assumes.",
+    "aiTag": "people",
+    "overview": "Microfinance is a field where you can see the effect of a small amount of money very directly, and also where you can see how easily lending turns into pressure. Officers work for banks, regional rural banks, microfinance institutions or cooperatives: forming self-help groups, assessing household cash flow, disbursing, collecting and helping borrowers with financial literacy. The job is part credit analyst, part social worker, part debt collector. Recovery can be uncomfortable, and the sector has a history of over-lending crises in some regions. You need local language, willingness to travel, and a strong ethical line about not pushing a loan to hit a target. Qualifications are typically a bachelor's in commerce, economics, management or social work, with state-run bank exams for the formal sector. It is a good career if you want finance with a social dimension and are ready for muddy shoes; a bad one if you dislike asking for money.",
+    "education": {
+      "highSchoolPrereqs": "Mathematics, Economics and local-language fluency at 10+2.",
+      "entranceExams": "Bank recruitment exams (IBPS, SBI) for the formal sector; MFIs run their own tests and interviews. Master's programmes in rural management or development studies are common boosters.",
+      "undergradDegrees": [
+        "B.Com",
+        "B.A. Economics",
+        "B.B.A. / B.M.S.",
+        "B.A. Social Work"
+      ],
+      "postgradDegrees": [
+        "MBA in Rural Management",
+        "M.A. Development Studies",
+        "Master of Social Work",
+        "M.Com"
+      ],
+      "certifications": [
+        "JAIIB / CAIIB (banking)",
+        "Microfinance certification (Sa-Dhan or MFIN programmes)",
+        "Financial literacy trainer certification",
+        "Climate-resilient agriculture finance courses"
+      ],
+      "topInstitutes": [
+        "Institute of Rural Management Anand (IRMA)",
+        "Tata Institute of Social Sciences (TISS)",
+        "Bank training colleges",
+        "Microfinance industry associations (MFIN, Sa-Dhan)"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Field Officer): Learn a district, form groups, do loan appraisals and collections. Keep a clean register. Understand why a family borrows for a wedding, a buffalo or an illness.",
+      "phase2": "Years 2-6 (Branch / Credit Officer): Own portfolio quality, train group leaders, handle defaults without coercion, and negotiate with village institutions. Learn the regulator's rules.",
+      "phase3": "Years 6+ (Branch Head / Development Finance Lead): Manage a branch, design products, move into rural development banking, agri-finance or a microfinance institution's leadership. Some move to policy."
+    },
+    "skills": {
+      "hardSkills": [
+        "Household cash-flow assessment",
+        "Group lending and self-help group methodology",
+        "Loan documentation and portfolio quality tracking",
+        "Rural financial products and regulation",
+        "Recovery and delinquency management",
+        "Financial literacy training",
+        "Basic accounting and audit discipline"
+      ],
+      "softSkills": [
+        "Local-language trust building",
+        "Reading a household beyond a credit score",
+        "Firmness without intimidation",
+        "Working alone in remote areas",
+        "Patience with slow institutional processes"
+      ]
+    },
+    "roles": [
+      "Microfinance Officer",
+      "Rural Bank Officer",
+      "SHG Coordinator",
+      "Financial Inclusion Officer",
+      "Microfinance Branch Manager",
+      "Credit Officer (Microfinance)",
+      "Self Help Group Facilitator",
+      "Rural Credit Manager"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Wants finance with a social purpose",
+        "Comfortable in villages and long field days",
+        "Has a strong ethical line on debt",
+        "Good with people and numbers"
+      ],
+      "workStyle": "Field-heavy: group meetings, homes, branches and long drives. Monthly collection targets, paperwork and occasional conflict. Formal bank roles are more secure; MFI roles more pressured.",
+      "pros": [
+        "Direct impact on financial inclusion",
+        "Strong field management and credit skills",
+        "A path into development finance and agri-banking",
+        "Deep local relationships"
+      ],
+      "cons": [
+        "Recovery pressure and ethical strain",
+        "Modest pay at the field level",
+        "Over-indebtedness in the sector has caused real harm",
+        "Travel and safety concerns in remote areas"
+      ]
+    },
+    "reflectionQuestions": [
+      "Can you lend to someone who needs the money but is a genuine risk?",
+      "How would you collect from a family who cannot pay?",
+      "Do you want the bank career or the development career?"
+    ],
+    "resources": [
+      "MFIN and Sa-Dhan industry resources (mfinindia.org, sadhan.net)",
+      "NABARD microfinance and rural credit (nabard.org)",
+      "IRMA rural management (irma.ac.in)",
+      "RBI financial inclusion guidance (rbi.org.in)"
+    ],
+    "aka": [
+      "Microfinance Officer",
+      "Rural Bank Officer",
+      "SHG Coordinator",
+      "Financial Inclusion Officer",
+      "Microfinance Branch Manager",
+      "Credit Officer (Microfinance)",
+      "Self Help Group Facilitator",
+      "Rural Credit Manager",
+      "Development Finance Officer",
+      "Agri-Finance Officer"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "commerce",
+      "management",
+      "economics",
+      "arts"
+    ],
+    "interests": [
+      "numbers",
+      "people",
+      "business",
+      "law"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "commerce-math",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Household cash-flow assessment",
+      "Group lending and self-help group methodology",
+      "Loan documentation and portfolio quality tracking",
+      "Rural financial products and regulation",
+      "Recovery and delinquency management",
+      "Financial literacy training",
+      "Basic accounting and audit discipline"
+    ],
+    "roles_list": [
+      "Microfinance Officer",
+      "Rural Bank Officer",
+      "SHG Coordinator",
+      "Financial Inclusion Officer",
+      "Microfinance Branch Manager",
+      "Credit Officer (Microfinance)",
+      "Self Help Group Facilitator",
+      "Rural Credit Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "commerce",
+      "management",
+      "economics",
+      "arts"
+    ],
+    "match_interests": [
+      "numbers",
+      "people",
+      "business",
+      "law"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
+    ]
+  },
+  {
+    "id": "developer-advocate",
+    "title": "Developer Advocate",
+    "cat": "tech",
+    "catName": "Technology & AI",
+    "icon": "code",
+    "tagline": "A engineer whose product is the trust of other engineers.",
+    "desc": "Building developer communities and documentation around a technical product: writing demos and tutorials, speaking at conferences, running hackathons and Discord forums, and carrying feedback from developers back into product and engineering.",
+    "stream": "Science (PCM) / Any With Computing",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "AI coding assistants make basic documentation and sample code cheap to produce, which raises the standard: advocates must be authoritative, opinionated and personally credible. Community trust is not generated.",
+    "aiTag": "people",
+    "overview": "Developer advocacy (or developer relations) is a hybrid of engineering, teaching, writing and marketing. You are usually an engineer who chooses to spend more time with users than in a ticket queue. The job exists because developers buy tools by trying them and by trusting other developers, not by reading a brochure. A good advocate can build a working demo in a day, explain the trade-offs honestly, and remember that the goal is to help people, not to sell to them. The role varies: some advocates are mostly content and community; others are deeply involved in product strategy, open source maintenance or partner engineering. You need to be able to code fluently in the product's domain, communicate in public, and tolerate travel and online harassment. It is a career for people who like people enough to answer the same question fifty times and still make the fiftieth answer useful. It can lead to product management, engineering leadership, or a long-term DevRel career.",
+    "education": {
+      "highSchoolPrereqs": "Mathematics and Computer Science at 10+2 for the engineering route. Writing and public speaking are underrated prerequisites.",
+      "entranceExams": "No specific exam. Computer science or engineering degree, bootcamp plus a strong portfolio, or self-taught contribution record. Interviews usually include a demo or writing sample.",
+      "undergradDegrees": [
+        "B.Tech / B.E. in Computer Science or related field",
+        "B.Sc. in Computer Science",
+        "B.C.A.",
+        "Any degree with a strong open-source portfolio"
+      ],
+      "postgradDegrees": [
+        "Not required",
+        "M.S. in Computer Science (for deep technical roles)",
+        "M.A. in Technical Communication",
+        "MBA for developer marketing leadership"
+      ],
+      "certifications": [
+        "Cloud or platform certifications for the product you advocate",
+        "Technical writing certificates",
+        "Public speaking / workshop facilitation training",
+        "Open-source maintainership experience"
+      ],
+      "topInstitutes": [
+        "Your own open-source contributions",
+        "Developer conferences and communities",
+        "Technical writing programmes",
+        "The engineering team of the product you want to represent"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Engineer): Build software, write documentation, answer questions in a community, and give one small talk. Learn to explain a system without hand-waving.",
+      "phase2": "Years 3-6 (Advocate): Own a developer surface: tutorials, demos, Discord/Stack Overflow presence, conference talks, hackathons, and a feedback loop into product. Measure what developers actually do, not just downloads.",
+      "phase3": "Years 6+ (Lead / Head of DevRel): Build a team, set a strategy, run a developer programme or open-source ecosystem, or move into product or engineering management."
+    },
+    "skills": {
+      "hardSkills": [
+        "Fluent coding in the product's domain",
+        "Technical writing and tutorial design",
+        "Public speaking and live demo delivery",
+        "Community platform management",
+        "Developer analytics and feedback synthesis",
+        "Open-source contribution and maintenance",
+        "Workshop and hackathon design"
+      ],
+      "softSkills": [
+        "Genuine patience with beginners",
+        "Public composure and clear explanation",
+        "Listening to complaints without defensiveness",
+        "Cross-functional influence with product and marketing",
+        "Comfort with travel and online visibility"
+      ]
+    },
+    "roles": [
+      "Developer Advocate",
+      "Developer Relations Manager",
+      "Developer Evangelist",
+      "Community Manager (Developer)",
+      "Technical Advocate",
+      "Developer Experience Engineer",
+      "Open Source Community Manager",
+      "Head of Developer Relations"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Enjoys teaching as much as building",
+        "Comfortable in public and online",
+        "Can hold a technical argument with the engineering team",
+        "Genuinely curious about other people's problems"
+      ],
+      "workStyle": "A mix of office, conference and community time. Travel-heavy in some roles, content-heavy in others. Always online, often in the evening. Metrics are fuzzy, which can be frustrating.",
+      "pros": [
+        "A rare blend of engineering, writing and community",
+        "Strong network and visibility",
+        "Direct influence on product direction",
+        "Remote-friendly in many companies"
+      ],
+      "cons": [
+        "Constant travel and public performance",
+        "Hard to prove impact numerically",
+        "First to be cut in a downturn at some companies",
+        "Emotional labour of community management"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to build the product or explain it?",
+      "Can you be honest about a product's limitations in public?",
+      "Are you comfortable being recognisable and criticised online?"
+    ],
+    "resources": [
+      "DevRel Collective community",
+      "Write the Docs (writethedocs.org)",
+      "MDN and platform documentation as models",
+      "Open-source maintainer guides (GitHub)"
+    ],
+    "aka": [
+      "Developer Advocate",
+      "DevRel Engineer",
+      "Developer Relations Manager",
+      "Developer Evangelist",
+      "Community Manager (Developer)",
+      "Technical Advocate",
+      "Developer Experience Engineer",
+      "Open Source Community Manager",
+      "Head of Developer Relations",
+      "Developer Marketing Manager"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "computing",
+      "engineering",
+      "science",
+      "arts"
+    ],
+    "interests": [
+      "tech",
+      "people",
+      "words",
+      "teaching"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Fluent coding in the product's domain",
+      "Technical writing and tutorial design",
+      "Public speaking and live demo delivery",
+      "Community platform management",
+      "Developer analytics and feedback synthesis",
+      "Open-source contribution and maintenance",
+      "Workshop and hackathon design"
+    ],
+    "roles_list": [
+      "Developer Advocate",
+      "Developer Relations Manager",
+      "Developer Evangelist",
+      "Community Manager (Developer)",
+      "Technical Advocate",
+      "Developer Experience Engineer",
+      "Open Source Community Manager",
+      "Head of Developer Relations"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "computing",
+      "engineering",
+      "science",
+      "arts"
+    ],
+    "match_interests": [
+      "tech",
+      "people",
+      "words",
+      "teaching"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
+    ]
+  },
+  {
+    "id": "mlops-engineer",
+    "title": "MLOps Engineer",
+    "cat": "tech",
+    "catName": "Technology & AI",
+    "icon": "ai",
+    "tagline": "The engineer who keeps a model honest after the notebook is closed.",
+    "desc": "Building the infrastructure that takes machine-learning models from an experiment to a reliable production service: pipelines, versioning, deployment, monitoring, drift detection, rollback and cost control.",
+    "stream": "Science (PCM)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "This is one of the roles that builds the AI systems rather than being replaced by them. Automation of pipeline steps is core to the job; the judgement is in what to measure, when a model is degrading, and how to roll back without breaking a product.",
+    "aiTag": "augmented",
+    "overview": "MLOps is the intersection of machine learning, software engineering, data engineering and operations. A model that scores 0.92 in a notebook can be useless in production if the input distribution shifts, the feature pipeline silently changes, or inference costs more than the product earns. The MLOps engineer builds the plumbing: reproducible training, model registries, CI/CD for models, serving infrastructure, observability, A/B testing and governance. It suits people who like both modelling and systems, and who are comfortable being the person who gets paged when predictions go strange. The field is young, so titles and boundaries are fluid - data engineers, platform engineers and ML engineers often share the work. You need solid software engineering, some statistics, and a healthy suspicion of a dashboard that looks fine. Entry is usually through software or data engineering, then ML platform work. It is one of the more durable AI careers because every organisation that deploys models eventually needs someone to own them.",
+    "education": {
+      "highSchoolPrereqs": "Mathematics and Computer Science at 10+2. Statistics and cloud fundamentals help.",
+      "entranceExams": "Engineering entrance for a CS degree, or a master's in data science / ML. Company interviews test coding, system design and ML fundamentals.",
+      "undergradDegrees": [
+        "B.Tech in Computer Science or Data Science",
+        "B.Sc. in Statistics or Mathematics with computing",
+        "B.C.A. / B.E. in Information Technology",
+        "B.Tech in Electronics (for edge ML)"
+      ],
+      "postgradDegrees": [
+        "M.Tech / M.S. in Machine Learning or Data Science",
+        "M.Sc. in Statistics",
+        "MBA for AI product leadership",
+        "Ph.D. for research-heavy ML platform roles"
+      ],
+      "certifications": [
+        "AWS / Azure / GCP machine learning certifications",
+        "Kubernetes (CKA) and Docker",
+        "Databricks or Snowflake data platform certificates",
+        "MLflow / Kubeflow / feature-store training"
+      ],
+      "topInstitutes": [
+        "IIT / IIIT computer science departments",
+        "Indian Statistical Institute (ISI)",
+        "Coursera / DeepLearning.AI MLOps specialisations",
+        "Cloud provider training academies"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Software / Data Engineer): Learn to write and test production code, SQL and pipelines. Deploy a small model as a real service with logs and a health check.",
+      "phase2": "Years 3-6 (MLOps Engineer): Own the model lifecycle: experiment tracking, registry, CI/CD, serving, monitoring and rollback. Make a model's cost and latency visible to the team that owns it.",
+      "phase3": "Years 6+ (ML Platform Lead / Staff Engineer): Design the platform for many teams, set standards for evaluation and governance, and mentor. Some move into AI product engineering or architecture."
+    },
+    "skills": {
+      "hardSkills": [
+        "Python, SQL and software testing",
+        "Containerisation and Kubernetes",
+        "CI/CD, infrastructure as code and cloud services",
+        "Experiment tracking, model registries and reproducibility",
+        "Serving, batching and latency/cost optimisation",
+        "Monitoring, drift detection and data quality",
+        "Evaluation design and model governance"
+      ],
+      "softSkills": [
+        "Suspicion of a metric that looks too good",
+        "Clear incident communication",
+        "Teaching data scientists to own production quality",
+        "Prioritising reliability over novelty",
+        "Documentation that survives the author leaving"
+      ]
+    },
+    "roles": [
+      "MLOps Engineer",
+      "ML Platform Engineer",
+      "Machine Learning Engineer",
+      "AI Infrastructure Engineer",
+      "Data Platform Engineer",
+      "Model Reliability Engineer",
+      "AI Solution Architect",
+      "ML Engineering Manager"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Likes both models and systems",
+        "Patient with debugging invisible failures",
+        "Comfortable being on call",
+        "Sceptical of unverified improvements"
+      ],
+      "workStyle": "Software engineering office or remote, with production support. Project work is interspersed with incidents, cost reviews and cross-team design. Less glamorous than model research and more consequential.",
+      "pros": [
+        "Durable demand as more models reach production",
+        "Strong overlap with high-paying AI engineering",
+        "Clear, measurable reliability impact",
+        "Keeps you close to both data science and infrastructure"
+      ],
+      "cons": [
+        "On-call and unglamorous plumbing",
+        "Fast-changing tooling with hype cycles",
+        "Often expected to do data engineering too",
+        "Hard to attribute value when everything works"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you enjoy the model or the system around it?",
+      "Can you stay calm when a production prediction is wrong and a customer is waiting?",
+      "Are you willing to be the person who says the model is not ready?"
+    ],
+    "resources": [
+      "MLOps Zoomcamp (DataTalksClub)",
+      "Google ML engineering guides (developers.google.com)",
+      "Kubeflow and MLflow documentation",
+      "Hidden Technical Debt in Machine Learning Systems (NeurIPS paper)"
+    ],
+    "aka": [
+      "MLOps Engineer",
+      "ML Platform Engineer",
+      "AI Infrastructure Engineer",
+      "Data Platform Engineer",
+      "Model Reliability Engineer",
+      "AI Solution Architect",
+      "ML Engineering Manager",
+      "Model Deployment Engineer",
+      "AI Platform Architect"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "computing",
+      "engineering",
+      "science"
+    ],
+    "interests": [
+      "tech",
+      "machines",
+      "numbers",
+      "science"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Python, SQL and software testing",
+      "Containerisation and Kubernetes",
+      "CI/CD, infrastructure as code and cloud services",
+      "Experiment tracking, model registries and reproducibility",
+      "Serving, batching and latency/cost optimisation",
+      "Monitoring, drift detection and data quality",
+      "Evaluation design and model governance"
+    ],
+    "roles_list": [
+      "MLOps Engineer",
+      "ML Platform Engineer",
+      "Machine Learning Engineer",
+      "AI Infrastructure Engineer",
+      "Data Platform Engineer",
+      "Model Reliability Engineer",
+      "AI Solution Architect",
+      "ML Engineering Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "computing",
+      "engineering",
+      "science"
+    ],
+    "match_interests": [
+      "tech",
+      "machines",
+      "numbers",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
+    ]
+  },
+  {
+    "id": "accessibility-engineer",
+    "title": "Accessibility Engineer",
+    "cat": "tech",
+    "catName": "Technology & AI",
+    "icon": "code",
+    "tagline": "Removing the barriers that most software adds by accident.",
+    "desc": "Making digital products usable by people with visual, hearing, motor, cognitive and speech disabilities: semantic markup, keyboard navigation, screen-reader testing, captions, colour contrast, assistive-technology compatibility and accessible design systems.",
+    "stream": "Science (PCM) / Any With Computing",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Automated scanners catch a minority of issues and generate noisy reports. AI can draft alt text and suggest fixes, but only a person using the product with real assistive technology can tell whether it actually works. The judgement and advocacy are durable.",
+    "aiTag": "people",
+    "overview": "Accessibility engineering is a niche that combines front-end craft, usability research, legal knowledge and patient testing. The standards are codified (WCAG 2.2, ARIA, platform accessibility APIs), but compliance is not the same as usability. A site can pass an automated audit and still be impossible to use with a screen reader. The work includes writing components correctly, auditing existing products, training designers and engineers, and arguing with a product team about scope. Legal drivers - the ADA in the US, the European Accessibility Act, India's Rights of Persons with Disabilities Act - create demand, but the best teams do it because the users are real. Careers start from front-end development, QA, design or assistive-technology support. The pay is comparable to other software engineering roles at strong companies, but accessibility is often a lone specialist role that has to justify itself. If you like puzzles, empathy and the feeling of finding a bug nobody else saw, it is deeply satisfying.",
+    "education": {
+      "highSchoolPrereqs": "Computer Science and Mathematics at 10+2. Design and psychology are useful complements.",
+      "entranceExams": "Engineering entrance for a CS degree, or design school for the UX route. Bootcamps and certifications in accessibility can substitute for a formal degree in some companies.",
+      "undergradDegrees": [
+        "B.Tech / B.E. in Computer Science",
+        "B.Des. in Interaction Design",
+        "B.Sc. in Computer Science",
+        "B.A. in Psychology with computing"
+      ],
+      "postgradDegrees": [
+        "M.S. in Human-Computer Interaction",
+        "M.Tech in Computer Science",
+        "PG Diploma in UX Design",
+        "M.A. in Disability Studies"
+      ],
+      "certifications": [
+        "CPACC (Certified Professional in Accessibility Core Competencies)",
+        "WAS (Web Accessibility Specialist)",
+        "IAAP Certified Professional in Web Accessibility",
+        "Deque University courses"
+      ],
+      "topInstitutes": [
+        "International Association of Accessibility Professionals (IAAP)",
+        "Deque University",
+        "HCI programmes (CMU, Georgia Tech, IIIT-Delhi)",
+        "W3C Web Accessibility Initiative resources"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Front-End / QA): Learn HTML, CSS, JavaScript and testing. Use a screen reader yourself for a week. Fix small issues in an open-source project and write down why each fix matters.",
+      "phase2": "Years 2-5 (Accessibility Specialist): Audit a real product, teach a team, and build accessible components. Learn platform APIs for iOS, Android and desktop, not just the web.",
+      "phase3": "Years 5+ (Accessibility Lead / Principal Engineer): Own a design system's accessibility, build automated tests, influence procurement and policy, or consult across organisations."
+    },
+    "skills": {
+      "hardSkills": [
+        "Semantic HTML, ARIA and focus management",
+        "Screen-reader testing (NVDA, JAWS, VoiceOver, TalkBack)",
+        "Keyboard-only and switch-access testing",
+        "WCAG 2.2 and platform accessibility guidelines",
+        "Automated accessibility testing in CI",
+        "Captions, transcripts and colour contrast",
+        "Accessible component and design-system patterns"
+      ],
+      "softSkills": [
+        "Advocating for users who are not in the room",
+        "Teaching engineers without shaming them",
+        "Patience with slow procurement and legal processes",
+        "Curiosity about how different bodies use technology",
+        "Saying \"this is not usable\" with evidence"
+      ]
+    },
+    "roles": [
+      "Accessibility Engineer",
+      "Accessibility Auditor",
+      "Assistive Technology Specialist",
+      "Inclusive Design Engineer",
+      "Web Accessibility Consultant",
+      "Digital Accessibility Lead",
+      "Accessibility QA Analyst",
+      "Design Systems Engineer (Accessibility)"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Cares about the edge cases other people skip",
+        "Enjoys testing things by hand, not only with tools",
+        "Comfortable being a specialist in a generalist team",
+        "Patient with people who do not understand the problem yet"
+      ],
+      "workStyle": "Software team or consultancy, largely desk-based, with repeated screen-reader testing and meetings to prioritise fixes. Legal deadlines and audit cycles create spikes. Remote work is common.",
+      "pros": [
+        "Direct improvement in people's lives",
+        "A rare, durable technical specialisation",
+        "Growing legal and commercial demand",
+        "Strong overlap with UX and front-end skills"
+      ],
+      "cons": [
+        "Often a solo role with too much to fix",
+        "Teams deprioritise it until a lawsuit appears",
+        "Automated tools are tempting and insufficient",
+        "Emotional weight of seeing exclusion repeated"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to build products or change how they are built?",
+      "Can you explain a barrier to an engineer who thinks it is minor?",
+      "Are you willing to learn from disabled users rather than guess?"
+    ],
+    "resources": [
+      "W3C Web Accessibility Initiative (w3.org/WAI)",
+      "IAAP certifications (accessibilityassociation.org)",
+      "Deque University (dequeuniversity.com)",
+      "WebAIM (webaim.org)"
+    ],
+    "aka": [
+      "Accessibility Engineer",
+      "A11y Engineer",
+      "Assistive Technology Engineer",
+      "Accessibility Auditor",
+      "Inclusive Design Engineer",
+      "Web Accessibility Consultant",
+      "Digital Accessibility Lead",
+      "Accessibility QA Analyst",
+      "Accessibility Architect",
+      "Universal Design Engineer"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "computing",
+      "design",
+      "engineering",
+      "health"
+    ],
+    "interests": [
+      "tech",
+      "design",
+      "people",
+      "science"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Semantic HTML, ARIA and focus management",
+      "Screen-reader testing (NVDA, JAWS, VoiceOver, TalkBack)",
+      "Keyboard-only and switch-access testing",
+      "WCAG 2.2 and platform accessibility guidelines",
+      "Automated accessibility testing in CI",
+      "Captions, transcripts and colour contrast",
+      "Accessible component and design-system patterns"
+    ],
+    "roles_list": [
+      "Accessibility Engineer",
+      "Accessibility Auditor",
+      "Assistive Technology Specialist",
+      "Inclusive Design Engineer",
+      "Web Accessibility Consultant",
+      "Digital Accessibility Lead",
+      "Accessibility QA Analyst",
+      "Design Systems Engineer (Accessibility)"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "computing",
+      "design",
+      "engineering",
+      "health"
+    ],
+    "match_interests": [
+      "tech",
+      "design",
+      "people",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
+    ]
+  },
+  {
+    "id": "ai-safety-researcher",
+    "title": "AI Safety Researcher",
+    "cat": "tech",
+    "catName": "Technology & AI",
+    "icon": "shield",
+    "tagline": "Trying to make a powerful system behave before it is powerful enough to matter.",
+    "desc": "Technical and policy research on making AI systems more reliable, interpretable, controllable and accountable: evaluation, red-teaming, alignment, interpretability, robustness, governance and the societal consequences of deployment.",
+    "stream": "Science (PCM) / Any With Computing",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "This is the field that studies AI impact. The tools are AI-assisted, but the core work - choosing what to measure, constructing an evaluation that is not gamed, and deciding when evidence is sufficient - is human scientific judgement.",
+    "aiTag": "protected",
+    "overview": "AI safety is a broad label covering very different work: alignment research on how models represent goals, interpretability of internal mechanisms, robustness and adversarial testing, evaluation science, policy and governance, and the study of economic or social effects. A researcher might spend a year building a benchmark, or a day deciding that a benchmark is misleading. The field is young and contested, with real disagreements about which risks matter most and what evidence would count. Backgrounds include machine learning, mathematics, philosophy, cognitive science, law, economics and security. Jobs exist in labs, universities, non-profits and government. The work rewards intellectual honesty, tolerance for ambiguity, and the ability to write clearly about something you do not fully understand. It is not all doom; much of it is ordinary engineering discipline applied to systems whose failure modes are not yet well characterised. If you like hard technical problems with a public-interest dimension, it is one of the most consequential places to spend them.",
+    "education": {
+      "highSchoolPrereqs": "Mathematics, Computer Science and Physics for the technical side; philosophy and writing for the policy side.",
+      "entranceExams": "Engineering or science entrance for a CS / mathematics degree; graduate admissions for an MS or PhD. Research internships and public writing matter more than a specific exam.",
+      "undergradDegrees": [
+        "B.Tech / B.S. in Computer Science",
+        "B.Sc. / B.A. in Mathematics or Physics",
+        "B.A. in Philosophy or Cognitive Science",
+        "B.A. Law / Economics for governance"
+      ],
+      "postgradDegrees": [
+        "M.S. or PhD in Machine Learning",
+        "M.A. in Philosophy or Cognitive Science",
+        "Master of Public Policy",
+        "M.Sc. in Security or Statistics"
+      ],
+      "certifications": [
+        "AI safety fellowship (e.g. MATS, SERI, GovAI)",
+        "Interpretability research training",
+        "Red-teaming and evaluation courses",
+        "Machine learning engineering certificates",
+        "Policy fellowship in AI governance"
+      ],
+      "topInstitutes": [
+        "Default, Redwood, EleutherAI, Anthropic/OpenAI/DeepMind safety teams",
+        "Centre for the Governance of AI (GovAI)",
+        "Cambridge / Oxford / Berkeley / MIT AI safety groups",
+        "MATS (ML Alignment Theory Scholars) programme"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Technical Foundation): Learn ML and mathematics properly, or law and economics properly. Replicate a small paper. Write in public about something you actually investigated.",
+      "phase2": "Years 3-6 (Research Fellow / Engineer): Join a lab, non-profit or academic group through a fellowship or job. Own a small research question: an evaluation, a robustness test, an interpretability probe, a policy analysis. Publish or ship something others can use.",
+      "phase3": "Years 6+ (Senior Researcher / Lead): Set a research agenda, advise deployment decisions, build evaluation standards, or move into governance and policy. The field changes fast, so the ability to update is the long-term asset."
+    },
+    "skills": {
+      "hardSkills": [
+        "Machine learning fundamentals and experiment design",
+        "Evaluation methodology and benchmark construction",
+        "Adversarial testing and red-teaming",
+        "Interpretability and model analysis",
+        "Statistics and causal inference",
+        "AI governance, law and policy literacy",
+        "Writing for technical and non-technical audiences"
+      ],
+      "softSkills": [
+        "Intellectual honesty about uncertainty",
+        "Ability to change your mind when evidence does",
+        "Long-horizon focus in a hype-driven field",
+        "Cross-disciplinary translation",
+        "Ethical judgement about the consequences of your work"
+      ]
+    },
+    "roles": [
+      "AI Safety Researcher",
+      "AI Alignment Researcher",
+      "Interpretability Researcher",
+      "AI Governance Researcher",
+      "Responsible AI Lead",
+      "AI Risk Analyst",
+      "AI Evaluation Engineer",
+      "AI Policy Advisor"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Curious about failure modes more than demos",
+        "Comfortable with contested definitions",
+        "Can write precisely about something uncertain",
+        "Wants public impact but dislikes slogans"
+      ],
+      "workStyle": "Research lab, university or think tank. Deep reading and long experiments, with meetings about models that change under you. Some roles are policy-heavy and travel to government meetings; others are pure code.",
+      "pros": [
+        "Working on one of the defining technical questions of the era",
+        "Strong intellectual community and funding",
+        "Transferable ML, policy and evaluation skills",
+        "A field where a careful person can still change the direction"
+      ],
+      "cons": [
+        "Contested risk claims and a lot of hype",
+        "Research timelines are uncertain",
+        "Policy impact is slow and political",
+        "Hard to know whether your work is actually making a system safer"
+      ]
+    },
+    "reflectionQuestions": [
+      "Which part draws you: technical alignment, evaluations, policy, or social impact?",
+      "Can you work on a risk you cannot yet measure?",
+      "How will you avoid rhetoric outrunning the evidence?"
+    ],
+    "resources": [
+      "AI Safety Fundamentals courses (aisafetyfundamentals.org)",
+      "Centre for the Governance of AI (governance.ai)",
+      "MATS programme (matsprogram.org)",
+      "80,000 Hours AI safety resources (80000hours.org)"
+    ],
+    "aka": [
+      "AI Safety Researcher",
+      "AI Alignment Researcher",
+      "Interpretability Researcher",
+      "AI Governance Researcher",
+      "Responsible AI Lead",
+      "AI Risk Analyst",
+      "AI Policy Advisor",
+      "AI Ethics Researcher",
+      "AI Security Researcher"
+    ],
+    "edu": "master",
+    "degrees": [
+      "computing",
+      "science",
+      "law",
+      "arts",
+      "economics"
+    ],
+    "interests": [
+      "tech",
+      "science",
+      "law",
+      "words"
+    ],
+    "compact": false,
+    "ai_score": 20,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "masters",
+    "exams": [],
+    "skills_list": [
+      "Machine learning fundamentals and experiment design",
+      "Evaluation methodology and benchmark construction",
+      "Adversarial testing and red-teaming",
+      "Interpretability and model analysis",
+      "Statistics and causal inference",
+      "AI governance, law and policy literacy",
+      "Writing for technical and non-technical audiences"
+    ],
+    "roles_list": [
+      "AI Safety Researcher",
+      "AI Alignment Researcher",
+      "Interpretability Researcher",
+      "AI Governance Researcher",
+      "Responsible AI Lead",
+      "AI Risk Analyst",
+      "AI Evaluation Engineer",
+      "AI Policy Advisor"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "computing",
+      "science",
+      "law",
+      "arts",
+      "economics"
+    ],
+    "match_interests": [
+      "tech",
+      "science",
+      "law",
+      "words"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "tech"
+    ]
+  },
+  {
+    "id": "trust-and-safety-specialist",
+    "title": "Trust & Safety Specialist",
+    "cat": "tech",
+    "catName": "Technology & AI",
+    "icon": "shield",
+    "tagline": "Deciding what a platform should not host, while a queue keeps growing.",
+    "desc": "Enforcing platform content and conduct policies: reviewing reports of abuse, harassment, fraud, child-safety or violent content, investigating bad actors, writing policy, and building the tools and guardrails that keep a community usable.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Classifiers triage most reports, and AI-generated abuse is increasing faster than humans can review it. The specialist handles the ambiguous, high-harm and appeal cases, and decides whether a classifier's threshold is producing the right trade-offs.",
+    "aiTag": "people",
+    "overview": "Trust and safety is the function that decides what a platform permits and what it removes. It is part policy, part investigation, part operations and part psychology. On any given day a specialist might review a harassment report, trace a fraud ring, update a policy about AI-generated intimate images, and explain to a product team why a new feature will be abused. The work can be traumatic because it involves exposure to the worst of human behaviour, so good organisations invest in wellbeing, rotation and supervision. It is also one of the few roles where a small team directly shapes whether millions of people feel safe online. Backgrounds are broad: law, journalism, social work, security, customer support, linguistics and engineering. The field is expanding into AI-generated content, elections, child safety and fraud. It suits people who can hold a clear rule and still see the human in a case, and who can document a decision that will be scrutinised. It is not a good fit if you need every case to have a neat answer.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. English and a second language help; so does curiosity about online communities.",
+      "entranceExams": "No specific exam. Degrees in law, social science, journalism or computing are common. Companies hire on case-review tests, language skills and judgment interviews.",
+      "undergradDegrees": [
+        "B.A. in Law, Political Science or Sociology",
+        "B.Sc. in Psychology",
+        "B.Tech for the integrity / security engineering side",
+        "B.A. in Journalism or Communication"
+      ],
+      "postgradDegrees": [
+        "LL.M. in Technology Law",
+        "M.A. in Criminology or Psychology",
+        "Master of Public Policy",
+        "M.Sc. in Cybersecurity"
+      ],
+      "certifications": [
+        "Trust and safety professional certificates",
+        "Child safety and forensic interviewing training",
+        "OSINT investigation certificates",
+        "Fraud and AML training"
+      ],
+      "topInstitutes": [
+        "Trust & Safety Professional Association (TSPA)",
+        "Internet Watch Foundation / child safety training",
+        "Bellingcat OSINT workshops",
+        "Platform policy teams (the best training is often in-company)"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Review / Operations): Work an enforcement queue with supervision. Learn the policy, the escalation path, and how not to carry every case home.",
+      "phase2": "Years 2-5 (Specialist / Investigator): Own a harm area - child safety, fraud, harassment, violent extremism, elections or AI abuse. Write policy, build detection rules, and handle appeals.",
+      "phase3": "Years 5+ (Policy Lead / Trust and Safety Manager): Lead a team or a programme, influence product design, work with regulators and researchers, or move into civil-society and child-protection organisations."
+    },
+    "skills": {
+      "hardSkills": [
+        "Content policy interpretation and enforcement",
+        "Open-source investigation and evidence preservation",
+        "Fraud, abuse and threat pattern analysis",
+        "Escalation and legal-process handling",
+        "Moderation tooling and classifier evaluation",
+        "Child safety and crisis referral procedures",
+        "Policy writing and stakeholder communication"
+      ],
+      "softSkills": [
+        "Judgement on ambiguous harm cases",
+        "Emotional boundaries and resilience",
+        "Fairness under public pressure",
+        "Clear written rationale for a decision",
+        "Working with traumatised users"
+      ]
+    },
+    "roles": [
+      "Trust & Safety Specialist",
+      "Content Moderator",
+      "Policy Enforcement Specialist",
+      "Trust & Safety Investigator",
+      "Abuse Operations Analyst",
+      "Child Safety Specialist",
+      "Platform Integrity Analyst",
+      "Trust & Safety Policy Manager"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Comfortable making decisions with incomplete evidence",
+        "Can separate a person from a case",
+        "Interested in online communities and their failure modes",
+        "Willing to look at disturbing material with safeguards"
+      ],
+      "workStyle": "Office or remote operations, often with queue metrics and shift work. Investigation roles are project-based. Policy roles involve meetings with legal, product and external partners. Exposure to distressing content is a real occupational hazard.",
+      "pros": [
+        "Direct effect on the safety of millions of users",
+        "Growing field with AI-specific demand",
+        "Strong bridge into policy, security or product",
+        "Deep understanding of how platforms actually work"
+      ],
+      "cons": [
+        "Traumatic content exposure",
+        "Shift work and queue pressure",
+        "Public criticism from every direction",
+        "Often understaffed relative to the harm"
+      ]
+    },
+    "reflectionQuestions": [
+      "Can you look at a distressing case and still reason clearly?",
+      "Do you want to write policy or investigate cases?",
+      "What would you do if a platform's business interest conflicted with the safety call?"
+    ],
+    "resources": [
+      "Trust & Safety Professional Association (tspa.org)",
+      "Internet Watch Foundation (iwf.org.uk)",
+      "Bellingcat investigation guides (bellingcat.com)",
+      "Platform transparency reports (Meta, Google, X, etc.)"
+    ],
+    "aka": [
+      "Trust and Safety Specialist",
+      "Content Moderator",
+      "Policy Enforcement Specialist",
+      "Trust and Safety Analyst",
+      "Abuse Investigator",
+      "Child Safety Specialist",
+      "Platform Integrity Analyst",
+      "Community Safety Manager",
+      "Trust and Safety Investigator",
+      "Content Policy Manager"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "law",
+      "computing",
+      "arts",
+      "management"
+    ],
+    "interests": [
+      "law",
+      "people",
+      "tech",
+      "words"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Content policy interpretation and enforcement",
+      "Open-source investigation and evidence preservation",
+      "Fraud, abuse and threat pattern analysis",
+      "Escalation and legal-process handling",
+      "Moderation tooling and classifier evaluation",
+      "Child safety and crisis referral procedures",
+      "Policy writing and stakeholder communication"
+    ],
+    "roles_list": [
+      "Trust & Safety Specialist",
+      "Content Moderator",
+      "Policy Enforcement Specialist",
+      "Trust & Safety Investigator",
+      "Abuse Operations Analyst",
+      "Child Safety Specialist",
+      "Platform Integrity Analyst",
+      "Trust & Safety Policy Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "law",
+      "computing",
+      "arts",
+      "management"
+    ],
+    "match_interests": [
+      "law",
+      "people",
+      "tech",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "tech"
+    ]
+  },
+  {
+    "id": "data-center-facility-engineer",
+    "title": "Data Center Facility Engineer",
+    "cat": "eng",
+    "catName": "Engineering & Robotics",
+    "icon": "server",
+    "tagline": "The building is the computer, and it cannot go down for maintenance.",
+    "desc": "Operating the power, cooling, fire suppression and physical security of data centres: UPS and generators, chillers and air handling, electrical distribution, capacity planning and emergency response for facilities that must stay online.",
+    "stream": "Science (PCM)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "AI-driven predictive maintenance and automated monitoring are becoming standard in large facilities. A model can predict a failing pump; a human has to isolate it, follow the lock-out procedure and restore cooling without cooking a hall of servers.",
+    "aiTag": "augmented",
+    "overview": "Data centre facilities engineering is a critical-infrastructure trade that looks more like industrial plant operations than like IT support. The people in this role are responsible for the uninterruptible power, the generators, the switchgear, the cooling loop and the fire systems that keep racks alive. It is shift-based, hands-on and unforgiving of shortcuts. The growth of cloud and AI computing has made data centre capacity a strategic resource, so the demand for qualified engineers is strong in many countries. Entry can be through a diploma or degree in electrical or mechanical engineering, an apprenticeship, or military/naval power experience. Certifications from the data centre industry are useful but not a substitute for a real electrical licence or hands-on fault-finding. The work is calm most of the day and then extremely urgent when a generator fails to start. Safety is the first skill: arc flash, high voltage, refrigerant, and confined spaces are all present. It pays well in critical facilities, but it means night shifts and being the person who cannot leave until the load is stable.",
+    "education": {
+      "highSchoolPrereqs": "Physics and Mathematics at 10+2. Electrical or mechanical aptitude and comfort with tools are essential.",
+      "entranceExams": "Engineering or polytechnic entrance for a degree/diploma in electrical or mechanical engineering. Utilities and data centre companies run apprentice programmes and their own technical tests.",
+      "undergradDegrees": [
+        "B.Tech in Electrical Engineering",
+        "B.Tech in Mechanical Engineering",
+        "Diploma in Electrical Engineering",
+        "Diploma in Refrigeration and Air Conditioning"
+      ],
+      "postgradDegrees": [
+        "Not required for most roles",
+        "M.Tech in Power Systems or Building Services",
+        "MBA for data centre operations management",
+        "Energy management postgraduate certificates"
+      ],
+      "certifications": [
+        "Electrical licence (journeyman / master where applicable)",
+        "Uptime Institute Accredited Tier Specialist (ATS)",
+        "OSHA / NFPA 70E arc flash training",
+        "EPA refrigerant handling licence",
+        "Generator and UPS manufacturer training"
+      ],
+      "topInstitutes": [
+        "Uptime Institute training",
+        "Electrician apprenticeship programmes",
+        "Polytechnic electrical engineering departments",
+        "Manufacturer training (Vertiv, Schneider, Eaton, Cummins)"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Technician): Learn electrical distribution, cooling systems and safe isolation in an industrial or data centre setting. Get the electrical licence and arc-flash training. Respond to real alarms.",
+      "phase2": "Years 3-7 (Facilities Engineer): Own a shift or a system. Do capacity planning, preventative maintenance, vendor management and incident reviews. Learn to write a method-of-procedure that a tired colleague can follow.",
+      "phase3": "Years 7+ (Facility Manager / Critical Operations Lead): Manage a site, a campus, or a design/commissioning team. Some move into energy strategy, construction commissioning or hyperscale operations."
+    },
+    "skills": {
+      "hardSkills": [
+        "Electrical distribution, UPS and generator systems",
+        "Cooling plant: chillers, CRAH/CRAC, pumps, controls",
+        "Fire detection and suppression systems",
+        "Lock-out/tag-out and arc-flash safety",
+        "Building management systems and SCADA",
+        "Capacity planning and commissioning",
+        "Preventative maintenance and root-cause analysis"
+      ],
+      "softSkills": [
+        "Procedure discipline at 3 a.m.",
+        "Clear incident communication",
+        "Vendor and contractor supervision",
+        "Staying calm when the alarm is real",
+        "Shift handover that misses nothing"
+      ]
+    },
+    "roles": [
+      "Data Center Technician",
+      "Critical Facilities Engineer",
+      "Data Center Operations Engineer",
+      "Electrical Engineer (Mission Critical)",
+      "Mechanical Engineer (Cooling)",
+      "Commissioning Engineer",
+      "Data Center Facility Manager",
+      "UPS / Generator Specialist"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Likes physical systems and fault-finding",
+        "Comfortable with shift work and high responsibility",
+        "Meticulous about safety procedures",
+        "Calm in a real alarm"
+      ],
+      "workStyle": "Data centre halls, plant rooms and control rooms. Shift rotation, on-call, and periods of routine checks punctuated by urgent incidents. Some construction and commissioning travel.",
+      "pros": [
+        "Strong demand from cloud and AI growth",
+        "Well-paid critical-infrastructure skills",
+        "Tangible, hands-on engineering",
+        "Clear path into management or commissioning"
+      ],
+      "cons": [
+        "Night and weekend shifts",
+        "High-consequence responsibility",
+        "Physically demanding plant rooms",
+        "Technology changes force continuous learning"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to operate a facility or design it?",
+      "Can you follow a procedure exactly when everyone wants the load restored now?",
+      "Are you willing to work nights for years?"
+    ],
+    "resources": [
+      "Uptime Institute training (uptimeinstitute.com)",
+      "NFPA 70E electrical safety guidance",
+      "ASHRAE data centre cooling publications (ashrae.org)",
+      "Manufacturer technical training (Vertiv, Schneider, Eaton, Cummins)"
+    ],
+    "aka": [
+      "Data Center Technician",
+      "Critical Facilities Engineer",
+      "Data Center Operations Engineer",
+      "Data Center Facility Manager",
+      "Mission Critical Engineer",
+      "Commissioning Engineer",
+      "UPS / Generator Specialist",
+      "Electrical Engineer (Data Center)",
+      "Cooling Systems Engineer",
+      "Data Center Shift Engineer"
+    ],
+    "edu": "diploma",
+    "degrees": [
+      "engineering",
+      "computing",
+      "vocational"
+    ],
+    "interests": [
+      "machines",
+      "tech",
+      "build",
+      "numbers"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "diploma",
+    "exams": [],
+    "skills_list": [
+      "Electrical distribution, UPS and generator systems",
+      "Cooling plant: chillers, CRAH/CRAC, pumps, controls",
+      "Fire detection and suppression systems",
+      "Lock-out/tag-out and arc-flash safety",
+      "Building management systems and SCADA",
+      "Capacity planning and commissioning",
+      "Preventative maintenance and root-cause analysis"
+    ],
+    "roles_list": [
+      "Data Center Technician",
+      "Critical Facilities Engineer",
+      "Data Center Operations Engineer",
+      "Electrical Engineer (Mission Critical)",
+      "Mechanical Engineer (Cooling)",
+      "Commissioning Engineer",
+      "Data Center Facility Manager",
+      "UPS / Generator Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "computing",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "tech",
+      "build",
+      "numbers"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "eng"
+    ]
+  },
+  {
+    "id": "localization-project-manager",
+    "title": "Localization Project Manager",
+    "cat": "biz",
+    "catName": "Business & Finance",
+    "icon": "globe",
+    "tagline": "Making a product feel native in a language you may not speak.",
+    "desc": "Coordinating translation and cultural adaptation across software, games, legal, medical and media content: vendor management, terminology, quality assurance, file engineering and the schedule that gets a hundred languages out at release.",
+    "stream": "Any Stream (Languages / Computing)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Machine translation drafts are now standard, which moves the human work toward review quality, terminology and cultural judgement. Project managers gain leverage from automation but must catch the errors a confident model makes in safety, legal or UI text.",
+    "aiTag": "augmented",
+    "overview": "Localization is the discipline behind a product that does not feel foreign. The project manager is the conductor: they receive source files, prepare them, choose vendors, negotiate rates and deadlines, answer translator queries, run quality checks and deliver to engineering. The work is detail-heavy and deadline-driven, with release dates that do not move because a language vendor is late. Languages help, but the role is closer to production management than to translation. Games, software, e-learning, medical devices and streaming all need it. The field is being reshaped by AI: post-editing machine translation is common, and the PM now has to manage quality metrics rather than just word counts. It can be a remote-friendly career with a global vendor network. It suits people who are organised, culturally curious and comfortable chasing six teams at once. It is less suited to someone who wants to be the translator - though many PMs started there.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Proficiency in a second language and strong English writing help.",
+      "entranceExams": "No specific exam. Degrees in languages, translation, linguistics, communications or project management are common. Vendor-side experience is often the real gate.",
+      "undergradDegrees": [
+        "B.A. in a foreign language or Linguistics",
+        "B.A. in Translation Studies",
+        "B.B.A. / B.Com",
+        "B.Tech (for software/game localisation)"
+      ],
+      "postgradDegrees": [
+        "M.A. in Translation or Localization Management",
+        "MBA",
+        "M.A. in Linguistics",
+        "Project Management (PMP) certification"
+      ],
+      "certifications": [
+        "CAT tools (memoQ, Trados, Phrase) certification",
+        "Project Management Professional (PMP)",
+        "Localization industry courses (GALA, LocWorld)",
+        "Terminology management training"
+      ],
+      "topInstitutes": [
+        "Middlebury Institute of International Studies (localization management)",
+        "University of Leeds / Surrey translation programmes",
+        "Localization vendor academies",
+        "GALA (Globalization and Localization Association)"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Project Coordinator): Learn file formats, CAT tools and vendor etiquette. Run small language projects without missing a deadline. Ask translators what makes a brief good.",
+      "phase2": "Years 2-5 (Localization PM): Own a product or a language set. Build glossaries, handle queries, run QA, and manage a vendor's quality when it slips. Learn to say no to a scope change without a schedule change.",
+      "phase3": "Years 5+ (Program Manager / Localization Lead): Design the localisation stack, negotiate global vendor contracts, manage a team, or specialise in games, legal, dubbing or machine-translation quality."
+    },
+    "skills": {
+      "hardSkills": [
+        "CAT and TMS tools (memoQ, Phrase, Trados)",
+        "File preparation and string management",
+        "Terminology and style guide creation",
+        "Vendor selection and quality management",
+        "Localisation testing and bug reporting",
+        "Machine-translation post-editing workflows",
+        "Budget and schedule tracking"
+      ],
+      "softSkills": [
+        "Cross-cultural judgement",
+        "Clear brief writing",
+        "Deadline management across time zones",
+        "Negotiation with vendors",
+        "Curiosity about languages you do not speak"
+      ]
+    },
+    "roles": [
+      "Localization Project Manager",
+      "Localisation Program Manager",
+      "Translation Vendor Manager",
+      "Language Quality Specialist",
+      "Game Localization Producer",
+      "Localization Engineer",
+      "Dubbing Project Manager",
+      "Head of Localization"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Organised across many parallel threads",
+        "Culturally curious",
+        "Comfortable with software file formats",
+        "Quality-minded about details you cannot personally verify"
+      ],
+      "workStyle": "Office or remote, with global vendor calls across time zones. Release cycles create crunch. Much of the day is email, spreadsheets, file checks and problem-solving.",
+      "pros": [
+        "International, remote-friendly career",
+        "Combines language, technology and management",
+        "Clear demand across games, software and media",
+        "A path to program leadership without being a translator"
+      ],
+      "cons": [
+        "Deadline pressure tied to product releases",
+        "Quality depends on vendors you do not control",
+        "Machine translation is shrinking parts of the market",
+        "You are accountable for languages you cannot read"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to manage the work or do the translation?",
+      "Are you comfortable trusting a vendor's quality claim?",
+      "Which industry's content would you want to localise for a decade?"
+    ],
+    "resources": [
+      "GALA - Globalization and Localization Association (gala-global.org)",
+      "LocWorld conferences",
+      "MemoQ and Phrase documentation",
+      "Middlebury Institute localization programme"
+    ],
+    "aka": [
+      "Localization Project Manager",
+      "Localisation Manager",
+      "Translation Project Manager",
+      "Localization Program Manager",
+      "Language Services Manager",
+      "Localization Specialist",
+      "Globalization Manager",
+      "Vendor Manager (Language)",
+      "Localization Engineer",
+      "Head of Localization"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "arts",
+      "management",
+      "computing",
+      "commerce"
+    ],
+    "interests": [
+      "words",
+      "business",
+      "people",
+      "tech"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us",
+      "uk"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "CAT and TMS tools (memoQ, Phrase, Trados)",
+      "File preparation and string management",
+      "Terminology and style guide creation",
+      "Vendor selection and quality management",
+      "Localisation testing and bug reporting",
+      "Machine-translation post-editing workflows",
+      "Budget and schedule tracking"
+    ],
+    "roles_list": [
+      "Localization Project Manager",
+      "Localisation Program Manager",
+      "Translation Vendor Manager",
+      "Language Quality Specialist",
+      "Game Localization Producer",
+      "Localization Engineer",
+      "Dubbing Project Manager",
+      "Head of Localization"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "arts",
+      "management",
+      "computing",
+      "commerce"
+    ],
+    "match_interests": [
+      "words",
+      "business",
+      "people",
+      "tech"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "biz"
+    ]
+  },
+  {
+    "id": "carbon-accountant",
+    "title": "Carbon Accountant & GHG Reporting Analyst",
+    "cat": "eco",
+    "catName": "Sustainability & Energy",
+    "icon": "leaf",
+    "tagline": "Turning a company's activity into an emissions number that can survive an auditor.",
+    "desc": "Measuring, reporting and verifying greenhouse-gas emissions: organisational inventories, product footprints, Scope 3 supply-chain data, carbon markets, climate disclosure and the internal systems that keep the numbers honest.",
+    "stream": "Commerce & Math / Science",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Data extraction from utility bills, ERP systems and supplier disclosures is increasingly automated. Materiality judgement, boundary decisions and explaining a restatement to an auditor remain human - and increasingly legal - work.",
+    "aiTag": "augmented",
+    "overview": "Carbon accounting applies financial-accounting discipline to emissions. The Greenhouse Gas Protocol defines scopes and boundaries; disclosure regimes (CSRD in Europe, SEC climate rules in the US, BRSR in India) define what must be reported; auditors then test whether it is true. The analyst collects activity data, chooses emission factors, estimates missing data, reconciles it, and writes a defensible methodology. Scope 3 - purchased goods, travel, financed emissions - is the messy majority of most footprints, and it depends on suppliers who may not want to share. This is a good field for people who like spreadsheets, standards and the occasional argument about a boundary. It is not the same as sustainability communications; greenwashing starts when the accountant is overruled. Backgrounds include commerce, environmental science, engineering and economics. The field is growing with regulation but is also subject to political swings and restatements. Senior carbon accountants can move into assurance, climate risk, carbon markets or corporate sustainability leadership.",
+    "education": {
+      "highSchoolPrereqs": "Mathematics, Commerce and Science at 10+2. Statistics and spreadsheet fluency matter.",
+      "entranceExams": "Commerce or science university admission. Professional programmes in sustainability, accounting or environmental management; carbon accounting certificates are often employer-funded.",
+      "undergradDegrees": [
+        "B.Com",
+        "B.Sc. in Environmental Science",
+        "B.Tech in Energy or Chemical Engineering",
+        "B.A. Economics"
+      ],
+      "postgradDegrees": [
+        "M.Sc. in Sustainability or Climate Change",
+        "MBA in Sustainability",
+        "M.Com",
+        "PG Diploma in Carbon Management"
+      ],
+      "certifications": [
+        "GHG Protocol and ISO 14064 training",
+        "GRI or CDP reporting certificates",
+        "Carbon footprint analyst courses",
+        "Environmental auditor (ISO 14001)"
+      ],
+      "topInstitutes": [
+        "GHG Protocol (ghgprotocol.org)",
+        "CDP and GRI training",
+        "WRI / World Business Council for Sustainable Development",
+        "TERI School of Advanced Studies (India)"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Analyst): Learn a company's data systems, build an inventory for one entity, and get it reviewed. Understand emission factors and why they differ.",
+      "phase2": "Years 2-5 (Carbon Accountant): Own a group inventory or a product footprint. Manage assurance, a restatement, and a supplier data programme. Learn the disclosure regulation in your jurisdiction.",
+      "phase3": "Years 5+ (Manager / Assurance Lead): Design the climate data system, lead assurance engagements, work in carbon markets, or advise the board on climate risk."
+    },
+    "skills": {
+      "hardSkills": [
+        "GHG Protocol scopes and boundary setting",
+        "Emission factor selection and uncertainty",
+        "Scope 3 supplier data and estimation",
+        "Assurance preparation and audit evidence",
+        "Climate disclosure regimes (BRSR, CSRD, SEC)",
+        "Carbon markets and credits literacy",
+        "Data modelling in Excel / SQL / BI tools"
+      ],
+      "softSkills": [
+        "Explaining a number without hiding its uncertainty",
+        "Pushing back on a marketing claim",
+        "Patience with incomplete supplier data",
+        "Methodical documentation",
+        "Knowing when an estimate is no longer defensible"
+      ]
+    },
+    "roles": [
+      "Carbon Accountant",
+      "GHG Reporting Analyst",
+      "Sustainability Reporting Manager",
+      "Carbon Analyst",
+      "Climate Data Analyst",
+      "Emissions Verification Associate",
+      "Scope 3 Analyst",
+      "Climate Risk Analyst"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Likes numbers, standards and evidence",
+        "Sceptical of a convenient estimate",
+        "Comfortable with regulatory detail",
+        "Cares about climate without wanting to be a campaigner"
+      ],
+      "workStyle": "Corporate sustainability team, consultancy or assurance firm. Desk-based with data spreadsheets, supplier emails and audit meetings. Reporting deadlines create crunch.",
+      "pros": [
+        "Growing regulatory demand",
+        "A concrete, measurable contribution to climate action",
+        "Transferable into assurance, finance, risk and consulting",
+        "Less hype-prone than general sustainability roles"
+      ],
+      "cons": [
+        "Data quality is often poor",
+        "Can be used for greenwashing by the organisation",
+        "Rules change and restatements are painful",
+        "Deadline-heavy at reporting season"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to measure emissions, reduce them, or assure someone else's claim?",
+      "What will you do if the company wants a number that is not defensible?",
+      "Are you more interested in the data system or the climate policy?"
+    ],
+    "resources": [
+      "GHG Protocol standards (ghgprotocol.org)",
+      "CDP disclosure guidance (cdp.net)",
+      "SEBI BRSR framework (sebi.gov.in)",
+      "ISO 14064 standards"
+    ],
+    "aka": [
+      "Carbon Accountant",
+      "Carbon Analyst",
+      "Emissions Inventory Analyst",
+      "GHG Verifier",
+      "Carbon Reporting Specialist",
+      "Climate Data Analyst",
+      "Scope 3 Analyst",
+      "Sustainability Reporting Manager",
+      "Climate Risk Analyst",
+      "Carbon Assurance Associate"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "commerce",
+      "science",
+      "engineering",
+      "economics",
+      "management"
+    ],
+    "interests": [
+      "numbers",
+      "eco",
+      "business",
+      "science"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "commerce-math",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "GHG Protocol scopes and boundary setting",
+      "Emission factor selection and uncertainty",
+      "Scope 3 supplier data and estimation",
+      "Assurance preparation and audit evidence",
+      "Climate disclosure regimes (BRSR, CSRD, SEC)",
+      "Carbon markets and credits literacy",
+      "Data modelling in Excel / SQL / BI tools"
+    ],
+    "roles_list": [
+      "Carbon Accountant",
+      "GHG Reporting Analyst",
+      "Sustainability Reporting Manager",
+      "Carbon Analyst",
+      "Climate Data Analyst",
+      "Emissions Verification Associate",
+      "Scope 3 Analyst",
+      "Climate Risk Analyst"
+    ],
+    "tools": null,
+    "match_streams": [
+      "commerce-math"
+    ],
+    "match_degrees": [
+      "commerce",
+      "science",
+      "engineering",
+      "economics",
+      "management"
+    ],
+    "match_interests": [
+      "numbers",
+      "eco",
+      "business",
+      "science"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "eco"
+    ]
+  },
+  {
+    "id": "energy-auditor-retrofit",
+    "title": "Energy Auditor & Retrofit Specialist",
+    "cat": "eco",
+    "catName": "Sustainability & Energy",
+    "icon": "bolt",
+    "tagline": "Finding the heat leaking out of a building and convincing someone to pay to stop it.",
+    "desc": "Assessing building energy use, diagnosing losses, recommending efficiency and electrification measures, estimating savings and payback, and managing retrofit projects from audit through installation and verification.",
+    "stream": "Science (PCM)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Thermal imaging, smart meters and simulation software make diagnosis faster. The interpersonal work - a homeowner who cannot afford the ideal fix, a contractor who cuts corners, a landlord who does not pay the bill - is not automated.",
+    "aiTag": "augmented",
+    "overview": "Buildings account for a large share of energy use, and most of them waste it. An energy auditor walks a site, reads meters, measures air leakage and insulation, examines equipment, and writes a report with measures, costs, savings and payback. A retrofit specialist then manages the actual work: contractors, incentives, permits, commissioning and verifying that the promised savings appeared. The job combines engineering, economics and project management. It exists in utility programmes, consultancies, government agencies, property management and independent practices. Residential, commercial and industrial audits differ greatly; industrial work needs process knowledge. Good auditors are honest about uncertainty - a projected saving is a model, not a guarantee. This is a practical green career with a tangible outcome: a warmer house, a lower bill, a smaller peak load. It involves attics, basements, roofs and paperwork, sometimes all in one day.",
+    "education": {
+      "highSchoolPrereqs": "Physics and Mathematics at 10+2. Practical comfort with tools and buildings is essential.",
+      "entranceExams": "Engineering or architecture entrance for a degree; polytechnic for a diploma. Energy auditor certifications (BEE in India, BPI/ASHRAE in the US) are the professional gate.",
+      "undergradDegrees": [
+        "B.Tech in Mechanical, Electrical or Energy Engineering",
+        "B.Arch.",
+        "Diploma in Electrical or Refrigeration Engineering",
+        "B.Sc. in Physics or Environmental Science"
+      ],
+      "postgradDegrees": [
+        "M.Tech in Energy Systems or Building Science",
+        "M.Sc. in Sustainable Energy",
+        "MBA for energy services management",
+        "Building performance certification"
+      ],
+      "certifications": [
+        "Certified Energy Auditor (BEE, India)",
+        "BPI Building Analyst / Envelope Professional",
+        "RESNET HERS Rater",
+        "ASHRAE Building Energy Assessment Professional",
+        "Retrofit project management training"
+      ],
+      "topInstitutes": [
+        "Bureau of Energy Efficiency (India)",
+        "Building Performance Institute (BPI)",
+        "ASHRAE",
+        "TERI School of Advanced Studies"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Field Technician / Junior Auditor): Learn building systems by carrying tools. Assist audits, measure everything twice, and write up the findings clearly.",
+      "phase2": "Years 2-5 (Energy Auditor): Lead residential and small commercial audits. Build a report that a non-technical owner will act on. Manage a retrofit and verify the savings afterwards.",
+      "phase3": "Years 5+ (Senior Auditor / Retrofit Manager): Move into industrial audits, programme design, or an energy services company. Own the savings guarantee and the contractor relationships."
+    },
+    "skills": {
+      "hardSkills": [
+        "Energy modelling and savings calculation",
+        "Thermal imaging, blower-door and combustion testing",
+        "HVAC, insulation, lighting and envelope assessment",
+        "Electrical load and tariff analysis",
+        "Retrofit scope, costing and scheduling",
+        "Incentive programmes and permit processes",
+        "Measurement and verification (M&V)"
+      ],
+      "softSkills": [
+        "Explaining payback to a sceptical owner",
+        "Spotting the difference between a model and a guarantee",
+        "Managing contractors who cut corners",
+        "Crawling through uncomfortable spaces without drama",
+        "Writing a report people actually read"
+      ]
+    },
+    "roles": [
+      "Energy Auditor",
+      "Retrofit Specialist",
+      "Building Energy Analyst",
+      "Home Energy Assessor",
+      "Energy Manager",
+      "Weatherization Technician",
+      "Energy Services Project Manager",
+      "Decarbonization Consultant"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Likes buildings and how they physically work",
+        "Comfortable in attics, basements and plant rooms",
+        "Practical about payback and client budgets",
+        "Honest about uncertainty in savings estimates"
+      ],
+      "workStyle": "Fieldwork with travel between sites, then report writing. Residential work is seasonal (heating and cooling peaks); commercial work is project-based. Contractor and utility interactions fill the day.",
+      "pros": [
+        "Tangible environmental and cost savings",
+        "Skills that transfer across countries",
+        "A mix of hands-on and analytical work",
+        "Policy incentives are creating demand"
+      ],
+      "cons": [
+        "Savings estimates are uncertain and sometimes disputed",
+        "Physical discomfort and safety hazards",
+        "Fragmented market and uneven pay",
+        "Requires both technical and people skills"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to diagnose buildings or manage construction?",
+      "Can you tell an owner that the best fix costs more than they hoped?",
+      "Are you comfortable in a crawl space on a hot day?"
+    ],
+    "resources": [
+      "Bureau of Energy Efficiency, India (beeindia.gov.in)",
+      "Building Performance Institute (bpi.org)",
+      "ASHRAE energy standards (ashrae.org)",
+      "US Department of Energy home energy resources (energy.gov)"
+    ],
+    "aka": [
+      "Energy Auditor",
+      "Energy Efficiency Consultant",
+      "Retrofit Specialist",
+      "Building Energy Analyst",
+      "Home Energy Assessor",
+      "Energy Manager",
+      "Weatherization Specialist",
+      "Decarbonization Consultant",
+      "Building Performance Analyst",
+      "Energy Services Manager"
+    ],
+    "edu": "diploma",
+    "degrees": [
+      "engineering",
+      "vocational",
+      "science",
+      "design"
+    ],
+    "interests": [
+      "machines",
+      "build",
+      "eco",
+      "numbers"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "diploma",
+    "exams": [],
+    "skills_list": [
+      "Energy modelling and savings calculation",
+      "Thermal imaging, blower-door and combustion testing",
+      "HVAC, insulation, lighting and envelope assessment",
+      "Electrical load and tariff analysis",
+      "Retrofit scope, costing and scheduling",
+      "Incentive programmes and permit processes",
+      "Measurement and verification (M&V)"
+    ],
+    "roles_list": [
+      "Energy Auditor",
+      "Retrofit Specialist",
+      "Building Energy Analyst",
+      "Home Energy Assessor",
+      "Energy Manager",
+      "Weatherization Technician",
+      "Energy Services Project Manager",
+      "Decarbonization Consultant"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational",
+      "science",
+      "design"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "eco",
+      "numbers"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "eco"
+    ]
+  },
+  {
+    "id": "ndt-technician",
+    "title": "Non-Destructive Testing (NDT) Technician",
+    "cat": "trades",
+    "catName": "Skilled Trades & Craft",
+    "icon": "wrench",
+    "tagline": "Finding the crack inside the metal without cutting it open.",
+    "desc": "Inspecting welds, castings, pipelines, pressure vessels, aircraft and rail components using ultrasound, radiography, magnetic particle, dye penetrant and eddy current methods, then interpreting the indications against a code.",
+    "stream": "Science (PCM)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Automated scanning and image recognition assist the inspector, especially in radiographic and ultrasonic inspection. Acceptance decisions are still governed by codes and human accountability, and a machine that misses a defect can put an aircraft in the air.",
+    "aiTag": "augmented",
+    "overview": "NDT is the quiet trade that keeps bridges, refineries, pipelines and aircraft from failing. The technician applies a testing method to a component and reads the result: a sound wave returning early, a dark indication on film, a magnetic flux leak. Certifications are tiered (Level I, II, III) and method-specific, governed by schemes such as ASNT in the US and ISO 9712 internationally. Work is often in industrial plants, refineries, shipyards, aerospace hangars and construction sites, with shutdowns and turnaround seasons that demand long hours. It is a good career for people who like instruments, codes and precise observation, and a poor one for people who need clean, predictable environments. Radiation safety (for radiography), confined spaces and heights are real. Experienced Level II/III technicians can travel internationally and command strong day rates; the field is ageing and in demand.",
+    "education": {
+      "highSchoolPrereqs": "Physics and Mathematics at 10+2. Materials science or metallurgy helps.",
+      "entranceExams": "Diploma or engineering admission for the technical base. Certification exams (ASNT, ISO 9712, PCN, NAS 410) are the real qualification and require documented experience hours.",
+      "undergradDegrees": [
+        "Diploma in Mechanical Engineering",
+        "B.Tech in Mechanical or Metallurgical Engineering",
+        "B.Sc. in Physics",
+        "ITI in Welding or Fitting"
+      ],
+      "postgradDegrees": [
+        "Not required",
+        "M.Tech in Materials Engineering",
+        "NDT Level III certification",
+        "Welding inspection postgraduate certificates"
+      ],
+      "certifications": [
+        "ASNT NDT Level II / III",
+        "ISO 9712 Level II",
+        "CSWIP or AWS welding inspection",
+        "Radiation safety officer training",
+        "API 510 / 570 / 653 for pressure equipment"
+      ],
+      "topInstitutes": [
+        "American Society for Nondestructive Testing (ASNT)",
+        "Indian Society for Non-Destructive Testing (ISNT)",
+        "National Certification Board of NDT (India)",
+        "AWS / CSWIP welding inspection bodies"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Assistant / Trainee): Accumulate documented hours under a certified inspector. Learn one method properly - ultrasound or radiography - and the safety procedures around it.",
+      "phase2": "Years 2-6 (Level II Technician): Certify in multiple methods. Work shutdowns, pipelines, aerospace or rail. Learn to write a report that a client and a regulator can follow.",
+      "phase3": "Years 6+ (Level III / Inspection Lead): Add Level III, API, or specialised aerospace schemes. Move into QA management, third-party inspection, or an own inspection service."
+    },
+    "skills": {
+      "hardSkills": [
+        "Ultrasonic, radiographic, magnetic particle and dye penetrant testing",
+        "Code reading (ASME, AWS, API, ASTM, aerospace specs)",
+        "Weld and material defect interpretation",
+        "Equipment calibration and radiation safety",
+        "Inspection reporting and traceability",
+        "Eddy current and phased array (advanced)",
+        "Confined-space and height safety"
+      ],
+      "softSkills": [
+        "Patience for repetitive scans",
+        "Integrity when a client wants a pass",
+        "Clear technical writing",
+        "Comfort with travel and shutdown hours",
+        "Physical stamina in difficult sites"
+      ]
+    },
+    "roles": [
+      "NDT Technician",
+      "Ultrasonic Testing Technician",
+      "Radiographic Testing Technician",
+      "Weld Inspector",
+      "NDT Level III Inspector",
+      "Aerospace NDT Inspector",
+      "Pressure Vessel Inspector",
+      "Pipeline Integrity Inspector"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Meticulous and observant",
+        "Comfortable in industrial and confined environments",
+        "Willing to travel for shutdowns",
+        "Unwilling to sign off something you did not actually verify"
+      ],
+      "workStyle": "Refineries, shipyards, hangars, pipelines and construction sites. Travel-heavy, shift-heavy, with turnaround peaks. Radiation and confined-space work require strict procedure.",
+      "pros": [
+        "Critical safety work that cannot be outsourced to a screen",
+        "Strong global demand and travel options",
+        "Clear certification ladder",
+        "Good pay for Level II/III specialists"
+      ],
+      "cons": [
+        "Harsh conditions and health hazards",
+        "Irregular travel and site schedules",
+        "Commercial pressure to pass a component",
+        "Certification requires documented hours and renewal"
+      ]
+    },
+    "reflectionQuestions": [
+      "Can you spend a night shift scanning the same weld for hours?",
+      "Will you report a defect when the client is pushing for approval?",
+      "Do you want to be hands-on forever, or move into Level III and QA?"
+    ],
+    "resources": [
+      "ASNT (asnt.org)",
+      "Indian Society for NDT (isnt.org)",
+      "ISO 9712 certification scheme",
+      "API inspection codes (api.org)"
+    ],
+    "aka": [
+      "NDT Technician",
+      "Non-Destructive Testing Technician",
+      "Ultrasonic Testing Technician",
+      "Radiographic Testing Technician",
+      "Weld Inspector",
+      "NDT Inspector",
+      "Level II NDT Technician",
+      "Aerospace NDT Inspector",
+      "Pipeline Integrity Inspector",
+      "Pressure Vessel Inspector"
+    ],
+    "edu": "diploma",
+    "degrees": [
+      "engineering",
+      "vocational",
+      "science"
+    ],
+    "interests": [
+      "machines",
+      "build",
+      "science",
+      "numbers"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "diploma",
+    "exams": [],
+    "skills_list": [
+      "Ultrasonic, radiographic, magnetic particle and dye penetrant testing",
+      "Code reading (ASME, AWS, API, ASTM, aerospace specs)",
+      "Weld and material defect interpretation",
+      "Equipment calibration and radiation safety",
+      "Inspection reporting and traceability",
+      "Eddy current and phased array (advanced)",
+      "Confined-space and height safety"
+    ],
+    "roles_list": [
+      "NDT Technician",
+      "Ultrasonic Testing Technician",
+      "Radiographic Testing Technician",
+      "Weld Inspector",
+      "NDT Level III Inspector",
+      "Aerospace NDT Inspector",
+      "Pressure Vessel Inspector",
+      "Pipeline Integrity Inspector"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational",
+      "science"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "science",
+      "numbers"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
+    ]
+  },
+  {
+    "id": "additive-manufacturing-technician",
+    "title": "Additive Manufacturing / 3D Printing Technician",
+    "cat": "trades",
+    "catName": "Skilled Trades & Craft",
+    "icon": "printer",
+    "tagline": "A factory where the tool is a file and the maintenance is never finished.",
+    "desc": "Operating and maintaining industrial 3D printers (FDM, SLA, SLS, metal), preparing files and supports, post-processing parts, running quality checks, and managing a print farm's schedule, materials and waste.",
+    "stream": "Science (PCM)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Generative design and print-scheduling software make optimisation easier. The technician remains for material behaviour, support strategy, machine calibration, post-processing and the judgement that a part which printed is not necessarily a part that fits.",
+    "aiTag": "augmented",
+    "overview": "Additive manufacturing has moved from prototyping hobby to a real production tool in aerospace, medical devices, automotive and tooling. The technician is the person who makes the machine productive: slicing and orientation, support removal, resin handling, powder management, furnace cycles for metal, dimensional inspection and preventive maintenance. The gap between a beautiful model and a usable part is mostly process knowledge. Work environments range from a small print farm to a cleanroom for medical implants or a metal powder facility with serious safety requirements. Entry is through a diploma or degree in mechanical engineering, industrial training, or apprenticeship, with vendor-specific certifications carrying weight. It is a good trade for someone who likes both computers and machines, and who is patient enough to babysit a 20-hour print. The field is growing but hype-prone: many \"3D printing\" businesses are service bureaus with thin margins, while industrial qualification roles are more durable.",
+    "education": {
+      "highSchoolPrereqs": "Physics and Mathematics at 10+2. CAD and materials basics help.",
+      "entranceExams": "Polytechnic or engineering entrance for mechanical / manufacturing engineering. Vendor certifications (Stratasys, EOS, Formlabs, HP) are usually on the job.",
+      "undergradDegrees": [
+        "Diploma in Mechanical Engineering",
+        "B.Tech in Manufacturing or Mechanical Engineering",
+        "B.Des. in Industrial Design",
+        "B.Sc. in Materials Science"
+      ],
+      "postgradDegrees": [
+        "M.Tech in Additive Manufacturing",
+        "M.Sc. in Materials Engineering",
+        "Design or industrial engineering master's",
+        "Lean manufacturing certificates"
+      ],
+      "certifications": [
+        "Machine vendor certification (EOS, Stratasys, Formlabs, HP)",
+        "GD&T and inspection training",
+        "Six Sigma / lean manufacturing",
+        "Powder handling and industrial safety",
+        "Slicing and support-generation software certificates"
+      ],
+      "topInstitutes": [
+        "ASTM F42 additive manufacturing standards",
+        "America Makes / Additive Manufacturing institutes",
+        "IIT and NIT manufacturing engineering departments",
+        "Vendor training academies"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Operator): Learn one machine family deeply: calibration, materials, support removal and failure diagnosis. Keep a log of failed prints and why.",
+      "phase2": "Years 2-5 (Technician / Process Engineer): Own a production cell, qualify parts, write work instructions, and manage material and waste. Learn measurement and the limits of a print.",
+      "phase3": "Years 5+ (AM Engineer / Production Manager): Design for additive manufacturing, qualify new materials, run a print farm or a service bureau, or move into aerospace/medical certification."
+    },
+    "skills": {
+      "hardSkills": [
+        "CAD and mesh repair",
+        "Slicing, orientation and support strategy",
+        "Machine calibration and preventive maintenance",
+        "Material handling: polymer, resin and metal powder",
+        "Post-processing: cleaning, curing, sintering, machining",
+        "Dimensional inspection (GD&T, callipers, CMM)",
+        "Print-farm scheduling and cost tracking"
+      ],
+      "softSkills": [
+        "Patience with long jobs and silent failures",
+        "Systematic troubleshooting",
+        "Cleanliness and safety discipline",
+        "Documenting a process so it repeats",
+        "Balancing speed with part quality"
+      ]
+    },
+    "roles": [
+      "Additive Manufacturing Technician",
+      "3D Printing Operator",
+      "Rapid Prototyping Technician",
+      "AM Process Engineer",
+      "Print Farm Manager",
+      "Post-Processing Technician",
+      "Materials Technician (AM)",
+      "Design for AM Specialist"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Likes machines, software and material behaviour",
+        "Patient with slow processes",
+        "Neat and safety-conscious around powders and resins",
+        "Curious about why a part failed"
+      ],
+      "workStyle": "Production floor or lab, standing for long periods, with resin/powder handling and post-processing. Print farms run overnight and need monitoring. Clean rooms for medical/aerospace work.",
+      "pros": [
+        "Growing industrial adoption",
+        "A rare mix of digital and hands-on skills",
+        "Good jumping-off point into manufacturing engineering",
+        "Tangible output you can hold"
+      ],
+      "cons": [
+        "Hype exceeds the number of stable jobs",
+        "Exposure to resins and metal powders requires strict safety",
+        "Much of the work is post-processing drudgery",
+        "Qualification and certification vary by employer"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to run machines or design for them?",
+      "Can you tolerate a 20-hour job that fails at hour 19?",
+      "Are you comfortable with the chemicals and powders involved?"
+    ],
+    "resources": [
+      "ASTM F42 additive manufacturing standards",
+      "America Makes and national AM institutes",
+      "Vendor training (EOS, Stratasys, Formlabs, HP)",
+      "Additive Manufacturing journal and conferences"
+    ],
+    "aka": [
+      "3D Printing Technician",
+      "Additive Manufacturing Technician",
+      "3D Printing Operator",
+      "Rapid Prototyping Technician",
+      "AM Process Engineer",
+      "SLA / FDM Operator",
+      "Print Farm Manager",
+      "Additive Manufacturing Engineer",
+      "Post-Processing Technician",
+      "Design for AM Specialist"
+    ],
+    "edu": "diploma",
+    "degrees": [
+      "engineering",
+      "vocational",
+      "computing",
+      "design"
+    ],
+    "interests": [
+      "machines",
+      "build",
+      "design",
+      "tech"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "diploma",
+    "exams": [],
+    "skills_list": [
+      "CAD and mesh repair",
+      "Slicing, orientation and support strategy",
+      "Machine calibration and preventive maintenance",
+      "Material handling: polymer, resin and metal powder",
+      "Post-processing: cleaning, curing, sintering, machining",
+      "Dimensional inspection (GD&T, callipers, CMM)",
+      "Print-farm scheduling and cost tracking"
+    ],
+    "roles_list": [
+      "Additive Manufacturing Technician",
+      "3D Printing Operator",
+      "Rapid Prototyping Technician",
+      "AM Process Engineer",
+      "Print Farm Manager",
+      "Post-Processing Technician",
+      "Materials Technician (AM)",
+      "Design for AM Specialist"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational",
+      "computing",
+      "design"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "design",
+      "tech"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
+    ]
+  },
+  {
+    "id": "ev-charging-technician",
+    "title": "EV Charging Infrastructure Technician",
+    "cat": "trades",
+    "catName": "Skilled Trades & Craft",
+    "icon": "bolt",
+    "tagline": "A power installation, a network device and a customer service job in one.",
+    "desc": "Installing, commissioning, maintaining and troubleshooting electric-vehicle charging stations: AC and DC fast chargers, electrical distribution, networking, payment systems, site assessment and safety.",
+    "stream": "Science (PCM)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Remote diagnostics and automated fault detection handle much of the network side. Physical commissioning, cable terminations, grounding, and the judgement about a site that keeps tripping a breaker remain hands-on electrical work.",
+    "aiTag": "augmented",
+    "overview": "EV charging is an electrical trade with a software layer. A technician assesses a site's supply capacity, installs the charger and its protection, commissions the network connection, tests payment and communication, and then repairs it when a connector is broken or a charger goes offline. The work spans residential wall units, workplace chargers, public DC fast-charging hubs and fleet depots. Safety is serious: high voltage, high current, outdoor enclosures and communication equipment all in one cabinet. It is an excellent route for an electrician who wants to specialise in a growing sector, and a good entry point for someone from electronics or IT networking who learns the electrical side. The market is still maturing, so training and code standards vary by country; a proper electrical licence is not optional. Expect travel, weather, impatient drivers and a lot of firmware updates. The field rewards people who document their work and who can tell a network fault from a power fault.",
+    "education": {
+      "highSchoolPrereqs": "Physics and Mathematics at 10+2. Electrical aptitude and comfort with tools are essential.",
+      "entranceExams": "Electrician apprenticeship or polytechnic entrance for the electrical base. Manufacturer and network training come afterwards.",
+      "undergradDegrees": [
+        "Diploma in Electrical Engineering",
+        "ITI Electrician",
+        "B.Tech in Electrical or Electronics Engineering",
+        "Diploma in Electronics and Communication"
+      ],
+      "postgradDegrees": [
+        "Not required",
+        "Electrical safety and standards advanced training",
+        "Energy management certification",
+        "MBA for charging network operations"
+      ],
+      "certifications": [
+        "Licensed electrician (jurisdiction-specific)",
+        "EVSE installation certificate",
+        "High-voltage safety and arc flash training",
+        "Network / OCPP diagnostics training",
+        "First aid and CPR"
+      ],
+      "topInstitutes": [
+        "Electrical apprenticeship programmes",
+        "Manufacturer training (ABB, Delta, ChargePoint, Tata Power, Statiq)",
+        "Automotive Research Association / EV skill councils",
+        "National electrical code training providers"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Electrician): Learn safe isolation, terminations, earthing, conduits and switchgear. Get licensed. Assist on EV charger installs.",
+      "phase2": "Years 3-6 (EVSE Technician): Own commissioning, network testing and repair. Learn OCPP, firmware and the difference between a charger fault and a site supply problem.",
+      "phase3": "Years 6+ (Lead Technician / Network Operations): Supervise installations, manage a depot or a region, design sites, or move into charging-network operations and energy management."
+    },
+    "skills": {
+      "hardSkills": [
+        "AC and DC electrical installation and protection",
+        "EV charger commissioning and configuration",
+        "OCPP / network diagnostics and firmware",
+        "Site load assessment and earthing",
+        "Payment and communication system troubleshooting",
+        "High-voltage safety and lock-out/tag-out",
+        "Preventive maintenance and record keeping"
+      ],
+      "softSkills": [
+        "Customer-facing calm when a charger is down",
+        "Meticulous safety habits",
+        "Clear documentation of a site fault",
+        "Comfortable outdoors in all weather",
+        "Coordination with utilities, landlords and network operators"
+      ]
+    },
+    "roles": [
+      "EV Charging Technician",
+      "EVSE Installer",
+      "Charging Station Maintenance Technician",
+      "EV Infrastructure Electrician",
+      "Charging Network Operations Engineer",
+      "DC Fast Charging Specialist",
+      "Field Service Technician (EV)",
+      "Electrical Commissioning Engineer"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Hands-on and safety-conscious",
+        "Comfortable with both wiring and software menus",
+        "Willing to travel to sites",
+        "Patient with drivers who blame the charger for a car fault"
+      ],
+      "workStyle": "Field-based, driving between sites, often outdoors. High-voltage precautions, call-outs, and network dashboards. Growth means more sites and more maintenance, not necessarily more desk work.",
+      "pros": [
+        "Growing sector with an electrician's core skill",
+        "Strong demand as charging networks expand",
+        "A mix of trade and technology",
+        "Can lead to depot, network or design roles"
+      ],
+      "cons": [
+        "Electrical hazards and outdoor conditions",
+        "Standards and training are uneven",
+        "Customer frustration lands on the technician",
+        "Some charging businesses have unstable economics"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to wire buildings or maintain a network?",
+      "Are you comfortable working on high-voltage DC equipment?",
+      "Would you rather be a field technician or a site designer?"
+    ],
+    "resources": [
+      "Open Charge Alliance OCPP standards (openchargealliance.org)",
+      "SAE J1772 / CCS / NACS charging standards",
+      "Manufacturer technical training programmes",
+      "National electrical code and EVSE installation guides"
+    ],
+    "aka": [
+      "EV Charging Technician",
+      "EVSE Technician",
+      "EV Charging Installer",
+      "Charging Station Technician",
+      "EV Infrastructure Electrician",
+      "EV Charging Network Engineer",
+      "DC Fast Charging Technician",
+      "EV Energy Management Specialist",
+      "EV Field Service Technician",
+      "Charging Site Commissioning Engineer"
+    ],
+    "edu": "diploma",
+    "degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "interests": [
+      "machines",
+      "tech",
+      "build",
+      "eco"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "diploma",
+    "exams": [],
+    "skills_list": [
+      "AC and DC electrical installation and protection",
+      "EV charger commissioning and configuration",
+      "OCPP / network diagnostics and firmware",
+      "Site load assessment and earthing",
+      "Payment and communication system troubleshooting",
+      "High-voltage safety and lock-out/tag-out",
+      "Preventive maintenance and record keeping"
+    ],
+    "roles_list": [
+      "EV Charging Technician",
+      "EVSE Installer",
+      "Charging Station Maintenance Technician",
+      "EV Infrastructure Electrician",
+      "Charging Network Operations Engineer",
+      "DC Fast Charging Specialist",
+      "Field Service Technician (EV)",
+      "Electrical Commissioning Engineer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "tech",
+      "build",
+      "eco"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
+    ]
+  },
+  {
+    "id": "battery-energy-storage-technician",
+    "title": "Battery Energy Storage Technician",
+    "cat": "eco",
+    "catName": "Sustainability & Energy",
+    "icon": "battery",
+    "tagline": "A warehouse-sized battery that has to be boring, every single day.",
+    "desc": "Installing, commissioning and maintaining grid and commercial battery energy storage systems: high-voltage DC racks, inverters, thermal management, fire suppression, controls, and the safety procedures that keep a thermal runaway from becoming a building fire.",
+    "stream": "Science (PCM)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Battery management systems and remote analytics already detect cell imbalance and cooling faults. The technician is needed for physical inspection, isolation, module replacement and the judgement that a warning is serious rather than a sensor glitch.",
+    "aiTag": "augmented",
+    "overview": "Grid-scale storage is one of the fastest-growing pieces of the energy transition, and it is a hardware-heavy industry. A BESS technician works on containerised battery racks, power conversion systems, cooling, fire detection and the control software that decides when to charge and discharge. The electrical environment is dangerous - hundreds of volts DC, high fault current, and cells that can enter thermal runaway if abused. Safety culture is therefore the core of the job, not an afterthought. Work ranges from construction and commissioning to operations and maintenance at sites that may be remote. Entry is through electrical trades, renewable energy engineering, or military/industrial power experience. Certifications in high-voltage safety, NFPA 855 and manufacturer systems are valuable. It is a good career for someone who likes power systems and wants to be in the energy transition without sitting in an office. It is a bad one for anyone who cuts corners or treats a battery as a simple box.",
+    "education": {
+      "highSchoolPrereqs": "Physics and Mathematics at 10+2. Electrical aptitude and safe tool use.",
+      "entranceExams": "Polytechnic or engineering entrance for electrical / energy engineering. Companies run technical assessments and manufacturer training.",
+      "undergradDegrees": [
+        "Diploma in Electrical Engineering",
+        "B.Tech in Electrical Engineering",
+        "B.Tech in Energy Engineering",
+        "ITI Electrician"
+      ],
+      "postgradDegrees": [
+        "M.Tech in Energy Systems or Power Electronics",
+        "Energy management certificates",
+        "Battery technology short courses",
+        "MBA for energy operations management"
+      ],
+      "certifications": [
+        "High-voltage safety and arc flash training",
+        "NFPA 855 / UL 9540A knowledge",
+        "Manufacturer BESS commissioning certificates",
+        "Electrical licence",
+        "Fire suppression and first aid"
+      ],
+      "topInstitutes": [
+        "Manufacturer training (Tesla, Fluence, Sungrow, BYD, CATL)",
+        "National renewable energy labs and institutes",
+        "Polytechnic electrical departments",
+        "Energy Storage Association / industry conferences"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Electrical Technician): Learn safe isolation, DC systems, inverters and switchgear. Work on solar or industrial power. Get the electrical licence.",
+      "phase2": "Years 3-6 (BESS Technician): Commission a site, run capacity tests, and diagnose a cooling or communication fault. Learn the fire response procedure and respect it.",
+      "phase3": "Years 6+ (Lead Technician / O&M Manager): Manage a fleet of sites, train others, work with grid operators, or move into design and commissioning engineering."
+    },
+    "skills": {
+      "hardSkills": [
+        "High-voltage DC and AC electrical safety",
+        "Battery management and power conversion systems",
+        "Thermal management and fire suppression",
+        "SCADA and remote monitoring",
+        "Commissioning and capacity testing",
+        "Preventive maintenance and module replacement",
+        "Lock-out/tag-out and emergency response"
+      ],
+      "softSkills": [
+        "Obsessive safety discipline",
+        "Remote-site self-reliance",
+        "Clear incident reporting",
+        "Patience with slow tests",
+        "Coordination with grid operators and contractors"
+      ]
+    },
+    "roles": [
+      "BESS Technician",
+      "Energy Storage Engineer",
+      "Battery Systems Commissioning Technician",
+      "Grid Storage Operations Engineer",
+      "Solar-Plus-Storage Technician",
+      "Battery Test Engineer",
+      "Energy Storage O&M Manager",
+      "Power Electronics Technician"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Safety-conscious and methodical",
+        "Comfortable with high voltage and remote sites",
+        "Practical troubleshooter",
+        "Willing to travel for commissioning"
+      ],
+      "workStyle": "Construction sites and operating storage facilities, often outdoors in remote locations. Commissioning periods are intense; operations are routine with occasional emergencies. On-call is common.",
+      "pros": [
+        "Central to the renewable energy transition",
+        "Strong growth and transferable power skills",
+        "Hands-on engineering with clear outcomes",
+        "Good pay at the commissioned-technician level"
+      ],
+      "cons": [
+        "Serious electrical and fire hazards",
+        "Travel and remote postings",
+        "Equipment and standards still maturing",
+        "Night work and on-call during commissioning"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to build storage or operate it?",
+      "Will you follow a safety procedure when a battery rack is smoking and someone wants it isolated now?",
+      "Are you comfortable working alone at a remote site?"
+    ],
+    "resources": [
+      "NFPA 855 energy storage installation standard",
+      "Energy Storage Association / national storage associations",
+      "Manufacturer technical training",
+      "National renewable energy laboratory storage publications"
+    ],
+    "aka": [
+      "Battery Storage Technician",
+      "Energy Storage Technician",
+      "BESS Technician",
+      "Battery Energy Storage Engineer",
+      "Grid Storage Operator",
+      "Energy Storage Commissioning Engineer",
+      "Battery Test Engineer",
+      "Solar-Plus-Storage Technician",
+      "Power Electronics Technician"
+    ],
+    "edu": "diploma",
+    "degrees": [
+      "engineering",
+      "vocational",
+      "science"
+    ],
+    "interests": [
+      "machines",
+      "eco",
+      "tech",
+      "build"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "diploma",
+    "exams": [],
+    "skills_list": [
+      "High-voltage DC and AC electrical safety",
+      "Battery management and power conversion systems",
+      "Thermal management and fire suppression",
+      "SCADA and remote monitoring",
+      "Commissioning and capacity testing",
+      "Preventive maintenance and module replacement",
+      "Lock-out/tag-out and emergency response"
+    ],
+    "roles_list": [
+      "BESS Technician",
+      "Energy Storage Engineer",
+      "Battery Systems Commissioning Technician",
+      "Grid Storage Operations Engineer",
+      "Solar-Plus-Storage Technician",
+      "Battery Test Engineer",
+      "Energy Storage O&M Manager",
+      "Power Electronics Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "vocational",
+      "science"
+    ],
+    "match_interests": [
+      "machines",
+      "eco",
+      "tech",
+      "build"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "eco"
+    ]
+  },
+  {
+    "id": "hydrogen-systems-technician",
+    "title": "Hydrogen Systems Technician",
+    "cat": "eco",
+    "catName": "Sustainability & Energy",
+    "icon": "flask",
+    "tagline": "The smallest molecule, the hardest seal, and a fuel that ignites invisibly.",
+    "desc": "Operating and maintaining electrolysers, hydrogen compression, storage, dispensing and fuel-cell systems: leak detection, safety interlocks, purity analysis, and the mechanical and electrical work of a plant that handles a highly flammable gas.",
+    "stream": "Science (PCM)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Predictive maintenance and remote monitoring improve availability, but hydrogen leaks are a physical danger that sensors can miss. The technician's care with seals, ventilation and lock-out remains the last line.",
+    "aiTag": "augmented",
+    "overview": "Hydrogen is a small, growing and uncertain industry. It is genuinely useful for fertiliser, refining and some industrial processes; its role in heating, cars and aviation is more contested. A technician works on electrolysers that split water, compressors, storage vessels, dispensers and fuel cells. The physics is unforgiving: hydrogen leaks through tiny gaps, burns with an almost invisible flame, and embrittles some metals. Safety competence is the entry ticket. The work is a blend of mechanical fitting, electrical instrumentation, process control and quality analysis. Employers include industrial gas companies, energy utilities, equipment manufacturers and research institutes. Entry is from mechanical/electrical trades, chemical engineering, or instrumentation. The field may grow strongly or consolidate; either way, the safety and process skills transfer to other gas and energy systems. It suits someone who likes precision and does not mind working with strict procedures in a partially outdoor plant.",
+    "education": {
+      "highSchoolPrereqs": "Physics, Chemistry and Mathematics at 10+2. Instrumentation and mechanical aptitude help.",
+      "entranceExams": "Polytechnic or engineering entrance for chemical, mechanical or electrical engineering. Employers train on specific electrolyser and fuel-cell systems.",
+      "undergradDegrees": [
+        "Diploma in Chemical or Mechanical Engineering",
+        "B.Tech in Chemical Engineering",
+        "B.Tech in Energy or Electrical Engineering",
+        "B.Sc. in Chemistry"
+      ],
+      "postgradDegrees": [
+        "M.Tech in Energy or Hydrogen Technology",
+        "M.Sc. in Electrochemistry",
+        "Process safety postgraduate courses",
+        "MBA for energy project management"
+      ],
+      "certifications": [
+        "Hydrogen safety training",
+        "Compressed gas handling certification",
+        "Process instrumentation certificates",
+        "ATEX / hazardous area training",
+        "Fuel-cell system manufacturer training"
+      ],
+      "topInstitutes": [
+        "National hydrogen research centres",
+        "Industrial gas companies (Linde, Air Liquide, Air Products)",
+        "Manufacturer training (Electrolyser, fuel-cell OEMs)",
+        "Chemical engineering departments"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Maintenance Technician): Learn piping, seals, instrumentation and safe isolation in a process plant. Get hydrogen-specific safety training before you touch a system.",
+      "phase2": "Years 3-6 (Hydrogen Systems Technician): Commission and troubleshoot electrolysers or fuel cells, run purity and leak tests, and document every deviation.",
+      "phase3": "Years 6+ (Lead Technician / Plant Engineer): Operate a hydrogen plant, support design reviews, manage safety cases, or move into research and standard-setting."
+    },
+    "skills": {
+      "hardSkills": [
+        "Hydrogen leak detection and safe purging",
+        "Electrolyser stack assembly and maintenance",
+        "Compressor and high-pressure storage operation",
+        "Instrumentation and process control",
+        "Gas purity analysis",
+        "Hazardous-area electrical practice",
+        "Fuel-cell diagnostics"
+      ],
+      "softSkills": [
+        "Safety-first discipline",
+        "Patience with slow commissioning",
+        "Precise documentation",
+        "Understanding a complicated P&ID",
+        "Working in a field with uncertain economics"
+      ]
+    },
+    "roles": [
+      "Hydrogen Systems Technician",
+      "Electrolyzer Technician",
+      "Fuel Cell Technician",
+      "Hydrogen Plant Operator",
+      "Process Safety Engineer",
+      "Green Hydrogen Project Engineer",
+      "Instrumentation Technician",
+      "Compressed Gas Technician"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Cares more about safety than speed",
+        "Likes chemical and mechanical systems",
+        "Comfortable with uncertainty about the industry",
+        "Methodical under pressure"
+      ],
+      "workStyle": "Industrial plant or research facility, often outdoors, with shift work during commissioning. Procedures and permits govern much of the day. Some travel to pilot projects.",
+      "pros": [
+        "A central role in industrial decarbonisation",
+        "Transferable process and safety skills",
+        "Growing investment and pilot projects",
+        "Technical depth and clear safety culture"
+      ],
+      "cons": [
+        "Industry economics are uncertain and volatile",
+        "High safety stakes with an invisible flame",
+        "Few jobs relative to the hype",
+        "Remote pilot-project locations"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want production, research, or maintenance?",
+      "Are you comfortable working with a gas you cannot see?",
+      "Can you follow a permit procedure exactly when a plant is losing money?"
+    ],
+    "resources": [
+      "IEA hydrogen reports (iea.org)",
+      "National hydrogen mission documents (India, EU, US)",
+      "Compressed gas association standards (cganet.com)",
+      "Manufacturer electrolyser and fuel-cell documentation"
+    ],
+    "aka": [
+      "Hydrogen Technician",
+      "Hydrogen Systems Engineer",
+      "Electrolyzer Technician",
+      "Fuel Cell Technician",
+      "Hydrogen Safety Specialist",
+      "Green Hydrogen Plant Operator",
+      "Hydrogen Production Engineer",
+      "Fuel Cell Engineer",
+      "Hydrogen Plant Operator",
+      "Instrumentation Technician (Hydrogen)"
+    ],
+    "edu": "diploma",
+    "degrees": [
+      "engineering",
+      "science",
+      "vocational"
+    ],
+    "interests": [
+      "machines",
+      "science",
+      "eco",
+      "build"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "diploma",
+    "exams": [],
+    "skills_list": [
+      "Hydrogen leak detection and safe purging",
+      "Electrolyser stack assembly and maintenance",
+      "Compressor and high-pressure storage operation",
+      "Instrumentation and process control",
+      "Gas purity analysis",
+      "Hazardous-area electrical practice",
+      "Fuel-cell diagnostics"
+    ],
+    "roles_list": [
+      "Hydrogen Systems Technician",
+      "Electrolyzer Technician",
+      "Fuel Cell Technician",
+      "Hydrogen Plant Operator",
+      "Process Safety Engineer",
+      "Green Hydrogen Project Engineer",
+      "Instrumentation Technician",
+      "Compressed Gas Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "engineering",
+      "science",
+      "vocational"
+    ],
+    "match_interests": [
+      "machines",
+      "science",
+      "eco",
+      "build"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "eco"
+    ]
+  },
+  {
+    "id": "commercial-kitchen-equipment-technician",
+    "title": "Commercial Kitchen Equipment Technician",
+    "cat": "trades",
+    "catName": "Skilled Trades & Craft",
+    "icon": "wrench",
+    "tagline": "A restaurant stops serving when the fryer, oven or fridge fails.",
+    "desc": "Installing, servicing and repairing commercial cooking, refrigeration, dishwashing and ventilation equipment in restaurants, hotels, hospitals and cloud kitchens. Includes gas, electrical, refrigeration and steam systems under food-safety conditions.",
+    "stream": "Science (PCM)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "IoT fault alerts and remote diagnostics reduce the guessing, and some preventive maintenance is scheduled automatically. Diagnosing a grease-covered gas valve or a cooler that fails at dinner service remains a physical, experienced job.",
+    "aiTag": "augmented",
+    "overview": "Commercial kitchen equipment is a niche trade with a broad skill set: gas burners, electrical controls, refrigeration, steam, water filtration and exhaust. The work is dirty, urgent and often in cramped spaces behind equipment that cannot stop running. Customers are small business owners, hotel engineering departments, hospitals and chains. Response time matters because every hour down is lost revenue and spoiled food. The job combines mechanical repair with careful electrical and gas safety, and the best technicians are the ones who can explain whether a machine is worth repairing. Entry is through an ITI or diploma in electrical, refrigeration or mechanical trades, then apprenticeship with an equipment manufacturer or service company. Factory training on specific brands is valuable. It is a stable trade with self-employment potential, but it involves long hours, on-call weekends and exposure to heat, grease and refrigerant chemicals. Good for someone who likes solving physical problems for people.",
+    "education": {
+      "highSchoolPrereqs": "Physics and Mathematics at 10+2. Practical mechanical and electrical aptitude.",
+      "entranceExams": "ITI or polytechnic admission. Manufacturer service training and refrigeration/gas certifications come later.",
+      "undergradDegrees": [
+        "ITI in Refrigeration and Air Conditioning",
+        "Diploma in Mechanical or Electrical Engineering",
+        "Diploma in Hotel Engineering",
+        "B.Tech in Mechanical Engineering (for design / service management)"
+      ],
+      "postgradDegrees": [
+        "Not required",
+        "Advanced refrigeration or gas safety certificates",
+        "Service management or MBA for ownership",
+        "Food service equipment design courses"
+      ],
+      "certifications": [
+        "Gas fitting / safe gas work certificate",
+        "Refrigerant handling licence",
+        "Electrical licence",
+        "Manufacturer equipment certifications",
+        "Food safety awareness"
+      ],
+      "topInstitutes": [
+        "ITI refrigeration and electrical trades",
+        "Manufacturer service academies (Hobart, Rational, True, Middleby)",
+        "Hotel engineering departments",
+        "Refrigeration and HVAC associations"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Apprentice): Learn refrigeration, gas and electrical basics under supervision. Carry tools, clean components, and watch an experienced technician diagnose.",
+      "phase2": "Years 2-6 (Service Technician): Work independently on common equipment. Build the habit of testing before replacing a part, and of writing a clear service report.",
+      "phase3": "Years 6+ (Senior Technician / Service Business Owner): Specialise in refrigeration, bakery, industrial kitchens or a chain. Own a van and a client list, or manage a service team."
+    },
+    "skills": {
+      "hardSkills": [
+        "Commercial refrigeration and gas appliance repair",
+        "Electrical control diagnosis",
+        "Gas safety testing and leak detection",
+        "Equipment installation and commissioning",
+        "Reading schematics and service manuals",
+        "Preventive maintenance scheduling",
+        "Parts sourcing and inventory"
+      ],
+      "softSkills": [
+        "Fast, calm response in a busy kitchen",
+        "Explaining a repair cost to an owner",
+        "Working around food and staff safely",
+        "Physical stamina in cramped, hot spaces",
+        "Honesty about whether a machine is worth fixing"
+      ]
+    },
+    "roles": [
+      "Commercial Kitchen Equipment Technician",
+      "Refrigeration Service Technician",
+      "Food Service Equipment Mechanic",
+      "HVAC/R Technician",
+      "Hotel Engineering Technician",
+      "Service Manager (Kitchen Equipment)",
+      "Dishwasher and Laundry Equipment Technician",
+      "Bakery Equipment Technician"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Likes practical, physical troubleshooting",
+        "Comfortable with dirt, heat and pressure",
+        "Good with customers in a crisis",
+        "Wants a trade with self-employment potential"
+      ],
+      "workStyle": "On the road between restaurants and hotels, often at opening time or during a breakdown. Hot, cramped, greasy environments with heavy equipment. On-call weekends, some scheduled maintenance.",
+      "pros": [
+        "Always in demand - food service never stops",
+        "A diverse set of mechanical, electrical and gas skills",
+        "Ownership route is realistic",
+        "Immediate, visible results"
+      ],
+      "cons": [
+        "Physically demanding and dirty",
+        "Erratic hours and emergency call-outs",
+        "Chemical and gas safety risks",
+        "Customers who wait until the equipment dies"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to work for a company or build your own service round?",
+      "Can you stay patient with a restaurant owner during dinner service?",
+      "Which system draws you: refrigeration, gas, or controls?"
+    ],
+    "resources": [
+      "Manufacturer service manuals and training",
+      "Refrigeration and gas trade associations",
+      "ITI trade resources",
+      "NFPA and gas safety codes"
+    ],
+    "aka": [
+      "Commercial Kitchen Equipment Technician",
+      "Kitchen Equipment Repairer",
+      "Commercial Appliance Technician",
+      "Refrigeration and Kitchen Technician",
+      "Food Service Equipment Technician",
+      "Commercial Oven Technician",
+      "Restaurant Equipment Mechanic",
+      "HVAC/R Technician",
+      "Hotel Engineering Technician",
+      "Service Manager (Kitchen Equipment)"
+    ],
+    "edu": "diploma",
+    "degrees": [
+      "vocational",
+      "engineering"
+    ],
+    "interests": [
+      "machines",
+      "build",
+      "food",
+      "people"
+    ],
+    "compact": false,
+    "ai_score": 50,
+    "ai_label": "Moderate exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "pcm",
+    "edu_code": "diploma",
+    "exams": [],
+    "skills_list": [
+      "Commercial refrigeration and gas appliance repair",
+      "Electrical control diagnosis",
+      "Gas safety testing and leak detection",
+      "Equipment installation and commissioning",
+      "Reading schematics and service manuals",
+      "Preventive maintenance scheduling",
+      "Parts sourcing and inventory"
+    ],
+    "roles_list": [
+      "Commercial Kitchen Equipment Technician",
+      "Refrigeration Service Technician",
+      "Food Service Equipment Mechanic",
+      "HVAC/R Technician",
+      "Hotel Engineering Technician",
+      "Service Manager (Kitchen Equipment)",
+      "Dishwasher and Laundry Equipment Technician",
+      "Bakery Equipment Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "pcm"
+    ],
+    "match_degrees": [
+      "vocational",
+      "engineering"
+    ],
+    "match_interests": [
+      "machines",
+      "build",
+      "food",
+      "people"
+    ],
+    "match_edu": [
+      "diploma"
+    ],
+    "match_fields": [
+      "trades"
+    ]
+  },
+  {
+    "id": "casting-director",
+    "title": "Casting Director",
+    "cat": "creative",
+    "catName": "Creative Arts & Design",
+    "icon": "film",
+    "tagline": "Finding the face that makes a script believable.",
+    "desc": "Discovering and evaluating actors for film, television, theatre, advertising and voice work: reading scripts, scouting talent, running auditions and callbacks, negotiating offers, and matching an ensemble that will work together.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Search and database tools make talent discovery faster, and AI can analyse audition tapes. The judgement - whether this person can carry a scene next to that other person - is human, and the profession is also central to debates about consent and deepfakes.",
+    "aiTag": "people",
+    "overview": "Casting is a gatekeeping and matchmaking craft. The director has a vision, the producer has a budget and a schedule, and the casting director has to find actors who can do the work and say yes. The job involves reading a lot of scripts, knowing a huge number of performers, watching self-tapes, running auditions with sensitivity, negotiating agents and managing egos. It is project-based and relationship-dependent: a casting director may work on several projects a year, with quiet periods. Entry is usually as an assistant or associate, learning the databases, the unions and the etiquette. In India the role overlaps with a director's office and production house; in the US and UK there is a formal Casting Society and credits system. Success requires taste, memory for faces, discretion, and the ability to tell an actor no without cruelty. It is not a glamorous red-carpet job; it is long hours of paperwork and rooms full of nervous people. The best casting directors are champions of talent who can defend a choice to a producer.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Drama, film and literature help. No specific subject is required.",
+      "entranceExams": "No specific exam. Film school, theatre experience, or an assistant position are the usual routes. Casting society workshops and internships matter.",
+      "undergradDegrees": [
+        "B.A. in Theatre or Performing Arts",
+        "B.A. in Film Studies or Mass Communication",
+        "B.F.A. in Acting or Directing",
+        "Any degree plus production experience"
+      ],
+      "postgradDegrees": [
+        "M.A. in Film or Theatre",
+        "PG Diploma in Direction or Producing",
+        "Casting director workshops and intensives",
+        "M.B.A. for production management"
+      ],
+      "certifications": [
+        "Casting Society apprenticeship or workshop",
+        "Actor union and contract knowledge",
+        "Self-tape and audition technology training",
+        "Intimacy coordination training (valuable on set)"
+      ],
+      "topInstitutes": [
+        "Film and Television Institute of India (FTII)",
+        "National School of Drama",
+        "American Film Institute / NYU / UCLA (US)",
+        "Casting Society of America workshops"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Casting Assistant): Read scripts, organise self-tapes, learn the actor databases, and observe auditions without talking. Build an encyclopaedic memory of performers.",
+      "phase2": "Years 3-8 (Associate Casting Director): Cast smaller roles, run sessions, negotiate with agents, and learn to present a shortlist with a clear argument.",
+      "phase3": "Years 8+ (Casting Director / Head of Casting): Lead casting for films, series, theatre or studios. Build a reputation for discovering people and for running a humane room."
+    },
+    "skills": {
+      "hardSkills": [
+        "Script breakdown and character analysis",
+        "Audition direction and self-tape review",
+        "Actor databases and talent discovery",
+        "Contract, union and offer negotiation",
+        "Ensemble chemistry assessment",
+        "Scheduling auditions and callbacks",
+        "Working with directors and producers"
+      ],
+      "softSkills": [
+        "Taste and the ability to explain it",
+        "Discretion with actors' vulnerabilities",
+        "Saying no kindly but clearly",
+        "Memory for faces and performances",
+        "Political skill with producers and agents"
+      ]
+    },
+    "roles": [
+      "Casting Director",
+      "Casting Producer",
+      "Casting Associate",
+      "Talent Scout",
+      "Casting Consultant",
+      "Audition Director",
+      "Casting Coordinator",
+      "Studio Casting Executive"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Deeply interested in actors and stories",
+        "Comfortable with project-based uncertainty",
+        "Good in a room with nervous people",
+        "Opinionated but able to serve a director's vision"
+      ],
+      "workStyle": "Office, audition studios and sets, with intense periods before production and long gaps after. Travel for projects and festivals. Much of the day is email, self-tapes and phone calls.",
+      "pros": [
+        "Direct influence on who gets seen",
+        "Creative and relational work",
+        "Can discover talent early",
+        "Varied projects and collaborators"
+      ],
+      "cons": [
+        "Unstable, project-based income",
+        "Thin margins and dependence on relationships",
+        "Gatekeeping power can be abused if unchecked",
+        "Long hours in small rooms with high emotions"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you love actors or the idea of being near fame?",
+      "Can you defend a risky choice to a producer?",
+      "How would you handle an actor who is desperate and not right for the part?"
+    ],
+    "resources": [
+      "Casting Society of America (castingsociety.com)",
+      "Actors' union resources (SAG-AFTRA, Equity)",
+      "Backstage / Spotlight casting guides",
+      "National School of Drama and FTII alumni networks"
+    ],
+    "aka": [
+      "Casting Producer",
+      "Casting Associate",
+      "Talent Scout",
+      "Casting Consultant",
+      "Audition Director",
+      "Entertainment Casting Manager",
+      "Casting Coordinator",
+      "Studio Casting Executive",
+      "Casting Agent"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "arts",
+      "design",
+      "management",
+      "education"
+    ],
+    "interests": [
+      "art",
+      "people",
+      "words",
+      "sport"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Script breakdown and character analysis",
+      "Audition direction and self-tape review",
+      "Actor databases and talent discovery",
+      "Contract, union and offer negotiation",
+      "Ensemble chemistry assessment",
+      "Scheduling auditions and callbacks",
+      "Working with directors and producers"
+    ],
+    "roles_list": [
+      "Casting Director",
+      "Casting Producer",
+      "Casting Associate",
+      "Talent Scout",
+      "Casting Consultant",
+      "Audition Director",
+      "Casting Coordinator",
+      "Studio Casting Executive"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "arts",
+      "design",
+      "management",
+      "education"
+    ],
+    "match_interests": [
+      "art",
+      "people",
+      "words",
+      "sport"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
+    ]
+  },
+  {
+    "id": "talent-manager-booking-agent",
+    "title": "Talent Manager & Booking Agent",
+    "cat": "creative",
+    "catName": "Creative Arts & Design",
+    "icon": "mic",
+    "tagline": "Your client is the product, and the calendar is the business.",
+    "desc": "Representing actors, musicians, comedians, speakers, athletes or creators: negotiating deals, securing bookings, managing schedules and contracts, advising on career choices, and sometimes handling the messy personal side of a public life.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Discovery and outreach tools make it easier to find venues and understand an audience. The negotiation, the relationship with a promoter, and the judgement about which offer to refuse remain human. AI-generated performers are also a direct threat to the talent being booked.",
+    "aiTag": "people",
+    "overview": "Talent management and booking are two related but different jobs. A booking agent finds paid work for the artist (concerts, tours, TV, speaking) and negotiates the terms; a manager advises on the long-term career, helps choose which work to take, and often handles everything the artist cannot. In small operations one person does both. The work is relationship-heavy: promoters, casting directors, brands, lawyers, publicists and the talent themselves. Income is often a percentage of what the client earns, which means dry spells and a portfolio of clients rather than one. The job has a reputation for glamour but is mostly contracts, travel, late-night calls and conflict resolution. It suits people with thick skin, strong organisation and genuine taste. Ethics matter: a bad manager can exploit a young talent, and good ones are fiduciaries in all but name. Entry is usually through an agency assistant desk, a small label, or managing a friend's band for free.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Economics, law and communications help.",
+      "entranceExams": "No specific exam. Business, law or arts degrees are common; industry internships are the real gate.",
+      "undergradDegrees": [
+        "B.B.A. / B.Com",
+        "B.A. in Mass Communication",
+        "LL.B. (contracts and IP)",
+        "B.A. in Music or Performing Arts"
+      ],
+      "postgradDegrees": [
+        "MBA",
+        "M.A. in Arts Management",
+        "LL.M. in Entertainment Law",
+        "Music business programmes"
+      ],
+      "certifications": [
+        "Entertainment law and contracts training",
+        "Music business certificates",
+        "Event and tour management courses",
+        "Artist management programmes"
+      ],
+      "topInstitutes": [
+        "Music business and arts management schools (Berklee, NYU, ICM)",
+        "Law schools with entertainment programmes",
+        "Live music and festival industry networks",
+        "Agency assistant desks - the real training ground"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Assistant / Booker): Answer the phone, manage the calendar, draft the offer, and learn who actually decides. Build a reputation for never dropping a detail.",
+      "phase2": "Years 3-7 (Manager / Agent): Represent a small roster. Negotiate a deal, plan a tour, and handle a crisis without escalating it. Learn when to say no on the client's behalf.",
+      "phase3": "Years 7+ (Senior Manager / Agency Head): Build a roster or a company, develop long-term talent, and choose clients by values as much as by potential."
+    },
+    "skills": {
+      "hardSkills": [
+        "Contract negotiation and deal structure",
+        "Tour or project budgeting",
+        "Scheduling and logistics",
+        "Artist brand and market positioning",
+        "Copyright and royalty basics",
+        "Media and promoter relationships",
+        "Crisis and reputation management"
+      ],
+      "softSkills": [
+        "Loyalty without losing judgement",
+        "Hard conversations with someone you like",
+        "Networking without exploitation",
+        "Patience with unpredictable clients",
+        "Knowing when your client is wrong"
+      ]
+    },
+    "roles": [
+      "Talent Manager",
+      "Booking Agent",
+      "Artist Manager",
+      "Music Manager",
+      "Talent Agent",
+      "Entertainment Agent",
+      "Speaker Agent",
+      "Tour Manager"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Loves the art but is also commercially minded",
+        "Comfortable with irregular hours and travel",
+        "Good at reading people and negotiating",
+        "Willing to be behind the scenes"
+      ],
+      "workStyle": "Office plus venues, festivals, sets and calls at odd hours. Project-based intensity around tours and releases, then quiet periods. Travel is frequent in the agent role.",
+      "pros": [
+        "A close view of how creative careers are built",
+        "Strong relationships and cultural influence",
+        "Entrepreneurial upside if the roster does well",
+        "No single boring day"
+      ],
+      "cons": [
+        "Income depends on clients who can leave",
+        "Boundaries between work and personal life vanish",
+        "High stress around tours and contracts",
+        "Glamour is mostly in the stories, not the work"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to manage one artist deeply or book many?",
+      "Can you tell a client a hard truth about their career?",
+      "Are you comfortable living on a percentage?"
+    ],
+    "resources": [
+      "Artist Manager groups and music business associations",
+      "Entertainment law and contracts resources",
+      "Live event promoter networks",
+      "Berklee Online music business courses"
+    ],
+    "aka": [
+      "Talent Manager",
+      "Booking Agent",
+      "Artist Manager",
+      "Music Manager",
+      "Talent Agent",
+      "Entertainment Agent",
+      "Speaker Agent",
+      "Tour Manager",
+      "Artist Representative",
+      "Management Company Partner"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "management",
+      "arts",
+      "commerce"
+    ],
+    "interests": [
+      "business",
+      "people",
+      "art",
+      "words"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Contract negotiation and deal structure",
+      "Tour or project budgeting",
+      "Scheduling and logistics",
+      "Artist brand and market positioning",
+      "Copyright and royalty basics",
+      "Media and promoter relationships",
+      "Crisis and reputation management"
+    ],
+    "roles_list": [
+      "Talent Manager",
+      "Booking Agent",
+      "Artist Manager",
+      "Music Manager",
+      "Talent Agent",
+      "Entertainment Agent",
+      "Speaker Agent",
+      "Tour Manager"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "management",
+      "arts",
+      "commerce"
+    ],
+    "match_interests": [
+      "business",
+      "people",
+      "art",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
+    ]
+  },
+  {
+    "id": "theatre-technician-stage-manager",
+    "title": "Theatre Technician & Stage Manager",
+    "cat": "creative",
+    "catName": "Creative Arts & Design",
+    "icon": "film",
+    "tagline": "The show runs because someone counted the cables twice.",
+    "desc": "Running live performance backstage: lighting, sound, sets, props, rigging, costume changes and the stage manager's cue book. Includes load-in and load-out, safety, scheduling and the calm coordination of a company on opening night.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Show-control software and digital lighting desks automate cues, and virtual production changes some scenery work. The stage manager's judgement in a live emergency - an actor missing, a set jammed, a power cut - is not automatable.",
+    "aiTag": "people",
+    "overview": "Theatre is a collaborative art form with a technical spine. Stage managers coordinate rehearsals, schedules, props, understudies and every cue during performance; technicians design and operate lights, sound, rigging, wardrobe and sets. The work is seasonal, project-based and often unsocial: evenings, weekends, load-ins at dawn, and tours that sleep on buses. It rewards people who are organised, unflappable, good with hands and good with anxious performers. Pay varies enormously from small fringe venues to large commercial houses, and union membership can make a real difference. Training comes through theatre degrees, vocational production courses, and years of assisting. Safety is a serious matter - working at height, electrical systems, heavy scenery - and the culture has historically tolerated too much unsafe practice. The best people in this field are invisible: the audience notices only when something goes wrong. If you want a creative life without being on stage, this is one of the most direct routes.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Drama, physics and design subjects help. Practical experience in a school production is worth more than most certificates.",
+      "entranceExams": "Theatre and film school entrance (NSD, FTII) for stagecraft; engineering for technical theatre; vocational production courses. Venues also train apprentices.",
+      "undergradDegrees": [
+        "B.A. in Theatre Arts",
+        "B.F.A. in Technical Theatre or Production",
+        "B.Tech in Electrical or Mechanical Engineering (for rigging and automation)",
+        "Diploma in Sound or Lighting Design"
+      ],
+      "postgradDegrees": [
+        "M.A. in Theatre Production",
+        "M.F.A. in Stage Management",
+        "PG Diploma in Scenography",
+        "Technical theatre intensive courses"
+      ],
+      "certifications": [
+        "Working at height and rigging certificates",
+        "Electrical safety training",
+        "First aid and fire safety",
+        "ETC / lighting console training",
+        "Ableton / QLab / sound design certificates"
+      ],
+      "topInstitutes": [
+        "National School of Drama (NSD), Delhi",
+        "Film and Television Institute of India (FTII)",
+        "Royal Academy of Dramatic Art / LAMDA (technical theatre)",
+        "National Theatre technical training programmes"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Assistant / Crew): Work any crew call you can get. Learn to coil a cable, focus a light, read a plan, and keep a cue book. Watch the stage manager. Say yes to load-ins.",
+      "phase2": "Years 3-7 (Technician / Assistant Stage Manager): Own a department for a small venue or tour. Run a rehearsal room. Handle a cue sequence without panic. Build a network of companies who trust you.",
+      "phase3": "Years 7+ (Stage Manager / Production Manager): Lead a large production, tour internationally, manage a venue's technical team, or move into events and film production."
+    },
+    "skills": {
+      "hardSkills": [
+        "Lighting, sound or rigging operation",
+        "Cue book and show calling",
+        "Reading technical drawings and plots",
+        "Load-in and load-out planning",
+        "Safety at height and electrical safety",
+        "Props, wardrobe and scene change coordination",
+        "Budgeting and scheduling for a run"
+      ],
+      "softSkills": [
+        "Calm during a live crisis",
+        "Clear, quiet authority",
+        "Handling anxious performers",
+        "Negotiating with directors and producers",
+        "Anticipating problems before they happen"
+      ]
+    },
+    "roles": [
+      "Stage Manager",
+      "Theatre Technician",
+      "Lighting Technician",
+      "Sound Technician (Theatre)",
+      "Assistant Stage Manager",
+      "Production Manager (Theatre)",
+      "Tour Manager",
+      "Scenic Carpenter / Rigging Technician"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Organised under chaotic conditions",
+        "Loves live performance but does not need to be on stage",
+        "Good with tools and people",
+        "Can stay level-headed when everything is going wrong"
+      ],
+      "workStyle": "Theatres, rehearsal rooms, festivals and touring venues. Evening and weekend heavy, with long load-in days. Temporary contracts are normal; a resident venue post is more stable.",
+      "pros": [
+        "A life inside the arts without auditioning",
+        "Teamwork and a clear live result",
+        "Strong community across venues and tours",
+        "Practical skills that transfer to events and film"
+      ],
+      "cons": [
+        "Low and irregular pay in many venues",
+        "Brutal hours and tour fatigue",
+        "Physical injury risk",
+        "Little job security or benefits"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to be backstage or on stage?",
+      "Can you work a full day, a show, and a load-out without losing your temper?",
+      "Which department draws you: lights, sound, sets, wardrobe, or stage management?"
+    ],
+    "resources": [
+      "United States Institute for Theatre Technology (USITT)",
+      "Professional Lighting and Sound Association (PLASA)",
+      "National School of Drama production department",
+      "Theatre Communications Group (TCG) production resources"
+    ],
+    "aka": [
+      "Theatre Technician",
+      "Production Stage Manager",
+      "Sound Technician (Theatre)",
+      "Scenic Carpenter",
+      "Production Manager (Theatre)",
+      "Assistant Stage Manager",
+      "Rigging Technician",
+      "Wardrobe Technician",
+      "Flyman",
+      "Theatre Production Technician"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "arts",
+      "design",
+      "engineering",
+      "vocational"
+    ],
+    "interests": [
+      "art",
+      "build",
+      "machines",
+      "people"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Lighting, sound or rigging operation",
+      "Cue book and show calling",
+      "Reading technical drawings and plots",
+      "Load-in and load-out planning",
+      "Safety at height and electrical safety",
+      "Props, wardrobe and scene change coordination",
+      "Budgeting and scheduling for a run"
+    ],
+    "roles_list": [
+      "Stage Manager",
+      "Theatre Technician",
+      "Lighting Technician",
+      "Sound Technician (Theatre)",
+      "Assistant Stage Manager",
+      "Production Manager (Theatre)",
+      "Tour Manager",
+      "Scenic Carpenter / Rigging Technician"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "arts",
+      "design",
+      "engineering",
+      "vocational"
+    ],
+    "match_interests": [
+      "art",
+      "build",
+      "machines",
+      "people"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
+    ]
+  },
+  {
+    "id": "game-writer-narrative-designer",
+    "title": "Game Writer & Narrative Designer",
+    "cat": "creative",
+    "catName": "Creative Arts & Design",
+    "icon": "gamepad",
+    "tagline": "Writing a story that the player can break, ignore, or live inside.",
+    "desc": "Creating story, characters, dialogue, lore and quest structure for games, and designing how narrative is delivered through play. Includes branching dialogue, environmental storytelling, voice-over scripts and localisation-friendly writing.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "AI drafts dialogue and lore faster than a person can, which lowers the value of generic prose and raises the value of structure, taste, and the ability to design consequences a player will feel. Writers increasingly need technical literacy.",
+    "aiTag": "creative",
+    "overview": "Game writing is a craft of constraints: a scene must work when the player arrives early, late, or not at all; a line must fit a voice actor's schedule and a localisation budget; a quest must teach a mechanic while telling a story. Narrative designers work with systems designers, artists and producers to decide where story lives - in dialogue, environment, item text, or the shape of a level. The field ranges from indie teams where one person does everything to large studios with narrative teams and lore departments. Entry is competitive: a portfolio of shipped or playable work, a writing sample, and often a technical skill (Twine, Ink, Unreal/Unity dialogue tools). Writers from film or novels often underestimate the interactivity; game designers often underestimate the prose. The best candidates can do both. Pay is decent at established studios but project-based, with crunch and layoffs as real risks. It is a good career if you love games as systems and want to write inside them, not just around them.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Literature, history and computer science help.",
+      "entranceExams": "Game design or creative writing programmes may require portfolios. No single exam; hiring is portfolio-driven.",
+      "undergradDegrees": [
+        "B.A. in English or Creative Writing",
+        "B.A. in Game Design",
+        "B.A. in Film or Media Studies",
+        "B.Tech in Computer Science (with a writing portfolio)"
+      ],
+      "postgradDegrees": [
+        "M.F.A. in Creative Writing",
+        "M.A. in Game Design or Narrative Design",
+        "M.A. in Screenwriting",
+        "Interactive media postgraduate programmes"
+      ],
+      "certifications": [
+        "Twine / Ink / Yarn Spinner training",
+        "Unity or Unreal narrative tool workshops",
+        "Screenwriting or playwriting courses",
+        "Localisation and voice-direction basics"
+      ],
+      "topInstitutes": [
+        "NYU Game Center",
+        "DigiPen Institute of Technology",
+        "Srishti Manipal Institute (India)",
+        "National Institute of Design (interaction design)"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Write And Ship): Write short interactive fiction, a tabletop module, or a mod. Finish something playable. Learn one dialogue tool. Read scripts from games you admire.",
+      "phase2": "Years 2-5 (Junior Writer / Narrative Designer): Join an indie or mid-size studio, write quests, barks and item text, and run a playtest where players ignore your carefully written path.",
+      "phase3": "Years 5+ (Senior Narrative Designer / Lead Writer): Own a narrative pillar, lead a team, or move into worldbuilding for a franchise. Some move to film/TV or publishing."
+    },
+    "skills": {
+      "hardSkills": [
+        "Branching dialogue and consequence design",
+        "Quest and mission structure",
+        "Character voice and worldbuilding",
+        "Script formatting and voice-over direction",
+        "Narrative tools (Twine, Ink, Unreal, Unity)",
+        "Environmental storytelling",
+        "Localisation-aware writing"
+      ],
+      "softSkills": [
+        "Writing to someone else's pillar",
+        "Accepting cuts and rewrites",
+        "Collaborating with engineers and artists",
+        "Playtesting without defending every line",
+        "Meeting deadlines on a production schedule"
+      ]
+    },
+    "roles": [
+      "Game Writer",
+      "Narrative Designer",
+      "Quest Designer",
+      "Story Editor (Games)",
+      "Lore Writer",
+      "Interactive Fiction Writer",
+      "Narrative Lead",
+      "Localisation Writer"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Loves games as systems, not only stories",
+        "Comfortable with collaboration and rewrites",
+        "Technically curious enough to learn tools",
+        "Reads widely and writes constantly"
+      ],
+      "workStyle": "Studio office or remote, with production deadlines and playtest cycles. Crunch can be severe near milestones. Some writers freelance across several projects.",
+      "pros": [
+        "Storytelling in a medium with real interactivity",
+        "Collaborative with artists and engineers",
+        "Global audience and localisation reach",
+        "Can be done in indie teams or major studios"
+      ],
+      "cons": [
+        "Highly competitive and portfolio-driven",
+        "Layoffs and project cancellations",
+        "Narrative often subordinate to gameplay",
+        "Crunch and credit disputes"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to write dialogue or design consequences?",
+      "Can you cut your favourite scene because it hurts the pacing?",
+      "Have you finished and shipped anything playable yet?"
+    ],
+    "resources": [
+      "International Game Developers Association (IGDA)",
+      "Game Writers' blog and resources",
+      "Twine, Ink and Yarn Spinner documentation",
+      "GDC narrative design talks"
+    ],
+    "aka": [
+      "Game Writer",
+      "Game Narrative Designer",
+      "Quest Designer",
+      "Story Editor (Games)",
+      "Lore Writer",
+      "Interactive Fiction Writer",
+      "Narrative Lead",
+      "Game Scriptwriter",
+      "Dialogue Writer"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "arts",
+      "design",
+      "computing",
+      "education"
+    ],
+    "interests": [
+      "words",
+      "art",
+      "tech",
+      "design"
+    ],
+    "compact": false,
+    "ai_score": 35,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Branching dialogue and consequence design",
+      "Quest and mission structure",
+      "Character voice and worldbuilding",
+      "Script formatting and voice-over direction",
+      "Narrative tools (Twine, Ink, Unreal, Unity)",
+      "Environmental storytelling",
+      "Localisation-aware writing"
+    ],
+    "roles_list": [
+      "Game Writer",
+      "Narrative Designer",
+      "Quest Designer",
+      "Story Editor (Games)",
+      "Lore Writer",
+      "Interactive Fiction Writer",
+      "Narrative Lead",
+      "Localisation Writer"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "arts",
+      "design",
+      "computing",
+      "education"
+    ],
+    "match_interests": [
+      "words",
+      "art",
+      "tech",
+      "design"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
+    ]
+  },
+  {
+    "id": "art-gallery-manager-dealer",
+    "title": "Art Gallery Manager & Dealer",
+    "cat": "creative",
+    "catName": "Creative Arts & Design",
+    "icon": "palette",
+    "tagline": "Selling objects whose value depends on a story you have to believe in.",
+    "desc": "Running commercial galleries and private art sales: artist representation, exhibitions, pricing, collector relationships, art fairs, provenance and the logistics of shipping something irreplaceable.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Online catalogues and image search widen discovery, and AI-generated art complicates provenance and pricing. Trust, taste, and the relationship with a collector remain the core of the commercial gallery.",
+    "aiTag": "people",
+    "overview": "The art market is a strange mixture of aesthetic judgement, luxury retail and unregulated finance. A gallery manager runs exhibitions, writes catalogue copy, handles collectors, negotiates consignment terms, manages shipping and insurance, and keeps the books. A dealer may work independently, sourcing work and placing it with buyers. The work is relationship-intensive and income is uncertain: many galleries survive on a few major sales. Knowledge of art history and the market is essential, as is tolerance for art fairs, evening openings and wealthy clients with strong opinions. There is an ethical dimension - artists are often in a weak bargaining position, and the market's opacity invites abuse. Entry is through internships, art history degrees, auction house junior roles, or family businesses. It is a career for someone who loves art but is willing to treat it as a product, and who can keep a calm, persuasive conversation with both the artist and the buyer.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Art history, languages and economics help.",
+      "entranceExams": "Art history or fine arts degree admissions; business schools for the commercial side. Auction house internships are highly valued.",
+      "undergradDegrees": [
+        "B.A. in Art History",
+        "B.F.A.",
+        "B.B.A. / B.Com",
+        "B.A. in Cultural Studies or Economics"
+      ],
+      "postgradDegrees": [
+        "M.A. in Art History or Curatorial Studies",
+        "MBA",
+        "M.A. in Arts Management",
+        "LL.M. in Art Law (for provenance and restitution)"
+      ],
+      "certifications": [
+        "Appraisal certification (ASA)",
+        "Art law and provenance training",
+        "Auction house training programmes",
+        "Arts management certificates"
+      ],
+      "topInstitutes": [
+        "Sotheby's Institute of Art",
+        "Christie's Education",
+        "Jawaharlal Nehru University / MSU Baroda art history",
+        "Courtauld Institute of Art"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Gallery Assistant / Auction Junior): Hang shows, write labels, handle condition reports, and learn who the collectors actually are. Say little, learn a lot.",
+      "phase2": "Years 3-7 (Gallery Manager / Associate Dealer): Run an exhibition programme, price a consignment, negotiate with artists, and make a sale without overselling.",
+      "phase3": "Years 7+ (Gallery Director / Dealer / Owner): Own the programme and the collector base. Art fairs, estates, primary-market artists and secondary-market deals become the business."
+    },
+    "skills": {
+      "hardSkills": [
+        "Art historical knowledge and connoisseurship",
+        "Pricing, consignment and sales contracts",
+        "Exhibition planning and installation",
+        "Provenance research and condition reporting",
+        "Shipping, insurance and customs",
+        "Collector relationship management",
+        "Gallery accounting and fair logistics"
+      ],
+      "softSkills": [
+        "Taste and the language to explain it",
+        "Persuasion without pressure",
+        "Discretion with wealthy clients",
+        "Loyalty to artists under commercial pressure",
+        "Patience with slow sales cycles"
+      ]
+    },
+    "roles": [
+      "Gallery Manager",
+      "Art Dealer",
+      "Gallery Director",
+      "Art Consultant",
+      "Art Advisor",
+      "Exhibition Manager",
+      "Art Sales Specialist",
+      "Gallery Owner"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Loves art and people equally",
+        "Comfortable with uncertain income",
+        "Socially adept at events",
+        "Ethical about representing an artist"
+      ],
+      "workStyle": "Gallery, art fairs, auctions and collector dinners. Evening openings, weekends, and long quiet stretches. Small teams mean everyone does shipping and spreadsheets.",
+      "pros": [
+        "Immersion in art and interesting people",
+        "Travel for fairs and auctions",
+        "Entrepreneurial path to ownership",
+        "Cultural influence"
+      ],
+      "cons": [
+        "Unstable income and expensive cities",
+        "Elitism and access barriers",
+        "Artists' interests can conflict with sales",
+        "Provenance and forgery risks"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to sell art, curate it, or make it?",
+      "Can you stay honest with an artist while trying to close a sale?",
+      "Can you live with months of low income?"
+    ],
+    "resources": [
+      "Art Basel and India Art Fair market reports",
+      "Sotheby's Institute of Art resources",
+      "International Federation of Art Councils (IFACCA)",
+      "Art Tactic market analytics"
+    ],
+    "aka": [
+      "Gallery Manager",
+      "Art Dealer",
+      "Gallery Director",
+      "Art Consultant",
+      "Art Advisor",
+      "Gallery Owner",
+      "Exhibition Manager",
+      "Art Sales Specialist",
+      "Primary Market Dealer",
+      "Secondary Market Dealer"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "arts",
+      "design",
+      "management",
+      "commerce"
+    ],
+    "interests": [
+      "art",
+      "business",
+      "people",
+      "words"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Art historical knowledge and connoisseurship",
+      "Pricing, consignment and sales contracts",
+      "Exhibition planning and installation",
+      "Provenance research and condition reporting",
+      "Shipping, insurance and customs",
+      "Collector relationship management",
+      "Gallery accounting and fair logistics"
+    ],
+    "roles_list": [
+      "Gallery Manager",
+      "Art Dealer",
+      "Gallery Director",
+      "Art Consultant",
+      "Art Advisor",
+      "Exhibition Manager",
+      "Art Sales Specialist",
+      "Gallery Owner"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "arts",
+      "design",
+      "management",
+      "commerce"
+    ],
+    "match_interests": [
+      "art",
+      "business",
+      "people",
+      "words"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "creative"
+    ]
+  },
+  {
+    "id": "science-communicator-exhibit-developer",
+    "title": "Science Communicator & Exhibit Developer",
+    "cat": "creative",
+    "catName": "Creative Arts & Design",
+    "icon": "atom",
+    "tagline": "Making a complex idea land with a bored fourteen-year-old in a museum.",
+    "desc": "Translating science for public audiences through exhibits, planetarium shows, digital media, writing, festivals and museum programming. Includes content research, prototyping, evaluation and working with scientists and designers.",
+    "stream": "Any Stream (Science / Arts)",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "AI can draft explanations and generate visuals quickly, which raises the premium on accuracy, originality and audience insight. A model can explain a concept; it cannot watch a visitor walk past an exhibit and know why.",
+    "aiTag": "people",
+    "overview": "Science communication is a bridge profession: part journalist, part educator, part designer, part producer. A communicator might write a museum label, develop an interactive exhibit, host a podcast, run a science festival, or train scientists to speak to the public. The best work is grounded in research about what audiences actually understand and care about, not in what the scientist finds interesting. Employers include science museums and centres, planetariums, universities, research institutes, NGOs and science media. Entry is through science or communication degrees, museum experience, or journalism. The pay is modest relative to the years of expertise, but the work is intellectually rich and often deeply enjoyable. It is a good fit for someone who loves science, writes clearly, and enjoys watching an idea land. It is less good for someone who wants to do original research full time or who finds public engagement exhausting.",
+    "education": {
+      "highSchoolPrereqs": "Science and English at 10+2. A broad curiosity is more useful than a narrow specialisation.",
+      "entranceExams": "Science or communication degree admission. Master's programmes in science communication exist in several countries; museum roles often require experience more than a specific credential.",
+      "undergradDegrees": [
+        "B.Sc. in Physics, Biology or Environmental Science",
+        "B.A. in Journalism or Media Studies",
+        "B.Des. in Exhibition Design",
+        "B.Tech for the interactive side"
+      ],
+      "postgradDegrees": [
+        "M.Sc. in Science Communication",
+        "M.A. in Science Journalism",
+        "M.Des. in Exhibition Design",
+        "Museum studies postgraduate diploma"
+      ],
+      "certifications": [
+        "Museum evaluation and audience research training",
+        "Science writing workshops",
+        "Exhibit prototyping and fabrication skills",
+        "Planetarium / media production certificates"
+      ],
+      "topInstitutes": [
+        "Imperial College London science communication",
+        "University of Wisconsin science writing",
+        "National Council of Science Museums (India)",
+        "Srishti Manipal Institute (exhibition design)"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-2 (Content Assistant): Write clearly, learn a museum floor, and test your explanation on real visitors. Build a portfolio of accessible pieces.",
+      "phase2": "Years 2-5 (Communicator / Exhibit Developer): Own an exhibit or a media series. Work with scientists, designers and evaluators. Prototype early and kill your favourite idea when visitors ignore it.",
+      "phase3": "Years 5+ (Programme Lead / Senior Developer): Lead exhibitions, run a science centre programme, or become an independent communicator. Policy and public engagement roles open at research institutions."
+    },
+    "skills": {
+      "hardSkills": [
+        "Science research and fact-checking",
+        "Plain-language writing and storytelling",
+        "Exhibit development and prototyping",
+        "Audience evaluation and testing",
+        "Multimedia production (video, podcast, social)",
+        "Museum interpretation and education",
+        "Project and budget management"
+      ],
+      "softSkills": [
+        "Explaining without condescension",
+        "Listening to a visitor who did not understand",
+        "Balancing accuracy with clarity",
+        "Working with scientists who want every caveat",
+        "Creative patience through revisions"
+      ]
+    },
+    "roles": [
+      "Science Communicator",
+      "Exhibit Developer",
+      "Science Writer",
+      "Museum Educator",
+      "Science Media Producer",
+      "Public Engagement Officer",
+      "Interpretive Planner",
+      "Science Festival Coordinator"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Curious across many sciences",
+        "Writes clearly and enjoys revising",
+        "Likes audiences and testing ideas",
+        "Comfortable with modest pay for meaningful work"
+      ],
+      "workStyle": "Museum, studio or research institute. Mix of desk research, prototyping, visitor testing and event work. Deadlines around exhibition openings; weekends and festivals in some roles.",
+      "pros": [
+        "Meaningful public impact",
+        "Intellectually varied and creative",
+        "Collaboration with scientists and designers",
+        "Growing science-centre and digital sector"
+      ],
+      "cons": [
+        "Modest pay and limited senior roles",
+        "Project funding is fragile",
+        "Audience attention is hard won",
+        "Pressure to simplify can distort the science"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to explain science or do science?",
+      "Can you throw away a beautiful exhibit because parents ignored it?",
+      "Which medium draws you: writing, exhibits, audio, or live events?"
+    ],
+    "resources": [
+      "National Council of Science Museums (ncsm.gov.in)",
+      "Association of Science and Technology Centers (astc.org)",
+      "Science Writers' Association (sciencewriters.org)",
+      "International Science Centre and Science Museum Day resources"
+    ],
+    "aka": [
+      "Science Communicator",
+      "Exhibit Developer",
+      "Science Writer",
+      "Museum Educator",
+      "Science Media Producer",
+      "Public Engagement Officer",
+      "Interpretive Planner",
+      "Science Festival Coordinator",
+      "Science Journalist",
+      "Planetarium Educator"
+    ],
+    "edu": "master",
+    "degrees": [
+      "science",
+      "arts",
+      "design",
+      "education",
+      "computing"
+    ],
+    "interests": [
+      "science",
+      "words",
+      "teaching",
+      "design"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "arts",
+    "edu_code": "masters",
+    "exams": [],
+    "skills_list": [
+      "Science research and fact-checking",
+      "Plain-language writing and storytelling",
+      "Exhibit development and prototyping",
+      "Audience evaluation and testing",
+      "Multimedia production (video, podcast, social)",
+      "Museum interpretation and education",
+      "Project and budget management"
+    ],
+    "roles_list": [
+      "Science Communicator",
+      "Exhibit Developer",
+      "Science Writer",
+      "Museum Educator",
+      "Science Media Producer",
+      "Public Engagement Officer",
+      "Interpretive Planner",
+      "Science Festival Coordinator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "arts"
+    ],
+    "match_degrees": [
+      "science",
+      "arts",
+      "design",
+      "education",
+      "computing"
+    ],
+    "match_interests": [
+      "science",
+      "words",
+      "teaching",
+      "design"
+    ],
+    "match_edu": [
+      "masters"
+    ],
+    "match_fields": [
+      "creative"
+    ]
+  },
+  {
+    "id": "private-residence-household-manager",
+    "title": "Private Residence & Household Manager",
+    "cat": "service",
+    "catName": "Human Care & Services",
+    "icon": "home",
+    "tagline": "Running a household like a small business, with someone's home as the office.",
+    "desc": "Managing a private residence or estate: staff, maintenance, security, vendors, budgets, events, travel logistics and the standards of a household that must run quietly. Includes butler, house manager and estate director roles.",
+    "stream": "Any Stream",
+    "salary": "Not published",
+    "growth": "No published outlook",
+    "demand": "Steady",
+    "aiImpact": "Scheduling, inventory and vendor coordination are increasingly software-assisted. Discretion, anticipating a principal's needs, and handling a domestic emergency at night remain human.",
+    "aiTag": "people",
+    "overview": "This is a hospitality and operations career at the most personal scale. A private residence manager supervises staff, maintains a building and grounds, manages a household budget, coordinates contractors and security, and often handles travel and entertaining. The work requires absolute discretion, high standards and the ability to lead people who work where they live. It exists in wealthy households, diplomatic residences, heritage estates and hotels-Villas. Entry is through hospitality, butler training, property management or domestic service. Pay varies enormously; formal training and references matter. The job is deeply rewarding for someone who likes service, order and a close-knit team, but it can be isolating and demanding, with long hours and a blurred boundary between home and work. A professional manager treats the household as an operation with a budget and a code of conduct, not as a personality contest.",
+    "education": {
+      "highSchoolPrereqs": "Any stream at 10+2. Hospitality, home economics and business subjects help.",
+      "entranceExams": "No specific exam. Hospitality management or property management degrees are common; butler and estate management academies provide vocational training.",
+      "undergradDegrees": [
+        "B.Sc. in Hospitality and Hotel Administration",
+        "B.B.A. in Facility or Property Management",
+        "B.A. in Home Science",
+        "Any degree plus service experience"
+      ],
+      "postgradDegrees": [
+        "PG Diploma in Estate Management",
+        "MBA in Hospitality Management",
+        "Facilities management postgraduate courses",
+        "Protocol and event management training"
+      ],
+      "certifications": [
+        "Butler / household management academy certificate",
+        "Food safety and first aid",
+        "Security and access control training",
+        "Driver's licence and defensive driving",
+        "Property and vendor management certificates"
+      ],
+      "topInstitutes": [
+        "International Butler Academy",
+        "Institute of Hospitality (UK)",
+        "Hotel management institutes for the hospitality base",
+        "Estate management academies and private-service agencies"
+      ]
+    },
+    "roadmap": {
+      "phase1": "Years 0-3 (Household Staff / Assistant): Learn the standards, the family's routines, and how to be invisible in the right way. Master one area - food service, housekeeping, maintenance or administration.",
+      "phase2": "Years 3-7 (House Manager / Butler): Lead a team, manage the budget, run events, and handle vendors and security. Learn to keep a secret and to say no to the principal politely.",
+      "phase3": "Years 7+ (Estate Manager / Director of Residences): Multi-property responsibility, construction projects, staff development and family office coordination. Some move into luxury hotel management."
+    },
+    "skills": {
+      "hardSkills": [
+        "Household budgeting and vendor contracts",
+        "Staff management and scheduling",
+        "Property maintenance oversight",
+        "Formal service and event protocol",
+        "Security and access management",
+        "Travel and itinerary coordination",
+        "Inventory and wine/cellar management"
+      ],
+      "softSkills": [
+        "Discretion and loyalty",
+        "Anticipating needs before they are voiced",
+        "Managing staff with fairness and firmness",
+        "Grace under household crisis",
+        "Boundary setting with family and principals"
+      ]
+    },
+    "roles": [
+      "Estate Manager",
+      "Private Residence Manager",
+      "House Manager",
+      "Butler",
+      "Household Manager",
+      "Director of Residences",
+      "Private Service Manager",
+      "Property Estate Coordinator"
+    ],
+    "decisionFit": {
+      "traits": [
+        "Takes pride in a standard nobody sees",
+        "Discreet and loyal",
+        "Good at leading a small team",
+        "Comfortable with hierarchy and service"
+      ],
+      "workStyle": "A private home or estate, often residential or with long unsocial hours. Close proximity to a family, with formal boundaries and a high expectation of confidentiality. Travel with the family is possible.",
+      "pros": [
+        "A close, high-trust working relationship",
+        "Tangible quality and craftsmanship in daily life",
+        "Room and board sometimes included",
+        "Strong demand among wealthy and diplomatic households"
+      ],
+      "cons": [
+        "Blurred personal and professional boundaries",
+        "Isolation and dependence on one employer",
+        "Variable pay and few labour protections",
+        "Unpredictable hours and family politics"
+      ]
+    },
+    "reflectionQuestions": [
+      "Do you want to serve a family or manage a property team?",
+      "Can you keep a secret for decades?",
+      "How would you handle a principal's request that conflicts with your staff's dignity?"
+    ],
+    "resources": [
+      "Institute of Hospitality (instituteofhospitality.org)",
+      "International Butler Academy",
+      "Estate management professional bodies",
+      "Luxury hospitality and private service networks"
+    ],
+    "aka": [
+      "Private Residence Manager",
+      "House Manager",
+      "Butler",
+      "Household Manager",
+      "Property Estate Manager",
+      "Domestic Staff Manager",
+      "Private Service Manager",
+      "Director of Residences",
+      "Villa Manager"
+    ],
+    "edu": "bachelor",
+    "degrees": [
+      "management",
+      "commerce",
+      "vocational",
+      "any"
+    ],
+    "interests": [
+      "people",
+      "business",
+      "food",
+      "machines"
+    ],
+    "compact": false,
+    "ai_score": 25,
+    "ai_label": "Low exposure",
+    "regions": [
+      "in",
+      "us"
+    ],
+    "demand_tier": "Steady",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_display": "Not published",
+    "pay_by_region": {},
+    "growth_pct": null,
+    "growth_label": null,
+    "stream_code": "any",
+    "edu_code": "bachelors",
+    "exams": [],
+    "skills_list": [
+      "Household budgeting and vendor contracts",
+      "Staff management and scheduling",
+      "Property maintenance oversight",
+      "Formal service and event protocol",
+      "Security and access management",
+      "Travel and itinerary coordination",
+      "Inventory and wine/cellar management"
+    ],
+    "roles_list": [
+      "Estate Manager",
+      "Private Residence Manager",
+      "House Manager",
+      "Butler",
+      "Household Manager",
+      "Director of Residences",
+      "Private Service Manager",
+      "Property Estate Coordinator"
+    ],
+    "tools": null,
+    "match_streams": [
+      "any"
+    ],
+    "match_degrees": [
+      "management",
+      "commerce",
+      "vocational",
+      "any"
+    ],
+    "match_interests": [
+      "people",
+      "business",
+      "food",
+      "machines"
+    ],
+    "match_edu": [
+      "bachelors"
+    ],
+    "match_fields": [
+      "service"
     ]
   }
 ];

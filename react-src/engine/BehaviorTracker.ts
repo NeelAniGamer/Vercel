@@ -1,5 +1,5 @@
 /**
- * BehaviorTracker â€” Observes player driving behaviour each frame and
+ * BehaviorTracker — Observes player driving behaviour each frame and
  * accumulates telemetry for the adaptive quiz system (CorrectiveQuiz.ts).
  *
  * Call `tracker.update(dt, frameState)` every frame with the current
@@ -24,7 +24,7 @@ export interface FrameState {
   keys: Record<string, boolean>
   /** Whether the player is currently reversing */
   isReversing: boolean
-  /** Current road bounds (optional â€” for off-road detection) */
+  /** Current road bounds (optional — for off-road detection) */
   roadBounds?: { minX: number; maxX: number; minZ: number; maxZ: number }
   /** Speed limit for the current road (world units/sec) */
   speedLimit?: number
@@ -146,9 +146,9 @@ export class BehaviorTracker {
     }
 
     // Off-road detection (simple: if position is far from any axis-aligned road line)
-    // This is a lightweight heuristic â€” we check if the player is more than
+    // This is a lightweight heuristic — we check if the player is more than
     // OFF_ROAD_MARGIN units away from any road center.
-    // For a more accurate check, we'd need the full road list â€” but this heuristic
+    // For a more accurate check, we'd need the full road list — but this heuristic
     // works well for grid-based layouts.
     if (state.inVehicle && this._isLikelyOffRoad(state)) {
       this._offRoadEvents++
@@ -160,7 +160,7 @@ export class BehaviorTracker {
 
   /**
    * Simple off-road heuristic for grid-based layouts.
-   * Returns true if the position is far from a grid line (Â±OFF_ROAD_MARGIN).
+   * Returns true if the position is far from a grid line (±OFF_ROAD_MARGIN).
    */
   private _isLikelyOffRoad(state: FrameState): boolean {
     const { x, z } = state.position

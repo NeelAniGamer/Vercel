@@ -78,8 +78,6 @@ body.light-mode .apple-liquid-backdrop {
 .apple-glass-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(85px);
-  -webkit-filter: blur(85px);
   will-change: transform;
   animation: appleFloatCaustic 22s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
 }
@@ -741,8 +739,8 @@ body.lm .apple-orb-center { background: radial-gradient(circle, rgba(241, 245, 2
 .apple-glass .mo .md,
 .is-iphone .mo .md {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%), rgba(12, 18, 32, 0.88) !important;
-  backdrop-filter: blur(34px) saturate(210%) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(210%) !important;
+  backdrop-filter: blur(18px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(210%) !important;
   border-radius: 32px !important;
   border: 1px solid rgba(255, 255, 255, 0.25) !important;
   border-top: 1.5px solid rgba(255, 255, 255, 0.7) !important;
@@ -1198,8 +1196,8 @@ body.light-mode .ni-btn {
 .apple-glass .col-mobile-drawer .cmd-panel,
 .is-iphone .col-mobile-drawer .cmd-panel {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%), rgba(12, 18, 32, 0.88) !important;
-  backdrop-filter: blur(34px) saturate(215%) contrast(105%) brightness(1.12) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(215%) contrast(105%) brightness(1.12) !important;
+  backdrop-filter: blur(18px) saturate(215%) contrast(105%) brightness(1.12) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(215%) contrast(105%) brightness(1.12) !important;
   border-left: 1px solid rgba(255, 255, 255, 0.28) !important;
   box-shadow: -15px 0 50px rgba(0, 0, 0, 0.6) !important;
 }
@@ -1259,8 +1257,8 @@ body.light-mode .ni-btn {
 body.lm .col-mobile-drawer .cmd-panel,
 body.light-mode .col-mobile-drawer .cmd-panel {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.8) 100%) !important;
-  backdrop-filter: blur(34px) saturate(130%) contrast(102%) brightness(1.04) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(130%) contrast(102%) brightness(1.04) !important;
+  backdrop-filter: blur(18px) saturate(130%) contrast(102%) brightness(1.04) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(130%) contrast(102%) brightness(1.04) !important;
   border-left: 1px solid rgba(15, 23, 42, 0.1) !important;
   box-shadow: -15px 0 50px rgba(15, 23, 42, 0.12) !important;
 }
@@ -1427,5 +1425,13 @@ body.lm.apple-glass .arch-card {
 .arch-section {
   content-visibility: visible !important;
   contain: layout style !important;
+}
+
+@media (min-width: 1025px) {
+  .col-bottom-bar,
+  .apple-glass .col-bottom-bar,
+  .is-iphone .col-bottom-bar {
+    display: none !important;
+  }
 }
 

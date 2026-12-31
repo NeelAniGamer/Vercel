@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995"
-     crossorigin="anonymous"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070A14" id="themeMeta" />
@@ -41,22 +39,22 @@
         } catch (e) {}
       })()
     </script>
-    <meta name="description" content="Sitemap for Class Of Learners â€” navigate all pages including interactive 3D simulations, educational tools, and resources." />
+    <meta name="description" content="Sitemap for Class Of Learners — navigate all pages including interactive 3D simulations, educational tools, and resources." />
     <meta name="keywords" content="sitemap, Class Of Learners sitemap, site directory, navigation, projects directory, educational tools directory, Mumbai student projects, Three.js projects, typing tutor, solar engine, traffic simulator, gesture control, career guide" />
     <meta property="og:site_name" content="Class Of Learners" />
     <meta property="og:title" content="Sitemap | Class Of Learners" />
-    <meta property="og:description" content="Sitemap for Class Of Learners â€” navigate all pages including interactive 3D simulations, educational tools, and resources." />
+    <meta property="og:description" content="Sitemap for Class Of Learners — navigate all pages including interactive 3D simulations, educational tools, and resources." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/sitemap" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/default.jpg" />
     <meta property="og:image:alt" content="Class Of Learners site directory and sitemap" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Sitemap | Class Of Learners" />
-    <meta name="twitter:description" content="Sitemap for Class Of Learners â€” navigate all pages including interactive 3D simulations, educational tools, and resources." />
+    <meta name="twitter:description" content="Sitemap for Class Of Learners — navigate all pages including interactive 3D simulations, educational tools, and resources." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/default.jpg" />
     <meta name="robots" content="noindex, follow" />
     <title>Sitemap | Class Of Learners</title>
-    <link rel="icon" type="image/png" href="Icon.png" />
+    <link rel="icon" type="image/png" href="assets/images/Icon.png" />
     <meta name="google-site-verification" content="bWaer2b60VA1y3RMV48HYGPv8vlMUcvlFGxY3e6SAqU" />
     <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/sitemap" />
     <script type="application/ld+json">
@@ -80,18 +78,16 @@
           if (c) {
             var cfg = JSON.parse(c),
               p = window.location.pathname.split('/').pop() || 'home',
-              s = cfg.pages[p] || '200'
-            if (s === '503') {
-              document.write(
-                '<div style="display:flex;height:100vh;width:100vw;background:#070A14;color:#fff;flex-direction:column;justify-content:center;align-items:center;font-family:sans-serif;text-align:center;padding:20px"><div style="font-size:5rem;margin:0;font-weight:800;color:#F2B84B">503</div><h2>System Maintenance</h2><p style="color:#8C94B0">Check back soon.</p></div>'
-              )
-              window.stop()
-            }
-            if (s === '404') {
-              document.write(
-                '<div style="display:flex;height:100vh;width:100vw;background:#070A14;color:#fff;flex-direction:column;justify-content:center;align-items:center;font-family:sans-serif;text-align:center;padding:20px"><div style="font-size:5rem;margin:0;font-weight:800;color:#ef4444">404</div><h2>Page Not Found</h2><a href="/" style="margin-top:20px;color:#F2B84B;text-decoration:none;font-weight:bold">Return Home</a></div>'
-              )
-              window.stop()
+              s = (cfg && cfg.pages && cfg.pages[p]) || '200'
+            if (s === '503' || s === '404') {
+              document.addEventListener('DOMContentLoaded', function () {
+                try {
+                  document.body.innerHTML =
+                    s === '503'
+                      ? '<div style="display:flex;height:100vh;width:100vw;background:#070A14;color:#fff;flex-direction:column;justify-content:center;align-items:center;font-family:sans-serif;text-align:center;padding:20px"><div style="font-size:5rem;margin:0;font-weight:800;color:#F2B84B">503</div><h2>System Maintenance</h2><p style="color:#8C94B0">Check back soon.</p></div>'
+                      : '<div style="display:flex;height:100vh;width:100vw;background:#070A14;color:#fff;flex-direction:column;justify-content:center;align-items:center;font-family:sans-serif;text-align:center;padding:20px"><div style="font-size:5rem;margin:0;font-weight:800;color:#ef4444">404</div><h2>Page Not Found</h2><a href="/" style="margin-top:20px;color:#F2B84B;text-decoration:none;font-weight:bold">Return Home</a></div>'
+                } catch (e) {}
+              })
             }
           }
         } catch (e) {}
@@ -1356,7 +1352,7 @@
 
             <div class="top-nav-shield" aria-hidden="true"></div>
     <nav class="top-nav" id="topNav" data-page="sitemap">
-      <a href="/" class="nav-brand"><img src="Class.png" alt="Class Of Learners" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" /><span class="brand-name">Class Of Learners</span></a>
+      <a href="/" class="nav-brand"><img src="assets/images/Class.png" alt="Class Of Learners" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" /><span class="brand-name">Class Of Learners</span></a>
       <div class="nav-links" id="navLinks">
         <a href="/" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>Home</a>
         <a href="about" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>About</a>
@@ -1723,7 +1719,7 @@
       }
       window.addEventListener('load', removeLoader, { once: true })
 
-      // 2. Unified Theme Controller â€” syncs BOTH <html> and <body>
+      // 2. Unified Theme Controller — syncs BOTH <html> and <body>
       function applyTheme(isLight) {
         document.documentElement.classList.toggle('lm', isLight)
         document.body.classList.toggle('lm', isLight)
@@ -1880,6 +1876,25 @@
         });
       })();
 
+    </script>
+      <!-- AdSense deferred until user interaction or idle after load for 60 FPS -->
+    <script>
+      window.addEventListener('load', function () {
+        var injected = false
+        var injectAds = function () {
+          if (injected) {return}
+          injected = true
+          var s = document.createElement('script')
+          s.async = true
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995'
+          s.crossOrigin = 'anonymous'
+          document.body.appendChild(s)
+        }
+        ['pointerdown', 'keydown'].forEach(function (ev) {
+          window.addEventListener(ev, injectAds, { once: true, passive: true })
+        })
+        setTimeout(injectAds, 5500)
+      }, { once: true })
     </script>
   </body>
 </html>

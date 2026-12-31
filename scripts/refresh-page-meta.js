@@ -191,7 +191,10 @@ function buildTags(spec, html) {
     tags.push(`    <meta name="description" content="${spec.desc}" />`)
   }
   if (!has(html, /<meta\b[^>]*\bname\s*=\s*["']robots["']/i)) {
-    tags.push(`    <meta name="robots" content="${spec.robots}, nofollow" />`)
+    const directive = spec.robots === 'noindex'
+      ? 'noindex, nofollow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    tags.push(`    <meta name="robots" content="${directive}" />`)
   }
   if (!has(html, /<meta\b[^>]*\bproperty\s*=\s*["']og:title["']/i)) {
     tags.push(`    <meta property="og:title" content="${pageTitle}" />`)

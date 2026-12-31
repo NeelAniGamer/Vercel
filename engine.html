@@ -1,9 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995"
-     crossorigin="anonymous"></script>
-    <meta name="description" content="Solar System Visualization Engine â€” 3D interactive solar system with realistic orbits, planet data, and space exploration." />
+    <meta name="description" content="Solar System Visualization Engine — 3D interactive solar system with realistic orbits, planet data, and space exploration." />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Solar System Visualization Engine v3.3</title>
@@ -27,8 +25,8 @@
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <script defer src="col-router.js"></script>
-    <link rel="stylesheet" href="col-ui.css?v=1782446126.5715783" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
+    <link rel="stylesheet" href="col-ui.css?v=20261219-perf1" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261219-perf1" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -72,11 +70,11 @@
     <link rel="manifest" href="manifest.json" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-      <link rel="icon" type="image/png" href="Icon.png" />
+      <link rel="icon" type="image/png" href="assets/images/Icon.png" />
   
     <meta name="robots" content="noindex, nofollow" />
     <meta property="og:title" content="Solar System Visualization Engine v3.3" />
-    <meta property="og:description" content="The interactive solar system engine â€” Keplerian orbital mechanics, live telemetry, and planetary-scale rendering." />
+    <meta property="og:description" content="The interactive solar system engine — Keplerian orbital mechanics, live telemetry, and planetary-scale rendering." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/solar" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/solar.jpg" />
@@ -84,7 +82,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Solar System Visualization Engine v3.3" />
-    <meta name="twitter:description" content="The interactive solar system engine â€” Keplerian orbital mechanics, live telemetry, and planetary-scale rendering." />
+    <meta name="twitter:description" content="The interactive solar system engine — Keplerian orbital mechanics, live telemetry, and planetary-scale rendering." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/solar.jpg" />
   
     <style>
@@ -124,7 +122,7 @@
   </head>
   <body>
     <!-- Solar 3D Physics Engine v3.4 Skeleton Loading Screen -->
-    <div class="loader col-skeleton-screen sk-theme-amber" id="loader" role="status" aria-busy="true" aria-label="Loading Solar System Visualization Engine">
+    <div class="loader col-skeleton-screen sk-sweep sk-theme-amber" id="loader" role="status" aria-busy="true" aria-label="Loading Solar System Visualization Engine">
   <div class="sk-ambient-glow" aria-hidden="true"></div>
   <div class="sk-ambient-glow-left" aria-hidden="true"></div>
     <div class="sk-hud-corner sk-hud-tl" style="padding: 24px;" aria-hidden="true">
@@ -197,7 +195,7 @@
       <div id="home-content">
         <div id="home-badge">
           <span class="badge-dot"></span>
-          SOLAR ENGINE Â· v3.4
+          SOLAR ENGINE · v3.4
           <span class="badge-dot"></span>
         </div>
 
@@ -261,15 +259,15 @@
 
         <div id="home-keys">
           <span>SCROLL to zoom</span>
-          <span class="hk-dot">Â·</span>
+          <span class="hk-dot">·</span>
           <span>DRAG to orbit</span>
-          <span class="hk-dot">Â·</span>
+          <span class="hk-dot">·</span>
           <span>CLICK to explore</span>
           <button class="tab-btn" data-tab="discover">DISCOVER.</button>
         </div>
       </div>
 
-      <div id="home-credits">Engine Architecture Â· Neel, Ansh &amp; Aarush</div>
+      <div id="home-credits">Engine Architecture · Neel, Ansh &amp; Aarush</div>
     </div>
 
     <div id="top-bar">
@@ -538,14 +536,14 @@
       <span class="sb-sep">|</span>
       <span id="sb-selected">No object selected</span>
       <span class="sb-sep" style="margin-left: auto">|</span>
-      <span id="sb-hint">Click object to explore Â· ? for shortcuts</span>
+      <span id="sb-hint">Click object to explore · ? for shortcuts</span>
     </div>
 
-    <div id="dev-credits">Engine Architecture Â· Neel, Ansh &amp; Aarush</div>
+    <div id="dev-credits">Engine Architecture · Neel, Ansh &amp; Aarush</div>
 
     <div id="galaxy-label">
       <div id="gl-name">MILKY WAY GALAXY</div>
-      <div id="gl-sub">Diameter: ~105,700 light-years Â· ~400 billion stars</div>
+      <div id="gl-sub">Diameter: ~105,700 light-years · ~400 billion stars</div>
       <div id="gl-you">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         Our Solar System
@@ -930,7 +928,7 @@
       <span class="moon-entry-name" onclick="if(window._searchSelect)window._searchSelect('${name}')">${name}</span>
       <span class="moon-entry-badge">${d.typeBadge || 'MOON'}</span>
       <div class="moon-entry-facts">
-        <b>Diameter:</b> ${dia} &nbsp;Â·&nbsp; <b>Period:</b> ${period}<br>
+        <b>Diameter:</b> ${dia} &nbsp;·&nbsp; <b>Period:</b> ${period}<br>
         ${summary}
       </div>
     </div>`
@@ -1144,5 +1142,24 @@
     </script>
 
     <script defer type="module" src="logic.js?v=3.4.2"></script>
-  </body>
+      <!-- AdSense deferred until window.load for faster LCP -->
+    <script>
+      window.addEventListener('load', function () {
+        var injected = false
+        var injectAds = function () {
+          if (injected) {return}
+          injected = true
+          var s = document.createElement('script')
+          s.async = true
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995'
+          s.crossOrigin = 'anonymous'
+          document.body.appendChild(s)
+        }
+        ['pointerdown', 'keydown'].forEach(function (ev) {
+          window.addEventListener(ev, injectAds, { once: true, passive: true })
+        })
+        setTimeout(injectAds, 5500)
+      }, { once: true })
+    </script>
+</body>
 </html>

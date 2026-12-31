@@ -1,8 +1,8 @@
 
-const CACHE_NAME = "cast-desktop-v1";
+const CACHE_NAME = "cast-desktop-v2";
 const ASSETS = [
-    "./",
-    "./index.html",
+    "./CastFlow.html",
+    "./viewer-standalone.html",
     "./styles.css",
     "./app.js",
     "./manifest.json"

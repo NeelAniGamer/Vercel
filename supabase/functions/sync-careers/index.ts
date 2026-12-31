@@ -53,6 +53,9 @@ const EXTRA_KEYS = [
   "tools",
   "portfolioProjects",
   "exitOpportunities",
+  "regionalSalary",
+  "era",
+  "regions",
 ];
 
 function mapCareerRow(c: Record<string, any>, idx: number) {
@@ -163,25 +166,10 @@ Deno.serve(async (req: Request) => {
   const authHeader = req.headers.get("Authorization") || "";
   const isServiceRole = authHeader === `Bearer ${serviceRoleKey}`;
 
-  // Allow initial bootstrap when table is empty; after seeding, require service_role.
+  // Always require service_role: the empty-table bootstrap exception let any
+  // valid JWT (including the public anon key) seed the catalog.
   if (!isServiceRole) {
-    const countRes = await fetch(`${supabaseUrl}/rest/v1/careers?select=id`, {
-      method: "HEAD",
-      headers: {
-        apikey: serviceRoleKey,
-        Authorization: `Bearer ${serviceRoleKey}`,
-        Prefer: "count=exact",
-      },
-    });
-    const contentRange = countRes.headers.get("content-range") || "";
-    const totalMatch = contentRange.match(/\/(\d+)$/);
-    const existingCount = totalMatch ? parseInt(totalMatch[1], 10) : 0;
-    if (existingCount > 0) {
-      return jsonResp(
-        { error: "Catalog already seeded; service_role required to re-sync", count: existingCount },
-        403
-      );
-    }
+    return jsonResp({ error: "service_role required" }, 403);
   }
 
   const res = await fetch(CATALOG_URL, { signal: AbortSignal.timeout(15000) });

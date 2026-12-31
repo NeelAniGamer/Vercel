@@ -29,6 +29,7 @@ function isExternalOrNonFileUrl(url) {
     url.startsWith('blob:') ||
     url.startsWith('mailto:') ||
     url.startsWith('tel:') ||
+    // eslint-disable-next-line no-script-url
     url.startsWith('javascript:') ||
     url.startsWith('vbscript:') ||
     url.startsWith('//') ||

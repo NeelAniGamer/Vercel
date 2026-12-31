@@ -110,6 +110,52 @@ const FIELDS = [
   { id: 'Human Care & Services', label: 'Care & Personal Services', desc: 'Hospitality, protection, personal service' },
 ];
 
+// --- question 7: what matters most ------------------------------------------
+// A bounded tie-breaker (max 8 points). It reads either the numeric catalog
+// fields (when present) or the text fields the compass index actually returns.
+function salaryCeilingK(c) {
+  if (typeof c.salary_max === 'number') return c.salary_max;
+  const s = String(c.salary || '');
+  const us = [...s.matchAll(/\$\s*(\d+(?:\.\d+)?)\s*K/gi)].map(m => parseFloat(m[1]));
+  const inr = [...s.matchAll(/₹\s*(\d+(?:\.\d+)?)\s*(?:LPA|L\b)/gi)].map(m => parseFloat(m[1]));
+  const usMax = us.length ? Math.max(...us) : 0;
+  const inrMax = inr.length ? Math.max(...inr) : 0;
+  return Math.max(usMax, Math.round(inrMax * 1.2));
+}
+function growthPctOf(c) {
+  if (typeof c.growth_pct === 'number') return c.growth_pct;
+  const m = String(c.growth || '').match(/(-?\d+)%/);
+  return m ? parseInt(m[1], 10) : 0;
+}
+function aiPressure(c) {
+  if (typeof c.ai_score === 'number') return c.ai_score;
+  const tag = String(c.aiTag || c.ai_tag || '').toLowerCase();
+  return tag === 'exposed' ? 75 : tag === 'augmented' ? 50 : tag ? 25 : 45;
+}
+const PRIORITIES = {
+  money: { text: 'Fits your priority: earning potential', fn: c => {
+    const k = salaryCeilingK(c);
+    return k ? Math.min(8, Math.round(k / 25)) : 0;
+  } },
+  stability: { text: 'Fits your priority: steady demand', fn: c => {
+    const demand = String(c.demand_tier || c.demand || '');
+    let pts = /very high/i.test(demand) ? 7 : /high/i.test(demand) ? 6 : /medium/i.test(demand) ? 3 : 1;
+    if (aiPressure(c) < 40) pts += 1;
+    return Math.min(8, pts);
+  } },
+  impact: { text: 'Fits your priority: helping people', fn: c => (['Healthcare & Medicine', 'Education & Academia', 'Human Care & Services'].includes(c.catName) ? 8 : 0) },
+  creativity: { text: 'Fits your priority: creative work', fn: c => {
+    if (c.catName === 'Creative Arts & Design') return 8;
+    const ints = c.interests || [];
+    return (ints.includes('design') || ints.includes('art') || ints.includes('creative')) ? 4 : 0;
+  } },
+  growth: { text: 'Fits your priority: fast growth', fn: c => {
+    const g = growthPctOf(c);
+    return g > 0 ? Math.min(8, Math.round(g / 3)) : 0;
+  } },
+  balance: { text: 'Fits your priority: lower AI pressure', fn: c => Math.max(0, Math.round((70 - aiPressure(c)) / 8)) }
+};
+
 // --- weights ----------------------------------------------------------------
 // Absolute, not normalised. An earlier version scaled every profile against its
 // own best career, which meant every single answer set topped out at 92% and
@@ -184,6 +230,12 @@ function scoreCareer(c, a) {
     if (!g) continue;
     g.interests.forEach(i => pickedInterests.add(i));
     (g.bridge || []).forEach(i => bridgeInterests.add(i));
+  }
+  // Work-style answer bridges into the same interest model: it earns partial
+  // credit like an adjacency, never as much as an interest picked directly.
+  if (a.workStyle) {
+    const wg = INTEREST_GROUPS.find(x => x.id === a.workStyle);
+    if (wg) wg.interests.forEach(i => { if (!pickedInterests.has(i)) bridgeInterests.add(i); });
   }
   const careerInterests = new Set(c.interests || []);
   const iDirect = [...pickedInterests].filter(i => careerInterests.has(i));
@@ -274,6 +326,16 @@ function scoreCareer(c, a) {
         : careerTags <= 7 ? 'A fairly focused role'
         : 'A broad role that could take you several directions',
     });
+  }
+
+  // 7. priority tie-breaker
+  const pri = PRIORITIES[a.priority];
+  if (pri) {
+    const pts = pri.fn(c);
+    if (pts > 0) {
+      score += pts;
+      reasons.push({ q: 'priority', pts, text: pri.text });
+    }
   }
 
   return { id: c.id, raw: score, reasons, catName: c.catName };

@@ -1,9 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995"
-     crossorigin="anonymous"></script>
-    <meta name="description" content="Admin Command Center â€” Class Of Learners internal dashboard for managing projects, analytics, dynamic QR codes, user accounts, and system operations." />
+    <meta name="description" content="Admin Command Center — Class Of Learners internal dashboard for managing projects, analytics, dynamic QR codes, user accounts, and system operations." />
     <meta name="robots" content="noindex, nofollow" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" /></noscript>
 
-    <link rel="stylesheet" href="col-ui.css?v=1782446126.5715783" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
+    <link rel="stylesheet" href="col-ui.css?v=20261219-perf1" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261219-perf1" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -856,10 +854,10 @@ body.lm .fb span { color: #0369a1 !important; }
     <script defer src="col-auth.js"></script>
     <meta name="google-site-verification" content="bWaer2b60VA1y3RMV48HYGPv8vlMUcvlFGxY3e6SAqU" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="icon" type="image/png" href="Icon.png" />
+    <link rel="icon" type="image/png" href="assets/images/Icon.png" />
   
     <meta property="og:title" content="Admin Command Center | Class Of Learners" />
-    <meta property="og:description" content="Internal admin command center for Class Of Learners â€” manage dynamic QR codes, published apps, and site status." />
+    <meta property="og:description" content="Internal admin command center for Class Of Learners — manage dynamic QR codes, published apps, and site status." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/admin" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
@@ -867,7 +865,7 @@ body.lm .fb span { color: #0369a1 !important; }
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Admin Command Center | Class Of Learners" />
-    <meta name="twitter:description" content="Internal admin command center for Class Of Learners â€” manage dynamic QR codes, published apps, and site status." />
+    <meta name="twitter:description" content="Internal admin command center for Class Of Learners — manage dynamic QR codes, published apps, and site status." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/home.jpg" />
   </head>
   <body>
@@ -881,7 +879,7 @@ body.lm .fb span { color: #0369a1 !important; }
       })()
     </script>
     <!-- Mission Control Admin Skeleton Loading Screen -->
-    <div class="loader col-skeleton-screen sk-theme-sky" id="loader" role="status" aria-busy="true" aria-label="Loading Mission Control Operations">
+    <div class="loader col-skeleton-screen sk-sweep sk-theme-sky" id="loader" role="status" aria-busy="true" aria-label="Loading Mission Control Operations">
   <div class="sk-ambient-glow" aria-hidden="true"></div>
   <div class="sk-ambient-glow-left" aria-hidden="true"></div>
   <header class="sk-nav" aria-hidden="true">
@@ -941,7 +939,7 @@ body.lm .fb span { color: #0369a1 !important; }
     <!-- LOCK SCREEN -->
     <div class="lock-screen" id="lockScreen">
       <div class="lock-box" id="lockBoxContent">
-        <img src="Class.png" alt="Class Of Learners Logo" style="height: 56px; margin: 0 auto 20px; object-fit: contain; display: block" width="56" height="56" decoding="async" />
+        <img src="assets/images/Class.png" alt="Class Of Learners Logo" style="height: 56px; margin: 0 auto 20px; object-fit: contain; display: block" width="56" height="56" decoding="async" />
         <h2>System Terminal</h2>
         <p>Please authenticate with administrator credentials to access system controls.</p>
         <button class="gbtn" onclick="if (window.openGlobalLogin) window.openGlobalLogin()">
@@ -954,9 +952,9 @@ body.lm .fb span { color: #0369a1 !important; }
     </div>
 
     <!-- NAVBAR -->
-    <nav class="top-nav">
+    <nav class="top-nav" hidden inert aria-hidden="true">
       <a href="/" class="nav-brand">
-        <img src="Class.png" alt="Class Of Learners Logo" class="brand-logo" width="32" height="32" loading="lazy" decoding="async" />
+        <img src="assets/images/Class.png" alt="Class Of Learners Logo" class="brand-logo" width="32" height="32" loading="lazy" decoding="async" />
         <span class="mono">C:\COL\ADMIN&gt;</span>
       </a>
       <div class="nav-links">
@@ -965,7 +963,7 @@ body.lm .fb span { color: #0369a1 !important; }
       </div>
     </nav>
 
-    <div class="container">
+    <div class="container" hidden inert aria-hidden="true">
       <div class="header">
         <div>
           <h1>Mission Control</h1>
@@ -1055,7 +1053,7 @@ body.lm .fb span { color: #0369a1 !important; }
               <span id="qrCount" style="background: var(--card-sub); padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; border: 1px solid var(--border-light)">0</span>
             </div>
             <div style="display: flex; gap: 10px">
-              <a href="qr-editor.html" target="_blank" class="btn-action" style="text-decoration: none">
+              <a href="qr-editor.html" target="_blank" rel="noopener noreferrer" class="btn-action" style="text-decoration: none">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 Create QR
               </a>
@@ -1244,7 +1242,7 @@ body.lm .fb span { color: #0369a1 !important; }
           </div>
 
           <div style="width: 100%; overflow-x: auto; padding-bottom: 15px">
-            <iframe id="gh-preview" style="width: 100%; height: 600px; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; transition: width 0.3s ease; margin: 0 auto; display: block" src="about:blank"></iframe>
+            <iframe id="gh-preview" sandbox="allow-scripts allow-same-origin" style="width: 100%; height: 600px; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; transition: width 0.3s ease; margin: 0 auto; display: block" src="about:blank"></iframe>
           </div>
         </div>
       </div>
@@ -1295,11 +1293,21 @@ body.lm .fb span { color: #0369a1 !important; }
 
       function unlockTerminal(identifier) {
         adminUnlocked = true;
+        ['.top-nav', '.container', 'footer.sf'].forEach(sel => {
+          const el = document.querySelector(sel);
+          if (el) {
+            el.hidden = false;
+            el.inert = false;
+            el.removeAttribute('inert');
+            el.removeAttribute('aria-hidden');
+          }
+        });
         const lock = document.getElementById('lockScreen');
         if (lock) {
           lock.style.pointerEvents = 'none';
           lock.style.opacity = '0';
           lock.style.display = 'none';
+          lock.setAttribute('aria-hidden', 'true');
         }
         toast('Admin Session Verified: ' + (identifier || 'Administrator'), 'green');
         renderFeedback();
@@ -1351,7 +1359,10 @@ body.lm .fb span { color: #0369a1 !important; }
       document.addEventListener('DOMContentLoaded', checkAdminAccess);
 
       function doLogoutAdmin() {
+        adminUnlocked = false;
+        _memGhPat = '';
         sessionStorage.removeItem('col_admin_auth');
+        sessionStorage.removeItem('col_gh_pat');
         if (window.supabaseClient) {
           window.supabaseClient.auth.signOut().then(() => window.location.reload());
         } else {
@@ -1382,8 +1393,9 @@ body.lm .fb span { color: #0369a1 !important; }
           try {
             const { data, error } = await window.supabaseClient
               .from('feedback')
-              .select('*')
-              .order('created_at', { ascending: false });
+              .select('id, email, user_email, category, feedback_type, message, status, urgency, user_agent, device_info, created_at')
+              .order('created_at', { ascending: false })
+              .limit(200);
 
             if (!error && data && data.length > 0) {
               list = data;
@@ -1472,7 +1484,7 @@ body.lm .fb span { color: #0369a1 !important; }
               </div>
             </div>
             <div class="fb-msg">${escapeHtml(fb.message || '')}</div>
-            ${fb.user_agent ? `<div class="fb-meta-info">Client: ${escapeHtml(fb.user_agent)}</div>` : ''}
+            ${(fb.user_agent || fb.device_info) ? `<div class="fb-meta-info">Client: ${escapeHtml(fb.user_agent || fb.device_info)}</div>` : ''}
             <div class="fb-bot">
               <span class="fb-meta-info">${escapeHtml(dateStr)}</span>
               <div style="display:flex; gap:8px; align-items:center;">
@@ -1584,30 +1596,39 @@ body.lm .fb span { color: #0369a1 !important; }
           toast('No feedback data to export.', 'warning');
           return;
         }
-        if (format === 'json') {
-          const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(cachedFeedback, null, 2));
+        const safeCsvCell = v => {
+          const raw = String(v == null ? '' : v);
+          const guarded = /^[=+\-@\t\r]/.test(raw) ? "'" + raw : raw;
+          return '"' + guarded.replace(/"/g, '""') + '"';
+        };
+        const downloadBlob = (content, mime, filename) => {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
           const dl = document.createElement('a');
-          dl.setAttribute("href", dataStr);
-          dl.setAttribute("download", `col_feedback_export_${Date.now()}.json`);
+          dl.href = url;
+          dl.download = filename;
+          document.body.appendChild(dl);
           dl.click();
+          document.body.removeChild(dl);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+        if (format === 'json') {
+          downloadBlob(JSON.stringify(cachedFeedback, null, 2), 'application/json;charset=utf-8;', `col_feedback_export_${Date.now()}.json`);
           toast('Exported JSON successfully', 'green');
         } else {
           const headers = ['ID', 'Date', 'Category', 'App', 'Priority', 'Status', 'Author', 'Message'];
           const rows = cachedFeedback.map(f => [
-            `"${f.id || ''}"`,
-            `"${f.created_at ? new Date(f.created_at).toISOString() : ''}"`,
-            `"${(f.category || f.type || '').replace(/"/g, '""')}"`,
-            `"${(f.app || '').replace(/"/g, '""')}"`,
-            f.urgency || 1,
-            `"${f.status || 'open'}"`,
-            `"${(f.user_email || f.email || '').replace(/"/g, '""')}"`,
-            `"${(f.message || '').replace(/"/g, '""')}"`
+            safeCsvCell(f.id || ''),
+            safeCsvCell(f.created_at ? new Date(f.created_at).toISOString() : ''),
+            safeCsvCell(f.category || f.feedback_type || f.type || ''),
+            safeCsvCell(f.app || ''),
+            safeCsvCell(f.urgency || 1),
+            safeCsvCell(f.status || 'open'),
+            safeCsvCell(f.user_email || f.email || ''),
+            safeCsvCell(f.message || '')
           ]);
-          const csvContent = "data:text/csv;charset=utf-8," + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-          const dl = document.createElement('a');
-          dl.setAttribute("href", encodeURI(csvContent));
-          dl.setAttribute("download", `col_feedback_export_${Date.now()}.csv`);
-          dl.click();
+          const csvBody = [headers.join(','), ...rows.map(r => r.join(','))].join('\r\n');
+          downloadBlob(csvBody, 'text/csv;charset=utf-8;', `col_feedback_export_${Date.now()}.csv`);
           toast('Exported CSV successfully', 'green');
         }
       }
@@ -1621,7 +1642,7 @@ body.lm .fb span { color: #0369a1 !important; }
         cachedQrs = [];
         if (window.supabaseClient) {
           try {
-            const { data, error } = await window.supabaseClient.from('qr_codes').select('*').order('created_at', { ascending: false });
+            const { data, error } = await window.supabaseClient.from('qr_codes').select('id, short_code, title, qr_type, is_dynamic, destination_url, scans_count, created_at').order('created_at', { ascending: false }).limit(250);
             if (!error && data) cachedQrs = data;
           } catch (e) {
             console.warn('QR fetch error:', e);
@@ -1641,10 +1662,10 @@ body.lm .fb span { color: #0369a1 !important; }
                     id: id,
                     short_code: code,
                     title: q.title || 'Untitled QR',
-                    type: q.type || 'url',
+                    qr_type: q.qr_type || q.type || 'url',
                     is_dynamic: Boolean(q.is_dynamic),
-                    target_url: q.data || q.target_url || q.url || '#',
-                    scans: q.scans || 0,
+                    destination_url: q.destination_url || q.data || q.target_url || q.url || '',
+                    scans_count: q.scans_count ?? q.scans ?? 0,
                     created_at: q.date ? new Date(q.date).toISOString() : (q.created_at || new Date().toISOString())
                   });
                 }
@@ -1652,14 +1673,6 @@ body.lm .fb span { color: #0369a1 !important; }
             }
           }
         } catch (e) {}
-
-        if (cachedQrs.length === 0) {
-          cachedQrs = [
-            { id: 'qr-1', short_code: 'ati14', title: 'ATI 1.4 Native Installer', type: 'url', is_dynamic: true, target_url: 'https://classoflearners.com/ATI%201.4', scans: 428, created_at: '2026-10-15T10:00:00Z' },
-            { id: 'qr-2', short_code: 'castflow', title: 'CastFlow Screen Mirroring', type: 'app', is_dynamic: true, target_url: 'https://classoflearners.com/cast', scans: 194, created_at: '2026-10-18T14:30:00Z' },
-            { id: 'qr-3', short_code: 'traffic', title: 'Traffic Hero Simulator', type: 'game', is_dynamic: false, target_url: 'https://classoflearners.com/Traffic/Driving.html', scans: 832, created_at: '2026-10-01T09:00:00Z' }
-          ];
-        }
 
         filterQrs();
       }
@@ -1672,7 +1685,8 @@ body.lm .fb span { color: #0369a1 !important; }
         if (!tbody) return;
 
         let filtered = cachedQrs.filter(q => {
-          const matchQuery = !query || (q.short_code || '').toLowerCase().includes(query) || (q.title || '').toLowerCase().includes(query) || (q.target_url || '').toLowerCase().includes(query);
+          const dest = (q.destination_url || q.target_url || '').toLowerCase();
+          const matchQuery = !query || (q.short_code || '').toLowerCase().includes(query) || (q.title || '').toLowerCase().includes(query) || dest.includes(query);
           const matchType = typeFilter === 'all' || (typeFilter === 'dynamic' && q.is_dynamic) || (typeFilter === 'static' && !q.is_dynamic);
           return matchQuery && matchType;
         });
@@ -1684,32 +1698,50 @@ body.lm .fb span { color: #0369a1 !important; }
           return;
         }
 
-        tbody.innerHTML = filtered.map(q => `
+        tbody.innerHTML = filtered.map(q => {
+          const destUrl = q.destination_url || q.target_url || '';
+          const kind = q.qr_type || q.type || 'url';
+          const scans = q.scans_count ?? q.scans ?? 0;
+          return `
           <tr>
             <td><code style="color:var(--primary); font-weight:700">/${escapeHtml(q.short_code || q.id)}</code></td>
-            <td><b>${escapeHtml(q.title || 'Untitled QR')}</b> <span style="font-size:0.75rem; color:var(--text-muted)">(${escapeHtml(q.type || 'url')})</span></td>
+            <td><b>${escapeHtml(q.title || 'Untitled QR')}</b> <span style="font-size:0.75rem; color:var(--text-muted)">(${escapeHtml(kind)})</span></td>
             <td><span class="badge ${q.is_dynamic ? 'status-open' : 'status-resolved'}">${q.is_dynamic ? 'Dynamic' : 'Static'}</span></td>
-            <td><input type="text" class="banner-inp" data-qr-target-id="${escapeHtml(String(q.id))}" style="margin:0; padding:4px 8px; font-size:0.8rem; width:100%" value="${escapeHtml(q.target_url || '')}" /></td>
-            <td><span style="font-weight:700">${escapeHtml(String(q.scans || 0))}</span></td>
+            <td><input type="url" class="banner-inp" data-qr-target-id="${escapeHtml(String(q.id))}" style="margin:0; padding:4px 8px; font-size:0.8rem; width:100%" value="${escapeHtml(destUrl)}" /></td>
+            <td><span style="font-weight:700">${escapeHtml(String(scans))}</span></td>
             <td><span style="font-size:0.8rem; color:var(--text-muted)">${escapeHtml(new Date(q.created_at).toLocaleDateString())}</span></td>
             <td>
               <div style="display:flex; gap:6px">
-                <button class="btn-action" data-qr-copy="${escapeHtml(q.target_url || '')}">Copy</button>
+                <button class="btn-action" data-qr-copy="${escapeHtml(destUrl)}">Copy</button>
                 <button class="btn-danger-outline" data-qr-delete-id="${escapeHtml(String(q.id))}" style="padding:4px 8px; font-size:0.75rem">Delete</button>
               </div>
             </td>
-          </tr>
-        `).join('');
+          </tr>`;
+        }).join('');
       }
 
       async function updateQrTarget(id, newTarget) {
+        const trimmed = String(newTarget || '').trim();
+        let validUrl = false;
+        try {
+          const parsed = new URL(trimmed);
+          validUrl = parsed.protocol === 'http:' || parsed.protocol === 'https:';
+        } catch (e) {}
+        if (!validUrl) {
+          toast('Invalid destination URL (must begin with https:// or http://)', 'warning');
+          filterQrs();
+          return;
+        }
         if (window.supabaseClient) {
           try {
-            await window.supabaseClient.from('qr_codes').update({ target_url: newTarget }).eq('id', id);
+            await window.supabaseClient.from('qr_codes').update({ destination_url: trimmed }).eq('id', id);
           } catch(e) {}
         }
         const item = cachedQrs.find(q => String(q.id) === String(id));
-        if (item) item.target_url = newTarget;
+        if (item) {
+          item.destination_url = trimmed;
+          item.target_url = trimmed;
+        }
         toast('Target URL updated', 'green');
       }
 
@@ -1735,7 +1767,7 @@ body.lm .fb span { color: #0369a1 !important; }
         cachedUsers = [];
         if (window.supabaseClient) {
           try {
-            const { data, error } = await window.supabaseClient.from('profiles').select('*').order('created_at', { ascending: false });
+            const { data, error } = await window.supabaseClient.from('profiles').select('id, username, full_name, email, role, created_at').order('created_at', { ascending: false }).limit(250);
             if (!error && data) cachedUsers = data;
           } catch (e) {
             console.warn('Profiles fetch error:', e);
@@ -1979,7 +2011,7 @@ body.lm .fb span { color: #0369a1 !important; }
         const fbTotal = (cachedFeedback || []).length;
         const fbResolved = (cachedFeedback || []).filter(f => (f.status || '').toLowerCase() === 'resolved').length;
         const qrTotal = (cachedQrs || []).length;
-        const qrScans = (cachedQrs || []).reduce((acc, q) => acc + (parseInt(q.scans) || 0), 0);
+        const qrScans = (cachedQrs || []).reduce((acc, q) => acc + (parseInt(q.scans_count ?? q.scans, 10) || 0), 0);
         const userTotal = (cachedUsers || []).length;
 
         grid.innerHTML = `
@@ -2073,6 +2105,9 @@ body.lm .fb span { color: #0369a1 !important; }
         { path: 'download.html', label: 'Downloads Hub (download.html)' }
       ];
 
+      let _memGhPat = '';
+      try { sessionStorage.removeItem('col_gh_pat'); } catch (e) {}
+
       function saveGhToken() {
         const inp = document.getElementById('gh-token');
         const token = (inp ? inp.value : '').trim();
@@ -2080,8 +2115,9 @@ body.lm .fb span { color: #0369a1 !important; }
           toast('Please enter a GitHub PAT', 'warning');
           return;
         }
-        sessionStorage.setItem('col_gh_pat', token);
-        toast('GitHub Personal Access Token saved for this session.', 'green');
+        _memGhPat = token;
+        try { sessionStorage.removeItem('col_gh_pat'); } catch (e) {}
+        toast('GitHub Personal Access Token held in volatile memory only.', 'green');
         if (inp) inp.value = '';
       }
 
@@ -2105,7 +2141,7 @@ body.lm .fb span { color: #0369a1 !important; }
       function loadGhFileContent() {
         const select = document.getElementById('gh-file-select');
         const val = select ? select.value : '';
-        if (!val) return;
+        if (!val || !SITE_PAGES.some(p => p.path === val)) return;
 
         let previewContainer = document.getElementById('editor-preview-container');
         if (!previewContainer) {
@@ -2122,6 +2158,7 @@ body.lm .fb span { color: #0369a1 !important; }
           
           const iframe = document.createElement('iframe');
           iframe.id = 'editor-preview-iframe';
+          iframe.sandbox = 'allow-scripts allow-same-origin';
           iframe.style.width = '100%';
           iframe.style.height = '680px';
           iframe.style.border = 'none';
@@ -2134,6 +2171,7 @@ body.lm .fb span { color: #0369a1 !important; }
 
         const iframe = document.getElementById('editor-preview-iframe');
         if (iframe) {
+          iframe.sandbox = 'allow-scripts allow-same-origin';
           iframe.src = val;
           toast('Previewing: ' + val, 'info');
         }
@@ -2193,7 +2231,7 @@ body.lm .fb span { color: #0369a1 !important; }
       });
     </script>
 
-    <footer class="sf">
+    <footer class="sf" hidden inert aria-hidden="true">
       <div class="fi">
         <div class="fb"><span style="color: var(--primary); font-weight: 800">CoL</span> &middot; Class Of Learners Admin</div>
         <div class="fl">
@@ -2204,8 +2242,27 @@ body.lm .fb span { color: #0369a1 !important; }
           <a href="feedback">Feedback</a>
           <a href="download">Downloads</a>
         </div>
-        <div class="fc">&copy; 2026 Neel, Ansh, &amp; Aarush (Coâ€‘Founders).</div>
+        <div class="fc">&copy; 2026 Neel, Ansh, &amp; Aarush (Co&#8209;Founders).</div>
       </div>
     </footer>
-  </body>
+      <!-- AdSense deferred until window.load for faster LCP -->
+    <script>
+      window.addEventListener('load', function () {
+        var injected = false
+        var injectAds = function () {
+          if (injected) {return}
+          injected = true
+          var s = document.createElement('script')
+          s.async = true
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995'
+          s.crossOrigin = 'anonymous'
+          document.body.appendChild(s)
+        }
+        ['pointerdown', 'keydown'].forEach(function (ev) {
+          window.addEventListener(ev, injectAds, { once: true, passive: true })
+        })
+        setTimeout(injectAds, 5500)
+      }, { once: true })
+    </script>
+</body>
 </html>

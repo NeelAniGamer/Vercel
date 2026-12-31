@@ -111,7 +111,8 @@ configuration. The first group is verified automatically on every build.
 
 - Security headers and cache rules are defined in `vercel.json`: HSTS,
   `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, a referrer policy, a
-  permissions policy, and a report-only Content-Security-Policy.
+  permissions policy, `Cross-Origin-Opener-Policy`, `Origin-Agent-Cluster`, and an
+  enforcing `Content-Security-Policy`.
 - `X-Robots-Tag: noindex` is applied to internal routes (`/admin`, `/dashboard`,
   `/q`, `/qr`, `/rpg`, `/verify`, `/feedback`, `/sitemap`, and the internal
   `/Traffic/*` pages).
@@ -132,13 +133,36 @@ configuration. The first group is verified automatically on every build.
   secrets belong in environment variables that never enter the repository or the
   build artifact.
 
-### Continuous analysis
+### Continuous analysis & security bots
 
-- GitHub code scanning (CodeQL) analyzes maintained JavaScript/TypeScript and
-  Python source using `.github/codeql/codeql-config.yml`; generated output,
-  vendored libraries, and local agent directories are excluded.
-- DevSkim pattern scanning, Defender for DevOps, and Dependabot cover dependency
-  and secret hygiene across the root and the nested `Traffic/` package.
+- **GitHub CodeQL** analyzes maintained JavaScript/TypeScript and Python source
+  using `.github/codeql/codeql-config.yml`; generated output, vendored libraries,
+  and local agent directories are excluded.
+- **Gitleaks** (`.github/workflows/gitleaks.yml`) scans pushes, pull requests, and
+  a weekly schedule for accidentally committed secrets or tokens.
+- **Dependency Review** (`.github/workflows/dependency-review.yml`) blocks pull
+  requests that introduce high- or critical-severity vulnerable dependencies.
+- **Security & Type Checks** (`.github/workflows/security-checks.yml`) runs
+  `npm run typecheck`, `scripts/security-check.js`, and an advisory `npm audit` on
+  every push and pull request to `main`.
+- **DevSkim** (`.github/workflows/devskim.yml`), **Microsoft Defender for DevOps**
+  (`.github/workflows/defender-for-devops.yml`), and **Dependabot**
+  (`.github/dependabot.yml`) cover pattern scanning and weekly dependency updates
+  for root npm, `Traffic/` npm, and GitHub Actions.
+
+## Incident Response & Secret Rotation
+
+If a secret, service-role key, or credential is ever exposed in a commit, log, or
+deployment artifact:
+
+1. **Revoke and rotate immediately** in the issuing provider (Supabase, Vercel,
+   GitHub, Google Cloud, or Twilio). Never rely on deleting the commit alone.
+2. **Audit `dist/` and `config.json`** to verify no sensitive value shipped in the
+   static artifact.
+3. **Purge affected history** only when strictly necessary and coordinated with
+   repository maintainers, then verify with Gitleaks and `npm run verify:production`.
+4. **Add a regression check** to `scripts/security-check.js` or `.vercelignore`
+   to prevent recurrence.
 
 ## Data We Handle
 

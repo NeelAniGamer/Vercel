@@ -15,7 +15,7 @@ const excludedDirectories = new Set([
   'build', 'dist', 'dist-electron', 'dist-web', 'docs', 'electron',
   'recordings', 'screenshots', 'scripts', 'scratch', 'supabase', 'Cyberpunk', 'output',
   'tools', 'shots', 'research', 'FBX format', 'OBJ format', 'traffic-ts', 'skills', 'web',
-  '__pycache__', 'futurescape_series', 'shorts_career_indepth', 'real_footage'
+  '__pycache__', 'futurescape_series', 'shorts_career_indepth', 'real_footage', 'rattle'
 ]);
 
 const excludedFiles = new Set([
@@ -82,6 +82,7 @@ const excludedPaths = new Set([
   // only thing standing between that and a 1.3 GB deploy artifact.
   'vercel.json',
   'traffic-ts',
+  'assets/inspiration',
   'Terra3D/build',
   'Terra3D/dist',
   'Terra3D/app.py',
@@ -219,6 +220,18 @@ function assertSafeOutput(dir) {
     throw new Error(`Unsafe files copied to dist/: ${forbidden.join(', ')}`);
   }
 
+  // Top-level directory allow-list: any new root directory must be explicitly
+  // added here (or excluded in excludedDirectories) before it can ship to dist/.
+  const allowedTopLevelDirs = new Set([
+    '.well-known', 'Ansh', 'assets', 'cast', 'col-3d', 'og', 'Terra3D', 'Traffic'
+  ]);
+  const unexpectedDirs = fs.readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !allowedTopLevelDirs.has(entry.name))
+    .map((entry) => entry.name);
+  if (unexpectedDirs.length > 0) {
+    throw new Error(`Unexpected top-level director(ies) in dist/: ${unexpectedDirs.join(', ')}. Add to allowedTopLevelDirs or excludedDirectories in build.js.`);
+  }
+
   // The dead-model manifest is only safe while it is a strict subset of what
   // was actually observed. If someone hand-edits the list and drops a live
   // asset, that file silently disappears from the deploy and the level breaks
@@ -265,6 +278,18 @@ async function build() {
   
   copyDirSync(__dirname, distDir);
   copyTrafficPublicAssets();
+  // Serve the real indexable homepage (home.html) at `/` even on Vercel's static
+  // filesystem layer (which prefers dist/index.html over rewrites), while
+  // preserving the Studio Hub (index.html) at `/hub`.
+  const distIndex = path.join(distDir, 'index.html');
+  const distHome = path.join(distDir, 'home.html');
+  const distHub = path.join(distDir, 'hub.html');
+  if (fs.existsSync(distIndex)) {
+    fs.copyFileSync(distIndex, distHub);
+  }
+  if (fs.existsSync(distHome)) {
+    fs.copyFileSync(distHome, distIndex);
+  }
   assertSafeOutput(distDir);
   console.log("Static files copied successfully.");
 

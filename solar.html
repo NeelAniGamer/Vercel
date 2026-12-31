@@ -3,8 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995"
-     crossorigin="anonymous"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -73,8 +71,8 @@
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/solar.jpg" />
     <meta name="twitter:image:alt" content="Interactive 3D Solar Engine from Class Of Learners" />
     <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/solar" />
-    <title>Interactive Solar System Engine | Class Of Learners</title>
-    <link rel="icon" type="image/png" href="Icon.png" />
+    <title>3D Interactive Solar System Simulator | Solar Engine</title>
+    <link rel="icon" type="image/png" href="assets/images/Icon.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -108,9 +106,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" /></noscript>
-    <link rel="stylesheet" href="col-ui.css?v=20260923-nav3" />
-  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=optional" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=optional" /></noscript>
+    <link rel="stylesheet" href="col-ui.css?v=20261219-perf1" />
+  <link rel="stylesheet" href="col-skeleton.css?v=20261219-perf1" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -149,7 +147,7 @@
     </script>
     <noscript><link rel="stylesheet" href="/col-mobile.css" media="(max-width: 1024px)" /></noscript>
     <style>
-      /* â”€â”€â”€â”€ FORCE DEEP SPACE THEME FOR SOLAR â”€â”€â”€â”€ */
+      /* ──── FORCE DEEP SPACE THEME FOR SOLAR ──── */
       :root,
       body {
         --bg-1: #050200;
@@ -192,7 +190,7 @@
         text-transform: none;
       }
 
-      /* â”€â”€â”€â”€ CUSTOM SCROLLBAR (SOLAR) â”€â”€â”€â”€ */
+      /* ──── CUSTOM SCROLLBAR (SOLAR) ──── */
       ::-webkit-scrollbar {
         width: 12px;
       }
@@ -210,7 +208,7 @@
         background: var(--primary);
       }
 
-      /* â”€â”€â”€â”€ GLOBAL NAVBAR â”€â”€â”€â”€ */
+      /* ──── GLOBAL NAVBAR ──── */
       .top-nav {
         width: 100%;
         display: flex;
@@ -218,7 +216,7 @@
         align-items: center;
         padding: 20px 50px;
         background: var(--nav-bg);
-        backdrop-filter: blur(15px);
+        backdrop-filter: none;
         border-bottom: 1px solid var(--border-light);
         position: sticky;
         top: 0;
@@ -262,7 +260,7 @@
         color: var(--primary);
       }
 
-      /* â”€â”€â”€â”€ PROJECTS DROPDOWN â”€â”€â”€â”€ */
+      /* ──── PROJECTS DROPDOWN ──── */
       .dropdown {
         position: relative;
         display: inline-block;
@@ -358,7 +356,7 @@
         padding-left: 25px;
       }
 
-      /* â”€â”€â”€â”€ UTILITY BUTTONS â”€â”€â”€â”€ */
+      /* ──── UTILITY BUTTONS ──── */
       .nav-dl-btn {
         background: var(--primary);
         color: #000;
@@ -386,7 +384,7 @@
         display: none;
       }
 
-      /* â”€â”€â”€â”€ GLOBAL ACCOUNT UI â”€â”€â”€â”€ */
+      /* ──── GLOBAL ACCOUNT UI ──── */
       .nav-login-btn {
         background: rgba(255, 153, 85, 0.1);
         color: var(--primary);
@@ -443,13 +441,12 @@
         overflow: hidden;
       }
 
-      /* â”€â”€â”€â”€ STARRY BACKGROUND â”€â”€â”€â”€ */
+      /* ──── STARRY BACKGROUND ──── */
       .stars-bg {
         position: fixed;
-        top: -400px;
-        left: -400px;
-        width: calc(100vw + 800px);
-        height: calc(100vh + 800px);
+        inset: 0;
+        width: 100%;
+        height: 100%;
         z-index: -1;
         pointer-events: none;
         /* Layer 1: Slower, smaller stars */
@@ -457,8 +454,7 @@
           url('data:image/svg+xml;utf8,<svg width="400" height="400" xmlns="http://www.w3.org/2000/svg"><circle cx="25" cy="45" r="1" fill="%23fff" opacity="0.6"/><circle cx="112" cy="88" r="1.5" fill="%23fff" opacity="0.4"/><circle cx="180" cy="21" r="1" fill="%23fff" opacity="0.8"/><circle cx="275" cy="220" r="2" fill="%23fff" opacity="0.3"/><circle cx="340" cy="90" r="1" fill="%23fff" opacity="0.7"/><circle cx="120" cy="320" r="1.5" fill="%23fff" opacity="0.5"/><circle cx="380" cy="350" r="1" fill="%23fff" opacity="0.8"/><circle cx="210" cy="180" r="1" fill="%23fff" opacity="0.9"/><circle cx="60" cy="270" r="1" fill="%23fff" opacity="0.6"/><circle cx="310" cy="280" r="1.5" fill="%23fff" opacity="0.5"/></svg>')
           repeat;
         /* GPU-composited drift (was background-position: full-viewport repaint every frame) */
-        animation: starDriftT1 100s linear infinite;
-        will-change: transform;
+        animation: none;
         opacity: 0.8;
       }
       .stars-bg::after {
@@ -472,8 +468,7 @@
         background: transparent
           url('data:image/svg+xml;utf8,<svg width="300" height="300" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="60" r="1.5" fill="%23fff" opacity="0.5"/><circle cx="150" cy="120" r="1" fill="%23fff" opacity="0.7"/><circle cx="220" cy="40" r="1" fill="%23fff" opacity="0.4"/><circle cx="90" cy="210" r="2" fill="%23fff" opacity="0.6"/><circle cx="260" cy="250" r="1" fill="%23fff" opacity="0.5"/></svg>')
           repeat;
-        animation: starDriftT2 150s linear infinite reverse;
-        will-change: transform;
+        animation: none;
       }
       /* Tile-matched translate loops: 400px/400px and 300px/300px tiles = seamless, zero repaint */
       @keyframes starDriftT1 {
@@ -493,7 +488,7 @@
         }
       }
 
-      /* â”€â”€â”€â”€ CENTERED HERO SECTION â”€â”€â”€â”€ */
+      /* ──── CENTERED HERO SECTION ──── */
       .game-hero {
         width: 100%;
         padding: 160px 20px 80px;
@@ -590,7 +585,7 @@
         transition: 0.3s;
         text-transform: uppercase;
         letter-spacing: 1px;
-        backdrop-filter: blur(5px);
+        backdrop-filter: none;
       }
       .btn-demo:hover {
         background: var(--primary);
@@ -599,7 +594,7 @@
         box-shadow: 0 10px 30px var(--primary-glow);
       }
 
-      /* â”€â”€â”€â”€ UPGRADED SOLAR FEATURE CARDS WITH ANIMATIONS â”€â”€â”€â”€ */
+      /* ──── UPGRADED SOLAR FEATURE CARDS WITH ANIMATIONS ──── */
       .features-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -619,7 +614,7 @@
         padding: 40px 30px;
         position: relative;
         overflow: hidden;
-        backdrop-filter: blur(10px);
+        backdrop-filter: none;
         box-shadow:
           inset 0 0 20px rgba(0, 0, 0, 0.5),
           0 15px 30px rgba(0, 0, 0, 0.8);
@@ -665,8 +660,6 @@
         border-left: 2px solid var(--primary);
         border-right: 2px solid var(--primary);
         border-radius: 17px 17px 0 0;
-        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 40%, rgba(0, 0, 0, 0) 100%);
-        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 40%, rgba(0, 0, 0, 0) 100%);
         opacity: 0;
         transition: opacity 0.4s;
         pointer-events: none;
@@ -705,7 +698,7 @@
         font-weight: bold;
         margin-bottom: 25px;
         position: relative;
-        animation: solarPulse 3s infinite ease-in-out;
+        animation: none;
         transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       }
       .icon-wrapper::before,
@@ -793,7 +786,7 @@
         border-color: rgba(255, 153, 85, 0.5);
       }
 
-      /* â”€â”€â”€â”€ SYSTEM SNAPSHOTS GALLERY â”€â”€â”€â”€ */
+      /* ──── SYSTEM SNAPSHOTS GALLERY ──── */
       .gallery-title {
         text-align: center;
         font-size: 2.5rem;
@@ -854,12 +847,12 @@
         font-weight: bold;
         padding: 6px 12px;
         border-radius: 4px;
-        backdrop-filter: blur(5px);
+        backdrop-filter: none;
         z-index: 5;
         box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
       }
 
-      /* â”€â”€â”€â”€ PLANETARY DATABASE (SOLAR) â”€â”€â”€â”€ */
+      /* ──── PLANETARY DATABASE (SOLAR) ──── */
       .db-section {
         width: 90%;
         max-width: 1200px;
@@ -916,7 +909,7 @@
         color: var(--text-main);
       }
 
-      /* â”€â”€â”€â”€ DOUBT SOLVER (SOLAR) â”€â”€â”€â”€ */
+      /* ──── DOUBT SOLVER (SOLAR) ──── */
       .doubt-section {
         width: 90%;
         max-width: 860px;
@@ -1003,7 +996,7 @@
         }
       }
 
-      /* â”€â”€â”€â”€ UPGRADED ENGINE CONTAINER BOX (SOLAR) â”€â”€â”€â”€ */
+      /* ──── UPGRADED ENGINE CONTAINER BOX (SOLAR) ──── */
       .engine-container {
         width: 95%;
         max-width: 1600px;
@@ -1059,7 +1052,7 @@
         font-size: 0.75rem;
         font-weight: 800;
         letter-spacing: 1px;
-        animation: warningPulse 2s infinite alternate;
+        animation: none;
       }
       @keyframes warningPulse {
         0% {
@@ -1070,7 +1063,7 @@
         }
       }
 
-      /* â”€â”€â”€â”€ UPGRADED ENGINE OVERLAY (SOLAR) â”€â”€â”€â”€ */
+      /* ──── UPGRADED ENGINE OVERLAY (SOLAR) ──── */
       .engine-overlay {
         position: absolute;
         top: 41px;
@@ -1078,7 +1071,7 @@
         right: 0;
         bottom: 0;
         background: radial-gradient(circle at center, rgba(15, 7, 2, 0.9) 0%, rgba(2, 1, 0, 0.98) 100%);
-        backdrop-filter: blur(8px);
+        backdrop-filter: none;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -1096,7 +1089,8 @@
         box-shadow: 0 0 20px rgba(255, 153, 85, 0.6);
         top: 0;
         left: 0;
-        animation: scan 3s linear infinite;
+        animation: none;
+        top: 48%;
         opacity: 0.5;
         pointer-events: none;
       }
@@ -1151,12 +1145,13 @@
       .ring-1 {
         width: 100%;
         height: 100%;
-        animation: radarPulse 2s infinite ease-out;
+        animation: none;
+        opacity: 0.35;
       }
       .ring-2 {
         width: 100%;
         height: 100%;
-        animation: radarPulse 2s infinite ease-out 1s;
+        display: none;
       }
       @keyframes radarPulse {
         0% {
@@ -1212,7 +1207,7 @@
         display: flex;
         align-items: center;
         gap: 15px;
-        backdrop-filter: blur(5px);
+        backdrop-filter: none;
         transition: 0.3s;
       }
       .gesture-card:hover {
@@ -1295,7 +1290,7 @@
         touch-action: pan-y;
       }
 
-      /* â”€â”€â”€â”€ ANIMATION TRIGGERS â”€â”€â”€â”€ */
+      /* ──── ANIMATION TRIGGERS ──── */
       .anim-target {
         opacity: 0;
         transform: translateY(30px);
@@ -1306,7 +1301,7 @@
         transform: translateY(0) !important;
       }
       .cursor-blink {
-        animation: blink 1s step-end infinite;
+        animation: none;
         color: var(--primary);
       }
       @keyframes blink {
@@ -1328,14 +1323,14 @@
         transform: translateY(0);
       }
 
-      /* â”€â”€â”€â”€ FOOTER â”€â”€â”€â”€ */
+      /* ──── FOOTER ──── */
       .site-footer {
         width: 100%;
         padding: 40px 20px 30px;
         text-align: center;
         border-top: 1px solid var(--border-light);
         background: var(--nav-bg);
-        backdrop-filter: blur(10px);
+        backdrop-filter: none;
         margin-top: auto;
       }
       .footer-links {
@@ -1363,12 +1358,12 @@
         text-transform: none;
       }
 
-      /* â”€â”€â”€â”€ UNIVERSAL AUTHENTICATION MODAL CSS (SOLAR THEME) â”€â”€â”€â”€ */
+      /* ──── UNIVERSAL AUTHENTICATION MODAL CSS (SOLAR THEME) ──── */
       .mo {
         position: fixed;
         inset: 0;
         background: rgba(0, 0, 0, 0.85);
-        backdrop-filter: blur(15px);
+        backdrop-filter: none;
         z-index: 2000;
         display: flex;
         align-items: center;
@@ -1383,7 +1378,7 @@
       }
       .md {
         background: rgba(10, 5, 2, 0.85);
-        backdrop-filter: blur(20px);
+        backdrop-filter: none;
         border: 1px solid rgba(255, 153, 85, 0.3);
         border-radius: 24px;
         width: 90%;
@@ -1591,7 +1586,7 @@
           left: 0;
           width: 100%;
           background: var(--nav-bg);
-          backdrop-filter: blur(15px);
+          backdrop-filter: none;
           border-radius: 16px;
           padding: 20px;
           flex-direction: column;
@@ -1638,7 +1633,7 @@
         }
       }
 
-      /* â”€â”€â”€â”€ SOLAR LIGHT MODE (WCAG 2.2 AA COMPLIANT) â”€â”€â”€â”€ */
+      /* ──── SOLAR LIGHT MODE (WCAG 2.2 AA COMPLIANT) ──── */
       body.lm {
         --bg-1: #fbfaf5;
         --bg-2: #f1efe6;
@@ -1873,7 +1868,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   </head>
   <body>
-    <div class="loader col-skeleton-screen sk-theme-solar" id="loader" role="status" aria-busy="true" aria-label="Loading Solar 3D Engine">
+    <div class="loader col-skeleton-screen sk-sweep sk-theme-solar" id="loader" role="status" aria-busy="true" aria-label="Loading Solar 3D Engine">
   <div class="sk-ambient-glow" aria-hidden="true"></div>
   <div class="sk-ambient-glow-left" aria-hidden="true"></div>
   <header class="sk-nav" aria-hidden="true">
@@ -1942,7 +1937,7 @@
 
             <div class="top-nav-shield" aria-hidden="true"></div>
     <nav class="top-nav" id="topNav" data-page="projects">
-      <a href="/" class="nav-brand"><img src="Class.png" alt="Class Of Learners" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" /><span class="brand-name">Class Of Learners</span></a>
+      <a href="/" class="nav-brand"><img src="assets/images/Class.png" alt="Class Of Learners" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" /><span class="brand-name">Class Of Learners</span></a>
       <div class="nav-links" id="navLinks">
         <a href="/" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>Home</a>
         <a href="about" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>About</a>
@@ -1959,10 +1954,10 @@
               <a href="solar" class="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="12" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>Solar Engine</a>
               <a href="gesture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 010 8h-1" /><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" /><line x1="6" y1="1" x2="6" y2="4" /><line x1="10" y1="1" x2="10" y2="4" /><line x1="14" y1="1" x2="14" y2="4" /></svg>Perceptus Flow</a>
               <a href="rpg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>RPG Game</a>
-              <a href="qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="1" /><rect x="14" y="2" width="8" height="8" rx="1" /><rect x="2" y="14" width="8" height="8" rx="1" /><rect x="14" y="14" width="4" height="4" /><rect x="20" y="14" width="2" height="2" /><rect x="14" y="20" width="2" height="2" /><rect x="20" y="20" width="2" height="2" /></svg>QR Studio Matrix</a>
+              <a href="qr-editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="1" /><rect x="14" y="2" width="8" height="8" rx="1" /><rect x="2" y="14" width="8" height="8" rx="1" /><rect x="14" y="14" width="4" height="4" /><rect x="20" y="14" width="2" height="2" /><rect x="14" y="20" width="2" height="2" /><rect x="20" y="20" width="2" height="2" /></svg>KoraQR Studio</a>
               <a href="Terra3D/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" /></svg>Terra3D Atlas</a>
               <a href="Career"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>Career Compass</a>
-              <a href="Database_Logic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /><line x1="9" y1="7" x2="16" y2="7" /><line x1="9" y1="11" x2="14" y2="11" /></svg>Database Logic DB</a>
+              <a href="civiclogic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /><line x1="9" y1="7" x2="16" y2="7" /><line x1="9" y1="11" x2="14" y2="11" /></svg>CivicLogic DB</a>
               <a href="CastFlow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>CastFlow Studio</a>
               <a href="cereal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="23" /><line x1="8" y1="23" x2="16" y2="23" /></svg>Cereal AI App</a>
             </div>
@@ -2068,11 +2063,11 @@
     <div class="gallery-grid">
       <div class="snapshot-card anim-target">
         <div class="snapshot-overlay">CAM_01: ORBITAL_VIEW</div>
-        <img src="solar.webp" alt="Solar Engine View 1" width="800" height="436" loading="lazy" decoding="async" />
+        <img src="assets/images/solar.webp" alt="Solar Engine View 1" width="800" height="436" loading="lazy" decoding="async" />
       </div>
       <div class="snapshot-card anim-target" style="transition-delay: 0.15s">
         <div class="snapshot-overlay">CAM_02: TELEMETRY_DATA</div>
-        <img src="solar 2.webp" alt="Solar Engine View 2" width="800" height="436" loading="lazy" decoding="async" />
+        <img src="assets/images/solar 2.webp" alt="Solar Engine View 2" width="800" height="436" loading="lazy" decoding="async" />
       </div>
     </div>
 
@@ -2084,7 +2079,7 @@
           <span class="planet-tag">Star</span>
           <ul class="planet-facts">
             <li><strong>Type:</strong> G-type main-sequence star holding 99.86% of the solar system's mass.</li>
-            <li><strong>Size:</strong> About 1.39 million km wide, with a surface near 5,505Â°C and core near 15 million Â°C.</li>
+            <li><strong>Size:</strong> About 1.39 million km wide, with a surface near 5,505°C and core near 15 million °C.</li>
             <li><strong>Light time:</strong> Sunlight takes about 8 minutes 20 seconds to reach Earth.</li>
           </ul>
         </div>
@@ -2093,7 +2088,7 @@
           <span class="planet-tag">Rocky Planet</span>
           <ul class="planet-facts">
             <li><strong>Distance:</strong> 57.9 million km from the Sun; one orbit takes only 88 Earth days.</li>
-            <li><strong>Temperature:</strong> Swings from -180Â°C at night to 430Â°C during the day.</li>
+            <li><strong>Temperature:</strong> Swings from -180°C at night to 430°C during the day.</li>
             <li><strong>Moons:</strong> None. Its thin exosphere cannot trap heat.</li>
           </ul>
         </div>
@@ -2101,7 +2096,7 @@
           <div class="planet-name">Venus</div>
           <span class="planet-tag">Rocky Planet</span>
           <ul class="planet-facts">
-            <li><strong>Heat:</strong> Hottest planet at 465Â°C due to a runaway CO2 greenhouse atmosphere.</li>
+            <li><strong>Heat:</strong> Hottest planet at 465°C due to a runaway CO2 greenhouse atmosphere.</li>
             <li><strong>Spin:</strong> Rotates backward; one day (243 Earth days) lasts longer than its year (225 days).</li>
             <li><strong>Moons:</strong> None. Crushing surface pressure, about 92 times Earth's.</li>
           </ul>
@@ -2111,7 +2106,7 @@
           <span class="planet-tag">Rocky Planet</span>
           <ul class="planet-facts">
             <li><strong>Life:</strong> Only known world with life; oceans cover about 71% of the surface.</li>
-            <li><strong>Year:</strong> 365.25 days, with a 23.5Â° axial tilt that drives the seasons.</li>
+            <li><strong>Year:</strong> 365.25 days, with a 23.5° axial tilt that drives the seasons.</li>
             <li><strong>Moons:</strong> One (the Moon), which helps keep that tilt steady.</li>
           </ul>
         </div>
@@ -2146,8 +2141,8 @@
           <div class="planet-name">Uranus</div>
           <span class="planet-tag">Ice Giant</span>
           <ul class="planet-facts">
-            <li><strong>Tilt:</strong> Tilted sideways at 98Â°, so it rolls around the Sun on its side.</li>
-            <li><strong>Cold:</strong> Coldest planetary atmosphere at -224Â°C, tinted blue-green by methane.</li>
+            <li><strong>Tilt:</strong> Tilted sideways at 98°, so it rolls around the Sun on its side.</li>
+            <li><strong>Cold:</strong> Coldest planetary atmosphere at -224°C, tinted blue-green by methane.</li>
             <li><strong>Moons:</strong> 28 known moons and faint, dark rings.</li>
           </ul>
         </div>
@@ -2230,14 +2225,14 @@
     <script>
       ;(function () {
         var SOLAR_KB = [
-          { keys: ['sun', 'star', 'solar'], title: 'The Sun', answer: '<strong>The Sun:</strong> A G-type star holding 99.86% of the solar system mass. It is about 1.39 million km wide, with a surface near 5,505Â°C, and sunlight takes about 8 minutes 20 seconds to reach Earth.' },
-          { keys: ['mercury', 'closest', 'smallest'], title: 'Mercury', answer: '<strong>Mercury:</strong> The closest and smallest planet at 57.9 million km out, completing an orbit in 88 days. With almost no atmosphere, temperatures swing from -180Â°C at night to 430Â°C by day, and it has no moons.' },
-          { keys: ['venus', 'hottest', 'hot'], title: 'Venus', answer: '<strong>Venus:</strong> The hottest planet at 465Â°C because thick CO2 clouds trap heat in a runaway greenhouse effect. It rotates backward, so one Venus day (243 Earth days) lasts longer than its year (225 days).' },
-          { keys: ['earth', 'life', 'home', 'water', 'seasons'], title: 'Earth', answer: '<strong>Earth:</strong> The only known world with life. Oceans cover 71% of the surface, one year is 365.25 days, and a 23.5Â° axial tilt creates the seasons. Our single Moon keeps that tilt steady.' },
+          { keys: ['sun', 'star', 'solar'], title: 'The Sun', answer: '<strong>The Sun:</strong> A G-type star holding 99.86% of the solar system mass. It is about 1.39 million km wide, with a surface near 5,505°C, and sunlight takes about 8 minutes 20 seconds to reach Earth.' },
+          { keys: ['mercury', 'closest', 'smallest'], title: 'Mercury', answer: '<strong>Mercury:</strong> The closest and smallest planet at 57.9 million km out, completing an orbit in 88 days. With almost no atmosphere, temperatures swing from -180°C at night to 430°C by day, and it has no moons.' },
+          { keys: ['venus', 'hottest', 'hot'], title: 'Venus', answer: '<strong>Venus:</strong> The hottest planet at 465°C because thick CO2 clouds trap heat in a runaway greenhouse effect. It rotates backward, so one Venus day (243 Earth days) lasts longer than its year (225 days).' },
+          { keys: ['earth', 'life', 'home', 'water', 'seasons'], title: 'Earth', answer: '<strong>Earth:</strong> The only known world with life. Oceans cover 71% of the surface, one year is 365.25 days, and a 23.5° axial tilt creates the seasons. Our single Moon keeps that tilt steady.' },
           { keys: ['mars', 'red', 'olympus', 'phobos', 'deimos'], title: 'Mars', answer: '<strong>Mars:</strong> The Red Planet, colored by iron oxide dust beneath a thin CO2 sky. It is home to Olympus Mons, a 22 km volcano, two tiny moons (Phobos and Deimos), and a 24.6-hour day.' },
           { keys: ['jupiter', 'largest', 'biggest', 'red spot', 'ganymede'], title: 'Jupiter', answer: '<strong>Jupiter:</strong> The largest planet; over 1,300 Earths fit inside. Its Great Red Spot is a centuries-old storm wider than Earth. It has 95 known moons, including Ganymede, the biggest moon of any planet.' },
           { keys: ['saturn', 'rings', 'titan', 'float'], title: 'Saturn', answer: '<strong>Saturn:</strong> Known for rings of ice and rock only meters thick. It is the least dense planet and would float in water. Among its 146 moons, Titan has a thick nitrogen atmosphere.' },
-          { keys: ['uranus', 'tilt', 'sideways', 'coldest', 'cold'], title: 'Uranus', answer: '<strong>Uranus:</strong> An ice giant knocked sideways at a 98Â° tilt, so it rolls around the Sun. Methane gives it a blue-green color, and at -224Â°C it has the coldest atmosphere of any planet.' },
+          { keys: ['uranus', 'tilt', 'sideways', 'coldest', 'cold'], title: 'Uranus', answer: '<strong>Uranus:</strong> An ice giant knocked sideways at a 98° tilt, so it rolls around the Sun. Methane gives it a blue-green color, and at -224°C it has the coldest atmosphere of any planet.' },
           { keys: ['neptune', 'wind', 'farthest', 'triton', 'blue'], title: 'Neptune', answer: '<strong>Neptune:</strong> The farthest planet with supersonic winds around 2,100 km per hour. Astronomers predicted it by math in 1846 before seeing it. One orbit takes 164.8 years, and Triton circles backward.' },
           { keys: ['kepler', 'orbit', 'ellipse', 'laws', 'gravity'], title: 'Orbits And Kepler', answer: '<strong>Orbits:</strong> Planets travel in ellipses with the Sun at one focus (Kepler first law), sweep equal areas in equal times (second law), and outer planets orbit slower by the harmonic law (third law).' },
           { keys: ['control', 'drag', 'zoom', 'click', 'move', 'camera', 'use', 'simulator'], title: 'Simulator Controls', answer: '<strong>Simulator Controls:</strong> Left-click and drag to pan, scroll to zoom, double-click a body to focus it, and single-click any planet to open its telemetry panel.' },
@@ -2470,5 +2465,24 @@
         </div>
       </div>
     </footer>
-  </body>
+      <!-- AdSense deferred until window.load for faster LCP -->
+    <script>
+      window.addEventListener('load', function () {
+        var injected = false
+        var injectAds = function () {
+          if (injected) {return}
+          injected = true
+          var s = document.createElement('script')
+          s.async = true
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995'
+          s.crossOrigin = 'anonymous'
+          document.body.appendChild(s)
+        }
+        ['pointerdown', 'keydown'].forEach(function (ev) {
+          window.addEventListener(ev, injectAds, { once: true, passive: true })
+        })
+        setTimeout(injectAds, 5500)
+      }, { once: true })
+    </script>
+</body>
 </html>

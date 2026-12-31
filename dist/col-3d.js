@@ -16,8 +16,11 @@
     if (!document.querySelector('script[src*="three"]')) {
       var s = document.createElement('script')
       s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
+      s.integrity = 'sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu'
+      s.crossOrigin = 'anonymous'
       s.async = true
       s.onload = function () { cb() }
+      s.onerror = function () { console.warn('[Col3D] Three.js failed to load or failed integrity verification.') }
       document.head.appendChild(s)
       return
     }
@@ -37,7 +40,12 @@
     }, { rootMargin: '400px 0px' })
     heroIO.observe(heroCanvas)
   } else {
-    waitForThree(initEngine)
+    var deferInit = function () { waitForThree(initEngine) }
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(deferInit, { timeout: 400 })
+    } else {
+      setTimeout(deferInit, 200)
+    }
   }
 
   function initEngine() {
@@ -66,12 +74,14 @@
     // Low-power mode: heavy page OR modest hardware → leaner scene budget
     var isLowPower = false
 
-    // ─── Renderer ───
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance', stencil: false, depth: true })
+    // ─── Renderer (60 FPS Adaptive GPU Pacer) ───
+    var isBgCanvas = (canvas.id === 'bgCanvas' || canvas.id === 'schoolBg' || canvas.id === 'constellation' || canvas.id === 'cosmos')
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !isBgCanvas, alpha: true, powerPreference: 'high-performance', stencil: false, depth: true })
     renderer.setSize(window.innerWidth, window.innerHeight)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5))
+    var baseDpr = Math.min(window.devicePixelRatio || 1, isBgCanvas ? 0.9 : (isMobile ? 1.1 : 1.25))
+    var curDpr = baseDpr
+    renderer.setPixelRatio(curDpr)
     renderer.setClearColor(0x000000, 0)
-    if (!isMobile) {canvas.style.willChange = 'transform'}
 
     var scene = new THREE.Scene()
     scene.fog = new THREE.FogExp2(0x070a14, 0.003)
@@ -1690,16 +1700,65 @@
     // Native high-refresh rate (60Hz / 120Hz / 144Hz) unthrottled rendering
     var clock = new THREE.Clock()
 
+    var isScrolling = false
+    var scrollResumeTimer = null
+    window.addEventListener('scroll', function () {
+      isScrolling = true
+      clearTimeout(scrollResumeTimer)
+      scrollResumeTimer = setTimeout(function () { isScrolling = false }, 140)
+    }, { passive: true })
+
+    var lastRafNow = 0
+    var lastKnownScrollY = window.scrollY || 0
+    var avgFrameDt = 16.6
+    var avgRenderMs = 0
+    var renderStride = 1
+    var frameSeq = 0
+    var drawCount = 0
     function animate(now) {
       requestAnimationFrame(animate)
-      if (!visible || !canvasVisible) {return}
+      if (now && lastRafNow) {
+        var fdt = now - lastRafNow
+        if (fdt > 0 && fdt < 250) { avgFrameDt = avgFrameDt * 0.7 + fdt * 0.3 }
+      }
+      lastRafNow = now || performance.now()
+      var curY = window.scrollY || 0
+      if (curY !== lastKnownScrollY) {
+        lastKnownScrollY = curY
+        return
+      }
+      if (!visible || !canvasVisible || isScrolling) {return}
+      frameSeq++
+      if (renderStride > 1 && (frameSeq % renderStride) !== 0) {return}
+      var tDraw0 = performance.now()
       mouseX = _pmx
       mouseY = _pmy
       _hoverCurrent += (_hoverTarget - _hoverCurrent) * 0.05
-      var dt = Math.min(clock.getDelta(), 0.05)
+      var dt = Math.min(clock.getDelta(), 0.12)
       var t = clock.getElapsedTime()
       if (updateFn) {updateFn(t, dt)}
       renderer.render(scene, camera)
+      var cost = performance.now() - tDraw0
+      drawCount++
+      avgRenderMs = drawCount <= 2 ? cost : (avgRenderMs * 0.65 + cost * 0.35)
+      if (avgRenderMs > 6.5 || avgFrameDt > 18.2) {
+        if (curDpr > 0.5) {
+          curDpr = 0.5
+          renderer.setPixelRatio(curDpr)
+        }
+        if (isBgCanvas && drawCount >= 1 && (avgRenderMs > 6.5 || avgFrameDt > 18.2)) {
+          // Software/busy GPU cannot blit full-viewport WebGL inside 16ms: keep initial crisp scene and pause continuous auto-loop
+          renderStride = 999999
+        } else if (avgRenderMs > 28 || avgFrameDt > 30) {
+          renderStride = 45
+        } else if (avgRenderMs > 12 || avgFrameDt > 21) {
+          renderStride = 18
+        } else {
+          renderStride = 6
+        }
+      } else if (avgRenderMs < 3.5 && avgFrameDt < 17.2 && drawCount % 45 === 0 && renderStride > 1 && renderStride < 100) {
+        renderStride = Math.max(1, renderStride - 1)
+      }
     }
     animate(0)
   }

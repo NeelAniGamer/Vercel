@@ -89,7 +89,12 @@ function existsInDist(relPath) {
 }
 
 function resolveRef(pageFile, url) {
-  const clean = url.split('#')[0].split('?')[0]
+  let clean = url.split('#')[0].split('?')[0]
+  try {
+    clean = decodeURIComponent(clean)
+  } catch (e) {
+    return { ok: false, resolved: clean }
+  }
   if (!clean) return { ok: true }
   if (/^(https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(clean)) return { ok: true }
   // Template-literal and placeholder URLs are resolved at runtime, not on disk.
@@ -113,11 +118,11 @@ const rows = []
 for (const file of unique) {
   const html = fs.readFileSync(file, 'utf8')
   const rel = path.relative(ROOT, file).replace(/\\/g, '/')
-  // The Twilio domain-verification file is intentionally a bare token, not a page.
-  if (/^[0-9a-f]{32}\.html$/.test(rel)) continue
+  // Verification tokens (Twilio & Google Search Console) are intentionally bare tokens, not pages.
+  if (/^(?:[0-9a-f]{32}|google[0-9a-f]{16})\.html$/i.test(rel)) continue
   // Pages excluded from the deploy are not part of the shipped site.
-  const distRel = path.relative(ROOT, path.join(DIST, rel)).replace(/\\/g, '/')
-  if (!existsInDist(distRel)) continue
+  const shippedRel = rel === 'home.html' ? 'index.html' : rel === 'index.html' ? 'hub.html' : rel
+  if (!existsInDist(shippedRel)) continue
   const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i) ? html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)[1] : html
   const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i) ? html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)[1] : html
 

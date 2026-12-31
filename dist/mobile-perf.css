@@ -75,8 +75,7 @@
 
   .pc,
   .vp-card {
-    will-change: transform;
-    transform: translateZ(0);
+    contain: layout style;
   }
 
   /* Prevent layout thrash on card hover */

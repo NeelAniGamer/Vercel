@@ -176,7 +176,7 @@ input        { font-family: var(--mono); }
 #scale-bar-fill { height: 100%; background: linear-gradient(90deg, var(--acc2), var(--acc3)); border-radius: 2px; transition: width 0.6s ease; width: 20%; }
 
 /* ── SETTINGS PANEL ───────────────────────────────────────────────────────── */
-#settings-panel { position: fixed; top: calc(var(--bar-h) + 12px); right: 20px; width: 340px; background: rgba(6,8,18,0.96); backdrop-filter: blur(32px); border: 1px solid var(--border); border-radius: 12px; z-index: 350; transform: translateX(380px) scale(0.96); opacity: 0; visibility: hidden; transition: transform 0.4s var(--ease-out), opacity 0.35s ease, visibility 0s 0.4s; pointer-events: none; overflow: hidden; }
+#settings-panel { position: fixed; top: calc(var(--bar-h) + 12px); right: 20px; width: 340px; background: rgba(6,8,18,0.96); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 12px; z-index: 350; transform: translateX(380px) scale(0.96); opacity: 0; visibility: hidden; transition: transform 0.4s var(--ease-out), opacity 0.35s ease, visibility 0s 0.4s; pointer-events: none; overflow: hidden; }
 #settings-panel.active { transform: translateX(0) scale(1); opacity: 1; visibility: visible; transition: transform 0.4s var(--ease-out), opacity 0.35s ease, visibility 0s 0s; pointer-events: all; }
 
 #sp-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px 14px; border-bottom: 1px solid rgba(255,255,255,0.07); }
@@ -232,8 +232,8 @@ kbd { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1
   bottom: calc(var(--status-h) + 16px);
   width: var(--panel-w);
   background: var(--panel);
-  backdrop-filter: blur(32px) saturate(190%);
-  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  backdrop-filter: blur(16px) saturate(190%);
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
   border: 1px solid var(--border);
   border-radius: 14px;
   display: flex;

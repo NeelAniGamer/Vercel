@@ -48,10 +48,10 @@
 </style>
 
     <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/cast/viewer-standalone" />
-    <meta name="description" content="Standalone CastFlow receiver â€” the viewer that runs on the receiving display." />
+    <meta name="description" content="Standalone CastFlow receiver — the viewer that runs on the receiving display." />
     <meta name="robots" content="noindex, nofollow" />
     <meta property="og:title" content="CastFlow Relay Viewer" />
-    <meta property="og:description" content="Standalone CastFlow receiver â€” the viewer that runs on the receiving display." />
+    <meta property="og:description" content="Standalone CastFlow receiver — the viewer that runs on the receiving display." />
     <meta property="og:url" content="https://advancedlogiclabs.dpdns.org/cast/viewer-standalone" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://advancedlogiclabs.dpdns.org/og/castflow.jpg" />
@@ -59,11 +59,11 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="CastFlow Relay Viewer" />
-    <meta name="twitter:description" content="Standalone CastFlow receiver â€” the viewer that runs on the receiving display." />
+    <meta name="twitter:description" content="Standalone CastFlow receiver — the viewer that runs on the receiving display." />
     <meta name="twitter:image" content="https://advancedlogiclabs.dpdns.org/og/castflow.jpg" />
   </head>
 <body>
-<div class="loader col-skeleton-screen sk-theme-teal sk-force-dark" id="loader" role="status" aria-busy="true" aria-label="Loading CastFlow Relay Viewer">
+<div class="loader col-skeleton-screen sk-sweep sk-theme-teal sk-force-dark" id="loader" role="status" aria-busy="true" aria-label="Loading CastFlow Relay Viewer">
   <div class="sk-ambient-glow" aria-hidden="true"></div>
   <div class="sk-ambient-glow-left" aria-hidden="true"></div>
     <div class="sk-traffic-topbar" aria-hidden="true">
@@ -148,13 +148,13 @@
   }
   img.onload = () => {
     frames++; misses = 0;
-    pill.textContent = `live Â· ${frames} frames`;
+    pill.textContent = `live · ${frames} frames`;
     pill.classList.add('live');
     setTimeout(tick, 100); // ~10fps viewer-side; phone pushes at its own relay fps
   };
   img.onerror = () => {
     misses++;
-    pill.textContent = 'waiting for phoneâ€¦';
+    pill.textContent = 'waiting for phone…';
     pill.classList.remove('live');
     setTimeout(tick, misses > 5 ? 2000 : 800);
   };

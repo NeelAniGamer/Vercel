@@ -46,13 +46,22 @@
           "value": "?1"
         },
         {
-          "key": "Content-Security-Policy-Report-Only",
-          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://accounts.google.com https://*.supabase.co https://vercel.live https://*.vercel.live https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://vercel.live https://*.vercel.live data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://accounts.google.com https://*.googleapis.com https://*.google.com https://www.google-analytics.com https://*.google-analytics.com https://www.facebook.com https://connect.facebook.net https://vercel.live https://*.vercel.live https://pagead2.googlesyndication.com https://*.googlesyndication.com wss://*.pusher.com https://*.pusher.com; worker-src 'self' blob:; media-src 'self' blob: https:; frame-src https://accounts.google.com https://vercel.live https://*.vercel.live https://googleads.g.doubleclick.net https://www.youtube.com https://player.vimeo.com"
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com https://*.supabase.co https://vercel.live https://*.vercel.live https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.doubleclick.net https://www.google.com https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://vercel.live https://*.vercel.live data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://accounts.google.com https://*.googleapis.com https://*.google.com https://www.google-analytics.com https://*.google-analytics.com https://www.facebook.com https://connect.facebook.net https://vercel.live https://*.vercel.live https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.doubleclick.net https://cloudflareinsights.com wss://*.pusher.com https://*.pusher.com; worker-src 'self' blob:; media-src 'self' blob: https:; frame-src 'self' https://accounts.google.com https://vercel.live https://*.vercel.live https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com https://www.youtube.com https://player.vimeo.com"
         }
       ]
     },
     {
-      "source": "/:page(admin|dashboard|q|rpg|qr|ati-demo|ati-lite|engine|Database_Logic|verify|feedback|sitemap)",
+      "source": "/:page(admin|dashboard|q|rpg|qr|qube-library|ati-demo|ati-lite|engine|Database_Logic|verify|feedback|sitemap|index1)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/:dir(Ansh|ansh)/:path*",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -106,7 +115,7 @@
       ]
     },
     {
-      "source": "/:page(home|about|school|sneh-asha|making|ati|solar|gesture|rpg|qr|download|Career|CastFlow|cereal|Terra3D|verify|Database_Logic|feedback|index|index1)",
+      "source": "/:page(home|about|school|sneh-asha|making|ati|solar|gesture|rpg|qr|qube|qube-studio|download|Career|CastFlow|cereal|Terra3D|verify|Database_Logic|feedback|index|index1)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -190,20 +199,12 @@
       "destination": "/CastFlow.html"
     },
     {
-      "source": "/civiclogic",
-      "destination": "/Database_Logic"
-    },
-    {
       "source": "/database_logic",
       "destination": "/Database_Logic"
     },
     {
       "source": "/index-og",
       "destination": "/index1"
-    },
-    {
-      "source": "/hub",
-      "destination": "/index"
     },
     {
       "source": "/r/:code",
@@ -251,7 +252,7 @@
     },
     {
       "source": "/Traffic/TrafficSetup.html",
-      "destination": "/Traffic/Academy.html",
+      "destination": "/Traffic/Academy",
       "permanent": true
     }
   ],

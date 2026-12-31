@@ -7,6 +7,7 @@
 (function (global) {
   'use strict';
 
+  const BRAND = global.QRC_BRAND || 'KoraQR';
   const STORAGE_KEY = 'col_dynamic_qr';
   const TEMPLATES_KEY = 'col_qr_templates';
   const PRESETS_KEY = 'qr_custom_presets';
@@ -357,7 +358,7 @@
         const vals = [r.code || '', r.time ? new Date(r.time).toISOString() : '', r.country || '', r.city || '', r.device || '', r.os || '', r.browser || '', r.language || '', r.referrer || '', r.visitor || ''];
         return '<Row>' + vals.map(v => `<Cell><Data ss:Type="String">${escXml(v)}</Data></Cell>`).join('') + '</Row>';
       }).join('');
-      return `<?xml version="1.0"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="${escXml((sheetTitle || 'KoraQR Scans').slice(0, 31))}"><Table>${headerXml}${bodyXml}</Table></Worksheet></Workbook>`;
+      return `<?xml version="1.0"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="${escXml((sheetTitle || (BRAND + ' Scans')).slice(0, 31))}"><Table>${headerXml}${bodyXml}</Table></Worksheet></Workbook>`;
     },
 
     resetScans: async function (shortCode) {
@@ -411,7 +412,7 @@
       if (!sb) {throw new Error('Cloud storage unavailable.');}
       const s = await sb.auth.getSession();
       const user = s && s.data && s.data.session && s.data.session.user;
-      if (!user) {throw new Error('Sign in to upload files to KoraQR Cloud.');}
+      if (!user) {throw new Error('Sign in to upload files to ' + BRAND + ' Cloud.');}
       const safeName = String(file.name || 'file').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 64);
       const path = `${user.id}/${Date.now()}_${safeName}`;
       const { error } = await sb.storage.from('qr-media').upload(path, file, { upsert: false, contentType: file.type || undefined });
@@ -451,10 +452,11 @@
       for (let i = 0; i < 15 && !window.supabaseClient && document.querySelector('script[src*="col-auth"]'); i++) { await new Promise(r => setTimeout(r, 100)); }
       if (window.supabaseClient) {return window.supabaseClient;}
       try {
-        let cfg = null;
-        for (const u of ['config.json', '/config.json']) {
-          try { const r = await fetch(u); if (r.ok) { cfg = await r.json(); break; } } catch (e) {}
-        }
+        window.__colConfigPromise = window.__colConfigPromise ||
+          fetch('/config.json', { signal: AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined })
+            .then(r => (r.ok ? r.json() : null))
+            .catch(() => null);
+        const cfg = await window.__colConfigPromise;
         if (!cfg || !cfg.auth || !cfg.auth.url) {return null;}
         if (!window.supabase) {
           await new Promise((res, rej) => {

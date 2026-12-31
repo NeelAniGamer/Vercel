@@ -1,0 +1,38 @@
+name: Security & Type Checks
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Typecheck & Security Invariants
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Typecheck react-src
+        run: npm run typecheck
+
+      - name: Run security regression checks
+        run: node scripts/security-check.js --allow-missing-sources
+
+      - name: Audit high/critical npm vulnerabilities (advisory)
+        run: npm audit --audit-level=high
+        continue-on-error: true

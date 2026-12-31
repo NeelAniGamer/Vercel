@@ -12,19 +12,19 @@
   "theme_color": "#070A14",
   "icons": [
     {
-      "src": "Icon.png",
+      "src": "assets/images/Icon.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "Icon.png",
+      "src": "assets/images/Icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "Icon.png",
+      "src": "assets/images/Icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

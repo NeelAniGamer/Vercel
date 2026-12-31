@@ -3,9 +3,6 @@
 <head>
     <link rel="preconnect" href="https://hvukxajztizsuhfubjws.supabase.co" crossorigin />
     <link rel="dns-prefetch" href="https://hvukxajztizsuhfubjws.supabase.co" />
-
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995"
-     crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Verify official student achievement certificates and credentials from Class Of Learners." />
@@ -13,9 +10,9 @@
     <meta name="google-site-verification" content="bWaer2b60VA1y3RMV48HYGPv8vlMUcvlFGxY3e6SAqU" />
     <link rel="canonical" href="https://advancedlogiclabs.dpdns.org/verify" />
     <title>Verify Certificate | Achievement Engine</title>
-    <link rel="icon" type="image/png" href="Icon.png" />
-    <link rel="stylesheet" href="col-ui.css">
-  <link rel="stylesheet" href="col-skeleton.css?v=20261201" />
+    <link rel="icon" type="image/png" href="assets/images/Icon.png" />
+    <link rel="stylesheet" href="col-ui.css?v=20261219-perf1">
+  <link rel="stylesheet" href="col-skeleton.css?v=20261219-perf1" />
     <link rel="stylesheet" href="liquid-glass.css" />
     <!-- Conditional Mobile Assets: Loaded ONLY on mobile/tablet or when screen <= 1024px. Prevents downloading mobile styles and touch scripts on PC desktop. -->
     <script>
@@ -349,11 +346,17 @@
             background: #92400e !important;
             color: #ffffff !important;
         }
-        body.lm #loading {
+        body.lm #loader,
+        html.lm #loader {
             background: var(--void) !important;
         }
+        @media (max-width: 1024px) {
+            body {
+                padding: 24px 12px 96px;
+            }
+        }
     </style>
-    <link rel="icon" type="image/png" href="Icon.png" />
+    <link rel="icon" type="image/png" href="assets/images/Icon.png" />
   
     <meta property="og:title" content="Verify Certificate | Achievement Engine" />
     <meta property="og:description" content="Verify a Class Of Learners certificate and pull achievement records straight from the Supabase backend." />
@@ -372,13 +375,14 @@
       ;(function () {
         try {
           if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('lm')
             document.body.classList.add('lm')
           }
         } catch (e) {}
       })()
     </script>
     <!-- Certificate Verification Skeleton Loading Screen -->
-    <div class="loader col-skeleton-screen sk-theme-amber" id="loader" role="status" aria-busy="true" aria-label="Loading Certificate Verification">
+    <div class="loader col-skeleton-screen sk-sweep sk-theme-amber" id="loader" role="status" aria-busy="true" aria-label="Loading Certificate Verification">
   <div class="sk-ambient-glow" aria-hidden="true"></div>
   <div class="sk-ambient-glow-left" aria-hidden="true"></div>
     <div class="sk-editorial-wrap" aria-hidden="true" style="justify-content: center; min-height: 90vh; padding: 24px;">
@@ -499,11 +503,13 @@
                 document.getElementById('issueDate').textContent = createdAt;
                 document.getElementById('certId').textContent = token.substring(0, 8).toUpperCase() + '...';
 
-                const __ld = document.getElementById('loading'); if (__ld) __ld.style.opacity = '0';
+                const __ld = document.getElementById('loader'); if (__ld) __ld.style.opacity = '0';
                 setTimeout(() => {
-                    const __ldHide = document.getElementById('loading'); if (__ldHide) __ldHide.style.display = 'none';
+                    const __ldHide = document.getElementById('loader');
+                    if (__ldHide) { __ldHide.style.display = 'none'; __ldHide.setAttribute('aria-hidden', 'true'); }
+                    if (typeof window.hideSkeleton === 'function') window.hideSkeleton();
                     document.getElementById('certWrapper').classList.add('loaded');
-                }, 500);
+                }, 350);
 
             } catch (e) {
                 console.error('Verification error:', e);
@@ -514,7 +520,9 @@
         function showNotFound(title, msg) {
             if (title) document.getElementById('errorTitle').textContent = title;
             if (msg) document.getElementById('errorMsg').textContent = msg;
-            const __ldHide = document.getElementById('loading'); if (__ldHide) __ldHide.style.display = 'none';
+            const __ldHide = document.getElementById('loader');
+            if (__ldHide) { __ldHide.style.opacity = '0'; __ldHide.style.display = 'none'; __ldHide.setAttribute('aria-hidden', 'true'); }
+            if (typeof window.hideSkeleton === 'function') window.hideSkeleton();
             document.getElementById('certWrapper').style.display = 'none';
             document.getElementById('notFound').style.display = 'block';
         }
@@ -532,6 +540,25 @@
                 }, 3000);
             }
         });
+    </script>
+    <!-- AdSense deferred until window.load for faster LCP -->
+    <script>
+      window.addEventListener('load', function () {
+        var injected = false
+        var injectAds = function () {
+          if (injected) {return}
+          injected = true
+          var s = document.createElement('script')
+          s.async = true
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7939810376745995'
+          s.crossOrigin = 'anonymous'
+          document.body.appendChild(s)
+        }
+        ['pointerdown', 'keydown'].forEach(function (ev) {
+          window.addEventListener(ev, injectAds, { once: true, passive: true })
+        })
+        setTimeout(injectAds, 5500)
+      }, { once: true })
     </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Icon.png" alt="Class Of Learners Logo" width="96" height="96" />
+<img src="assets/images/Icon.png" alt="Class Of Learners Logo" width="96" height="96" />
 
 # Class Of Learners
 
@@ -15,7 +15,7 @@
 
 <br />
 
-**[Production Site](https://advancedlogiclabs.dpdns.org/)** · **[Projects](#projects)** · **[Architecture](#architecture)** · **[Getting Started](#getting-started)** · **[Agent Notes](AGENTS.md)**
+**[Production Site](https://advancedlogiclabs.dpdns.org/)** · **[Projects](#projects)** · **[Architecture](#architecture)** · **[Getting Started](#getting-started)** · **[Agent Notes](AGENTS.md)** · **[Claude](CLAUDE.md)** · **[Gemini](GEMINI.md)**
 
 </div>
 
@@ -56,7 +56,7 @@ The public runtime is a collection of static HTML, CSS, and JavaScript applicati
 | **Authentication**      | Supabase Google/email authentication with live-session identity                         |
 | **Offline layer**       | Service worker, installable PWA, and self-hosted `COL.apk`                              |
 | **Primary sub-app**     | `Traffic/` — Mumbai Traffic Hero driving and road-safety experiences                    |
-| **Deployment artifact** | ~279 MB (586 files, 41 HTML pages) because runtime 3D model packs are retained           |
+| **Deployment artifact** | ~306 MB (733 files, 49 HTML pages) because runtime 3D model packs are retained           |
 
 ### Verified Facts
 
@@ -66,8 +66,8 @@ These numbers are generated from the repository itself. The scripts that produce
 | ------------------------- | ------------------------------------------ | ------------------------------------------------- |
 | Projects and apps         | 16                                         | `home.html` JSON-LD `ItemList`                    |
 | Indexable pages           | 19                                         | `sitemap.xml`                                     |
-| Traffic levels            | 57 (54 numbered + 3 bonus)                 | `Traffic/level-catalog.js`                        |
-| Career pathways           | 515                                        | `careers-data.js`                                |
+| Traffic levels            | 58 (54 numbered + 4 bonus)                 | `Traffic/level-catalog.js`                        |
+| Career pathways           | 565                                        | `careers-data.js`                                |
 | Terra3D countries         | 178 unique (194 records, 16 aliases)       | `Terra3D/countryData.js`                          |
 | Civic law modules         | 50                                         | `civiclogic.html` / `Database_Logic.html`          |
 | ATI levels                | 200                                        | `ati.html`                                        |
@@ -87,8 +87,8 @@ These numbers are generated from the repository itself. The scripts that produce
 | **Terra3D**                | [`/Terra3D/`](https://advancedlogiclabs.dpdns.org/Terra3D/)                                                     | Geospatial globe and 178-country knowledge experience                               |
 | **Gesture Control**        | [`/gesture`](https://advancedlogiclabs.dpdns.org/gesture)                                                       | Webcam hand tracking and touchless browser interaction                              |
 | **ATI**                    | [`/ati`](https://advancedlogiclabs.dpdns.org/ati)                                                               | Typing instruction, velocity telemetry, and keyboard exercises                      |
-| **QR Matrix Studio**       | [`/qr`](https://advancedlogiclabs.dpdns.org/qr) · [`/qr-editor`](https://advancedlogiclabs.dpdns.org/qr-editor) | QR generation, styling, and visual customization                                    |
-| **Career Compass**         | [`/Career`](https://advancedlogiclabs.dpdns.org/Career)                                                         | 515 career pathways, 6,400+ job titles, degree roadmaps, and salary bands          |
+| **Qube**                   | [`/qube`](https://advancedlogiclabs.dpdns.org/qube) · [`/qube-studio`](https://advancedlogiclabs.dpdns.org/qube-studio) · [`/qube-library`](https://advancedlogiclabs.dpdns.org/qube-library) | Free QR generation, styling, analytics, teams and API (formerly KoraQR; old routes redirect) |
+| **Career Compass**         | [`/Career`](https://advancedlogiclabs.dpdns.org/Career)                                                         | 565 career pathways, 6,800+ job titles, degree roadmaps, and salary bands          |
 | **CivicLogic**             | [`/civiclogic`](https://advancedlogiclabs.dpdns.org/civiclogic)                                                 | 50-module Motor Vehicles Act database and RTO challan simulator                     |
 | **Database Logic**         | [`/Database_Logic`](https://advancedlogiclabs.dpdns.org/Database_Logic)                                       | Relational query modelling of statutory rules                                        |
 | **CastFlow**               | [`/CastFlow`](https://advancedlogiclabs.dpdns.org/CastFlow)                                                     | Low-latency wireless screen casting to Android TV and tablets                       |
@@ -176,7 +176,7 @@ Vercel
 
 - `Traffic/Driving.html` loads the level registry, `game_core.js`, the full `ui.js`, and `start.js`. The boot path waits for the `Game` class and starts the simulation.
 - `Traffic/Academy.html` loads the level/course/UI stack and initializes the Academy interface; it does not load the driving `Game` or `start.js` boot path.
-- `Traffic/level-catalog.js` is the generated source of truth for level identity: 57 entries — 54 numbered lessons plus 3 free-roam/bonus entries. Regenerate it with `node Traffic/tools/gen-level-catalog.js`.
+- `Traffic/level-catalog.js` is the generated source of truth for level identity: 58 entries — 54 numbered lessons plus 4 free-roam/bonus entries (including Bandra West 1:1 real OpenStreetMap mode). Regenerate it with `node Traffic/tools/gen-level-catalog.js`.
 - Level files register entries in `window.LVS`; the selected entry is merged into the runtime map configuration before scene construction.
 - Task completion is implemented in `game_core.js`; the validator is intended to mirror its task types and target vocabulary, but the full report currently exposes legacy mismatches. Review both when changing objectives.
 - The intended identity boundary is the live Supabase session. Local profiles support offline setup but must not be presented as a signed-in account.
@@ -315,7 +315,7 @@ Run these from `Traffic/`:
 - Clean URLs: enabled
 - Rewrites: `/` → `/home`, `/cast` → `/CastFlow`, `/perceptus` → `/gesture`, `/friday` and `/col-game` → `/download`, `/civiclogic` and `/database_logic` → `/Database_Logic`
 - Redirects: `/index.html` → `/home`, `/index` → `/home`, `/how-it-was-made` → `/making`, `/engine` → `/solar`
-- Security headers: HSTS, clickjacking protection, MIME sniffing protection, referrer policy, permissions policy, and report-only CSP
+- Security headers: HSTS, clickjacking protection, MIME sniffing protection, referrer policy, permissions policy, and enforcing CSP
 - `X-Robots-Tag: noindex` for internal routes (`/admin`, `/dashboard`, `/q`, `/qr`, `/rpg`, `/ati-demo`, `/ati-lite`, `/engine`, `/Database_Logic`, `/verify`, `/feedback`, `/sitemap`, `/Traffic/*` internal pages)
 - Cache policy: long-lived static assets, revalidated HTML, and no-cache service/configuration files
 
@@ -330,7 +330,7 @@ Vercel serves the filtered output, not the repository root. GitHub provides code
 5. Run `npm run security:audit` and review high/critical dependency findings.
 6. Manually smoke-test `/home`, `/Traffic/Driving`, `/Traffic/Academy`, `/Traffic/TrafficDashboard`, `/Career`, and `/cereal`.
 7. Confirm no `.env*`, database, credential, local-agent, or desktop-only files entered `dist/`.
-8. Review the ~279 MB artifact and model-pack changes before deployment.
+8. Review the ~306 MB artifact and model-pack changes before deployment.
 
 `.vercelignore` controls source upload while `build.js` controls the generated output. Keep both exclusion lists aligned when adding a new sensitive or non-runtime path.
 
@@ -348,6 +348,9 @@ Vercel serves the filtered output, not the repository root. GitHub provides code
 | `npm test`                     | Traffic smoke test and startup-stub verification                                            |
 | `npm run lint` / `npm run typecheck` | Static analysis over first-party JavaScript and the React layer                       |
 | CodeQL                         | Maintained JavaScript/TypeScript and Python source                                          |
+| Gitleaks                       | Secret scanning on pushes, PRs, and weekly schedule                                         |
+| Dependency Review              | Blocks PRs introducing high/critical vulnerable dependencies                                |
+| Security & Type Checks         | Runs `npm run typecheck`, `scripts/security-check.js`, and advisory `npm audit`             |
 | DevSkim                        | Security-pattern scanning                                                                   |
 | Dependabot                     | Root npm, Traffic npm, and GitHub Actions updates                                           |
 
@@ -386,7 +389,7 @@ For HTML or script-load changes:
 
 ### Maintainer Notes
 
-- Keep the 54 numbered Traffic levels and the 3 bonus entries loadable; `Traffic/level-catalog.js` records the authoritative total.
+- Keep the 54 numbered Traffic levels and the 4 bonus entries loadable; `Traffic/level-catalog.js` records the authoritative total (58).
 - `Traffic/src/` is not the active browser entrypoint; do not infer runtime wiring from its presence.
 - Traffic task types and validator target tables must be reviewed together when adding objectives.
 - School/crossing fields (`schoolX`, `schoolZ`, `zebraZ`, `flasherZ`) are authoritative for current task consumers, but legacy and specialized renderers still contain fallback geometry.

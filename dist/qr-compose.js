@@ -1,7 +1,12 @@
-/* qr-compose.js — KoraQR shared composition + print-sheet + export engine
-   One design spec -> identical pixels across live preview, PNG/JPG/WebP, SVG, Print Sheets, and PDF. */
+/* qr-compose.js — shared composition + print-sheet + export engine
+   One design spec -> identical pixels across live preview, PNG/JPG/WebP, SVG, Print Sheets, and PDF.
+   Set window.QRC_BRAND before loading to brand the export UI (default: KoraQR). */
 (function (global) {
   'use strict'
+
+  var BRAND = global.QRC_BRAND || 'KoraQR'
+  var BRAND_UPPER = String(BRAND).toUpperCase()
+  var BRAND_SLUG = String(BRAND).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'qr'
 
   var FONT_MAP = {
     'IBM Plex Sans': "'IBM Plex Sans',Inter,system-ui,-apple-system,sans-serif",
@@ -30,7 +35,7 @@
     badge:         { pad: 24, width: 2.4, radius: 50 },
     phone:         { pad: 9,  width: 3.4, radius: 9 },
     polaroid:      { pad: 6,  width: 0,   radius: 2, shadow: 1, polaroid: 1, label: 'SCAN TO OPEN' },
-    card:          { pad: 9,  width: 1.4, radius: 6, shadow: 1, label: 'CRAFTED WITH KORAQR' },
+    card:          { pad: 9,  width: 1.4, radius: 6, shadow: 1, label: 'CRAFTED WITH ' + BRAND_UPPER },
     neon:          { pad: 8,  width: 1.6, radius: 6, glow: 1 },
     stamp:         { pad: 10, width: 2.0, radius: 2, dash: 1, dashStyle: 'dotted', label: 'VERIFIED' },
     'pill-top':    { pad: 8,  width: 2.0, radius: 8, label: 'SCAN HERE', labelPos: 'top', barRadius: 50 },
@@ -866,7 +871,7 @@
     var hex = '0123456789ABCDEF'
     var lines = [
       '%!PS-Adobe-3.0 EPSF-3.0',
-      '%%Creator: KoraQR Studio by Class Of Learners',
+      '%%Creator: ' + BRAND + ' Studio by Class Of Learners',
       '%%BoundingBox: 0 0 ' + Math.ceil(ptW) + ' ' + Math.ceil(ptH),
       '%%HiResBoundingBox: 0 0 ' + ptW + ' ' + ptH,
       '%%Pages: 1',
@@ -964,7 +969,7 @@
         }
         drawCell(W / 2, H / 2 + 40, 840, 840, false)
         ctx.fillStyle = '#5A564E'; ctx.font = '500 20px "IBM Plex Mono",monospace'; ctx.textAlign = 'center'
-        ctx.fillText('CRAFTED WITH KORAQR · CLASS OF LEARNERS', W / 2, H - 100)
+        ctx.fillText('CRAFTED WITH ' + BRAND_UPPER + ' · CLASS OF LEARNERS', W / 2, H - 100)
       }
       return sheet
     })
@@ -974,7 +979,7 @@
     return renderPrintSheetCanvas(entry, layoutType, headline, subline).then(function (sheet) {
       return canvasBlob(sheet, 'image/jpeg', 0.94).then(function (b) { return b.arrayBuffer() }).then(function (ab) {
         var pdf = makePdfFullPage(new Uint8Array(ab), sheet.width, sheet.height)
-        saveBlob(pdf, fileName(entry, 'pdf', { name: ((entry.advSettings && entry.advSettings.name) || 'koraqr') + '-' + (layoutType || 'poster') }))
+        saveBlob(pdf, fileName(entry, 'pdf', { name: ((entry.advSettings && entry.advSettings.name) || BRAND_SLUG) + '-' + (layoutType || 'poster') }))
         return pdf
       })
     })
@@ -1031,8 +1036,8 @@
   }
 
   function fileName(entry, ext, o) {
-    var n = (o && o.name) || (entry.advSettings && entry.advSettings.name) || ('koraqr-' + (entry.type || 'code'))
-    n = String(n).trim().replace(/[^\w\-. ]+/g, '').replace(/\s+/g, '-').slice(0, 60) || 'koraqr-code'
+    var n = (o && o.name) || (entry.advSettings && entry.advSettings.name) || (BRAND_SLUG + '-' + (entry.type || 'code'))
+    n = String(n).trim().replace(/[^\w\-. ]+/g, '').replace(/\s+/g, '-').slice(0, 60) || (BRAND_SLUG + '-code')
     return n + '.' + ext
   }
   function saveBlob(blob, name) {
@@ -1117,14 +1122,14 @@
     cfg = cfg || {}
     var D = defaults(), st = { format: D.format, size: D.size, mm: 80, quality: 0.92, transparent: false, noFrame: false, name: '', printLayout: 'single', printTitle: '' }
     st.name = (entry.advSettings && entry.advSettings.name) || ''
-    var ui = shell('qrcExport', 'KoraQR Export & Print Studio'), b = ui.body, timer = null
+    var ui = shell('qrcExport', BRAND + ' Export & Print Studio'), b = ui.body, timer = null
     b.innerHTML = '<div class="qrc-b"><div class="qrc-pv" id="qrcPv"></div><div class="qrc-f">' +
       '<div><span class="qrc-l">Export Format</span><div class="qrc-seg" id="qrcFmt"></div></div>' +
       '<div id="qrcSzBox"><span class="qrc-l">Resolution (px)</span><div class="qrc-row"><input class="qrc-in" id="qrcSz" type="number" min="128" max="6000" step="1" style="max-width:120px"><div class="qrc-seg" id="qrcPre"></div></div></div>' +
       '<div id="qrcMmBox" style="display:none"><span class="qrc-l">Print Layout (A4 PDF)</span><div class="qrc-seg" id="qrcPl"></div><div id="qrcPlTitleWrap" style="margin-top:8px"><input class="qrc-in" id="qrcPlTitle" placeholder="Poster headline (optional)"></div><div id="qrcMmWrap" style="margin-top:8px"><span class="qrc-l">Single Code Width (mm)</span><input class="qrc-in" id="qrcMm" type="number" min="20" max="190" style="max-width:120px"></div></div>' +
       '<div id="qrcQBox"><span class="qrc-l">Compression Quality <b id="qrcQv"></b></span><input type="range" id="qrcQ" min="50" max="100" style="width:100%;accent-color:var(--accent,#BF3B1E)"></div>' +
       '<div class="qrc-row"><label class="qrc-ck"><input type="checkbox" id="qrcTr"> Transparent background</label><label class="qrc-ck"><input type="checkbox" id="qrcNf"> Raw QR only (strip frame)</label></div>' +
-      '<div><span class="qrc-l">File name</span><input class="qrc-in" id="qrcName" placeholder="koraqr-code"></div>' +
+      '<div><span class="qrc-l">File name</span><input class="qrc-in" id="qrcName" placeholder="' + BRAND_SLUG + '-code"></div>' +
       '<div class="qrc-note" id="qrcNote"></div></div></div>' +
       '<div class="qrc-ft"><button class="qrc-btn" id="qrcCopySvg">Copy SVG Code</button><button class="qrc-btn sec" id="qrcCopy">Copy Image</button><button class="qrc-btn pri" id="qrcGo">Download</button></div>'
     function $(i) { return b.querySelector('#' + i) }
@@ -1206,10 +1211,10 @@
 
   function openSaved(entry, cb) {
     cb = cb || {}
-    var ui = shell('qrcSaved', 'Saved to KoraQR Library'), b = ui.body, D = defaults()
+    var ui = shell('qrcSaved', 'Saved to ' + BRAND + ' Library'), b = ui.body, D = defaults()
     var link = entry.shortUrl || ''
     b.innerHTML = '<div class="qrc-b"><div class="qrc-pv" id="qrcPv2"></div><div class="qrc-f">' +
-      '<div><span class="qrc-l">Title</span><div style="font:600 1.15rem var(--font-display,Newsreader,Georgia,serif)">' + esc((entry.advSettings && entry.advSettings.name) || entry.typeName || 'KoraQR Code') + '</div></div>' +
+      '<div><span class="qrc-l">Title</span><div style="font:600 1.15rem var(--font-display,Newsreader,Georgia,serif)">' + esc((entry.advSettings && entry.advSettings.name) || entry.typeName || (BRAND + ' Code')) + '</div></div>' +
       (link ? '<div><span class="qrc-l">Dynamic Short Link (permanent across destination edits)</span><div class="qrc-url"><span style="flex:1">' + esc(link) + '</span><button class="qrc-btn" id="qrcCp" style="padding:6px 12px;min-height:34px">Copy</button></div></div>' : '') +
       '<div><span class="qrc-l">Quick Export</span><div class="qrc-seg" id="qrcQuick"></div></div>' +
       '<div class="qrc-note">Your custom frame, label typography, colors, and routing rules are saved together and ready for editing anytime.</div></div></div>' +

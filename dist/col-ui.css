@@ -934,8 +934,8 @@ body.lm .brand-logo {
 }
 .dropdown-content-inner {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(15, 23, 42, 0.90) 100%);
-  backdrop-filter: blur(24px) saturate(190%) contrast(105%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%) contrast(105%);
+  backdrop-filter: blur(16px) saturate(190%) contrast(105%);
+  -webkit-backdrop-filter: blur(16px) saturate(190%) contrast(105%);
   border-radius: 20px !important;
   border: 1px solid rgba(255, 255, 255, 0.20);
   border-top: 1.5px solid rgba(255, 255, 255, 0.60);
@@ -1362,8 +1362,8 @@ body.lm .hvigb {
 /* 1. Master Daylight Quartz Top Navigation */
 body.lm .top-nav {
   background: rgba(255, 255, 255, 0.88) !important;
-  backdrop-filter: blur(24px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  backdrop-filter: blur(16px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(190%) !important;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
   border-top: 1.5px solid rgba(255, 255, 255, 0.95) !important;
   box-shadow:
@@ -1647,8 +1647,8 @@ footer.sf {
   background: rgba(6, 9, 18, 0.96);
   border: none;
   border-top: 1px solid rgba(255, 255, 255, 0.10);
-  backdrop-filter: blur(24px) saturate(125%);
-  -webkit-backdrop-filter: blur(24px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
   box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
   position: relative;
   z-index: 10;
@@ -2116,8 +2116,8 @@ body.lm .nav-login-btn:hover {
     border: 1px solid transparent !important;
     border-bottom: 1px solid var(--border-light, rgba(255, 255, 255, 0.1)) !important;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 22%, rgba(12, 17, 32, 0.88) 68%, rgba(6, 9, 18, 0.96) 100%) !important;
-    backdrop-filter: blur(24px) saturate(130%) contrast(102%) brightness(1.05) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(130%) contrast(102%) brightness(1.05) !important;
+    backdrop-filter: blur(16px) saturate(130%) contrast(102%) brightness(1.05) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(130%) contrast(102%) brightness(1.05) !important;
     will-change: transform, box-shadow;
     transform: translateZ(0);
     transition:
@@ -2144,8 +2144,8 @@ body.lm .nav-login-btn:hover {
     border-top: 1.5px solid rgba(255, 255, 255, 0.72) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.035) 22%, rgba(13, 19, 36, 0.84) 68%, rgba(6, 9, 18, 0.95) 100%) !important;
-    backdrop-filter: blur(26px) saturate(125%) contrast(102%) brightness(1.04) !important;
-    -webkit-backdrop-filter: blur(26px) saturate(125%) contrast(102%) brightness(1.04) !important;
+    backdrop-filter: blur(16px) saturate(125%) contrast(102%) brightness(1.04) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(125%) contrast(102%) brightness(1.04) !important;
     box-shadow:
       0 18px 40px -8px rgba(0, 0, 0, 0.65),
       0 4px 14px -2px rgba(0, 0, 0, 0.35),
@@ -2154,11 +2154,19 @@ body.lm .nav-login-btn:hover {
       inset 0 -1px 2px 0 rgba(0, 0, 0, 0.35),
       inset 0 0 0 1px rgba(255, 255, 255, 0.10) !important;
   }
+  html.lm .top-nav,
+  html.lm .top-nav.s,
+  body.lm .top-nav,
   body.lm .top-nav.s {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.76) 40%, rgba(240, 237, 228, 0.84) 100%) !important;
-    border-color: rgba(255, 255, 255, 0.95) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.88) 45%, rgba(240, 237, 228, 0.94) 100%) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
     border-top-color: #ffffff !important;
+    color: #0f172a !important;
     box-shadow: 0 14px 32px -6px rgba(15, 23, 42, 0.12), inset 0 1.5px 2px #ffffff !important;
+  }
+  html.lm .mmb,
+  body.lm .mmb {
+    color: #0f172a !important;
   }
 }
 
@@ -3030,8 +3038,8 @@ body.modal-lock .bmc-floating-badge {
       rgba(12, 17, 32, 0.76) 68%,
       rgba(6, 9, 18, 0.90) 100%
     ) !important;
-    backdrop-filter: blur(28px) saturate(180%) brightness(1.05) contrast(102%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.05) contrast(102%) !important;
+    backdrop-filter: blur(16px) saturate(180%) brightness(1.05) contrast(102%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.05) contrast(102%) !important;
     box-shadow:
       0 20px 48px -10px rgba(0, 0, 0, 0.55),
       0 2px 6px rgba(0, 0, 0, 0.2),
@@ -3067,8 +3075,8 @@ body.modal-lock .bmc-floating-badge {
       rgba(13, 19, 36, 0.82) 68%,
       rgba(6, 9, 18, 0.94) 100%
     ) !important;
-    backdrop-filter: blur(30px) saturate(180%) brightness(1.04) contrast(102%) !important;
-    -webkit-backdrop-filter: blur(30px) saturate(180%) brightness(1.04) contrast(102%) !important;
+    backdrop-filter: blur(16px) saturate(180%) brightness(1.04) contrast(102%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.04) contrast(102%) !important;
     border: 1px solid rgba(255, 255, 255, 0.24) !important;
     border-top: 1.5px solid rgba(255, 255, 255, 0.85) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
@@ -3109,8 +3117,8 @@ body.modal-lock .bmc-floating-badge {
 
   body.lm .top-nav {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.72) 40%, rgba(240, 237, 228, 0.82) 100%) !important;
-    backdrop-filter: blur(28px) saturate(190%) contrast(102%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    backdrop-filter: blur(16px) saturate(190%) contrast(102%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(190%) !important;
     border: 1px solid rgba(15, 23, 42, 0.08) !important;
     border-top: 1.5px solid #ffffff !important;
     border-bottom: 1px solid rgba(15, 23, 42, 0.10) !important;
@@ -3151,19 +3159,31 @@ body.modal-lock .bmc-floating-badge {
 
 /* Skeleton Loading Screen Placeholders (Point 1: Skeleton Loading Screens) */
 .col-skeleton {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.04) 75%);
-  background-size: 200% 100%;
-  animation: colSkeletonShimmer 1.5s infinite;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 6px;
   display: block;
 }
+.col-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.11) 50%, transparent 100%);
+  animation: colSkeletonShimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+  pointer-events: none;
+}
 body.lm .col-skeleton {
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.04) 25%, rgba(0, 0, 0, 0.09) 50%, rgba(0, 0, 0, 0.04) 75%);
-  background-size: 200% 100%;
+  background: rgba(0, 0, 0, 0.06);
+}
+body.lm .col-skeleton::after {
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.09) 50%, transparent 100%);
 }
 @keyframes colSkeletonShimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% { transform: translate3d(-100%, 0, 0); }
+  100% { transform: translate3d(100%, 0, 0); }
 }
 
 /* Symmetrical Category Filter & Single-Line Capsule Track */
@@ -3394,14 +3414,15 @@ iframe[src*="accounts.google.com/gsi"] {
    ========================================================================== */
 .col-cookie-banner {
   position: fixed;
-  bottom: 16px;
-  left: 16px;
+  bottom: 78px;
+  left: auto;
+  right: 16px;
   transform: translateY(140%);
   width: calc(100% - 32px);
   max-width: 356px;
   background: linear-gradient(165deg, rgba(17, 24, 39, 0.96) 0%, rgba(9, 13, 23, 0.99) 100%);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 16px;
   box-shadow: 0 16px 44px -10px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.14);
@@ -3449,7 +3470,6 @@ iframe[src*="accounts.google.com/gsi"] {
   border-radius: 50%;
   background: #10b981;
   box-shadow: 0 0 10px #10b981;
-  animation: colCookiePulse 2.4s infinite ease-in-out;
 }
 
 @keyframes colCookiePulse {
@@ -3470,7 +3490,7 @@ iframe[src*="accounts.google.com/gsi"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.18s ease;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   outline: none;
   padding: 0;
 }
@@ -3577,6 +3597,24 @@ body.lm .col-cookie-essential {
   border-color: rgba(15, 23, 42, 0.14);
 }
 
+body.nav-lock .col-cookie-banner,
+body.modal-lock .col-cookie-banner,
+body.modal-open .col-cookie-banner {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+@media (min-width: 1025px) {
+  .col-bottom-bar,
+  #colMobileDrawer,
+  .top-nav .mmb,
+  .top-nav > .mmb,
+  .nav-actions .mmb {
+    display: none !important;
+  }
+}
+
 @media (max-width: 540px) {
   .col-cookie-banner {
     bottom: 12px;
@@ -3634,3 +3672,65 @@ body.lm .col-cookie-essential {
 
 
 
+
+/* ── Global 60 FPS Compositor Rule: avoid real-time backdrop-filter readbacks on scrolled static surfaces ── */
+.top-nav,
+.top-nav.s,
+.top-nav::before,
+.col-bottom-bar,
+.cat-filter-track,
+.h-stat-pod,
+.hero-cmd-pill,
+.filter-bar,
+.sf.site-footer,
+.site-footer,
+body.lm .top-nav,
+body.lm .top-nav.s,
+body.lm .hero-cmd-pill,
+body.lm .h-stat-pod,
+body.lm .filter-bar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.top-nav::before { display: none !important; }
+.top-nav { background: rgba(9, 13, 24, 0.94) !important; }
+html.lm .top-nav, body.lm .top-nav { background: rgba(255, 255, 255, 0.96) !important; }
+.col-ambient-bg::before { mask-image: none !important; -webkit-mask-image: none !important; opacity: 0.45; }
+.col-ambient-orb { display: none !important; }
+.col-ambient-bg {
+  background:
+    radial-gradient(600px circle at 18% 8%, rgba(245, 158, 11, 0.11), transparent 70%),
+    radial-gradient(700px circle at 88% 40%, rgba(30, 58, 138, 0.12), transparent 70%),
+    var(--void, #070a14) !important;
+}
+body.lm .col-ambient-bg {
+  background:
+    radial-gradient(600px circle at 18% 8%, rgba(14, 114, 160, 0.10), transparent 70%),
+    radial-gradient(700px circle at 88% 40%, rgba(111, 79, 224, 0.08), transparent 70%),
+    var(--void, #f8fafc) !important;
+}
+
+
+.cat-filter-track,
+.h-stat-pod,
+.hero-cmd-pill,
+.filter-bar,
+.sf.site-footer,
+.site-footer,
+body.lm .top-nav,
+body.lm .hero-cmd-pill,
+body.lm .h-stat-pod,
+body.lm .filter-bar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.cat-filter-track,
+.h-stat-pod,
+.filter-bar {
+  background: rgba(12, 18, 34, 0.94) !important;
+}
+body.lm .cat-filter-track,
+body.lm .h-stat-pod,
+body.lm .filter-bar {
+  background: rgba(255, 255, 255, 0.94) !important;
+}

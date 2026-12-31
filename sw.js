@@ -1,5 +1,6 @@
-const CACHE_NAME = 'col-cache-v20'
-const SW_VERSION = '2026-11-25-v2'
+const CACHE_NAME = 'col-cache-v23'
+const MODEL_CACHE = 'col-traffic-models-v1' // Preserved across HTML/CSS cache bumps so GLBs stay cached!
+const SW_VERSION = '2026-12-31-v1'
 const OFFLINE_FALLBACK = '/'
 const urlsToCache = [
   '/',
@@ -11,10 +12,11 @@ const urlsToCache = [
   '/liquid-glass.css',
   '/Traffic/traffic-mobile.css',
   '/col-ui.js',
+  '/col-nav.js',
   '/col-router.js',
   '/col-auth.js',
-  '/Icon.png',
-  '/bmc-button.svg'
+  '/assets/images/Icon.png',
+  '/assets/images/bmc-button.svg'
 ]
 
 const cacheableDestinations = new Set([
@@ -90,7 +92,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((cacheNames) => Promise.all(cacheNames.filter((name) => name !== CACHE_NAME).map((name) => caches.delete(name))))
+      .then((cacheNames) => Promise.all(cacheNames.filter((name) => name !== CACHE_NAME && name !== MODEL_CACHE).map((name) => caches.delete(name))))
       .then(() => self.clients.claim())
   )
   console.log('[SW] Activated version ' + SW_VERSION + ' (cache ' + CACHE_NAME + ')')
@@ -100,47 +102,96 @@ self.addEventListener('fetch', (event) => {
   const request = event.request
   if (!shouldHandleRequest(request)) {return}
 
-  // Start network work synchronously so background revalidation can be
-  // registered with waitUntil during dispatch (not inside the async body,
-  // where it throws "extended lifetime not supported").
-  const networkPromise = fetch(request).catch((e) => { throw e; });
-  event.waitUntil(networkPromise.then(() => undefined).catch(() => undefined));
+  const urlStr = request.url
+  const isCoreUpdate =
+    request.mode === 'navigate' ||
+    urlStr.includes('col-ui.js') ||
+    urlStr.includes('col-ui.css') ||
+    urlStr.includes('col-skeleton.css') ||
+    urlStr.includes('col-auth.js') ||
+    urlStr.includes('assets/images/bmc-button.svg') ||
+    urlStr.includes('qr-dynamic.js')
 
-  // Stale-while-revalidate: serve cache immediately when present so
-  // ?v= cache-busters (e.g. col-ui.css?v=…) never 404 offline.
-  const cachedPromise = caches.open(CACHE_NAME).then((cache) => cache.match(request, { ignoreSearch: true }));
+  const revalidate = async () => {
+    try {
+      const response = await fetch(request)
+      if (response && response.ok && response.type === 'basic') {
+        const cache = await caches.open(CACHE_NAME)
+        await cache.put(request, response.clone())
+      }
+      return response
+    } catch (e) {
+      return null
+    }
+  }
 
+  const isModelAsset =
+    urlStr.includes('/Traffic/Models/') ||
+    urlStr.includes('/Traffic/libs/draco/') ||
+    urlStr.endsWith('.glb') ||
+    urlStr.endsWith('.gltf') ||
+    urlStr.endsWith('.wasm')
+
+  if (isModelAsset) {
+    event.respondWith(
+      (async () => {
+        const mCache = await caches.open(MODEL_CACHE)
+        const cached = await mCache.match(request, { ignoreSearch: false })
+        if (cached) return cached
+        try {
+          const response = await fetch(request)
+          if (response && response.ok && response.type === 'basic') {
+            await mCache.put(request, response.clone())
+          }
+          return response
+        } catch (e) {
+          return new Response('Model offline', { status: 503, statusText: 'Offline' })
+        }
+      })()
+    )
+    return
+  }
+
+  if (isCoreUpdate) {
+    // Network-first for navigation HTML and core runtime assets so updates land immediately
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE_NAME)
+        const networkResponse = await revalidate()
+        if (networkResponse) return networkResponse
+        const cached = await cache.match(request, { ignoreSearch: true })
+        if (cached) return cached
+        if (request.mode === 'navigate') {
+          const fallback =
+            (await cache.match(OFFLINE_FALLBACK, { ignoreSearch: true })) ||
+            (await cache.match('/home.html', { ignoreSearch: true }))
+          if (fallback) return fallback
+        }
+        return new Response('Offline', {
+          status: 503,
+          statusText: 'Offline',
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        })
+      })()
+    )
+    return
+  }
+
+  // True Stale-While-Revalidate: return cache immediately without blocking on network
   event.respondWith(
     (async () => {
-      const [cache, cached, networkResult] = await Promise.all([
-        caches.open(CACHE_NAME),
-        cachedPromise,
-        networkPromise.then((r) => ({ ok: true, r }), (e) => ({ ok: false, e }))
-      ]);
-
-      // Network-first for core scripts and navigation to ensure deployments are live immediately
-      const isCoreUpdate = request.mode === 'navigate' || request.url.includes('col-ui.js') || request.url.includes('col-ui.css') || request.url.includes('col-auth.js') || request.url.includes('bmc-button.svg') || request.url.includes('qr-dynamic.js');
-      if (isCoreUpdate && networkResult.ok && networkResult.r && networkResult.r.ok && networkResult.r.type === 'basic') {
-        // Clone before consume — Put needs its own copy.
-        await cache.put(request, networkResult.r.clone());
-        return networkResult.r;
-      }
-      if (cached) {
-        if (networkResult.ok && networkResult.r && networkResult.r.ok && networkResult.r.type === 'basic') {
-          await cache.put(request, networkResult.r.clone());
-        }
-        return cached;
-      }
-      if (networkResult.ok) return networkResult.r;
-      if (request.mode === 'navigate') {
-        const fallback = await cache.match(OFFLINE_FALLBACK, { ignoreSearch: true }) || await cache.match('/home.html', { ignoreSearch: true });
-        if (fallback) return fallback;
-      }
+      const cache = await caches.open(CACHE_NAME)
+      const cached = await cache.match(request, { ignoreSearch: true })
+      const bgUpdate = revalidate()
+      event.waitUntil(bgUpdate)
+      if (cached) return cached
+      const networkResponse = await bgUpdate
+      if (networkResponse) return networkResponse
       return new Response('Offline', {
         status: 503,
         statusText: 'Offline',
         headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-      });
+      })
     })()
   )
 })

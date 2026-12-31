@@ -123,19 +123,35 @@
     }
   ];
 
+  function escAttr(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeNavUrl(url, fallback) {
+    var v = String(url == null ? '' : url).trim();
+    if (!v || /^(?:javascript|vbscript|data):/i.test(v)) return fallback;
+    return v;
+  }
+
   function renderNavbarHTML(options) {
-    var root = options.root || './';
+    var root = safeNavUrl(options.root || './', './');
     var activePage = options.activePage || 'home';
-    var brandName = options.brandName || 'Class Of Learners';
-    var brandUrl = options.brandUrl || root;
+    var brandName = escAttr(options.brandName || 'Class Of Learners');
+    var brandUrl = escAttr(safeNavUrl(options.brandUrl || root, root));
     var defaultCtaText = (activePage === 'download') ? 'All Projects' : 'Downloads Hub';
     var defaultCtaUrl = (activePage === 'download') ? (root + '#projects') : (root + 'download');
-    var ctaText = options.ctaText || defaultCtaText;
-    var ctaUrl = options.ctaUrl || defaultCtaUrl;
+    var ctaText = escAttr(options.ctaText || defaultCtaText);
+    var ctaUrl = escAttr(safeNavUrl(options.ctaUrl || defaultCtaUrl, root + 'download'));
     var hideCta = options.hideCta === true;
     var hideSearch = options.hideSearch === true;
     var hideAuth = options.hideAuth === true;
-    var modKey = getModKey();
+    var modKey = escAttr(getModKey());
+    var safeRoot = escAttr(root);
 
     function act(key) {
       return activePage === key ? ' act' : '';
@@ -146,19 +162,19 @@
     }
 
     var projectsListHtml = PROJECT_ITEMS.map(function (item) {
-      var itemHref = item.url.startsWith('http') ? item.url : root + item.url;
+      var itemHref = escAttr(item.url.startsWith('http') ? item.url : root + item.url);
       return (
         '<a href="' + itemHref + '">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
             item.icon +
           '</svg>' +
-          '<span>' + item.name + '</span>' +
+          '<span>' + escAttr(item.name) + '</span>' +
         '</a>'
       );
     }).join('');
 
     var searchBtnHtml = hideSearch ? '' : (
-      '<button type="button" class="nav-cmd-trigger no-cap" onclick="window.openColCmdPalette ? window.openColCmdPalette() : null" title="Press ' + modKey + '+K or / to search all 16 applications">' +
+      '<button type="button" class="nav-cmd-trigger no-cap" data-col-cmd="open" title="Press ' + modKey + '+K or / to search all 16 applications">' +
         '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
           '<circle cx="11" cy="11" r="8"></circle>' +
           '<line x1="21" y1="21" x2="16.65" y2="16.65"></line>' +
@@ -169,14 +185,14 @@
     );
 
     var authHtml = hideAuth ? '' : (
-      '<button class="nav-login-btn" id="navLoginBtn" type="button" onclick="if(window.openGlobalLogin) window.openGlobalLogin(); else if(window.openLogin) window.openLogin(); else location.href=\'' + root + 'dashboard\';">' +
+      '<button class="nav-login-btn" id="navLoginBtn" type="button" data-col-auth="login">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
           '<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />' +
           '<circle cx="12" cy="7" r="4" />' +
         '</svg>' +
         '<span>Sign In</span>' +
       '</button>' +
-      '<div class="nav-user-profile" id="navUserProfile" style="display:none;" onclick="if(window.openGlobalLogin) window.openGlobalLogin(); else if(window.openLogin) window.openLogin();">' +
+      '<div class="nav-user-profile" id="navUserProfile" style="display:none;" role="button" tabindex="0" data-col-auth="profile">' +
         '<div class="nav-user-avatar" id="navUserAv">?</div>' +
         '<span class="nun" id="navUserName">User</span>' +
       '</div>'
@@ -188,12 +204,12 @@
 
     return (
       '<a href="' + brandUrl + '" class="nav-brand">' +
-        '<img src="' + root + 'Class.png" alt="Class Of Learners" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" />' +
+        '<img src="' + safeRoot + 'assets/images/Class.png" alt="Class Of Learners" class="brand-logo" width="56" height="56" fetchpriority="high" decoding="async" />' +
         '<span class="brand-name">' + brandName + '</span>' +
       '</a>' +
 
       '<div class="nav-links" id="navLinks">' +
-        '<a href="' + root + '" class="nav-link' + act('home') + '"' + ariaCurrent('home') + '>' +
+        '<a href="' + safeRoot + '" class="nav-link' + act('home') + '"' + ariaCurrent('home') + '>' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
             '<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />' +
             '<polyline points="9 22 9 12 15 12 15 22" />' +
@@ -201,7 +217,7 @@
           '<span>Home</span>' +
         '</a>' +
 
-        '<a href="' + root + 'about" class="nav-link' + act('about') + '"' + ariaCurrent('about') + '>' +
+        '<a href="' + safeRoot + 'about" class="nav-link' + act('about') + '"' + ariaCurrent('about') + '>' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
             '<circle cx="12" cy="12" r="10" />' +
             '<path d="M12 16v-4" />' +
@@ -210,7 +226,7 @@
           '<span>About</span>' +
         '</a>' +
 
-        '<a href="' + root + 'school" class="nav-link' + act('school') + '"' + ariaCurrent('school') + '>' +
+        '<a href="' + safeRoot + 'school" class="nav-link' + act('school') + '"' + ariaCurrent('school') + '>' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
             '<path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z" />' +
             '<path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" />' +
@@ -218,14 +234,14 @@
           '<span>School</span>' +
         '</a>' +
 
-        '<a href="' + root + 'sneh-asha" class="nav-link' + act('sneh-asha') + '"' + ariaCurrent('sneh-asha') + '>' +
+        '<a href="' + safeRoot + 'sneh-asha" class="nav-link' + act('sneh-asha') + '"' + ariaCurrent('sneh-asha') + '>' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
             '<path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />' +
           '</svg>' +
           '<span>Sneh Asha</span>' +
         '</a>' +
 
-        '<a href="' + root + 'making" class="nav-link' + act('making') + '"' + ariaCurrent('making') + '>' +
+        '<a href="' + safeRoot + 'making" class="nav-link' + act('making') + '"' + ariaCurrent('making') + '>' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
             '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />' +
           '</svg>' +
@@ -251,7 +267,7 @@
 
       '<div class="nav-actions">' +
         searchBtnHtml +
-        '<div class="hz-toggle" onclick="typeof window.hzToggle === \'function\' ? window.hzToggle() : (document.body.classList.toggle(\'lm\'), document.documentElement.classList.toggle(\'lm\'))" title="Toggle Light / Dark Appearance">' +
+        '<div class="hz-toggle" role="button" tabindex="0" aria-label="Toggle Light or Dark Appearance" data-col-theme="toggle" title="Toggle Light / Dark Appearance">' +
           '<div class="hz-clouds"></div>' +
           '<div class="hz-stars"></div>' +
           '<div class="hz-orb"></div>' +
@@ -318,23 +334,62 @@
       });
     }
 
-    // Auth profile check
-    try {
-      var rawUser = localStorage.getItem('col_user');
-      if (rawUser) {
-        var user = JSON.parse(rawUser);
-        var loginBtn = navEl.querySelector('#navLoginBtn');
-        var profileCard = navEl.querySelector('#navUserProfile');
+    var cmdBtn = navEl.querySelector('[data-col-cmd="open"]');
+    if (cmdBtn) {
+      cmdBtn.addEventListener('click', function () {
+        if (typeof window.openColCmdPalette === 'function') window.openColCmdPalette();
+      });
+    }
+
+    var themeBtn = navEl.querySelector('[data-col-theme="toggle"]');
+    if (themeBtn) {
+      var doThemeToggle = function () {
+        if (typeof window.hzToggle === 'function') {
+          window.hzToggle();
+        } else {
+          document.body.classList.toggle('lm');
+          document.documentElement.classList.toggle('lm');
+        }
+      };
+      themeBtn.addEventListener('click', doThemeToggle);
+      themeBtn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doThemeToggle(); }
+      });
+    }
+
+    function openNavAuth() {
+      if (typeof window.openGlobalLogin === 'function') window.openGlobalLogin();
+      else if (typeof window.openLogin === 'function') window.openLogin();
+      else location.href = resolveRoot(navEl) + 'dashboard';
+    }
+    var loginBtn = navEl.querySelector('#navLoginBtn');
+    if (loginBtn) loginBtn.addEventListener('click', openNavAuth);
+    var profileBtn = navEl.querySelector('#navUserProfile');
+    if (profileBtn) {
+      profileBtn.addEventListener('click', openNavAuth);
+      profileBtn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNavAuth(); }
+      });
+    }
+
+    // Live Auth profile check (live Supabase session via window.colUser — never read stale localStorage col_user)
+    function syncNavProfile() {
+      try {
+        var user = window.colUser && !window.colUser.isLocal ? window.colUser : null;
+        var lBtn = navEl.querySelector('#navLoginBtn');
+        var pCard = navEl.querySelector('#navUserProfile');
         var av = navEl.querySelector('#navUserAv');
         var nameSpan = navEl.querySelector('#navUserName');
-        if (loginBtn && profileCard) {
-          loginBtn.style.display = 'none';
-          profileCard.style.display = 'inline-flex';
-          var displayName = user.user_metadata && user.user_metadata.full_name ? user.user_metadata.full_name : (user.email ? user.email.split('@')[0] : 'User');
+        if (!lBtn || !pCard) return;
+        if (user) {
+          lBtn.style.display = 'none';
+          pCard.style.display = 'inline-flex';
+          var displayName = user.name || (user.user_metadata && user.user_metadata.full_name) || (user.email ? user.email.split('@')[0] : 'User');
           if (nameSpan) nameSpan.textContent = displayName;
           if (av) {
             av.textContent = '';
-            var rawAvUrl = user.user_metadata && user.user_metadata.avatar_url ? String(user.user_metadata.avatar_url).trim() : '';
+            var rawAvUrl = user.picture || (user.user_metadata && user.user_metadata.avatar_url) || '';
+            rawAvUrl = String(rawAvUrl).trim();
             var safeAvUrl = '';
             try {
               if (rawAvUrl) {
@@ -356,9 +411,14 @@
               av.textContent = displayName.charAt(0).toUpperCase();
             }
           }
+        } else {
+          lBtn.style.display = '';
+          pCard.style.display = 'none';
         }
-      }
-    } catch (e) {}
+      } catch (_e) {}
+    }
+    syncNavProfile();
+    window.addEventListener('col-auth-changed', syncNavProfile);
   }
 
   function initColNavbar(customOptions) {

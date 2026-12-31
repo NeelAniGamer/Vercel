@@ -7,7 +7,7 @@ const failures = [];
 // `.vercelignore` strips CI-only and desktop-only paths from the source upload,
 // so those inputs are optional during a Vercel build and required locally.
 const deployUploaded = process.argv.includes('--allow-missing-sources');
-const optional = new Set(deployUploaded ? ['Traffic/electron/main.ts', 'Traffic/electron/main.js', '.github/codeql/codeql-config.yml', 'SECURITY.md'] : []);
+const optional = new Set(deployUploaded ? ['Traffic/electron/main.ts', 'Traffic/electron/main.js', 'Traffic/col-auth.js', '.github/codeql/codeql-config.yml', 'SECURITY.md'] : []);
 
 const checked = [];
 const skipped = [];
@@ -47,24 +47,94 @@ for (const file of electronFiles) {
   requireMatch(file, /sandbox\s*:\s*true/i, 'Electron renderer sandbox must remain enabled');
   requireMatch(file, /setWindowOpenHandler/, 'Electron must enforce setWindowOpenHandler to deny unexpected popups');
   requireMatch(file, /isAllowedExternalUrl/, 'Electron must validate external URL protocol before shell.openExternal');
+  requireMatch(file, /ALLOWED_KEY_RE\s*=\s*\/\^\(\?:mth4\|traffic_/, 'Electron importSave must enforce strict save-key allowlist');
+  rejectMatch(file, /startsWith\(['"]col_['"]\)/, 'Electron exportSave must not export col_ auth/profile keys');
 }
 
 rejectMatch('admin.html', /col-admin-2026|coladmin2026|CoL@Admin2026|admin123/, 'admin.html must not contain hardcoded passkeys');
+requireMatch('admin.html', /<nav\s+class="top-nav"\s+hidden\s+inert\s+aria-hidden="true"/, 'admin navbar must remain hidden and inert while locked');
+requireMatch('admin.html', /<div\s+class="container"\s+hidden\s+inert\s+aria-hidden="true"/, 'admin workspace container must remain hidden and inert while locked');
+requireMatch('admin.html', /destination_url/, 'admin QR management must target Supabase destination_url column');
+rejectMatch('admin.html', /\.from\(['"]qr_codes['"]\)[\s\S]{0,220}\btarget_url\b/, 'admin qr_codes queries must not use legacy target_url column');
+rejectMatch('admin.html', /sessionStorage\.setItem\(\s*['"]col_gh_pat['"]/, 'admin GitHub PAT must not be persisted in sessionStorage');
+rejectMatch('admin.html', /encodeURI\(\s*csvContent\s*\)|['"]data:text\/csv/, 'admin CSV export must use Blob download instead of data:text/csv URI');
+requireMatch('admin.html', /safeCsvCell/, 'admin CSV export must neutralize spreadsheet formulas');
+requireMatch('admin.html', /sandbox\s*=\s*['"]allow-scripts allow-same-origin['"]/, 'admin preview iframes must enforce sandbox attribute');
+rejectMatch('admin.html', /href="qr-editor\.html"[^>]*target="_blank"(?![^>]*rel="noopener)/, 'external target=_blank links must include rel=noopener');
+
 rejectMatch('col-nav.js', /av\.innerHTML\s*=\s*'<img/, 'col-nav.js must not inject avatar URLs via innerHTML');
+rejectMatch('col-nav.js', /localStorage\.(?:getItem|setItem)\(\s*['"]col_user['"]/, 'col-nav.js must not read or write cached col_user in localStorage');
 rejectMatch('Traffic/Driving.html', /Mode:\s*\$\{mode/, 'Driving.html must not inject raw URL mode parameter into innerHTML');
 requireMatch('supabase/functions/qr-api/index.ts', /isAllowedCnameTarget/, 'qr-api must use strict DNS CNAME target matching');
 requireMatch('supabase/functions/qr-api/index.ts', /isSafeDestination/, 'qr-api must validate destination_url schemes');
 
-const auth = read('col-auth.js');
-if (/localStorage\.setItem\(\s*['"]col_user['"]/.test(auth)) {
-  failures.push('col-auth.js: live session identity is still written to localStorage');
+for (const authFile of ['col-auth.js', 'Traffic/col-auth.js']) {
+  const auth = read(authFile);
+  if (/localStorage\.setItem\(\s*['"]col_user['"]/.test(auth)) {
+    failures.push(`${authFile}: live session identity is still written to localStorage`);
+  }
+  if (/localStorage\.setItem\(\s*['"](?:col_active_local_user|traffic_local_user)['"]\s*,\s*JSON\.stringify\((?:fullAcc|storedUser|profileWithCredentials)\)/i.test(auth)) {
+    failures.push(`${authFile}: a local profile write uses an unsanitized credential-bearing object`);
+  }
 }
-if (/localStorage\.setItem\(\s*['"](?:col_active_local_user|traffic_local_user)['"]\s*,\s*JSON\.stringify\((?:fullAcc|storedUser|profileWithCredentials)\)/i.test(auth)) {
-  failures.push('col-auth.js: a local profile write uses an unsanitized credential-bearing object');
+for (const uiFile of ['col-ui.js', 'Traffic/col-ui.js']) {
+  rejectMatch(uiFile, /localStorage\.setItem\(\s*['"]col_user['"]/, `${uiFile} must not persist signed-in col_user in localStorage`);
+  rejectMatch(uiFile, /ColCookie\.(?:set|get)\(\s*['"]col_user['"]/, `${uiFile} must not persist signed-in col_user in cookies`);
 }
 rejectMatch('Traffic/TrafficDashboard.html', /localStorage\.getItem\(\s*['"]col_user['"]/, 'TrafficDashboard must not use a cached session identity');
 
-const qr = read('qr-dynamic.js');
+requireMatch('local_server.js', /'127\.0\.0\.1'/, 'local_server.js must bind loopback 127.0.0.1 by default');
+rejectMatch('local_server.js', /Access-Control-Allow-Origin['"]?\s*,\s*['"]\*['"]/, 'local_server.js must not send wildcard Access-Control-Allow-Origin');
+requireMatch('local_server.js', /BLOCKED_DIRS/, 'local_server.js must block internal project directories');
+requireMatch('local_server.js', /isBlockedSegments/, 'local_server.js must reject dotfiles and internal config files');
+requireMatch('local_server.js', /realpathSync/, 'local_server.js must resolve symlinks before serving');
+requireMatch('local_server.js', /X-Frame-Options/, 'local_server.js must emit clickjacking protection header');
+requireMatch('local_server.js', /X-Content-Type-Options/, 'local_server.js must emit nosniff header');
+
+rejectMatch('vercel.json', /"Content-Security-Policy-Report-Only"/, 'vercel.json must enforce Content-Security-Policy instead of Report-Only');
+requireMatch('vercel.json', /"Content-Security-Policy"/, 'vercel.json must include enforcing Content-Security-Policy header');
+requireMatch('vercel.json', /"X-Frame-Options"[\s\S]{0,60}"DENY"/, 'vercel.json must enforce X-Frame-Options: DENY');
+requireMatch('vercel.json', /"X-Content-Type-Options"[\s\S]{0,60}"nosniff"/, 'vercel.json must enforce X-Content-Type-Options: nosniff');
+
+requireMatch('col-3d.js', /s\.integrity\s*=\s*['"]sha384-/, 'col-3d.js must pin SRI integrity on cdnjs Three.js');
+requireMatch('col-3d.js', /s\.crossOrigin\s*=\s*['"]anonymous['"]/, 'col-3d.js must set crossOrigin=anonymous for SRI');
+requireMatch('q.html', /(?:function\s+safeMedia|const\s+safeMedia\s*=)/, 'q.html must sanitize media URLs before DOM insertion');
+rejectMatch('dashboard.html', /onclick="copyToClipboard\(/, 'dashboard.html must not interpolate trophy names into inline onclick handlers');
+rejectMatch('verify.html', /getElementById\(['"]loading['"]\)/, 'verify.html must reference #loader rather than #loading');
+
+// Enforce absence of synchronous document.write and UTF-8 mojibake in maintained UI sources.
+const mojibakeRe = /(?:Â·|Â°|Â±|Â©|Â®|Â«|Â»|â€”|â€“|â€‘|â€™|â€˜|â€œ|â€\u009d|â€¦|â€¢|â†’|â† |âœ“|âœ”|âœ•|âœ–)/;
+const sourceDirs = new Set(['Traffic', 'cast', 'Ansh', 'react-src']);
+const skipDirs = new Set(['node_modules', 'dist', '.git', 'dist-electron', 'models', 'Models', 'audio', 'Assets', 'assets', 'docs']);
+const scanTargets = [];
+function collectSources(dir) {
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (ent.name.startsWith('.')) {continue;}
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) {
+      if (skipDirs.has(ent.name)) {continue;}
+      if (dir === root && !sourceDirs.has(ent.name)) {continue;}
+      collectSources(full);
+    } else if (/\.(?:html|js|mjs|ts|tsx|css)$/i.test(ent.name)) {
+      if (ent.name === 'simulator-bundle.js' || ent.name.endsWith('.min.js')) {continue;}
+      scanTargets.push(full);
+    }
+  }
+}
+collectSources(root);
+for (const full of scanTargets) {
+  const rel = path.relative(root, full).replace(/\\/g, '/');
+  if (rel === 'scripts/security-check.js') {continue;}
+  const text = read(rel);
+  if (!text) {continue;}
+  if (rel.endsWith('.html') && /document\.write\s*\(/i.test(text)) {
+    failures.push(`${rel}: contains unsafe synchronous document.write()`);
+  }
+  if (mojibakeRe.test(text)) {
+    failures.push(`${rel}: contains UTF-8 mojibake characters`);
+  }
+}
+
 requireMatch('qr-dynamic.js', /withoutPlaintextPassword/, 'QR storage must strip plaintext password fields');
 rejectMatch('qr-dynamic.js', /hashPassword\s*:\s*function/, 'weak legacy QR password hashing is still present');
 requireMatch('qr-dynamic.js', /PBKDF2/, 'QR password verifiers must use PBKDF2');
